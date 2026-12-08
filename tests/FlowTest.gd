@@ -242,6 +242,46 @@ func run() -> void:
 	else:
 		check(false, "teslim testi için müşteri gelmedi")
 
+	# Ebeveyn kilidi: basılı tut -> yanlış cevap -> doğru cevap -> Ebeveyn Alanı
+	main.goto("lab")
+	await wait(0.8)
+	var parent_btn: Button = null
+	for b in lab().get_node("TopRight").get_children():
+		if b is Button and b.text == "🔒":
+			parent_btn = b
+	await tap(parent_btn.get_global_rect().get_center())
+	await wait(0.5)
+	var gate: ParentGate = null
+	for c in main.overlay_layer.get_children():
+		if c is ParentGate:
+			gate = c
+	check(gate != null, "kilit butonu ebeveyn kilidini açtı")
+	if gate:
+		var hold_center := gate._hold_btn.get_global_rect().get_center()
+		_mouse_move(hold_center, Vector2.ZERO, false)
+		await get_tree().process_frame
+		_mouse_button(hold_center, true)
+		await wait(1.0)
+		_mouse_button(hold_center, false)
+		await wait(0.1)
+		check(not gate._pad.visible, "1 sn basılı tutmak yetmez")
+		_mouse_button(hold_center, true)
+		await wait(2.3)
+		_mouse_button(hold_center, false)
+		await wait(0.1)
+		check(gate._pad.visible, "2 sn basılı tutunca soru geldi")
+		check(not gate._question.text.contains(str(gate._a)) or gate._a > 9, "soru rakamla değil yazıyla")
+		gate._on_digit(0)
+		gate._check()
+		await wait(0.2)
+		check(is_instance_valid(gate) and gate._pad.visible and main.current_name == "lab", "yanlış cevap kilidi açmadı")
+		var ans := str(gate._a + gate._b)
+		for ch in ans:
+			gate._on_digit(int(ch))
+		gate._check()
+		await wait(0.6)
+		check(main.current_name == "parent", "doğru cevap Ebeveyn Alanı'nı açtı")
+
 	# Süre sınırı -> uyku
 	Settings.set_time_limit(15)
 	SaveManager.data.playtime[Settings.today()] = 16 * 60.0
