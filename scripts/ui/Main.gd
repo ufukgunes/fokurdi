@@ -32,6 +32,8 @@ func _ready() -> void:
 	get_tree().set_auto_accept_quit(true)
 	# Android geri tuşu uygulamayı kapatmasın; _go_back ekranlar arasında geri götürür.
 	get_tree().set_quit_on_go_back(false)
+	_apply_safe_area()
+	get_viewport().size_changed.connect(_apply_safe_area)
 
 	if not has_meta("skip_splash"):
 		_show_splash()
@@ -163,6 +165,35 @@ func _notification(what: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_go_back()
+
+
+# --------------------------------------------------------------- güvenli alan
+
+## Çentik / kamera deliği / yuvarlak köşe: arka plan tam ekran kalır, düğmeler güvenli alana çekilir.
+func _apply_safe_area() -> void:
+	if not OS.has_feature("mobile"):
+		return
+	var ins := safe_insets(DisplayServer.get_display_safe_area(), DisplayServer.window_get_size(), get_viewport_rect().size)
+	# Pencereler (overlay) ortalı ve karartması tam ekran kalmalı: yalnız ekran katmanı içeri çekilir.
+	screen_layer.offset_left = ins.left
+	screen_layer.offset_top = ins.top
+	screen_layer.offset_right = -ins.right
+	screen_layer.offset_bottom = -ins.bottom
+
+
+## Ekran pikseli cinsinden güvenli alanı sahne (viewport) birimlerine çevirir.
+## Kenar başına en çok %8: hatalı değerlerde arayüz ezilmesin.
+static func safe_insets(safe: Rect2i, window: Vector2i, viewport: Vector2) -> Dictionary:
+	var out := {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
+	if window.x <= 0 or window.y <= 0 or safe.size.x <= 0 or safe.size.y <= 0:
+		return out
+	var sx := viewport.x / float(window.x)
+	var sy := viewport.y / float(window.y)
+	out.left = clampf(safe.position.x * sx, 0.0, viewport.x * 0.08)
+	out.right = clampf((window.x - safe.end.x) * sx, 0.0, viewport.x * 0.08)
+	out.top = clampf(safe.position.y * sy, 0.0, viewport.y * 0.08)
+	out.bottom = clampf((window.y - safe.end.y) * sy, 0.0, viewport.y * 0.08)
+	return out
 
 
 static func can_enter_lab(pack: String) -> bool:

@@ -42,6 +42,12 @@ func _ready() -> void:
 	get_tree().root.add_child.call_deferred(main)
 	await get_tree().create_timer(3.5).timeout
 	await _shot("01_lab")
+	# Sol çentik benzetimi (güvenli alan): arayüz içeri çekilmeli, arka plan tam ekran kalmalı
+	main.screen_layer.offset_left = 70
+	await get_tree().create_timer(0.5).timeout
+	await _shot("01b_lab_notch")
+	main.screen_layer.offset_left = 0
+	await get_tree().create_timer(0.3).timeout
 	var lab: LabScreen = main.current
 	lab._add_to_pot("water")
 	await get_tree().create_timer(0.5).timeout

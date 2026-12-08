@@ -40,6 +40,7 @@ func _ready() -> void:
 		"test_no_stray_whitespace",
 		"test_item_names_fit_book",
 		"test_experiments",
+		"test_safe_insets",
 	]
 	for t in tests:
 		_current = t
@@ -490,3 +491,15 @@ func test_experiments() -> void:
 	SaveManager.discover("ice")
 	check(ParentZoneScreen.experiment_unlocked({"unlock": "ice"}), "buz keşfedilince buz deneyi açılır")
 	SaveManager.data = SaveManager.default_data()
+
+
+func test_safe_insets() -> void:
+	# 2400x1080 telefon, solda 100 px çentik; sahne 1600x720 (expand)
+	var ins := Main.safe_insets(Rect2i(100, 0, 2300, 1080), Vector2i(2400, 1080), Vector2(1600, 720))
+	check(is_equal_approx(ins.left, 100.0 * 1600.0 / 2400.0) and ins.right == 0.0 and ins.top == 0.0, "çentik sol kenara dönüştürüldü")
+	var none := Main.safe_insets(Rect2i(0, 0, 2400, 1080), Vector2i(2400, 1080), Vector2(1600, 720))
+	check(none.left == 0.0 and none.right == 0.0 and none.bottom == 0.0, "çentiksiz ekranda boşluk yok")
+	var bad := Main.safe_insets(Rect2i(900, 0, 600, 1080), Vector2i(2400, 1080), Vector2(1600, 720))
+	check(bad.left <= 1600 * 0.08 + 0.01, "hatalı güvenli alan değeri sınırlandı")
+	var zero := Main.safe_insets(Rect2i(), Vector2i(2400, 1080), Vector2(1600, 720))
+	check(zero.left == 0.0, "boş güvenli alan yok sayılır")
