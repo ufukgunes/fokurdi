@@ -41,6 +41,7 @@ func _ready() -> void:
 		"test_item_names_fit_book",
 		"test_experiments",
 		"test_safe_insets",
+		"test_playtime_big_delta",
 	]
 	for t in tests:
 		_current = t
@@ -503,3 +504,17 @@ func test_safe_insets() -> void:
 	check(bad.left <= 1600 * 0.08 + 0.01, "hatalı güvenli alan değeri sınırlandı")
 	var zero := Main.safe_insets(Rect2i(), Vector2i(2400, 1080), Vector2(1600, 720))
 	check(zero.left == 0.0, "boş güvenli alan yok sayılır")
+
+
+func test_playtime_big_delta() -> void:
+	SaveManager.data = SaveManager.default_data()
+	var was := Settings.tracking_enabled
+	Settings.tracking_enabled = true
+	Settings._focused = true
+	var before := Settings.played_today_sec()
+	Settings._process(600.0)  # 10 dk arka planda kalıp dönen ilk kare
+	check(Settings.played_today_sec() - before <= 1.01, "arka plan süresi oyun süresine sayılmaz")
+	check(Settings.played_today_sec() - before > 0.5, "o kare yine de en çok 1 sn sayılır")
+	Settings.tracking_enabled = was
+	Settings._accum = 0.0
+	SaveManager.data = SaveManager.default_data()

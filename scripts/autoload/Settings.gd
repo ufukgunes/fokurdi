@@ -40,7 +40,8 @@ func _notification(what: int) -> void:
 func _process(delta: float) -> void:
 	if not tracking_enabled or not _focused:
 		return
-	_accum += delta
+	# Arka plandan dönüşte ilk karenin delta'sı dakikalar olabilir: oyun süresine sayılmasın.
+	_accum += minf(delta, 1.0)
 	if _accum >= 5.0:
 		var day := today()
 		var pt: Dictionary = SaveManager.data.playtime
