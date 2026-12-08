@@ -456,5 +456,9 @@ func test_item_names_fit_book() -> void:
 			if UI.text_lines(t, font, 15, 122) > 2:
 				bad += 1
 				printerr("  kitapta sığmayan ad: [%s] %s = %s" % [lang, k, t])
+			# Keşif penceresi: 500 px, tek satır, en küçük 34 punto (DiscoveryPopup.build)
+			if UI.text_lines(t, font, 34, 500) > 1:
+				bad += 1
+				printerr("  keşif penceresine sığmayan ad: [%s] %s = %s" % [lang, k, t])
 	check(bad == 0, "tüm öğe adları kitap hücresine 2 satırda sığar")
 	check(UI.text_lines("Uzun Boyunlu Dinozor", font, 20, 122) > 2, "ölçüm uzun adı 20 puntoda taşan olarak görür")

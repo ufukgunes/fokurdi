@@ -24,10 +24,14 @@ func build() -> void:
 	ic.position = Vector2(35, 15)
 	var name_lbl := UI.label(Loc.item_name(item_id), 54, UI.INK)
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_lbl.custom_minimum_size.x = 500
+	UI.fit_label(name_lbl, 500, 1, 34)
 	body.add_child(name_lbl)
 	if Settings.bilingual():
 		var other := UI.label(Loc.item_name(item_id, "en" if Loc.lang == "tr" else "tr"), 32, UI.COPPER_DARK)
 		other.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		other.custom_minimum_size.x = 500
+		UI.fit_label(other, 500, 1, 22)
 		body.add_child(other)
 	if info_mode:
 		_add_recipes()
