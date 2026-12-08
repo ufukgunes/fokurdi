@@ -1,0 +1,300 @@
+class_name ParentZoneScreen
+extends Control
+## Ebeveyn Alanı (kilit arkasında): ilerleme raporu, süre sınırı, dil, ses, satın alma, sıfırlama.
+
+var main: Main
+var params: Dictionary = {}
+var _list: VBoxContainer
+var _scroll: ScrollContainer
+var _status: Label
+var _packs_section: Control
+var _reset_btn: Button
+var _reset_hold := 0.0
+var _reset_holding := false
+
+
+func _ready() -> void:
+	var root := VBoxContainer.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.offset_left = 24; root.offset_right = -24; root.offset_top = 14; root.offset_bottom = -14
+	root.add_theme_constant_override("separation", 10)
+	add_child(root)
+	var top := HBoxContainer.new()
+	root.add_child(top)
+	var back := UI.icon_button("✖️", 80, 34)
+	back.pressed.connect(func(): main.goto("lab"))
+	top.add_child(back)
+	var title := UI.label(Loc.t("ui.parent_zone"), 40)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	top.add_child(title)
+	_status = UI.label("", 24, Color("2e7d32"))
+	top.add_child(_status)
+
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	root.add_child(_scroll)
+	_list = VBoxContainer.new()
+	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_list.add_theme_constant_override("separation", 16)
+	_scroll.add_child(_list)
+
+	_build_report()
+	_build_time()
+	_build_language()
+	_build_audio()
+	_packs_section = _build_packs()
+	_build_reset()
+	_build_privacy()
+
+	Store.purchase_failed.connect(func(_id, _r): _flash(Loc.t("ui.purchase_fail"), Color("c62828")))
+	Store.restore_finished.connect(func(): _flash(Loc.t("ui.restore_done")))
+	if params.has("focus_pack"):
+		await get_tree().process_frame
+		await get_tree().process_frame
+		_scroll.ensure_control_visible(_packs_section)
+
+
+func _section(title: String) -> VBoxContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", UI.box(Color.WHITE, 22, 2, Color("e7d8c8")))
+	_list.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	v.add_child(UI.label(title, 30, UI.COPPER_DARK))
+	return v
+
+
+func _text(parent: Control, s: String, sz: int = 24) -> Label:
+	var l := UI.label(s, sz)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	parent.add_child(l)
+	return l
+
+
+func _flash(msg: String, col: Color = Color("2e7d32")) -> void:
+	_status.text = msg
+	_status.add_theme_color_override("font_color", col)
+	var t := get_tree().create_timer(3.0)
+	await t.timeout
+	if is_instance_valid(_status) and _status.text == msg:
+		_status.text = ""
+
+
+# --------------------------------------------------------------- rapor
+
+func _build_report() -> void:
+	var v := _section("📊 " + Loc.t("ui.report"))
+	var r := progress_report()
+	_text(v, Loc.f("ui.report_week", {"n": r.week}))
+	for p in ["home", "space"]:
+		_text(v, "%s — %s" % [Loc.t("pack." + p), Loc.f("ui.report_total", {"n": SaveManager.discovered_count(p), "total": GameData.discoverable_in_pack(p).size()})])
+	_text(v, Loc.f("ui.report_colors", {"n": SaveManager.data.color_done.size(), "total": GameData.color_orders.size()}))
+	var concepts: Array = r.concepts
+	_text(v, Loc.f("ui.report_concepts", {"list": ", ".join(concepts) if not concepts.is_empty() else Loc.t("ui.none_yet")}))
+	var fav: String = r.favorite
+	_text(v, Loc.f("ui.report_fav", {"item": (GameData.icon(fav) + " " + Loc.item_name(fav)) if fav != "" else Loc.t("ui.none_yet")}))
+	_text(v, Loc.f("ui.report_today", {"min": int(Settings.played_today_sec() / 60.0)}))
+
+
+## {week, concepts, favorite} — testlerde de kullanılır.
+static func progress_report() -> Dictionary:
+	var now := int(Time.get_unix_time_from_system())
+	var week := 0
+	var log: Dictionary = SaveManager.data.discovery_log
+	for id in log:
+		if now - int(log[id]) <= 7 * 24 * 3600:
+			week += 1
+	var concept_keys: Array = []
+	for id in SaveManager.data.discovered:
+		var c: String = GameData.item(id).get("concept", "")
+		if c != "" and not concept_keys.has(c):
+			concept_keys.append(c)
+	if not SaveManager.data.color_done.is_empty():
+		concept_keys.append("colors")
+	var concepts: Array = []
+	for c in concept_keys:
+		concepts.append(Loc.t("concept." + String(c)))
+	var fav := ""
+	var best := 0
+	var counts: Dictionary = SaveManager.data.made_counts
+	for id in counts:
+		if int(counts[id]) > best and GameData.has_item(id):
+			best = int(counts[id])
+			fav = id
+	return {"week": week, "concepts": concepts, "favorite": fav}
+
+
+# --------------------------------------------------------------- süre
+
+func _build_time() -> void:
+	var v := _section("⏰ " + Loc.t("ui.time_limit"))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	for m in Settings.TIME_OPTIONS:
+		var b := UI.text_button(Loc.t("ui.off") if m == 0 else Loc.f("ui.minutes", {"n": m}), 26)
+		b.toggle_mode = true
+		b.button_pressed = Settings.time_limit_min() == m
+		b.add_theme_stylebox_override("pressed", UI.box(Color("ffd7a8"), 22, 4, UI.COPPER))
+		b.pressed.connect(_on_time.bind(m, row))
+		row.add_child(b)
+	var ext := UI.text_button(Loc.t("ui.extend"), 24)
+	ext.pressed.connect(_extend)
+	v.add_child(ext)
+
+
+func _on_time(m: int, row: HBoxContainer) -> void:
+	Settings.set_time_limit(m)
+	for i in row.get_child_count():
+		var b: Button = row.get_child(i)
+		b.button_pressed = Settings.TIME_OPTIONS[i] == m
+
+
+# --------------------------------------------------------------- dil
+
+func _build_language() -> void:
+	var v := _section("🌐 " + Loc.t("ui.language"))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	for l in ["tr", "en"]:
+		var b := UI.text_button(Loc.t("ui.lang_" + l), 26)
+		b.toggle_mode = true
+		b.button_pressed = Loc.lang == l
+		b.add_theme_stylebox_override("pressed", UI.box(Color("ffd7a8"), 22, 4, UI.COPPER))
+		b.pressed.connect(_set_lang.bind(l))
+		row.add_child(b)
+	var bi := CheckBox.new()
+	bi.text = Loc.t("ui.bilingual")
+	bi.add_theme_font_size_override("font_size", 24)
+	bi.button_pressed = Settings.bilingual()
+	bi.toggled.connect(func(on): Settings.set_bilingual(on))
+	v.add_child(bi)
+
+
+# --------------------------------------------------------------- ses
+
+func _build_audio() -> void:
+	var v := _section("🔊 " + Loc.t("ui.sfx") + " / " + Loc.t("ui.music"))
+	for pair in [["ui.music", Settings.music_vol(), "music"], ["ui.sfx", Settings.sfx_vol(), "sfx"]]:
+		var row := HBoxContainer.new()
+		v.add_child(row)
+		var l := UI.label(Loc.t(pair[0]), 24)
+		l.custom_minimum_size.x = 200
+		row.add_child(l)
+		var s := HSlider.new()
+		s.min_value = 0.0
+		s.max_value = 1.0
+		s.step = 0.05
+		s.value = pair[1]
+		s.custom_minimum_size = Vector2(420, 48)
+		if pair[2] == "music":
+			s.value_changed.connect(func(x): Settings.set_music_vol(x))
+		else:
+			s.value_changed.connect(_set_sfx)
+		row.add_child(s)
+
+
+# --------------------------------------------------------------- satın alma
+
+func _build_packs() -> Control:
+	var v := _section("🧪 " + Loc.t("ui.packs"))
+	if Store.is_mock():
+		_text(v, "🧪 " + Loc.t("ui.store_mock"), 20)
+	_pack_row(v, "all", Store.PACK_ALL)
+	for p in GameData.pack_ids:
+		var info: Dictionary = GameData.packs[p]
+		if info.status == "free":
+			continue
+		_pack_row(v, p, info.product_id)
+	var restore := UI.text_button("🔄 " + Loc.t("ui.restore"), 24)
+	restore.pressed.connect(func(): Store.restore())
+	v.add_child(restore)
+	return v.get_parent()
+
+
+func _pack_row(v: VBoxContainer, p: String, product_id: String) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	v.add_child(row)
+	var icon: String = "♾️" if p == "all" else GameData.packs[p].icon
+	row.add_child(UI.emoji_label(icon, 52))
+	var col := VBoxContainer.new()
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	col.add_child(UI.label(Loc.t("pack." + p), 28))
+	var learn := UI.label(Loc.t("ui.learn_outcomes") + " " + Loc.t("learn." + p), 20, UI.INK.lightened(0.25))
+	learn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	col.add_child(learn)
+	var soon: bool = p != "all" and GameData.packs[p].status == "soon"
+	var owned: bool = Store.owned_products().has(Store.PACK_ALL) if p == "all" else Store.is_pack_owned(p)
+	if owned:
+		row.add_child(UI.label(Loc.t("ui.owned"), 26, Color("2e7d32")))
+	elif soon:
+		row.add_child(UI.label("⏳ " + Loc.t("ui.coming_soon"), 24, UI.COPPER_DARK))
+	else:
+		var b := UI.text_button("%s  %s" % [Loc.t("ui.buy"), Store.price(product_id)], 26)
+		b.pressed.connect(_buy.bind(product_id, p))
+		row.add_child(b)
+
+
+func _buy(product_id: String, p: String) -> void:
+	Store.purchase(product_id)
+	var got: String = await Store.purchase_completed
+	if got == product_id and is_inside_tree():
+		_flash(Loc.f("ui.purchase_ok", {"pack": Loc.t("pack." + p)}))
+		main.goto("parent")
+
+
+# --------------------------------------------------------------- sıfırlama
+
+func _build_reset() -> void:
+	var v := _section("♻️ " + Loc.t("ui.reset"))
+	_reset_btn = UI.text_button(Loc.t("ui.reset_hold"), 24)
+	_reset_btn.button_down.connect(func(): _reset_holding = true)
+	_reset_btn.button_up.connect(_reset_release)
+	v.add_child(_reset_btn)
+
+
+func _process(delta: float) -> void:
+	if not _reset_holding:
+		return
+	_reset_hold += delta
+	_reset_btn.text = "%s  %d%%" % [Loc.t("ui.reset_hold"), int(clampf(_reset_hold / 3.0, 0.0, 1.0) * 100.0)]
+	if _reset_hold >= 3.0:
+		_reset_holding = false
+		_reset_hold = 0.0
+		SaveManager.reset_progress()
+		_reset_btn.text = Loc.t("ui.reset_done")
+		_flash(Loc.t("ui.reset_done"))
+
+
+func _build_privacy() -> void:
+	var v := _section("🛡️ " + Loc.t("ui.privacy_title"))
+	_text(v, Loc.t("ui.privacy"))
+	_text(v, "Fokurdi v0.1 — Güneş Labs / idilplay", 18)
+
+
+func _extend() -> void:
+	Settings.extend_today(15)
+	_flash("✔ " + Loc.t("ui.extend"))
+
+
+func _set_lang(l: String) -> void:
+	Settings.set_language(l)
+	main.goto("parent")
+
+
+func _set_sfx(x: float) -> void:
+	Settings.set_sfx_vol(x)
+	Audio.play("tap")
+
+
+func _reset_release() -> void:
+	_reset_holding = false
+	_reset_hold = 0.0
+	if _reset_btn.text != Loc.t("ui.reset_done"):
+		_reset_btn.text = Loc.t("ui.reset_hold")

@@ -1,0 +1,93 @@
+extends Node
+## Geliştirme aracı: ekranları sırayla açıp ekran görüntüsü alır (görsel kontrol için).
+##   godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor
+## Kayıt dosyasına dokunmaz: geçici kayıt kullanır.
+
+var out_dir := "user://screens"
+
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="):
+			out_dir = a.substr(6)
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	SaveManager.autosave = false
+	Settings.tracking_enabled = false
+	SaveManager.path = "user://screenshot_save.json"
+	SaveManager.data = SaveManager.default_data()
+	SaveManager.data.settings.lang = "tr"
+	Loc.lang = "tr"
+	# Örnek ilerleme
+	for id in ["steam", "mud", "lava", "smoke", "lake", "sea", "sun", "wind", "cloud", "rain", "rainbow",
+			"sprout", "flower", "tree", "stone", "sand", "glass", "star", "lightning", "life", "bird", "fish"]:
+		SaveManager.discover(id)
+	SaveManager.data.tutorial = 3
+	SaveManager.data.stars = 12
+	SaveManager.data.hint_levels = {"cold": 2}
+	SaveManager.give_hat("hat_top")
+	SaveManager.equip_hat("hat_top")
+	var main: Main = load("res://scenes/Main.tscn").instantiate()
+	main.set_meta("skip_splash", true)
+	get_tree().root.add_child.call_deferred(main)
+	await get_tree().create_timer(3.5).timeout
+	await _shot("01_lab")
+	var lab: LabScreen = main.current
+	lab._add_to_pot("water")
+	await get_tree().create_timer(0.5).timeout
+	await _shot("02_lab_pending")
+	main.show_discovery("rainbow")
+	await get_tree().create_timer(1.0).timeout
+	await _shot("03_discovery")
+	main.overlay_layer.get_child(0).queue_free()
+	main.goto("book")
+	await get_tree().create_timer(0.8).timeout
+	await _shot("04_book")
+	var card := HintCard.new()
+	card.item_id = "cold"
+	card.level = 2
+	main.add_overlay(card)
+	await get_tree().create_timer(0.6).timeout
+	await _shot("05_hint")
+	card.queue_free()
+	main.goto("map")
+	await get_tree().create_timer(0.6).timeout
+	await _shot("06_map")
+	main.show_call_adult("space")
+	await get_tree().create_timer(0.8).timeout
+	await _shot("07_call_adult")
+	for c in main.overlay_layer.get_children():
+		c.queue_free()
+	main.goto("color")
+	await get_tree().create_timer(1.2).timeout
+	var cs: ColorScreen = main.current
+	cs.drops = {"R": 1, "Y": 0, "B": 1, "W": 0, "K": 0}
+	cs._fok.set_liquid(ColorMixer.mix(cs.drops))
+	cs._redraw_dots()
+	await get_tree().create_timer(0.6).timeout
+	await _shot("08_color")
+	main.goto("wardrobe")
+	await get_tree().create_timer(0.6).timeout
+	await _shot("09_wardrobe")
+	main.open_parent_gate(func(): pass)
+	await get_tree().create_timer(0.6).timeout
+	await _shot("10_parent_gate")
+	for c in main.overlay_layer.get_children():
+		c.queue_free()
+	main.goto("parent")
+	await get_tree().create_timer(0.6).timeout
+	await _shot("11_parent_zone")
+	main.goto("lab", {"pack": "space"})
+	await get_tree().create_timer(1.0).timeout
+	await _shot("12_space_lab")
+	main._on_time_up()
+	await get_tree().create_timer(1.0).timeout
+	await _shot("13_sleep")
+	DirAccess.remove_absolute(SaveManager.path)
+	print("Ekran görüntüleri: ", ProjectSettings.globalize_path(out_dir))
+	get_tree().quit()
+
+
+func _shot(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(out_dir.path_join(name + ".png"))

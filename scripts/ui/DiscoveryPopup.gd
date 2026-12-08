@@ -1,0 +1,96 @@
+class_name DiscoveryPopup
+extends Overlay
+## KEŞİF kartı: büyük ikon, sesli isim, ⓘ bilgi kartı. Bilgi modu (kitaptan) tarifi de gösterir.
+
+var item_id := ""
+var info_mode := false
+var _fact: Label
+var _rays: Control
+var _t := 0.0
+var _auto_close := 0.0
+
+
+func build() -> void:
+	var big := GameData.is_big(item_id)
+	panel.add_theme_stylebox_override("panel", UI.box(UI.CREAM, 36, 8 if big else 4, UI.GOLD if big else UI.COPPER.lightened(0.3)))
+	panel.custom_minimum_size = Vector2(560, 0)
+	_rays = Control.new()
+	_rays.custom_minimum_size = Vector2(300, 260)
+	_rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rays.draw.connect(_draw_rays)
+	body.add_child(_rays)
+	var ic := ItemIcon.make(item_id, 230)
+	_rays.add_child(ic)
+	ic.position = Vector2(35, 15)
+	var name_lbl := UI.label(Loc.item_name(item_id), 54, UI.INK)
+	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	body.add_child(name_lbl)
+	if Settings.bilingual():
+		var other := UI.label(Loc.item_name(item_id, "en" if Loc.lang == "tr" else "tr"), 32, UI.COPPER_DARK)
+		other.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(other)
+	if info_mode:
+		_add_recipes()
+	_fact = UI.label(Loc.fact(item_id), 28, UI.INK.lightened(0.15))
+	_fact.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fact.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_fact.custom_minimum_size.x = 500
+	_fact.visible = info_mode
+	body.add_child(_fact)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 24)
+	body.add_child(row)
+	if Loc.fact(item_id) != "":
+		var info := UI.icon_button("ℹ️")
+		info.pressed.connect(_show_fact)
+		row.add_child(info)
+	var say := UI.icon_button("🔊")
+	say.pressed.connect(func(): Audio.say(item_id))
+	row.add_child(say)
+	var ok := UI.icon_button("✔️")
+	ok.pressed.connect(close)
+	row.add_child(ok)
+	Audio.say(item_id)
+	_auto_close = 0.0 if info_mode else (6.0 if big else 4.5)
+
+
+func _add_recipes() -> void:
+	for r in GameData.recipes_by_result.get(item_id, []):
+		var known_a := SaveManager.is_known(r.a)
+		var known_b := SaveManager.is_known(r.b)
+		var h := HBoxContainer.new()
+		h.alignment = BoxContainer.ALIGNMENT_CENTER
+		h.add_theme_constant_override("separation", 10)
+		h.add_child(ItemIcon.make(r.a, 72, not known_a))
+		h.add_child(UI.label("+", 40))
+		h.add_child(ItemIcon.make(r.b, 72, not known_b))
+		h.add_child(UI.label("=", 40))
+		h.add_child(ItemIcon.make(item_id, 72))
+		body.add_child(h)
+
+
+func _show_fact() -> void:
+	_fact.visible = true
+	_auto_close = 0.0
+	Audio.say("fact." + item_id)
+
+
+func _process(delta: float) -> void:
+	_t += delta
+	_rays.queue_redraw()
+	if _auto_close > 0.0:
+		_auto_close -= delta
+		if _auto_close <= 0.0:
+			close()
+
+
+func _draw_rays() -> void:
+	var c := Vector2(150, 130)
+	var n := 12
+	for i in n:
+		var a := _t * 0.6 + TAU * i / n
+		var p1 := c + Vector2(cos(a - 0.12), sin(a - 0.12)) * 300.0
+		var p2 := c + Vector2(cos(a + 0.12), sin(a + 0.12)) * 300.0
+		_rays.draw_colored_polygon(PackedVector2Array([c, p1, p2]), Color(1.0, 0.85, 0.4, 0.18))
+	_rays.draw_circle(c, 125, Color(1, 0.95, 0.8, 0.6))

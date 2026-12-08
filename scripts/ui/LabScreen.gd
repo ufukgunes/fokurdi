@@ -1,0 +1,434 @@
+class_name LabScreen
+extends Control
+## Ana ekran: ortada Fokurdi, altta Malzeme Rafı, sağda müşteri kapısı, üstte Harita/Kitap.
+
+const LIQUID_BY_CATEGORY := {
+	"element": Color("7fd1ae"), "nature": Color("6cc4b8"), "weather": Color("7db9f0"),
+	"plants": Color("8bd450"), "animals": Color("ff9ec4"), "things": Color("b79cf0"),
+	"food": Color("ffb35c"), "space": Color("7c83f0"),
+}
+const IDLE_HUNGRY_SEC := 25.0
+
+var main: Main
+var params: Dictionary = {}
+var lab_pack := "home"
+
+var fokurdi: Fokurdi
+var shelf: Shelf
+var bubble: SpeechBubble
+var customer: CustomerView
+var drop_zone: DropZone
+var pending := ""
+var busy := false
+
+var _pending_icon: ItemIcon
+var _hand: Label
+var _hand_tween: Tween
+var _stars_lbl: Button
+var _hints_lbl: Button
+var _book_btn: Button
+var _book_count: Label
+var _idle := 0.0
+var _rng := RandomNumberGenerator.new()
+var _order_timer: SceneTreeTimer
+
+
+func _ready() -> void:
+	lab_pack = params.get("pack", "home")
+	_rng.randomize()
+	_build()
+	_refresh_shelf()
+	_refresh_counters()
+	SaveManager.stars_changed.connect(func(_n): _refresh_counters())
+	SaveManager.hints_changed.connect(func(_n): _refresh_counters())
+	resized.connect(_layout)
+	await get_tree().process_frame
+	_layout()
+	_start()
+
+
+func _build() -> void:
+	shelf = Shelf.new()
+	add_child(shelf)
+	shelf.item_tapped.connect(_on_shelf_tap)
+
+	customer = CustomerView.new()
+	add_child(customer)
+	customer.item_delivered.connect(func(id): _try_deliver(id, get_global_mouse_position()))
+
+	fokurdi = Fokurdi.new()
+	add_child(fokurdi)
+	fokurdi.hat_icon = GameData.hat(SaveManager.equipped_hat()).get("icon", "")
+
+	drop_zone = DropZone.new()
+	drop_zone.accepts = func(d): return d.get("type", "") == "item" and not busy
+	drop_zone.dropped.connect(func(d, _p): _add_to_pot(d.id))
+	drop_zone.hover_changed.connect(func(over): fokurdi.mouth_open = 1.0 if over else 0.0)
+	add_child(drop_zone)
+
+	_pending_icon = ItemIcon.make("water", 96)
+	_pending_icon.visible = false
+	_pending_icon.mouse_filter = Control.MOUSE_FILTER_STOP
+	_pending_icon.gui_input.connect(_on_pending_input)
+	add_child(_pending_icon)
+
+	bubble = SpeechBubble.new()
+	add_child(bubble)
+
+	# Üst çubuk
+	var left := HBoxContainer.new()
+	left.name = "TopLeft"
+	left.add_theme_constant_override("separation", 14)
+	add_child(left)
+	var map_btn := UI.icon_button("🗺️")
+	map_btn.pressed.connect(func(): main.goto("map"))
+	left.add_child(map_btn)
+	var wardrobe_btn := UI.icon_button("👒")
+	wardrobe_btn.pressed.connect(func(): main.goto("wardrobe"))
+	left.add_child(wardrobe_btn)
+
+	var right := HBoxContainer.new()
+	right.name = "TopRight"
+	right.add_theme_constant_override("separation", 14)
+	add_child(right)
+	_stars_lbl = UI.text_button("🌟 0", 34)
+	_stars_lbl.pressed.connect(func(): main.goto("wardrobe"))
+	right.add_child(_stars_lbl)
+	_hints_lbl = UI.text_button("💡 0", 34)
+	_hints_lbl.pressed.connect(func(): main.goto("book", {"pack": lab_pack}))
+	right.add_child(_hints_lbl)
+	var book_box := VBoxContainer.new()
+	book_box.add_theme_constant_override("separation", 0)
+	_book_btn = UI.icon_button("📖")
+	_book_btn.pressed.connect(func(): main.goto("book", {"pack": lab_pack}))
+	book_box.add_child(_book_btn)
+	_book_count = UI.label("", 20, UI.COPPER_DARK)
+	_book_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	book_box.add_child(_book_count)
+	right.add_child(book_box)
+	var parent_btn := UI.icon_button("🔒", 72, 30)
+	parent_btn.modulate.a = 0.75
+	parent_btn.pressed.connect(func(): main.open_parent_gate(func(): main.goto("parent")))
+	right.add_child(parent_btn)
+
+	_hand = UI.emoji_label("👆", 84)
+	_hand.size = Vector2(110, 110)
+	_hand.visible = false
+	add_child(_hand)
+
+
+func _layout() -> void:
+	var w := size.x
+	var h := size.y
+	shelf.position = Vector2(20, h - 172)
+	shelf.size = Vector2(w - 40, 156)
+	var cust_w := 300.0
+	customer.position = Vector2(w - cust_w - 16, 140)
+	customer.size = Vector2(cust_w, h - 140 - 180)
+	var cx := (w - cust_w) * 0.55
+	fokurdi.position = Vector2(cx - fokurdi.size.x / 2.0, h - 172 - fokurdi.size.y - 4)
+	fokurdi.reset_base()
+	drop_zone.position = Vector2(cx - 300, fokurdi.position.y - 90)
+	drop_zone.size = Vector2(600, fokurdi.size.y + 100)
+	var tl: Control = get_node("TopLeft")
+	tl.position = Vector2(18, 14)
+	var tr: Control = get_node("TopRight")
+	tr.reset_size()
+	tr.position = Vector2(w - tr.size.x - 18, 14)
+	bubble.position = Vector2(maxf(16.0, fokurdi.position.x - 250), fokurdi.position.y - 40)
+	_place_pending()
+
+
+func _place_pending() -> void:
+	var m := fokurdi.mouth_global() - get_global_transform().origin
+	_pending_icon.position = m - _pending_icon.size / 2.0 + Vector2(0, -36)
+
+
+func _refresh_counters() -> void:
+	_stars_lbl.text = "🌟 %d" % SaveManager.stars()
+	_hints_lbl.text = "💡 %d" % SaveManager.hints()
+	var total := GameData.discoverable_in_pack(lab_pack).size()
+	_book_count.text = "%d / %d" % [SaveManager.discovered_count(lab_pack), total]
+
+
+func available_items() -> Array[String]:
+	var owned := Store.owned_pack_ids()
+	var out: Array[String] = GameData.base_items(owned)
+	for id in SaveManager.data.discovered:
+		if GameData.has_item(id) and RecipeResolver.is_available(GameData.item(id), owned):
+			out.append(id)
+	return out
+
+
+func _refresh_shelf() -> void:
+	shelf.set_items(available_items())
+
+
+func on_purchase(_pid: String) -> void:
+	_refresh_shelf()
+
+
+# --------------------------------------------------------------- akış
+
+func _start() -> void:
+	fokurdi.play(Fokurdi.State.IDLE)
+	var step := SaveManager.tutorial_step()
+	if step == 0:
+		await get_tree().create_timer(0.6).timeout
+		fokurdi.play(Fokurdi.State.HUNGRY)
+		bubble.say(Loc.t("ui.hungry"), 3.0)
+		Audio.say("ui.hungry")
+		_tutorial_point("water")
+		return
+	if main.has_meta("daily_hint"):
+		main.remove_meta("daily_hint")
+		bubble.say(Loc.t("ui.daily_hint"), 3.0, [])
+		Audio.play("star")
+	if step >= 2:
+		_resume_or_next_order(1.2)
+
+
+func _process(delta: float) -> void:
+	if busy or main == null or main.has_overlay() or fokurdi.state == Fokurdi.State.SLEEPY:
+		_idle = 0.0
+		return
+	_idle += delta
+	if _idle > IDLE_HUNGRY_SEC:
+		_idle = 0.0
+		fokurdi.play(Fokurdi.State.HUNGRY)
+		bubble.say(Loc.t("ui.what_now"), 2.5)
+		Audio.say("ui.what_now")
+
+
+func _on_shelf_tap(id: String, from: Vector2) -> void:
+	if busy:
+		return
+	_idle = 0.0
+	Audio.say(id)
+	# Kısa dokunuş: öğe kazana uçar.
+	await _fly(id, from, fokurdi.mouth_global(), 0.35)
+	_add_to_pot(id)
+
+
+func _fly(id: String, from_g: Vector2, to_g: Vector2, dur: float) -> void:
+	var ic := ItemIcon.make(id, 96)
+	add_child(ic)
+	var origin := get_global_transform().origin
+	ic.position = from_g - origin - ic.size / 2.0
+	ic.pivot_offset = ic.size / 2.0
+	var mid := (from_g + to_g) / 2.0 + Vector2(0, -160)
+	var tw := ic.create_tween()
+	tw.tween_method(_fly_step.bind(ic, from_g - origin, mid - origin, to_g - origin), 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE)
+	await tw.finished
+	ic.queue_free()
+
+
+func _fly_step(t: float, ic: Control, a: Vector2, m: Vector2, b: Vector2) -> void:
+	var p := a.lerp(m, t).lerp(m.lerp(b, t), t)
+	ic.position = p - ic.size / 2.0
+	ic.scale = Vector2.ONE * lerpf(1.0, 0.7, t)
+
+
+func _on_pending_input(event: InputEvent) -> void:
+	# Yüzen malzemeye dokununca rafa geri döner.
+	if event is InputEventMouseButton and event.pressed and not busy and pending != "":
+		Audio.play("pop")
+		pending = ""
+		_pending_icon.visible = false
+
+
+func _add_to_pot(id: String) -> void:
+	if busy:
+		return
+	_idle = 0.0
+	Audio.play("blup")
+	fokurdi.mouth_open = 0.0
+	if pending == "":
+		pending = id
+		_show_pending(id)
+		if SaveManager.tutorial_step() == 0:
+			_tutorial_point("fire" if id == "water" else "water")
+		return
+	busy = true
+	var a := pending
+	pending = ""
+	_hide_pending()
+	_hide_hand()
+	fokurdi.play(Fokurdi.State.MIXING)
+	await fokurdi.state_finished
+	var res := RecipeResolver.resolve(a, id, GameData.recipes, GameData.items, Store.owned_pack_ids())
+	match res.status:
+		RecipeResolver.Status.NONE:
+			fokurdi.play(Fokurdi.State.SNEEZE)
+			bubble.say(Loc.t("ui.sneeze"), 1.4)
+			await fokurdi.state_finished
+			if SaveManager.tutorial_step() == 0:
+				_tutorial_point("water")
+		RecipeResolver.Status.LOCKED:
+			fokurdi.play(Fokurdi.State.HUNGRY)
+			var pack_name := Loc.t("pack." + String(res.pack))
+			bubble.say(Loc.f("ui.locked_recipe", {"pack": pack_name}), 2.5, ["shadow:" + String(res.result)])
+			await get_tree().create_timer(1.6).timeout
+			await main.show_call_adult(res.pack)
+		RecipeResolver.Status.OK:
+			await _on_result(res.result)
+	busy = false
+
+
+func _on_result(rid: String) -> void:
+	var is_new := SaveManager.discover(rid)
+	var cat: String = GameData.item(rid).get("category", "element")
+	fokurdi.set_liquid(LIQUID_BY_CATEGORY.get(cat, Fokurdi.DEFAULT_LIQUID))
+	if is_new:
+		fokurdi.play(Fokurdi.State.DISCOVER)
+		Audio.play("big_discover" if GameData.is_big(rid) else "discover")
+		bubble.say(Loc.t("ui.discover"), 1.2)
+		await get_tree().create_timer(0.55).timeout
+		await main.show_discovery(rid)
+		shelf.add_item(rid)
+		customer.refresh_known()
+		_refresh_counters()
+		await _after_discovery(rid)
+	else:
+		fokurdi.play(Fokurdi.State.KNOWN)
+		Audio.play("known")
+		Audio.say(rid)
+		bubble.say(Loc.t("ui.known"), 1.8, [rid])
+		await fokurdi.state_finished
+	if customer.has_order() and customer.wants() == rid:
+		await get_tree().create_timer(0.3).timeout
+		await _try_deliver(rid, fokurdi.mouth_global())
+
+
+func _after_discovery(rid: String) -> void:
+	var step := SaveManager.tutorial_step()
+	if step == 0 and rid == "steam":
+		SaveManager.set_tutorial_step(1)
+		_hide_hand()
+		fokurdi.play(Fokurdi.State.HAPPY)
+		bubble.say(Loc.t("ui.try_yourself"), 3.0)
+		Audio.say("ui.try_yourself")
+	elif step == 1 and SaveManager.discovered_count() >= 2:
+		SaveManager.set_tutorial_step(2)
+		_resume_or_next_order(1.5)
+	elif step >= 2 and not customer.has_order():
+		_resume_or_next_order(2.0)
+	# Laboratuvar tamamlandı mı?
+	var badge := "complete_" + lab_pack
+	if not SaveManager.data.badges.has(badge) and SaveManager.discovered_count(lab_pack) >= GameData.discoverable_in_pack(lab_pack).size():
+		SaveManager.data.badges.append(badge)
+		SaveManager.give_hat("hat_crown")
+		SaveManager.mark_dirty()
+		fokurdi.play(Fokurdi.State.HAPPY)
+		bubble.say(Loc.t("ui.lab_complete"), 4.0)
+		await get_tree().create_timer(3.0).timeout
+	# %60'ta yeni yerlerin önizlemesi açılır.
+	var ratio := float(SaveManager.discovered_count("home")) / maxf(1.0, GameData.discoverable_in_pack("home").size())
+	if lab_pack == "home" and ratio >= 0.6 and not SaveManager.data.badges.has("map_preview"):
+		SaveManager.data.badges.append("map_preview")
+		SaveManager.mark_dirty()
+		bubble.say(Loc.t("ui.new_place"), 3.5)
+		Audio.say("ui.new_place")
+
+
+func _show_pending(id: String) -> void:
+	_pending_icon.set_item(id)
+	_place_pending()
+	_pending_icon.visible = true
+	UI.pop_in(_pending_icon, 0.3)
+	var tw := _pending_icon.create_tween().set_loops(3)
+	tw.tween_property(_pending_icon, "position:y", _pending_icon.position.y - 8, 0.5).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_pending_icon, "position:y", _pending_icon.position.y, 0.5).set_trans(Tween.TRANS_SINE)
+
+
+func _hide_pending() -> void:
+	var tw := _pending_icon.create_tween()
+	tw.tween_property(_pending_icon, "scale", Vector2(0.2, 0.2), 0.15)
+	tw.tween_callback(_pending_icon.hide)
+
+
+# --------------------------------------------------------------- siparişler
+
+func _resume_or_next_order(delay: float) -> void:
+	var active: String = SaveManager.data.active_order
+	if active != "":
+		for o in GameData.orders:
+			if o.id == active and not SaveManager.data.orders_done.has(o.id):
+				_schedule_order(o, delay)
+				return
+	_schedule_order(_pick_order(), delay)
+
+
+func _pick_order(exclude: String = "") -> Dictionary:
+	var owned := Store.owned_pack_ids()
+	return OrderManager.pick(GameData.orders, SaveManager.data.orders_done, SaveManager.data.discovered,
+		GameData.base_items(owned), GameData.recipes, GameData.items, owned, _rng, exclude)
+
+
+func _schedule_order(o: Dictionary, delay: float) -> void:
+	if o.is_empty():
+		return
+	var t := get_tree().create_timer(delay)
+	_order_timer = t
+	await t.timeout
+	if _order_timer != t or not is_inside_tree() or customer.has_order():
+		return
+	SaveManager.data.active_order = o.id
+	SaveManager.mark_dirty()
+	customer.arrive(o)
+	await get_tree().create_timer(0.8).timeout
+	var cust_name := Loc.t("customer." + String(o.customer))
+	bubble.say(cust_name + ": " + customer.line(), 3.5)
+
+
+func _try_deliver(id: String, from_g: Vector2) -> void:
+	if not customer.has_order():
+		return
+	if id != customer.wants():
+		customer.shake()
+		bubble.say(Loc.t("ui.not_this"), 1.6)
+		return
+	var o := customer.order.duplicate()
+	await _fly(id, from_g, customer.target_global(), 0.45)
+	if not o.get("repeat", false) and not SaveManager.data.orders_done.has(o.id):
+		SaveManager.data.orders_done.append(o.id)
+	SaveManager.data.active_order = ""
+	SaveManager.add_stars(int(o.stars))
+	SaveManager.add_hints(1)
+	Audio.play("star")
+	customer.leave_happy()
+	fokurdi.play(Fokurdi.State.HAPPY)
+	bubble.say(Loc.t("ui.thanks") + "  " + "🌟".repeat(int(o.stars)) + "  +💡", 2.5)
+	if SaveManager.tutorial_step() < 3:
+		SaveManager.set_tutorial_step(3)
+	_schedule_order(_pick_order(o.id), 4.0)
+
+
+# --------------------------------------------------------------- öğretici el
+
+func _tutorial_point(id: String) -> void:
+	_hide_hand()
+	shelf.highlight("water", id == "water")
+	shelf.highlight("fire", id == "fire")
+	var from := shelf.slot_global_center(id) - get_global_transform().origin
+	var to := fokurdi.mouth_global() - get_global_transform().origin
+	_hand.visible = true
+	_hand.position = from - Vector2(30, 10)
+	_hand_tween = _hand.create_tween().set_loops()
+	_hand_tween.tween_property(_hand, "position", from - Vector2(30, 10), 0.01)
+	_hand_tween.tween_property(_hand, "modulate:a", 1.0, 0.2)
+	_hand_tween.tween_property(_hand, "position", to - Vector2(30, 10), 1.1).set_trans(Tween.TRANS_SINE)
+	_hand_tween.tween_property(_hand, "modulate:a", 0.0, 0.3)
+	_hand_tween.tween_interval(0.4)
+
+
+func _hide_hand() -> void:
+	if _hand_tween and _hand_tween.is_valid():
+		_hand_tween.kill()
+	_hand.visible = false
+	shelf.highlight("water", false)
+	shelf.highlight("fire", false)
+
+
+func sleep() -> void:
+	fokurdi.play(Fokurdi.State.SLEEPY)
