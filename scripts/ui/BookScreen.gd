@@ -37,7 +37,7 @@ func _ready() -> void:
 	var back := UI.icon_button("⬅️")
 	back.pressed.connect(func(): main.goto("lab", {"pack": pack}))
 	top.add_child(back)
-	for p in ["home", "space"]:
+	for p in GameData.lab_packs():
 		var b := UI.icon_button(GameData.packs[p].icon)
 		b.pressed.connect(_set_pack.bind(p))
 		if p == pack:

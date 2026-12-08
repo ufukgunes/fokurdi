@@ -101,6 +101,14 @@ func _ready() -> void:
 	main.goto("lab", {"pack": "space"})
 	await get_tree().create_timer(1.0).timeout
 	await _shot("12_space_lab")
+	GameData.include_unreleased = true
+	GameData.load_all(GameData.DATA_DIR)
+	SaveManager.device.owned_packs_cache = ["pack_all"]
+	SaveManager.discover("trex")
+	SaveManager.discover("sauropod")
+	main.goto("lab", {"pack": "dino"})
+	await get_tree().create_timer(1.0).timeout
+	await _shot("12b_dino_lab")
 	main._on_time_up()
 	await get_tree().create_timer(1.0).timeout
 	await _shot("13_sleep")

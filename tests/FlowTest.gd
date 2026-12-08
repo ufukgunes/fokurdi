@@ -362,6 +362,26 @@ func run() -> void:
 	main.goto("lab")
 	await wait(0.6)
 
+	# Dinozor paketi yayına alınırsa (taslak içerik yüklenir) kod değişmeden çalışmalı
+	GameData.include_unreleased = true
+	GameData.load_all(GameData.DATA_DIR)
+	SaveManager.device.owned_packs_cache = ["pack_all"]
+	check(GameData.lab_packs().has("dino"), "dinozor laboratuvar listesinde")
+	main.goto("lab", {"pack": "dino"})
+	await wait(0.8)
+	check(main.background.theme_name == "dino", "dinozor arka planı")
+	check(lab().available_items().has("fossil") and lab().available_items()[0] == "fossil", "rafta önce fosil")
+	await mix("life", "volcano")
+	check(SaveManager.is_known("trex"), "dinozor laboratuvarında T-Rex keşfedildi")
+	main.goto("book", {"pack": "dino"})
+	await wait(0.6)
+	check((main.current as BookScreen).pack == "dino", "kitapta dinozor sayfası")
+	GameData.include_unreleased = false
+	GameData.load_all(GameData.DATA_DIR)
+	SaveManager.device.owned_packs_cache = []
+	main.goto("lab")
+	await wait(0.6)
+
 	# Süre sınırı -> uyku
 	Settings.set_time_limit(15)
 	SaveManager.data.playtime[Settings.today()] = 16 * 60.0

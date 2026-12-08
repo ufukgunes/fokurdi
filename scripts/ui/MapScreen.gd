@@ -74,7 +74,7 @@ func _tile(p: String) -> Control:
 		badge = "⏳ " + Loc.t("ui.coming_soon")
 	elif status == "paid" and not owned:
 		badge = "🔒"
-	elif p in ["home", "space"]:
+	elif p in GameData.lab_packs():
 		badge = "%d / %d" % [SaveManager.discovered_count(p), GameData.discoverable_in_pack(p).size()]
 	elif p == "color":
 		badge = "%d / %d" % [SaveManager.data.color_done.size(), GameData.color_orders.size()]

@@ -9,6 +9,7 @@ const RATE := 22050
 const TRACKS := {
 	"lab_home": {"root": 60, "scale": [0, 2, 4, 7, 9], "bpm": 96, "bars": 8, "seed": 11, "bright": 1.0},
 	"lab_space": {"root": 57, "scale": [0, 3, 5, 7, 10], "bpm": 72, "bars": 8, "seed": 23, "bright": 0.6},
+	"lab_dino": {"root": 55, "scale": [0, 2, 5, 7, 9], "bpm": 88, "bars": 8, "seed": 51, "bright": 0.9},
 	"color": {"root": 65, "scale": [0, 2, 4, 7, 9], "bpm": 108, "bars": 8, "seed": 37, "bright": 1.2},
 }
 # I - vi - IV - V benzeri akor kökleri (ölçek derecesi, yarım ses)

@@ -118,7 +118,7 @@ func _build() -> void:
 	_book_btn = UI.icon_button("📖")
 	_book_btn.pressed.connect(func(): main.goto("book", {"pack": lab_pack}))
 	book_box.add_child(_book_btn)
-	_book_count = UI.label("", 20, Color("f2e9c9") if lab_pack == "space" else UI.COPPER_DARK)
+	_book_count = UI.label("", 20, Color("f2e9c9") if Background.is_dark(lab_pack) else UI.COPPER_DARK)
 	_book_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	book_box.add_child(_book_count)
 	right.add_child(book_box)

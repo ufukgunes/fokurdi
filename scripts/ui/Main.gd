@@ -65,7 +65,12 @@ func goto(screen: String, params: Dictionary = {}) -> void:
 	current = node
 	current_name = screen
 	var lab_pack: String = params.get("pack", "home")
-	background.set_theme_name("space" if screen == "lab" and lab_pack == "space" else ("night" if screen == "parent" else ("color" if screen == "color" else "home")))
+	var bg := "home"
+	match screen:
+		"lab": bg = lab_pack
+		"parent": bg = "night"
+		"color": bg = "color"
+	background.set_theme_name(bg)
 	match screen:
 		"lab": Audio.play_music("lab_" + lab_pack)
 		"color": Audio.play_music("color")

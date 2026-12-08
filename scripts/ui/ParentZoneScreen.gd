@@ -94,7 +94,7 @@ func _build_report() -> void:
 	var v := _section(title)
 	var r := progress_report()
 	_text(v, Loc.f("ui.report_week", {"n": r.week}))
-	for p in ["home", "space"]:
+	for p in GameData.lab_packs():
 		_text(v, "%s — %s" % [Loc.t("pack." + p), Loc.f("ui.report_total", {"n": SaveManager.discovered_count(p), "total": GameData.discoverable_in_pack(p).size()})])
 	_text(v, Loc.f("ui.report_colors", {"n": SaveManager.data.color_done.size(), "total": GameData.color_orders.size()}))
 	var concepts: Array = r.concepts

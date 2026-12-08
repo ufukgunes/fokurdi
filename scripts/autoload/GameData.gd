@@ -230,3 +230,12 @@ func hat(id: String) -> Dictionary:
 		if h.id == id:
 			return h
 	return {}
+
+
+## İçeriği yüklü laboratuvar paketleri (Renk Kazanı hariç), harita sırasıyla.
+func lab_packs() -> Array[String]:
+	var out: Array[String] = []
+	for p in pack_ids:
+		if p != "color" and not discoverable_in_pack(p).is_empty():
+			out.append(p)
+	return out

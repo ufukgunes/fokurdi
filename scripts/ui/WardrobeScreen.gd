@@ -47,6 +47,8 @@ func _refresh() -> void:
 	for c in _grid.get_children():
 		c.queue_free()
 	for h in GameData.wardrobe:
+		if h.pack != "" and GameData.packs.get(h.pack, {}).get("status", "") == "soon":
+			continue  # satışta olmayan paketin kostümü gösterilmez
 		_grid.add_child(_card(h))
 
 

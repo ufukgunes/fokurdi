@@ -16,6 +16,10 @@ func _ready() -> void:
 	resized.connect(queue_redraw)
 
 
+static func is_dark(n: String) -> bool:
+	return n == "space"
+
+
 func set_theme_name(n: String) -> void:
 	theme_name = n
 	queue_redraw()
@@ -41,6 +45,21 @@ func _draw() -> void:
 			draw_circle(Vector2(w * 0.36, h * 0.13), 34, Color("e98a5c"))
 			draw_arc(Vector2(w * 0.36, h * 0.13), 52, 0.3, PI - 0.3, 24, Color("f6c79a"), 6.0, true)
 			draw_rect(Rect2(0, h * 0.78, w, h * 0.22), Color("2a2550"))
+		"dino":
+			_gradient(Color("dff3d4"), Color("b9dca0"))
+			# uzakta volkan, dumanı ve palmiye siluetleri
+			var vx := w * 0.2
+			draw_colored_polygon(PackedVector2Array([Vector2(vx - 170, h * 0.74), Vector2(vx - 40, h * 0.3), Vector2(vx + 40, h * 0.3), Vector2(vx + 170, h * 0.74)]), Color("9b8a7a"))
+			draw_colored_polygon(PackedVector2Array([Vector2(vx - 40, h * 0.3), Vector2(vx + 40, h * 0.3), Vector2(vx + 22, h * 0.36), Vector2(vx - 22, h * 0.36)]), Color("ff8a4c"))
+			for i in 3:
+				draw_circle(Vector2(vx + 10 + i * 18, h * (0.24 - i * 0.06)), 18 + i * 8, Color(0.55, 0.52, 0.5, 0.35))
+			for k in 4:
+				var px := w * (0.42 + k * 0.17)
+				draw_line(Vector2(px, h * 0.74), Vector2(px + 10, h * 0.42), Color("7a5a3a"), 10.0)
+				for a in 5:
+					var ang := -PI * 0.9 + a * PI * 0.2
+					draw_line(Vector2(px + 10, h * 0.42), Vector2(px + 10, h * 0.42) + Vector2(cos(ang), sin(ang) * 0.6) * 60.0, Color("5f9e4f"), 9.0)
+			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("c9b48a"))
 		"night":
 			_gradient(Color("f4efe9"), Color("e8e0d6"))
 		"color":
