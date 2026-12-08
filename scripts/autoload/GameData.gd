@@ -126,7 +126,7 @@ func _load_strings(path: String) -> void:
 			continue
 		var key := line[0].strip_edges()
 		for i in range(1, mini(header.size(), line.size())):
-			var text := line[i]
+			var text := line[i].replace("\r", "")  # Windows satır sonu artığı
 			if text != "":
 				strings[languages[i - 1]][key] = text
 

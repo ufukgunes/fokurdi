@@ -37,6 +37,7 @@ func _ready() -> void:
 		"test_week_series",
 		"test_music_synth",
 		"test_unreleased_content",
+		"test_no_stray_whitespace",
 	]
 	for t in tests:
 		_current = t
@@ -431,3 +432,13 @@ func test_unreleased_content() -> void:
 	check(res.errors.is_empty(), "taslak paketler dahil içerik hatasız (%d hata)" % res.errors.size())
 	print("  Dinozor taslağı: %d keşif" % full.discoverable_in_pack("dino").size())
 	full.free()
+
+func test_no_stray_whitespace() -> void:
+	var bad := 0
+	for lang in GameData.strings:
+		for k in GameData.strings[lang]:
+			var t: String = GameData.strings[lang][k]
+			if t.contains("\r") or t != t.strip_edges():
+				bad += 1
+				printerr("  boşluk/satır sonu artığı: [%s] %s" % [lang, k])
+	check(bad == 0, "çeviri metinlerinde baş/son boşluk veya \\r yok")
