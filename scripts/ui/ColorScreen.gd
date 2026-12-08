@@ -18,6 +18,8 @@ var _bottles: HBoxContainer
 var _bubble: SpeechBubble
 var _cat: Label
 var _busy := false
+var _hand: Label
+var _hand_tw: Tween
 var _rng := RandomNumberGenerator.new()
 
 
@@ -166,6 +168,7 @@ func _add_drop(k: String, bottle: Control) -> void:
 	tw.tween_callback(dl.queue_free)
 	await tw.finished
 	drops[k] = int(drops[k]) + 1
+	_update_hand_hint()
 	Audio.play("blup")
 	_fok.set_liquid(ColorMixer.mix(drops))
 	_redraw_dots()
@@ -204,6 +207,10 @@ func _success() -> void:
 		SaveManager.data.color_done.append(order.id)
 	SaveManager.data.active_color_order = ""
 	SaveManager.add_stars(int(order.stars))
+	if not SaveManager.data.badges.has("color_tutorial"):
+		SaveManager.data.badges.append("color_tutorial")
+		SaveManager.mark_dirty()
+	_stop_hand()
 	await get_tree().create_timer(2.2).timeout
 	for k in drops:
 		drops[k] = 0
@@ -242,6 +249,8 @@ func _next_order(delay: float) -> void:
 	_target_swatch.queue_redraw()
 	UI.pop_in(_target_swatch.get_parent().get_parent().get_parent(), 0.3)
 	Audio.play("pop")
+	if not SaveManager.data.badges.has("color_tutorial"):
+		_show_hand_hint()
 
 
 func _draw_dot(d: Control, col: Color) -> void:
@@ -253,3 +262,46 @@ func _draw_mine() -> void:
 	_mine_swatch.draw_circle(c + Vector2(0, 3), 36, Color(0, 0, 0, 0.1))
 	_mine_swatch.draw_circle(c, 34, ColorMixer.mix(drops))
 	_mine_swatch.draw_arc(c, 34, 0, TAU, 32, Color(0, 0, 0, 0.12), 2.0, true)
+
+# ------------------------------------------------ ilk giriş öğretici eli
+
+## Hedef tariften henüz eksik olan ilk damlanın şişesini gösterir.
+func _next_needed_drop() -> String:
+	for k in ColorMixer.DROPS:
+		if int(drops.get(k, 0)) < int(order.get("drops", {}).get(k, 0)):
+			return k
+	return ""
+
+
+func _show_hand_hint() -> void:
+	if _hand == null:
+		_hand = UI.emoji_label("👆", 76)
+		_hand.size = Vector2(100, 100)
+		add_child(_hand)
+	_update_hand_hint()
+
+
+func _update_hand_hint() -> void:
+	if _hand == null:
+		return
+	var k := _next_needed_drop()
+	if k == "":
+		_stop_hand()
+		return
+	var bottle: Control = _bottles.get_child(ColorMixer.DROPS.find(k))
+	var origin := get_global_transform().origin
+	var target := bottle.get_global_rect().get_center() - origin + Vector2(-20, 10)
+	if _hand_tw and _hand_tw.is_valid():
+		_hand_tw.kill()
+	_hand.visible = true
+	_hand.position = target
+	_hand_tw = _hand.create_tween().set_loops()
+	_hand_tw.tween_property(_hand, "position:y", target.y - 24, 0.4).set_trans(Tween.TRANS_SINE)
+	_hand_tw.tween_property(_hand, "position:y", target.y, 0.4).set_trans(Tween.TRANS_SINE)
+
+
+func _stop_hand() -> void:
+	if _hand_tw and _hand_tw.is_valid():
+		_hand_tw.kill()
+	if _hand:
+		_hand.visible = false

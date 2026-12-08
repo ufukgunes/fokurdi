@@ -150,6 +150,13 @@ func _make_cell(id: String) -> Control:
 	v.add_child(hold)
 	var ic := ItemIcon.make(id, 104, not known)
 	hold.add_child(ic)
+	if SaveManager.is_unseen(id):
+		# Henüz açılmamış yeni keşif: parlak nokta
+		var dot := UI.emoji_label("🌟", 26)
+		dot.position = Vector2(80, -4)
+		dot.size = Vector2(32, 32)
+		ic.add_child(dot)
+		UI.pulse(dot, 1.25, 0)
 	var lvl := SaveManager.hint_level(id)
 	var txt := Loc.item_name(id) if known else ("💡".repeat(lvl) if lvl > 0 else "?")
 	var l := UI.label(txt, 20 if known else 24, UI.INK if known else UI.COPPER_DARK)
@@ -165,7 +172,9 @@ func _make_cell(id: String) -> Control:
 func _on_cell(id: String) -> void:
 	Audio.play("tap")
 	if SaveManager.is_known(id):
+		SaveManager.mark_seen(id)
 		await main.show_info(id)
+		_refresh()
 		return
 	var it := GameData.item(id)
 	if not RecipeResolver.is_available(it, Store.owned_pack_ids()):

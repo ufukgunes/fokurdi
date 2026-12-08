@@ -168,7 +168,8 @@ func _refresh_counters() -> void:
 	_stars_lbl.text = "🌟 %d" % SaveManager.stars()
 	_hints_lbl.text = "💡 %d" % SaveManager.hints()
 	var total := GameData.discoverable_in_pack(lab_pack).size()
-	_book_count.text = "%d / %d" % [SaveManager.discovered_count(lab_pack), total]
+	var unseen := SaveManager.unseen_count(lab_pack)
+	_book_count.text = ("🌟 " if unseen > 0 else "") + "%d / %d" % [SaveManager.discovered_count(lab_pack), total]
 
 
 func available_items() -> Array[String]:

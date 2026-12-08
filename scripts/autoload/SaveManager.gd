@@ -212,6 +212,7 @@ static func default_data() -> Dictionary:
 		"playtime": {},            # "YYYY-MM-DD" -> saniye
 		"bonus_time": {},          # "YYYY-MM-DD" -> ek dakika
 		"badges": [],
+		"book_seen": [],         # kitapta bilgi kartı açılmış keşifler ("yeni" işareti için)
 		"settings": {
 			"lang": "",
 			"bilingual": false,
@@ -451,3 +452,22 @@ func setting(key: String):
 func set_setting(key: String, value) -> void:
 	data.settings[key] = value
 	mark_dirty()
+
+
+## Keşfedilmiş ama kitapta henüz açılmamış ("yeni") öğe sayısı.
+func unseen_count(pack: String = "") -> int:
+	var n := 0
+	for id in data.discovered:
+		if (pack == "" or GameData.pack_of(id) == pack) and not data.book_seen.has(id) and GameData.has_item(id):
+			n += 1
+	return n
+
+
+func is_unseen(id: String) -> bool:
+	return data.discovered.has(id) and not data.book_seen.has(id)
+
+
+func mark_seen(id: String) -> void:
+	if not data.book_seen.has(id):
+		data.book_seen.append(id)
+		mark_dirty()

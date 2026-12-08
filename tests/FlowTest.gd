@@ -183,11 +183,17 @@ func run() -> void:
 	await wait(1.0)
 	var cs := main.current as ColorScreen
 	check(cs.order.get("id", "") == "c_orange", "ilk renk siparişi turuncu")
+	check(cs._hand != null and cs._hand.visible and cs._next_needed_drop() == "R", "ilk girişte el kırmızı şişeyi gösteriyor")
 	var bottle: Control = cs._bottles.get_child(0)
 	await cs._add_drop("R", bottle)
 	await cs._add_drop("Y", bottle)
 	await wait(0.3)
 	check(SaveManager.data.color_done.has("c_orange"), "kırmızı + sarı = turuncu siparişi tamam")
+	check(not cs._hand.visible and SaveManager.data.badges.has("color_tutorial"), "başarıdan sonra el gizlendi, öğretici bitti")
+	# Kitapta yeni işareti
+	check(SaveManager.unseen_count() > 0, "keşifler kitapta 'yeni' sayılır")
+	SaveManager.mark_seen("steam")
+	check(not SaveManager.is_unseen("steam"), "açılan öğe artık yeni değil")
 
 	# Gerçek girdi olaylarıyla raf hareketleri
 	main.goto("lab")
