@@ -303,6 +303,30 @@ en/flamingo.ogg	Flamingo
 en/fact.flamingo.ogg	Flamingos are pink because of the tiny shrimp they eat.
 en/backpack.ogg	Explorer Backpack
 en/fact.backpack.ogg	Explorers take brushes, hammers and notebooks to a dig.
+en/dino_tracks.ogg	Dinosaur Tracks
+en/fact.dino_tracks.ogg	Dinosaurs stepped in soft mud; when it turned to stone, their tracks stayed for us.
+en/coal.ogg	Coal
+en/fact.coal.ogg	Coal formed from giant ferns buried in the ground millions of years ago.
+en/shark.ogg	Shark
+en/fact.shark.ogg	Sharks lived even before dinosaurs, and their teeth keep growing back.
+en/squid.ogg	Squid
+en/fact.squid.ogg	Squids are living relatives of the ammonites.
+en/crab.ogg	Crab
+en/fact.crab.ogg	Crabs are protected by a hard shell, just like trilobites were.
+en/rooster.ogg	Rooster
+en/fact.rooster.ogg	Chickens are distant living relatives of T-Rex!
+en/whale.ogg	Whale
+en/fact.whale.ogg	Whales aren't fish; they are mammals that breathe air like us.
+en/sloth.ogg	Sloth
+en/fact.sloth.ogg	In the Ice Age, there were sloths as big as elephants.
+en/sabertooth.ogg	Saber-toothed Cat
+en/fact.sabertooth.ogg	Saber-toothed cats lived at the same time as mammoths.
+en/microscope.ogg	Microscope
+en/fact.microscope.ogg	With a microscope we can see tiny fossils, even in a grain of sand.
+en/map.ogg	Map
+en/fact.map.ogg	Scientists mark on a map where they find fossils.
+en/compass.ogg	Compass
+en/fact.compass.ogg	A compass needle always points north.
 en/ui.hungry.ogg	I'm hungry!
 en/ui.what_now.ogg	Hmm, what shall we add?
 en/ui.try_yourself.ogg	Now you try!
@@ -381,3 +405,7 @@ en/order.o_hedgehog_fern.ogg	What did dinosaurs eat?
 en/order.o_hedgehog_mammoth.ogg	Who lived in the Ice Age?
 en/order.o_hedgehog_feathered.ogg	Where did birds come from?
 en/order.o_hedgehog_dodo.ogg	Is there a bird we can never see anymore?
+en/order.o_hamster_map.ogg	What do we look at to find the dig site?
+en/order.o_hamster_rooster.ogg	Which living relative of T-Rex crows in the morning?
+en/order.o_hedgehog_whale.ogg	I want to see the biggest mammal in the sea!
+en/order.o_hedgehog_sabertooth.ogg	Was there a cat with huge teeth back in mammoth times?

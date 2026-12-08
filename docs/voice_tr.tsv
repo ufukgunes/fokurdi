@@ -303,6 +303,30 @@ tr/flamingo.ogg	Flamingo
 tr/fact.flamingo.ogg	Flamingolar yedikleri minik karidesler yüzünden pembedir.
 tr/backpack.ogg	Kâşif Çantası
 tr/fact.backpack.ogg	Kâşifler kazıya fırça, çekiç ve defterlerini götürür.
+tr/dino_tracks.ogg	Dinozor İzi
+tr/fact.dino_tracks.ogg	Dinozorlar yumuşak çamura bastı; çamur taşlaşınca izleri bugüne kaldı.
+tr/coal.ogg	Kömür
+tr/fact.coal.ogg	Kömür, milyonlarca yıl önce toprağa gömülen dev eğreltiotlarından oluştu.
+tr/shark.ogg	Köpek Balığı
+tr/fact.shark.ogg	Köpek balıkları dinozorlardan bile önce vardı ve dişleri hep yenilenir.
+tr/squid.ogg	Mürekkep Balığı
+tr/fact.squid.ogg	Mürekkep balıkları, ammonitlerin bugün yaşayan akrabalarıdır.
+tr/crab.ogg	Yengeç
+tr/fact.crab.ogg	Yengeçler de trilobitler gibi sert bir kabukla korunur.
+tr/rooster.ogg	Horoz
+tr/fact.rooster.ogg	Tavuklar, T-Rex'in bugün yaşayan uzak akrabalarıdır!
+tr/whale.ogg	Balina
+tr/fact.whale.ogg	Balinalar balık değil; bizim gibi nefes alan memelilerdir.
+tr/sloth.ogg	Tembel Hayvan
+tr/fact.sloth.ogg	Buzul Çağı'nda fil kadar büyük tembel hayvanlar yaşardı.
+tr/sabertooth.ogg	Kılıç Dişli Kaplan
+tr/fact.sabertooth.ogg	Kılıç dişli kaplanlar mamutlarla aynı zamanda yaşadı.
+tr/microscope.ogg	Mikroskop
+tr/fact.microscope.ogg	Mikroskopla bir kum tanesindeki minik fosilleri bile görebiliriz.
+tr/map.ogg	Harita
+tr/fact.map.ogg	Bilim insanları fosil buldukları yeri haritaya işaretler.
+tr/compass.ogg	Pusula
+tr/fact.compass.ogg	Pusulanın iğnesi her zaman kuzeyi gösterir.
 tr/ui.hungry.ogg	Karnım aç!
 tr/ui.what_now.ogg	Hmm, ne atsak?
 tr/ui.try_yourself.ogg	Bir de sen dene!
@@ -381,3 +405,7 @@ tr/order.o_hedgehog_fern.ogg	Dinozorlar ne yerdi?
 tr/order.o_hedgehog_mammoth.ogg	Buz çağında kim yaşardı?
 tr/order.o_hedgehog_feathered.ogg	Kuşlar nereden geldi?
 tr/order.o_hedgehog_dodo.ogg	Artık hiç görmediğimiz bir kuş var mı?
+tr/order.o_hamster_map.ogg	Kazı yerini bulmak için neye bakarız?
+tr/order.o_hamster_rooster.ogg	T-Rex'in bugün yaşayan akrabası kim, sabahları öter?
+tr/order.o_hedgehog_whale.ogg	Denizde yaşayan en büyük memeliyi görmek istiyorum!
+tr/order.o_hedgehog_sabertooth.ogg	Mamutların zamanında kocaman dişli bir kedi var mıydı?

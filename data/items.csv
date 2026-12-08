@@ -151,3 +151,15 @@ peacock,dino,animals,🦚,0,0,0,animals
 dodo,dino,animals,🦤,0,0,0,animals
 flamingo,dino,animals,🦩,0,0,0,animals
 backpack,dino,things,🎒,0,0,0,materials
+dino_tracks,dino,nature,🐾,0,0,0,materials
+coal,dino,nature,⬛,0,0,0,materials
+shark,dino,animals,🦈,1,0,0,animals
+squid,dino,animals,🦑,0,0,0,animals
+crab,dino,animals,🦀,0,0,0,animals
+rooster,dino,animals,🐓,0,0,0,animals
+whale,dino,animals,🐋,1,0,0,animals
+sloth,dino,animals,🦥,0,0,0,animals
+sabertooth,dino,animals,🐅,0,0,0,animals
+microscope,dino,things,🔬,0,0,0,materials
+map,dino,things,🗺️,0,0,0,materials
+compass,dino,things,🧭,0,0,0,materials

@@ -130,7 +130,7 @@
 | 🪢 | `spacewalk` | Uzay Yürüyüşü | Spacewalk | — | — | — |
 | 🎇 | `meteor_shower` | Meteor Yağmuru | Meteor Shower | — | — | — |
 
-## Dinozor Laboratuvarı — 34 öğe (taslak — henüz satışta değil)
+## Dinozor Laboratuvarı — 46 öğe (taslak — henüz satışta değil)
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
 |---|---|---|---|---|---|---|
@@ -168,6 +168,18 @@
 | 🦤 | `dodo` | Dodo | Dodo | — | — | — |
 | 🦩 | `flamingo` | Flamingo | Flamingo | — | — | — |
 | 🎒 | `backpack` | Kâşif Çantası | Explorer Backpack | — | — | — |
+| 🐾 | `dino_tracks` | Dinozor İzi | Dinosaur Tracks | — | — | — |
+| ⬛ | `coal` | Kömür | Coal | — | — | — |
+| 🦈 | `shark` | Köpek Balığı | Shark | — | — | — |
+| 🦑 | `squid` | Mürekkep Balığı | Squid | — | — | — |
+| 🦀 | `crab` | Yengeç | Crab | — | — | — |
+| 🐓 | `rooster` | Horoz | Rooster | — | — | — |
+| 🐋 | `whale` | Balina | Whale | — | — | — |
+| 🦥 | `sloth` | Tembel Hayvan | Sloth | — | — | — |
+| 🐅 | `sabertooth` | Kılıç Dişli Kaplan | Saber-toothed Cat | — | — | — |
+| 🔬 | `microscope` | Mikroskop | Microscope | — | — | — |
+| 🗺️ | `map` | Harita | Map | — | — | — |
+| 🧭 | `compass` | Pusula | Compass | — | — | — |
 
 ## Fokurdi replikleri ve siparişler
 
@@ -251,6 +263,10 @@
 | `order.o_hedgehog_mammoth` | Buz çağında kim yaşardı? | Who lived in the Ice Age? |
 | `order.o_hedgehog_feathered` | Kuşlar nereden geldi? | Where did birds come from? |
 | `order.o_hedgehog_dodo` | Artık hiç görmediğimiz bir kuş var mı? | Is there a bird we can never see anymore? |
+| `order.o_hamster_map` | Kazı yerini bulmak için neye bakarız? | What do we look at to find the dig site? |
+| `order.o_hamster_rooster` | T-Rex'in bugün yaşayan akrabası kim, sabahları öter? | Which living relative of T-Rex crows in the morning? |
+| `order.o_hedgehog_whale` | Denizde yaşayan en büyük memeliyi görmek istiyorum! | I want to see the biggest mammal in the sea! |
+| `order.o_hedgehog_sabertooth` | Mamutların zamanında kocaman dişli bir kedi var mıydı? | Was there a cat with huge teeth back in mammoth times? |
 
 ## Efektler ve müzik
 
@@ -274,4 +290,4 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
 
-**Toplam:** 152 öğe ikonu, 764 seslendirme kaydı (2 dil).
+**Toplam:** 164 öğe ikonu, 820 seslendirme kaydı (2 dil).
