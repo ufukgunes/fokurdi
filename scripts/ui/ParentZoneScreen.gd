@@ -102,6 +102,18 @@ func _build_report() -> void:
 	var fav: String = r.favorite
 	_text(v, Loc.f("ui.report_fav", {"item": (GameData.icon(fav) + " " + Loc.item_name(fav)) if fav != "" else Loc.t("ui.none_yet")}))
 	_text(v, Loc.f("ui.report_today", {"min": int(Settings.played_today_sec() / 60.0)}))
+	var ws := WeekChart.week_series(SaveManager.data.discovery_log, SaveManager.data.playtime, Loc.lang)
+	var charts := HBoxContainer.new()
+	charts.add_theme_constant_override("separation", 40)
+	v.add_child(charts)
+	var c1 := WeekChart.new()
+	c1.set_data(Loc.t("ui.chart_discoveries"), ws.discoveries, ws.days)
+	c1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	charts.add_child(c1)
+	var c2 := WeekChart.new()
+	c2.set_data(Loc.t("ui.chart_minutes"), ws.minutes, ws.days)
+	c2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	charts.add_child(c2)
 
 
 ## {week, concepts, favorite} — testlerde de kullanılır.

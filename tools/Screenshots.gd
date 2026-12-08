@@ -23,6 +23,16 @@ func _ready() -> void:
 			"sprout", "flower", "tree", "stone", "sand", "glass", "star", "lightning", "life", "bird", "fish"]:
 		SaveManager.discover(id)
 	SaveManager.data.tutorial = 3
+	# Örnek 7 günlük veri (rapor grafiği için)
+	var now := int(Time.get_unix_time_from_system())
+	var k := 0
+	for id in SaveManager.data.discovered:
+		SaveManager.data.discovery_log[id] = now - ([0, 1, 1, 3, 4, 4, 4, 6][k % 8]) * 86400
+		k += 1
+	var ws := WeekChart.week_series({}, {}, "tr", now)
+	var mins := [12, 25, 0, 18, 30, 9, 22]
+	for i in 7:
+		SaveManager.data.playtime[ws.keys[i]] = mins[i] * 60.0
 	SaveManager.data.stars = 12
 	SaveManager.data.hint_levels = {"cold": 2}
 	SaveManager.give_hat("hat_top")

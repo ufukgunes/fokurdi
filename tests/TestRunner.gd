@@ -34,6 +34,7 @@ func _ready() -> void:
 		"test_app_store_logic",
 		"test_store_owned_sync",
 		"test_profiles",
+		"test_week_series",
 	]
 	for t in tests:
 		_current = t
@@ -386,3 +387,17 @@ func test_profiles() -> void:
 	check(SaveManager.profiles().size() == 2 and SaveManager.owned_packs() == ["pack_space"], "cihaz dosyası kalıcı")
 	SaveManager.cleanup_test_storage()
 	SaveManager.use_test_storage("unit_test")
+
+func test_week_series() -> void:
+	var now := int(Time.get_unix_time_from_system())
+	var log := {"a": now, "b": now - 60, "c": now - 2 * 86400, "d": now - 30 * 86400}
+	var today := Settings.today()
+	var ws := WeekChart.week_series(log, {today: 600.0}, "tr", now)
+	check(ws.days.size() == 7 and ws.discoveries.size() == 7, "7 gün")
+	check(ws.discoveries[6] == 2 and ws.discoveries[4] == 1, "keşifler doğru güne düşer: %s" % [ws.discoveries])
+	check(ws.keys[6] == today, "son gün bugün (%s / %s)" % [ws.keys[6], today])
+	check(ws.minutes[6] == 10, "oyun süresi dakikaya çevrilir")
+	var total := 0
+	for x in ws.discoveries:
+		total += x
+	check(total == 3, "7 günden eski keşif sayılmaz")
