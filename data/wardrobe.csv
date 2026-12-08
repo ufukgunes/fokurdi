@@ -1,0 +1,10 @@
+# cost=-1 -> sadece ödül olarak kazanılır (satılmaz). pack doluysa o paket sahibi olunca ücretsiz açılır.
+id,icon,cost,pack
+hat_flower,🌸,3,
+bow,🎀,3,
+hat_cap,🧢,5,
+hat_top,🎩,8,
+hat_helmet,⛑️,8,
+hat_grad,🎓,12,
+hat_crown,👑,-1,
+hat_ufo,🛸,0,space

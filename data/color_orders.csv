@@ -1,0 +1,22 @@
+# recipe: R=kırmızı Y=sarı B=mavi W=beyaz K=siyah (damla sayıları). Hedef renk tariften hesaplanır -> her sipariş garanti yapılabilir.
+id,recipe,difficulty,tolerance,stars
+c_orange,R1Y1,1,0.09,1
+c_purple,R1B1,1,0.09,1
+c_green,Y1B1,1,0.09,1
+c_pink,R1W1,1,0.09,1
+c_lightblue,B1W1,1,0.09,1
+c_gray,W1K1,1,0.09,1
+c_brown,R1Y1B1,2,0.09,2
+c_navy,B1K1,2,0.09,2
+c_maroon,R1K1,2,0.09,2
+c_red_orange,R2Y1,2,0.06,2
+c_yellow_orange,R1Y2,2,0.06,2
+c_lime,Y2B1,2,0.06,2
+c_teal,Y1B2,2,0.06,2
+c_violet,R1B2,2,0.06,2
+c_magenta,R2B1,2,0.06,2
+c_dark_green,Y1B1K1,3,0.06,3
+c_lavender,R1B1W1,3,0.06,3
+c_peach,R1Y1W1,3,0.06,3
+c_sky,B1W2,3,0.06,3
+c_light_pink,R1W2,3,0.06,3

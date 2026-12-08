@@ -1,0 +1,214 @@
+extends Node
+## Ses yöneticisi. Gerçek ses dosyaları gelene kadar efektler kod ile sentezlenir.
+## Dosya varsa onu kullanır:  res://audio/sfx/<ad>.ogg, res://audio/music/<parça>.ogg,
+## res://audio/voice/<lang>/<id>.ogg  (seslendirme dosya adı = öğe id'si)
+
+const MIX_RATE := 22050
+const POOL := 6
+
+var _sfx: Dictionary = {}
+var _players: Array[AudioStreamPlayer] = []
+var _next := 0
+var _music: AudioStreamPlayer
+var _voice: AudioStreamPlayer
+var _voice_queue: Array[String] = []
+var _music_track := ""
+
+
+func _ready() -> void:
+	for i in POOL:
+		var p := AudioStreamPlayer.new()
+		add_child(p)
+		_players.append(p)
+	_music = AudioStreamPlayer.new()
+	add_child(_music)
+	_voice = AudioStreamPlayer.new()
+	add_child(_voice)
+	_voice.finished.connect(_on_voice_finished)
+	_build_sfx()
+	Settings.settings_changed.connect(_apply_volumes)
+	_apply_volumes()
+
+
+func _apply_volumes() -> void:
+	var s := Settings.sfx_vol()
+	for p in _players:
+		p.volume_db = linear_to_db(maxf(s, 0.0001))
+	_voice.volume_db = linear_to_db(maxf(s, 0.0001))
+	_music.volume_db = linear_to_db(maxf(Settings.music_vol() * 0.6, 0.0001))
+
+
+func play(sfx_name: String, pitch: float = 1.0) -> void:
+	var stream: AudioStream = null
+	var file := "res://audio/sfx/%s.ogg" % sfx_name
+	if ResourceLoader.exists(file):
+		stream = load(file)
+	else:
+		stream = _sfx.get(sfx_name)
+	if stream == null:
+		return
+	var p := _players[_next]
+	_next = (_next + 1) % _players.size()
+	p.stream = stream
+	p.pitch_scale = pitch
+	p.play()
+
+
+## Öğe adını veya repliği seslendirir. İki dil modunda önce İngilizce sonra Türkçe.
+func say(key: String) -> void:
+	_voice_queue.clear()
+	if Settings.bilingual():
+		_voice_queue.append("en/" + key)
+		_voice_queue.append("tr/" + key)
+	else:
+		_voice_queue.append(Loc.lang + "/" + key)
+	_voice.stop()
+	_on_voice_finished()
+
+
+func _on_voice_finished() -> void:
+	while not _voice_queue.is_empty():
+		var file := "res://audio/voice/%s.ogg" % _voice_queue.pop_front()
+		if ResourceLoader.exists(file):
+			_voice.stream = load(file)
+			_voice.play()
+			return
+
+
+func play_music(track: String) -> void:
+	if track == _music_track:
+		return
+	_music_track = track
+	var file := "res://audio/music/%s.ogg" % track
+	if ResourceLoader.exists(file):
+		_music.stream = load(file)
+		_music.play()
+	else:
+		_music.stop()
+
+
+# ------------------------------------------------------------ sentez
+
+func _build_sfx() -> void:
+	_sfx["blup"] = _sweep(520.0, 260.0, 0.14, 0.5)
+	_sfx["tap"] = _sweep(900.0, 700.0, 0.05, 0.3)
+	_sfx["mix"] = _bubbles(0.6)
+	_sfx["ding"] = _notes([880.0, 1318.5], 0.12, 0.45)
+	_sfx["known"] = _notes([660.0, 880.0], 0.09, 0.4)
+	_sfx["discover"] = _notes([523.3, 659.3, 784.0, 1046.5], 0.11, 0.45)
+	_sfx["big_discover"] = _notes([523.3, 659.3, 784.0, 1046.5, 784.0, 1046.5, 1318.5], 0.1, 0.45)
+	_sfx["sneeze"] = _sneeze()
+	_sfx["star"] = _notes([1318.5, 1568.0, 2093.0], 0.07, 0.35)
+	_sfx["wrong"] = _sweep(300.0, 200.0, 0.22, 0.4)
+	_sfx["drop"] = _sweep(1200.0, 500.0, 0.09, 0.4)
+	_sfx["pop"] = _sweep(400.0, 900.0, 0.07, 0.4)
+	_sfx["whoosh"] = _noise(0.25, 0.25, true)
+	_sfx["snore"] = _sweep(120.0, 90.0, 0.6, 0.35)
+
+
+func _make(samples: PackedFloat32Array) -> AudioStreamWAV:
+	var bytes := PackedByteArray()
+	bytes.resize(samples.size() * 2)
+	for i in samples.size():
+		bytes.encode_s16(i * 2, int(clampf(samples[i], -1.0, 1.0) * 32000.0))
+	var s := AudioStreamWAV.new()
+	s.format = AudioStreamWAV.FORMAT_16_BITS
+	s.mix_rate = MIX_RATE
+	s.stereo = false
+	s.data = bytes
+	return s
+
+
+static func _env(t: float, dur: float) -> float:
+	var attack := 0.01
+	if t < attack:
+		return t / attack
+	return clampf(1.0 - (t - attack) / maxf(dur - attack, 0.001), 0.0, 1.0)
+
+
+func _sweep(f0: float, f1: float, dur: float, vol: float) -> AudioStreamWAV:
+	var n := int(dur * MIX_RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var phase := 0.0
+	for i in n:
+		var t := float(i) / MIX_RATE
+		var f := lerpf(f0, f1, t / dur)
+		phase += TAU * f / MIX_RATE
+		out[i] = sin(phase) * _env(t, dur) * vol
+	return _make(out)
+
+
+func _notes(freqs: Array, each: float, vol: float) -> AudioStreamWAV:
+	var n_each := int(each * MIX_RATE)
+	var out := PackedFloat32Array()
+	out.resize(n_each * freqs.size() + int(0.15 * MIX_RATE))
+	for k in freqs.size():
+		var f: float = freqs[k]
+		var tail := int(0.15 * MIX_RATE)
+		for i in n_each + tail:
+			var t := float(i) / MIX_RATE
+			var e := _env(t, each + 0.15)
+			var v := (sin(TAU * f * t) + 0.3 * sin(TAU * f * 2.0 * t)) * e * vol * 0.7
+			var idx := k * n_each + i
+			if idx < out.size():
+				out[idx] += v
+	return _make(out)
+
+
+func _noise(dur: float, vol: float, swell: bool) -> AudioStreamWAV:
+	var n := int(dur * MIX_RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / MIX_RATE
+		var e := sin(PI * t / dur) if swell else _env(t, dur)
+		lp = lerpf(lp, rng.randf_range(-1.0, 1.0), 0.25)
+		out[i] = lp * e * vol
+	return _make(out)
+
+
+func _sneeze() -> AudioStreamWAV:
+	# "Ha..." (yükselen ton) + "PŞU!" (gürültü patlaması)
+	var a := int(0.28 * MIX_RATE)
+	var b := int(0.3 * MIX_RATE)
+	var out := PackedFloat32Array()
+	out.resize(a + b)
+	var phase := 0.0
+	for i in a:
+		var t := float(i) / MIX_RATE
+		phase += TAU * lerpf(300.0, 520.0, t / 0.28) / MIX_RATE
+		out[i] = sin(phase) * 0.25 * minf(t * 10.0, 1.0)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3
+	var lp := 0.0
+	for i in b:
+		var t := float(i) / MIX_RATE
+		lp = lerpf(lp, rng.randf_range(-1.0, 1.0), 0.5)
+		out[a + i] = lp * 0.6 * exp(-t * 9.0)
+	return _make(out)
+
+
+func _bubbles(dur: float) -> AudioStreamWAV:
+	var n := int(dur * MIX_RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var count := 6
+	for k in count:
+		var start := int(rng.randf_range(0.0, dur - 0.1) * MIX_RATE)
+		var f0 := rng.randf_range(300.0, 600.0)
+		var len_n := int(0.08 * MIX_RATE)
+		var phase := 0.0
+		for i in len_n:
+			var idx := start + i
+			if idx >= n:
+				break
+			var t := float(i) / MIX_RATE
+			phase += TAU * (f0 + 2500.0 * t) / MIX_RATE
+			out[idx] += sin(phase) * _env(t, 0.08) * 0.3
+	return _make(out)

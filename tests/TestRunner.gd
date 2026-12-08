@@ -1,0 +1,218 @@
+extends Node
+## Başsız test koşucusu:
+##   godot --headless --path . res://tests/TestRunner.tscn
+## Çıkış kodu 0 = tüm testler geçti.
+
+var _fails := 0
+var _passes := 0
+var _current := ""
+
+
+func _ready() -> void:
+	SaveManager.autosave = false
+	Settings.tracking_enabled = false
+	var tests := [
+		"test_content_valid",
+		"test_resolver_order_independent",
+		"test_resolver_none_and_self",
+		"test_resolver_locked_and_trial",
+		"test_pack_all_unlocks_everything",
+		"test_reachable_steps",
+		"test_order_first_is_rain",
+		"test_orders_always_doable",
+		"test_orders_respect_threshold",
+		"test_hint_levels",
+		"test_color_mixer_basics",
+		"test_color_orders_self_match",
+		"test_save_migrate",
+		"test_save_roundtrip",
+		"test_number_words",
+		"test_home_lab_size",
+	]
+	for t in tests:
+		_current = t
+		call(t)
+	print("")
+	print("==== %d geçti, %d başarısız ====" % [_passes, _fails])
+	get_tree().quit(1 if _fails > 0 else 0)
+
+
+func check(cond: bool, msg: String) -> void:
+	if cond:
+		_passes += 1
+	else:
+		_fails += 1
+		printerr("FAIL [%s] %s" % [_current, msg])
+
+
+# ---------------------------------------------------------------- testler
+
+func test_content_valid() -> void:
+	var res := ContentValidator.validate(GameData)
+	for w in res.warnings:
+		print("  uyarı: ", w)
+	for e in res.errors:
+		printerr("  hata: ", e)
+	check(res.errors.is_empty(), "içerik doğrulayıcı %d hata buldu" % res.errors.size())
+
+
+func test_resolver_order_independent() -> void:
+	var r1 := RecipeResolver.resolve("water", "fire", GameData.recipes, GameData.items, [])
+	var r2 := RecipeResolver.resolve("fire", "water", GameData.recipes, GameData.items, [])
+	check(r1.status == RecipeResolver.Status.OK and r1.result == "steam", "su+ateş = buhar")
+	check(r2.result == r1.result, "sıra fark etmemeli")
+
+
+func test_resolver_none_and_self() -> void:
+	var r := RecipeResolver.resolve("water", "air", GameData.recipes, GameData.items, [])
+	check(r.status == RecipeResolver.Status.NONE, "su+hava tarif yok -> hapşırık")
+	var s := RecipeResolver.resolve("water", "water", GameData.recipes, GameData.items, [])
+	check(s.result == "lake", "su+su = göl")
+
+
+func test_resolver_locked_and_trial() -> void:
+	var star := RecipeResolver.resolve("sun", "sun", GameData.recipes, GameData.items, [])
+	check(star.status == RecipeResolver.Status.OK, "yıldız deneme tarifi ücretsiz olmalı")
+	var tel := RecipeResolver.resolve("glass", "star", GameData.recipes, GameData.items, [])
+	check(tel.status == RecipeResolver.Status.LOCKED and tel.pack == "space", "teleskop kilitli olmalı")
+	var tel2 := RecipeResolver.resolve("glass", "star", GameData.recipes, GameData.items, ["space"])
+	check(tel2.status == RecipeResolver.Status.OK, "uzay paketiyle teleskop açılmalı")
+
+
+func test_pack_all_unlocks_everything() -> void:
+	var saved: Array = SaveManager.data.owned_packs_cache.duplicate()
+	SaveManager.data.owned_packs_cache = ["pack_all"]
+	check(Store.is_pack_owned("space"), "pack_all -> uzay")
+	check(Store.is_pack_owned("dino"), "pack_all -> gelecekteki paketler")
+	SaveManager.data.owned_packs_cache = ["pack_space"]
+	check(Store.is_pack_owned("space") and not Store.is_pack_owned("ocean"), "tek paket")
+	SaveManager.data.owned_packs_cache = saved
+
+
+func test_reachable_steps() -> void:
+	var base := GameData.base_items([])
+	var one := RecipeResolver.reachable(base, GameData.recipes, GameData.items, [], 1)
+	check(one.has("steam") and not one.has("cloud"), "1 adımda buhar var, bulut yok")
+	var two := RecipeResolver.reachable(base, GameData.recipes, GameData.items, [], 2)
+	check(two.has("cloud"), "2 adımda bulut")
+
+
+func test_order_first_is_rain() -> void:
+	var rng := RandomNumberGenerator.new()
+	var o := OrderManager.pick(GameData.orders, [], ["steam"], GameData.base_items([]), GameData.recipes, GameData.items, [], rng)
+	check(o.get("id", "") == "o_rabbit_rain", "ilk sipariş yağmur olmalı (buhar biliniyorken)")
+
+
+func test_orders_always_doable() -> void:
+	# Rastgele keşif yolları boyunca seçilen her sipariş yapılabilir olmalı.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 42
+	var base := GameData.base_items([])
+	for run in 20:
+		var disc: Array = []
+		var done: Array = []
+		for step in 60:
+			var o := OrderManager.pick(GameData.orders, done, disc, base, GameData.recipes, GameData.items, [], rng)
+			if not o.is_empty():
+				var known := OrderManager.known_list(disc, base)
+				var reach := RecipeResolver.reachable(known, GameData.recipes, GameData.items, [], OrderManager.MAX_STEPS)
+				check(reach.has(o.wants), "sipariş %s yapılabilir olmalı" % o.id)
+				check(o.wants != "telescope", "kilitli teleskop siparişi gelmemeli")
+				if rng.randf() < 0.5:
+					done.append(o.id)
+			# rastgele bir keşif yap
+			var known2 := OrderManager.known_list(disc, base)
+			var next := RecipeResolver.reachable(known2, GameData.recipes, GameData.items, [], 1)
+			var cands: Array = []
+			for id in next:
+				if not known2.has(id):
+					cands.append(id)
+			if cands.is_empty():
+				break
+			disc.append(cands[rng.randi_range(0, cands.size() - 1)])
+
+
+func test_orders_respect_threshold() -> void:
+	var rng := RandomNumberGenerator.new()
+	var base := GameData.base_items([])
+	var o := OrderManager.pick(GameData.orders, ["o_rabbit_rain"], ["steam"], base, GameData.recipes, GameData.items, [], rng)
+	if not o.is_empty():
+		check(int(o.min_discoveries) <= 1, "eşik üstü sipariş gelmemeli: %s" % o.id)
+
+
+func test_hint_levels() -> void:
+	var known := GameData.base_items([])
+	known.append("steam")
+	var h1 := HintManager.hint_for("cloud", 1, GameData.items, GameData.recipes_by_result, known)
+	check(h1.category == "weather" and h1.first == "", "1. kademe sadece kategori")
+	var h2 := HintManager.hint_for("cloud", 2, GameData.items, GameData.recipes_by_result, known)
+	check(h2.first in ["steam", "air"], "2. kademe bir malzeme")
+	var h3 := HintManager.hint_for("cloud", 3, GameData.items, GameData.recipes_by_result, known)
+	check(h3.second != "" and h3.second != h3.first, "3. kademe ikinci malzeme")
+
+
+func test_color_mixer_basics() -> void:
+	var orange := ColorMixer.mix(ColorMixer.parse_recipe("R1Y1"))
+	check(orange.r > 0.9 and orange.g > 0.35 and orange.g < 0.65 and orange.b < 0.15, "kırmızı+sarı turuncu: %s" % orange)
+	var green := ColorMixer.mix(ColorMixer.parse_recipe("Y1B1"))
+	check(green.g > green.r and green.g > green.b, "sarı+mavi yeşil: %s" % green)
+	var purple := ColorMixer.mix(ColorMixer.parse_recipe("R1B1"))
+	check(purple.r > purple.g and purple.b > purple.g, "kırmızı+mavi mor: %s" % purple)
+	var gray := ColorMixer.mix(ColorMixer.parse_recipe("W1K1"))
+	check(absf(gray.r - gray.g) < 0.05 and gray.r > 0.3 and gray.r < 0.7, "beyaz+siyah gri: %s" % gray)
+	var same := ColorMixer.mix(ColorMixer.parse_recipe("R2Y2"))
+	check(ColorMixer.distance(same, orange) < 0.001, "oran aynıysa renk aynı")
+	check(ColorMixer.parse_recipe("R2Y1").R == 2, "tarif ayrıştırma")
+
+
+func test_color_orders_self_match() -> void:
+	# Farklı tarifler birbirine tolerans içinde karışmamalı (çocuk yanlış rengi "doğru" saymasın).
+	for a in GameData.color_orders:
+		var ca := ColorMixer.mix(a.drops)
+		for b in GameData.color_orders:
+			if a.id >= b.id:
+				continue
+			var cb := ColorMixer.mix(b.drops)
+			var d := ColorMixer.distance(ca, cb)
+			check(d > maxf(a.tolerance, b.tolerance), "%s ile %s çok yakın (%.3f)" % [a.id, b.id, d])
+
+
+func test_save_migrate() -> void:
+	var old := {"discovered": ["steam"], "stars": 5.0, "settings": {"lang": "en"}}
+	var d := SaveManager.migrate(old)
+	check(d.version == SaveManager.VERSION, "sürüm güncellenmeli")
+	check(d.stars == 5 and typeof(d.stars) == TYPE_INT, "yıldız int olmalı")
+	check(d.settings.lang == "en" and d.settings.has("sfx_vol"), "ayarlar birleştirilmeli")
+	check(d.hints == SaveManager.START_HINTS, "eksik alanlar varsayılanla dolmalı")
+
+
+func test_save_roundtrip() -> void:
+	var prev_path := SaveManager.path
+	var prev_data: Dictionary = SaveManager.data.duplicate(true)
+	SaveManager.path = "user://test_save.json"
+	SaveManager.data = SaveManager.default_data()
+	SaveManager.discover("steam")
+	SaveManager.add_stars(3)
+	SaveManager.save_now()
+	SaveManager.data = {}
+	SaveManager.load_game()
+	check(SaveManager.is_known("steam"), "keşif kaydedilmeli")
+	check(SaveManager.stars() == 3, "yıldız kaydedilmeli")
+	check(not SaveManager.discover("steam"), "ikinci keşif yeni sayılmamalı")
+	DirAccess.remove_absolute(SaveManager.path)
+	SaveManager.path = prev_path
+	SaveManager.data = prev_data
+
+
+func test_number_words() -> void:
+	check(Loc.number_words(12, "tr") == "on iki", "on iki")
+	check(Loc.number_words(7, "tr") == "yedi", "yedi")
+	check(Loc.number_words(40, "tr") == "kırk", "kırk")
+	check(Loc.number_words(15, "en") == "fifteen", "fifteen")
+	check(Loc.number_words(23, "en") == "twenty-three", "twenty-three")
+
+
+func test_home_lab_size() -> void:
+	var n := GameData.discoverable_in_pack("home").size()
+	print("  Ev Laboratuvarı keşif sayısı: ", n, " · tarif sayısı: ", GameData.recipes.size())
+	check(n >= 60, "Ev Laboratuvarı en az 60 keşif içermeli (%d)" % n)
