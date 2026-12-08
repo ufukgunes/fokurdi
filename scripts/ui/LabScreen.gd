@@ -53,6 +53,13 @@ func _build() -> void:
 	shelf = Shelf.new()
 	add_child(shelf)
 	shelf.item_tapped.connect(_on_shelf_tap)
+	shelf.filter_changed.connect(func(_c): _refresh_tabs())
+	var tabs := GridContainer.new()
+	tabs.name = "ShelfTabs"
+	tabs.columns = 2
+	tabs.add_theme_constant_override("h_separation", 8)
+	tabs.add_theme_constant_override("v_separation", 8)
+	add_child(tabs)
 
 	customer = CustomerView.new()
 	add_child(customer)
@@ -139,7 +146,10 @@ func _layout() -> void:
 	var tr: Control = get_node("TopRight")
 	tr.reset_size()
 	tr.position = Vector2(w - tr.size.x - 18, 14)
-	bubble.position = Vector2(maxf(16.0, fokurdi.position.x - 250), fokurdi.position.y - 40)
+	var tabs: Control = get_node("ShelfTabs")
+	tabs.reset_size()
+	tabs.position = Vector2(18, h - 180 - tabs.size.y)
+	bubble.position = Vector2(maxf(190.0, fokurdi.position.x - 250), fokurdi.position.y - 40)
 	_place_pending()
 
 
@@ -177,6 +187,33 @@ func available_items() -> Array[String]:
 
 func _refresh_shelf() -> void:
 	shelf.set_items(available_items())
+	_refresh_tabs()
+
+
+const TABS_MIN_ITEMS := 16
+
+
+## Rafın kategori düğmeleri (yazısız ikonlar). Raf kısayken gizli.
+func _refresh_tabs() -> void:
+	var tabs: GridContainer = get_node("ShelfTabs")
+	for c in tabs.get_children():
+		c.queue_free()
+	var cats := shelf.categories()
+	tabs.visible = available_items().size() >= TABS_MIN_ITEMS and cats.size() > 1
+	if not tabs.visible:
+		return
+	var keys: Array[String] = [""]
+	keys.append_array(cats)
+	for c in keys:
+		var b := UI.icon_button("★" if c == "" else BookScreen.CATEGORY_ICONS.get(c, "•"), 64, 30)
+		b.custom_minimum_size = Vector2(70, 64)
+		var col := Color("fffaf2") if c == "" else UI.category_color(c)
+		var sel := shelf.filter == c
+		b.add_theme_stylebox_override("normal", UI.box(col, 18, 5 if sel else 2, UI.COPPER if sel else col.darkened(0.15)))
+		b.pressed.connect(shelf.set_filter.bind(c))
+		tabs.add_child(b)
+	if is_inside_tree():
+		_layout.call_deferred()
 
 
 func on_purchase(_pid: String) -> void:
@@ -235,6 +272,7 @@ func _nudge() -> void:
 	Audio.say("ui.nudge")
 	_clear_nudge()
 	_nudged = [r.a, r.b] if both else [r.a]
+	shelf.set_filter("")
 	for id in _nudged:
 		shelf.highlight(id, true)
 		shelf.scroll_to_item(id)
@@ -342,6 +380,7 @@ func _on_result(rid: String) -> void:
 		await get_tree().create_timer(0.55).timeout
 		await main.show_discovery(rid)
 		shelf.add_item(rid)
+		_refresh_tabs()
 		customer.refresh_known()
 		_refresh_counters()
 		await _after_discovery(rid)

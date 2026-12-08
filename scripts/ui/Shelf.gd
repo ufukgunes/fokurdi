@@ -37,20 +37,64 @@ func _draw() -> void:
 	draw_rect(Rect2(0, size.y - 26, size.x, 4), Color("c08850"))
 
 
+## Kategori filtresi ("" = hepsi). Raf uzadıkça çocuk aradığını kategoriden bulabilir.
+signal filter_changed(category: String)
+var filter := ""
+var _all: Array[String] = []
+
+
 func set_items(ids: Array) -> void:
+	_all.assign(ids)
+	_rebuild()
+
+
+func _rebuild() -> void:
 	for c in _content.get_children():
 		c.queue_free()
 	_slots.clear()
 	_order.clear()
-	for id in ids:
-		_add_slot(id)
+	for id in _all:
+		if _matches(id):
+			_add_slot(id)
 	_layout()
 
 
+func _matches(id: String) -> bool:
+	return filter == "" or GameData.item(id).get("category", "") == filter
+
+
+func set_filter(cat: String) -> void:
+	filter = cat
+	_scroll = 0.0
+	_velocity = 0.0
+	_rebuild()
+	filter_changed.emit(cat)
+
+
+## Raftaki öğelerin kategorileri (kitaptaki sırayla).
+func categories() -> Array[String]:
+	var out: Array[String] = []
+	for c in GameData.CATEGORY_ORDER:
+		for id in _all:
+			if GameData.item(id).get("category", "") == c:
+				out.append(c)
+				break
+	return out
+
+
+## Öğe filtre yüzünden gizliyse filtreyi kaldırır.
+func ensure_visible(id: String) -> void:
+	if _all.has(id) and not _slots.has(id):
+		set_filter("")
+
+
 func add_item(id: String, scroll_to: bool = true) -> void:
-	if _slots.has(id):
+	if _all.has(id):
 		return
-	var ic := _add_slot(id)
+	_all.append(id)
+	if not _matches(id):
+		set_filter("")
+	var ic: ItemIcon = _slots[id] if _slots.has(id) else _add_slot(id)
 	_layout()
 	if scroll_to:
 		scroll_to_item(id)
@@ -69,7 +113,7 @@ func _add_slot(id: String) -> ItemIcon:
 
 
 func has_item(id: String) -> bool:
-	return _slots.has(id)
+	return _all.has(id)
 
 
 func slot_global_center(id: String) -> Vector2:
@@ -80,6 +124,8 @@ func slot_global_center(id: String) -> Vector2:
 
 
 func highlight(id: String, on: bool) -> void:
+	if on:
+		ensure_visible(id)
 	if not _slots.has(id):
 		return
 	var ic: ItemIcon = _slots[id]
@@ -180,11 +226,16 @@ func _gui_input(event: InputEvent) -> void:
 		if _mode == 0 and d.length() > DRAG_START:
 			# Raf ekranın altında: yukarı doğru belirgin bir bileşen = sürükle (çapraz dahil),
 			# neredeyse yatay hareket = kaydır.
-			if _press_id == "" or -d.y < absf(d.x) * 0.45:
+			if _press_id == "" or -d.y < absf(d.x) * 0.25:
 				_mode = 1
 			else:
 				_mode = 2
 				_start_drag(_press_id)
+		# Kaydırırken parmak rafın üstünden dışarı çıkarsa niyet sürüklemedir (ör. müşteriye doğru).
+		if _mode == 1 and _press_id != "" and mm.position.y < -30.0:
+			_mode = 2
+			_velocity = 0.0
+			_start_drag(_press_id)
 		if _mode == 1:
 			_set_scroll(_scroll - mm.relative.x)
 			_velocity = -mm.relative.x / maxf(get_process_delta_time(), 0.001)

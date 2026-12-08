@@ -20,7 +20,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 11 | Metinler | Öğe adları ve bilgi kartları `translations.csv`'de (`item.<id>`, `fact.<id>`) | Spec'teki `fact_key` fikrinin genellemesi; yeni dil = yeni sütun |
 | 12 | Sipariş "yapılabilirlik" | İstenen öğe ya biliniyor ya da bilinenlerden **en çok 2 adımda** yapılabiliyor | İlk sipariş (Yağmur) Buhar → Bulut → Yağmur yolunu gerektiriyor (spec 5.3) |
 | 13 | Ödüller | Her sipariş: yıldız + **1 ipucu hakkı**. Günün ilk girişi: +1 ipucu. Başlangıç: 3 ipucu | Spec 3.4; ipucu asla satılmıyor |
-| 14 | Dokunma | Raftaki öğeye **kısa dokunuş = kazana atar**; sürüklemek de çalışır | 4 yaş için sürüklemekten kolay; neredeyse yatay hareket = rafı kaydır, yukarı/çapraz hareket = sürükle |
+| 14 | Dokunma | Raftaki öğeye **kısa dokunuş = kazana atar**; sürüklemek de çalışır | 4 yaş için sürüklemekten kolay; neredeyse yatay hareket (±14°) = rafı kaydır, daha dik hareket = sürükle; kaydırırken parmak raftan yukarı çıkarsa sürüklemeye döner |
 | 15 | Sipariş teslimi | İstenen öğe kazanda yapılınca **otomatik teslim**; raftan müşteriye sürüklemek de çalışır | Küçük çocuklar "sürükleyip teslim et" adımını kaçırabiliyor |
 | 16 | Renk siparişleri | Hedef renk `R2Y1` gibi damla tarifinden hesaplanıyor (spec'teki `target_rgb` yerine) | Her sipariş garanti yapılabilir; test, farklı renklerin birbirine karışmadığını kontrol ediyor |
 | 17 | Renk karışımı | RYB küpü ara değerleme + beyaz/siyah oranı | Okul öncesi renk kuralları (K+S=Turuncu, S+M=Yeşil) doğru çıkıyor |
@@ -36,6 +36,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 27 | Hapşırık | Malzemeler rafa geri uçar + kısa titreşim (Ebeveyn Alanı'ndan kapatılabilir) | Spec 3.1 |
 | 28 | Kayıt | Her kayıtta önceki sağlam kayıt \save.json.bak\ olur; bozuk kayıtta yedekten dönülür | Çocuğun keşifleri kaybolmasın |
 | 29 | Laboratuvar bitişi | Taç + Fokurdi "Yeni bir yere gidebilir miyiz?" der ve sahip olunmayan ilk ücretli paketin "büyüğünü çağır" kartını açar | Spec 6.3 |
+| 30 | Raf filtresi | Rafta 16+ öğe olunca solda yazısız kategori düğmeleri çıkar (kitaptaki ikonlar) | Ev + Uzay ~118 öğe: uzun kaydırma küçük çocuk için zor |
 
 ## Henüz yapılmayanlar
 

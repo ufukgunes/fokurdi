@@ -218,12 +218,36 @@ func run() -> void:
 	await tap(l._pending_icon.get_global_rect().get_center())
 	await wait(0.2)
 	check(l.pending == "", "yüzen öğeye dokununca geri döndü")
+	# Neredeyse yatay (hafif eğik) hareket de kaydırmadır
+	var b2 := l.shelf._scroll
+	var mid := l.shelf.get_global_rect().get_center()
+	await drag(mid, mid + Vector2(-300, -40))
+	await wait(0.3)
+	check(l.pending == "" and l.shelf._scroll != b2, "hafif eğik yatay hareket kaydırma sayıldı")
 	# Yatay kaydırma sürükleme başlatmamalı
 	var before := l.shelf._scroll
-	await drag(l.shelf.slot_global_center("steam"), l.shelf.slot_global_center("steam") + Vector2(-300, 0))
+	await drag(mid + Vector2(-200, 0), mid + Vector2(100, 0))
 	await wait(0.3)
 	check(l.pending == "" and not get_viewport().gui_is_dragging(), "yatay hareket sürükleme başlatmadı")
 	check(l.shelf._scroll != before or l.shelf._max_scroll() == 0.0, "yatay hareket rafı kaydırdı")
+
+	# Raf kategori filtresi
+	var tabs: GridContainer = l.get_node("ShelfTabs")
+	check(l.available_items().size() >= LabScreen.TABS_MIN_ITEMS or not tabs.visible, "raf kısayken kategori düğmeleri gizli")
+	for id in ["mud", "lava", "lake", "sea", "wind", "sprout", "flower", "tree", "stone", "metal"]:
+		SaveManager.discover(id)
+	l._refresh_shelf()
+	await wait(0.2)
+	check(tabs.visible and tabs.get_child_count() > 2, "raf uzayınca kategori düğmeleri görünür")
+	l.shelf.set_filter("weather")
+	var only_weather := true
+	for id in l.shelf._order:
+		if GameData.item(id).category != "weather":
+			only_weather = false
+	check(only_weather and l.shelf._order.size() > 0, "filtre yalnız hava olaylarını gösterir")
+	l.shelf.highlight("water", true)
+	check(l.shelf.filter == "" and l.shelf._order.has("water"), "gizli öğe parlatılınca filtre kalkar")
+	l.shelf.highlight("water", false)
 
 	# Raftan müşteriye sürükleyerek teslim
 	var waited := 0.0
