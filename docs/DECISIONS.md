@@ -42,6 +42,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 33 | Yayında olmayan içerik | `soon` paketlerin öğe/tarif/siparişleri oyuna yüklenmez (doğrulayıcı ve varlık listesi ayrıca kapsar) | Çocuk satılmayan bir paket için "büyüğünü çağır" görmesin |
 | 34 | Müzik | Gerçek müzik gelene kadar laboratuvar başına kodla üretilen sakin pentatonik döngü | Spec 8: her laboratuvara 1 döngü |
 | 35 | Ebeveyn raporu | Son 7 günün keşif ve oyun süresi için iki ayrı küçük çubuk grafik | Spec 9.2 |
+| 36 | Küçük cilalar | Fokurdi konuşurken ağzı oynar (müşteri replikleri hariç); Renk Kazanı'nda hedefin yanında "senin rengin" dairesi; renk şişesine dokununca renk adı seslendirilir | Okuma bilmeyen çocuk için karşılaştırma ve ses ipucu |
 
 ## Henüz yapılmayanlar
 

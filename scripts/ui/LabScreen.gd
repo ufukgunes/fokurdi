@@ -84,6 +84,7 @@ func _build() -> void:
 	_pending_icon.mouse_filter = Control.MOUSE_FILTER_PASS
 
 	bubble = SpeechBubble.new()
+	bubble.speaker = fokurdi
 	add_child(bubble)
 
 	# Üst çubuk
@@ -487,7 +488,7 @@ func _schedule_order(o: Dictionary, delay: float) -> void:
 	customer.arrive(o)
 	await get_tree().create_timer(0.8).timeout
 	var cust_name := Loc.t("customer." + String(o.customer))
-	bubble.say(cust_name + ": " + customer.line(), 3.5)
+	bubble.say(cust_name + ": " + customer.line(), 3.5, [], false)
 
 
 func _try_deliver(id: String, from_g: Vector2) -> void:

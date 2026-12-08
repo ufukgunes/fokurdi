@@ -6,6 +6,8 @@ var _label: Label
 var _icons: HBoxContainer
 var _timer: SceneTreeTimer
 var tail_left := true
+## Konuşan karakter (talk(sn) metodu varsa ağzı oynar).
+var speaker: Node = null
 
 
 func _ready() -> void:
@@ -27,7 +29,9 @@ func _ready() -> void:
 
 
 ## icons: öğe id'leri; "?" -> gölge soru işareti. text boşsa sadece ikon.
-func say(text: String, seconds: float = 2.8, icons: Array = []) -> void:
+func say(text: String, seconds: float = 2.8, icons: Array = [], by_speaker: bool = true) -> void:
+	if by_speaker and speaker and is_instance_valid(speaker) and speaker.has_method("talk"):
+		speaker.call("talk", minf(seconds, 0.6 + text.length() * 0.05))
 	_label.text = text
 	_label.visible = text != ""
 	for c in _icons.get_children():

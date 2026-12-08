@@ -12,6 +12,7 @@ var _fok: Fokurdi
 var _target_swatch: Control
 var _target_name: Label
 var _target_stars: Label
+var _mine_swatch: Control
 var _dots: HBoxContainer
 var _bottles: HBoxContainer
 var _bubble: SpeechBubble
@@ -38,12 +39,23 @@ func _ready() -> void:
 	var rv := VBoxContainer.new()
 	rv.alignment = BoxContainer.ALIGNMENT_CENTER
 	req.add_child(rv)
-	var sw_holder := CenterContainer.new()
+	var sw_holder := HBoxContainer.new()
+	sw_holder.alignment = BoxContainer.ALIGNMENT_CENTER
+	sw_holder.add_theme_constant_override("separation", 10)
 	rv.add_child(sw_holder)
 	_target_swatch = Control.new()
 	_target_swatch.custom_minimum_size = Vector2(140, 140)
 	_target_swatch.draw.connect(_draw_swatch)
 	sw_holder.add_child(_target_swatch)
+	# Karşılaştırma için çocuğun şu anki rengi (küçük daire + kazan ikonu)
+	var mine_box := VBoxContainer.new()
+	mine_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	sw_holder.add_child(mine_box)
+	_mine_swatch = Control.new()
+	_mine_swatch.custom_minimum_size = Vector2(80, 80)
+	_mine_swatch.draw.connect(_draw_mine)
+	mine_box.add_child(_mine_swatch)
+	mine_box.add_child(UI.emoji_label("🫕", 30))
 	_target_name = UI.label("", 28)
 	_target_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rv.add_child(_target_name)
@@ -74,6 +86,7 @@ func _ready() -> void:
 	_bottles.add_child(empty)
 
 	_bubble = SpeechBubble.new()
+	_bubble.speaker = _fok
 	add_child(_bubble)
 	resized.connect(_layout)
 	await get_tree().process_frame
@@ -117,6 +130,8 @@ func _draw_swatch() -> void:
 
 
 func _redraw_dots() -> void:
+	if _mine_swatch:
+		_mine_swatch.queue_redraw()
 	for c in _dots.get_children():
 		c.queue_free()
 	for k in ColorMixer.DROPS:
@@ -138,6 +153,7 @@ func _add_drop(k: String, bottle: Control) -> void:
 		Audio.play("wrong")
 		return
 	Audio.play("drop", 0.9 + _rng.randf() * 0.2)
+	Audio.say("drop." + k)
 	# Damla şişeden kazana düşer
 	var dl := UI.emoji_label("💧", 44)
 	dl.modulate = ColorMixer.DROP_COLORS[k]
@@ -231,3 +247,9 @@ func _next_order(delay: float) -> void:
 func _draw_dot(d: Control, col: Color) -> void:
 	d.draw_circle(Vector2(13, 13), 11, col)
 	d.draw_arc(Vector2(13, 13), 11, 0, TAU, 20, col.darkened(0.35), 2.0, true)
+
+func _draw_mine() -> void:
+	var c := _mine_swatch.custom_minimum_size / 2.0
+	_mine_swatch.draw_circle(c + Vector2(0, 3), 36, Color(0, 0, 0, 0.1))
+	_mine_swatch.draw_circle(c, 34, ColorMixer.mix(drops))
+	_mine_swatch.draw_arc(c, 34, 0, TAU, 32, Color(0, 0, 0, 0.12), 2.0, true)

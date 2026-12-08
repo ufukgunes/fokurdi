@@ -40,6 +40,12 @@ var _burst: CPUParticles2D
 var _smoke: CPUParticles2D
 var _stars: CPUParticles2D
 var _anim: Tween
+var _talk := 0.0
+
+
+## Konuşma: ağız kısa süre açılıp kapanır (seslendirme/konuşma balonu ile birlikte).
+func talk(seconds: float) -> void:
+	_talk = maxf(_talk, seconds)
 
 
 func _ready() -> void:
@@ -146,6 +152,7 @@ func _process(delta: float) -> void:
 		var m := get_local_mouse_position() - (_center() + Vector2(0, -10))
 		target = m.normalized() * clampf(m.length() / 200.0, 0.0, 1.0)
 	look = look.lerp(target, clampf(delta * 8.0, 0.0, 1.0))
+	_talk = maxf(0.0, _talk - delta)
 	queue_redraw()
 
 
@@ -337,7 +344,13 @@ func _draw() -> void:
 			draw_colored_polygon(pts, RIM)
 			draw_colored_polygon(_ellipse(mouth_c + Vector2(0, 14), 14, 7), Color("ff8fa3"))
 		_:
-			draw_arc(mouth_c + Vector2(0, -6), 24, PI * 0.15, PI * 0.85, 16, RIM, 6.0, true)
+			if _talk > 0.0:
+				var open := absf(sin(_t * 13.0))
+				draw_colored_polygon(_ellipse(mouth_c + Vector2(0, 2), 20, 5.0 + 13.0 * open), RIM)
+				if open > 0.4:
+					draw_colored_polygon(_ellipse(mouth_c + Vector2(0, 7 + 4.0 * open), 10, 4.0 * open), Color("ff8fa3"))
+			else:
+				draw_arc(mouth_c + Vector2(0, -6), 24, PI * 0.15, PI * 0.85, 16, RIM, 6.0, true)
 
 
 func _draw_eye(p: Vector2, wink: bool) -> void:

@@ -192,6 +192,12 @@
 | `ui.not_this` | Hmm, bu değil… | Hmm, not this one… |
 | `ui.lab_complete` | Laboratuvarı tamamladın! İşte sana bir taç! | You finished the lab! Here's a crown for you! |
 | `ui.nudge` | Hmm… şunu denesek mi? | Hmm… shall we try this? |
+| `ui.who_plays` | Kim oynuyor? | Who's playing? |
+| `drop.R` | Kırmızı | Red |
+| `drop.Y` | Sarı | Yellow |
+| `drop.B` | Mavi | Blue |
+| `drop.W` | Beyaz | White |
+| `drop.K` | Siyah | Black |
 | `order.o_rabbit_rain` | Bahçem kurudu! | My garden is all dry! |
 | `order.o_penguin_steam` | Brr! Biraz sıcaklık lazım. | Brrr! I need something warm. |
 | `order.o_penguin_sun` | Hiç güneş görmedim, çok üşüyorum! | I've never seen the sun and I'm freezing! |
@@ -268,4 +274,4 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
 
-**Toplam:** 152 öğe ikonu, 752 seslendirme kaydı (2 dil).
+**Toplam:** 152 öğe ikonu, 764 seslendirme kaydı (2 dil).

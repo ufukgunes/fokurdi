@@ -74,6 +74,7 @@ func _ready() -> void:
 	cs.drops = {"R": 1, "Y": 0, "B": 1, "W": 0, "K": 0}
 	cs._fok.set_liquid(ColorMixer.mix(cs.drops))
 	cs._redraw_dots()
+	cs._fok.talk(3.0)
 	await get_tree().create_timer(0.6).timeout
 	await _shot("08_color")
 	main.goto("wardrobe")
