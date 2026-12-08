@@ -31,6 +31,8 @@ var _book_count: Label
 var _idle := 0.0
 var _rng := RandomNumberGenerator.new()
 var _order_timer: SceneTreeTimer
+var _hungry_count := 0
+var _nudged: Array = []
 
 
 func _ready() -> void:
@@ -208,9 +210,40 @@ func _process(delta: float) -> void:
 	_idle += delta
 	if _idle > IDLE_HUNGRY_SEC:
 		_idle = 0.0
+		_hungry_count += 1
 		fokurdi.play(Fokurdi.State.HUNGRY)
+		if _hungry_count >= 2 and SaveManager.tutorial_step() >= 1:
+			_nudge()
+		else:
+			bubble.say(Loc.t("ui.what_now"), 2.5)
+			Audio.say("ui.what_now")
+
+
+## Takılan çocuğa yardım: yapılabilecek yeni bir tarifin malzemelerini rafta parlatır.
+## İlk yardımda yalnızca bir malzeme, sonrakilerde ikisi birden gösterilir.
+func _nudge() -> void:
+	var owned := Store.owned_pack_ids()
+	var known: Array = GameData.base_items(owned)
+	known.append_array(SaveManager.data.discovered)
+	var r := HintManager.suggest_pair(known, GameData.recipes, GameData.items, owned, customer.wants())
+	if r.is_empty():
 		bubble.say(Loc.t("ui.what_now"), 2.5)
-		Audio.say("ui.what_now")
+		return
+	var both := _hungry_count >= 3
+	var icons: Array = [r.a, "+", r.b if both else "shadow:" + String(r.b)]
+	bubble.say(Loc.t("ui.nudge"), 4.0, icons)
+	Audio.say("ui.nudge")
+	_clear_nudge()
+	_nudged = [r.a, r.b] if both else [r.a]
+	for id in _nudged:
+		shelf.highlight(id, true)
+		shelf.scroll_to_item(id)
+
+
+func _clear_nudge() -> void:
+	for id in _nudged:
+		shelf.highlight(id, false)
+	_nudged = []
 
 
 func _on_shelf_tap(id: String, from: Vector2) -> void:
@@ -274,7 +307,14 @@ func _add_to_pot(id: String) -> void:
 		RecipeResolver.Status.NONE:
 			fokurdi.play(Fokurdi.State.SNEEZE)
 			bubble.say(Loc.t("ui.sneeze"), 1.4)
-			await fokurdi.state_finished
+			Settings.vibrate(25)
+			await get_tree().create_timer(0.35).timeout
+			# Malzemeler hapşırıkla rafa geri uçar (ceza değil, komik an).
+			var mouth := fokurdi.mouth_global()
+			_fly(a, mouth, shelf.slot_global_center(a), 0.5)
+			await _fly(id, mouth, shelf.slot_global_center(id), 0.55)
+			if fokurdi.state == Fokurdi.State.SNEEZE:
+				await fokurdi.state_finished
 			if SaveManager.tutorial_step() == 0:
 				_tutorial_point("water")
 		RecipeResolver.Status.LOCKED:
@@ -293,6 +333,9 @@ func _on_result(rid: String) -> void:
 	var cat: String = GameData.item(rid).get("category", "element")
 	fokurdi.set_liquid(LIQUID_BY_CATEGORY.get(cat, Fokurdi.DEFAULT_LIQUID))
 	if is_new:
+		_hungry_count = 0
+		_clear_nudge()
+		Settings.vibrate(80 if GameData.is_big(rid) else 40)
 		fokurdi.play(Fokurdi.State.DISCOVER)
 		Audio.play("big_discover" if GameData.is_big(rid) else "discover")
 		bubble.say(Loc.t("ui.discover"), 1.2)

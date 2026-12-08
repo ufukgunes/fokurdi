@@ -122,6 +122,11 @@ func run() -> void:
 	await mix("water", "air")
 	check(not SaveManager.is_known("air|water"), "tarifsiz karışım: hapşırık (çökme yok)")
 	check(not lab().busy and lab().pending == "", "hapşırıktan sonra kazan boş")
+	# Takılma yardımı: iki kez acıkınca bir malzeme parlatılır
+	lab()._hungry_count = 1
+	lab()._idle = LabScreen.IDLE_HUNGRY_SEC + 0.1
+	await wait(0.2)
+	check(lab()._nudged.size() == 1, "takılan çocuğa bir malzeme gösterildi: %s" % [lab()._nudged])
 
 	await mix("steam", "air")
 	check(SaveManager.is_known("cloud"), "buhar + hava -> bulut")

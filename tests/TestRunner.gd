@@ -28,6 +28,8 @@ func _ready() -> void:
 		"test_save_roundtrip",
 		"test_number_words",
 		"test_home_lab_size",
+		"test_suggest_pair",
+		"test_save_backup_recovery",
 	]
 	for t in tests:
 		_current = t
@@ -216,3 +218,49 @@ func test_home_lab_size() -> void:
 	var n := GameData.discoverable_in_pack("home").size()
 	print("  Ev Laboratuvarı keşif sayısı: ", n, " · tarif sayısı: ", GameData.recipes.size())
 	check(n >= 60, "Ev Laboratuvarı en az 60 keşif içermeli (%d)" % n)
+
+
+func test_suggest_pair() -> void:
+	var known := GameData.base_items([])
+	var r := HintManager.suggest_pair(known, GameData.recipes, GameData.items, [])
+	check(not r.is_empty() and known.has(r.a) and known.has(r.b), "öneri bilinen iki malzemeden oluşmalı")
+	check(not known.has(r.result), "öneri yeni bir keşif olmalı")
+	# Sipariş tercih edilir: yağmur isteniyorsa önce bulut (ara adım)
+	var k2: Array = known.duplicate()
+	k2.append("steam")
+	var r2 := HintManager.suggest_pair(k2, GameData.recipes, GameData.items, [], "rain")
+	check(r2.get("result", "") == "cloud", "yağmur siparişi için önce bulut önerilmeli: %s" % r2)
+	k2.append("cloud")
+	var r3 := HintManager.suggest_pair(k2, GameData.recipes, GameData.items, [], "rain")
+	check(r3.get("result", "") == "rain", "bulut biliniyorsa doğrudan yağmur önerilmeli")
+	# Kilitli öğe önerilmemeli
+	var all_known: Array = known.duplicate()
+	all_known.append_array(["sun", "star", "sand", "glass", "fire"])
+	for i in 200:
+		var s := HintManager.suggest_pair(all_known, GameData.recipes, GameData.items, [])
+		if s.is_empty():
+			break
+		check(RecipeResolver.is_available(GameData.item(s.result), []), "kilitli öneri: %s" % s.result)
+		all_known.append(s.result)
+	check(all_known.size() >= 4 + GameData.discoverable_in_pack("home").size(), "önerileri izleyerek tüm Ev Laboratuvarı bitirilebilmeli (%d)" % all_known.size())
+
+
+func test_save_backup_recovery() -> void:
+	var prev_path := SaveManager.path
+	var prev_data: Dictionary = SaveManager.data.duplicate(true)
+	SaveManager.path = "user://test_backup.json"
+	SaveManager.data = SaveManager.default_data()
+	SaveManager.discover("steam")
+	SaveManager.save_now()
+	SaveManager.discover("mud")
+	SaveManager.save_now()   # önceki kayıt .bak olur
+	check(FileAccess.file_exists(SaveManager.path + ".bak"), "yedek oluşmalı")
+	var f := FileAccess.open(SaveManager.path, FileAccess.WRITE)
+	f.store_string("{bozuk json")
+	f.close()
+	SaveManager.load_game()
+	check(SaveManager.is_known("steam"), "bozuk kayıtta yedekten dönülmeli")
+	DirAccess.remove_absolute(SaveManager.path)
+	DirAccess.remove_absolute(SaveManager.path + ".bak")
+	SaveManager.path = prev_path
+	SaveManager.data = prev_data

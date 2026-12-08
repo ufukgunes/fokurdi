@@ -110,3 +110,10 @@ supernova,space,space,💥,1,0,0,light
 milky_way,space,space,🥛,0,0,0,space
 fuel,space,space,⛽,0,0,0,materials
 space_plant,space,space,🪴,0,0,0,plants
+star_dust,space,space,✴️,0,0,0,space
+planet_ring,space,space,⭕,0,0,0,space
+aurora,space,space,🎆,1,0,0,light
+space_photo,space,space,📸,0,0,0,space
+solar_battery,space,space,🔋,0,0,0,light
+spacewalk,space,space,🪢,0,0,0,space
+meteor_shower,space,space,🎇,0,0,0,space

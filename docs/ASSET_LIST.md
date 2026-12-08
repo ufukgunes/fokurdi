@@ -79,7 +79,7 @@
 | 🍵 | `tea` | Çay | Tea | — | — | — |
 | 🍞 | `bread` | Ekmek | Bread | — | — | — |
 
-## Uzay Laboratuvarı — 39 öğe
+## Uzay Laboratuvarı — 46 öğe
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
 |---|---|---|---|---|---|---|
@@ -122,6 +122,13 @@
 | 🥛 | `milky_way` | Samanyolu | Milky Way | — | — | — |
 | ⛽ | `fuel` | Roket Yakıtı | Rocket Fuel | — | — | — |
 | 🪴 | `space_plant` | Uzay Bitkisi | Space Plant | — | — | — |
+| ✴️ | `star_dust` | Yıldız Tozu | Star Dust | — | — | — |
+| ⭕ | `planet_ring` | Gezegen Halkası | Planet Ring | — | — | — |
+| 🎆 | `aurora` | Kutup Işıkları | Northern Lights | — | — | — |
+| 📸 | `space_photo` | Uzaydan Fotoğraf | Photo from Space | — | — | — |
+| 🔋 | `solar_battery` | Güneş Pili | Solar Panel | — | — | — |
+| 🪢 | `spacewalk` | Uzay Yürüyüşü | Spacewalk | — | — | — |
+| 🎇 | `meteor_shower` | Meteor Yağmuru | Meteor Shower | — | — | — |
 
 ## Fokurdi replikleri ve siparişler
 
@@ -145,6 +152,7 @@
 | `ui.thanks` | Teşekkürler! | Thank you! |
 | `ui.not_this` | Hmm, bu değil… | Hmm, not this one… |
 | `ui.lab_complete` | Laboratuvarı tamamladın! İşte sana bir taç! | You finished the lab! Here's a crown for you! |
+| `ui.nudge` | Hmm… şunu denesek mi? | Hmm… shall we try this? |
 | `order.o_rabbit_rain` | Bahçem kurudu! | My garden is all dry! |
 | `order.o_penguin_steam` | Brr! Biraz sıcaklık lazım. | Brrr! I need something warm. |
 | `order.o_penguin_sun` | Hiç güneş görmedim, çok üşüyorum! | I've never seen the sun and I'm freezing! |
@@ -211,4 +219,4 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
 
-**Toplam:** 111 öğe ikonu, 566 seslendirme kaydı (2 dil).
+**Toplam:** 118 öğe ikonu, 596 seslendirme kaydı (2 dil).

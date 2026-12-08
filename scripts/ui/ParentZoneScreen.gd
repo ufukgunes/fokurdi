@@ -196,6 +196,12 @@ func _build_audio() -> void:
 		else:
 			s.value_changed.connect(_set_sfx)
 		row.add_child(s)
+	var vib := CheckBox.new()
+	vib.text = Loc.t("ui.vibration")
+	vib.add_theme_font_size_override("font_size", 24)
+	vib.button_pressed = Settings.vibration()
+	vib.toggled.connect(func(on): Settings.set_vibration(on))
+	v.add_child(vib)
 
 
 # --------------------------------------------------------------- satın alma

@@ -221,6 +221,20 @@ en/fuel.ogg	Rocket Fuel
 en/fact.fuel.ogg	Rockets burn lots and lots of fuel to get to space.
 en/space_plant.ogg	Space Plant
 en/fact.space_plant.ogg	Astronauts have grown lettuce on the space station!
+en/star_dust.ogg	Star Dust
+en/fact.star_dust.ogg	Some of the stuff in our bodies was made inside stars long ago: we are all a bit of star dust!
+en/planet_ring.ogg	Planet Ring
+en/fact.planet_ring.ogg	Saturn's rings are made of countless pieces of ice and rock.
+en/aurora.ogg	Northern Lights
+en/fact.aurora.ogg	Near the poles, the night sky dances with green and purple lights.
+en/space_photo.ogg	Photo from Space
+en/fact.space_photo.ogg	Satellites take photos of Earth from space, showing clouds and seas.
+en/solar_battery.ogg	Solar Panel
+en/fact.solar_battery.ogg	Solar panels turn sunlight into electricity; satellites use them too.
+en/spacewalk.ogg	Spacewalk
+en/fact.spacewalk.ogg	Astronauts on a spacewalk are tied on with a cord so they don't float away.
+en/meteor_shower.ogg	Meteor Shower
+en/fact.meteor_shower.ogg	On some nights you can see lots of shooting stars: a meteor shower.
 en/ui.hungry.ogg	I'm hungry!
 en/ui.what_now.ogg	Hmm, what shall we add?
 en/ui.try_yourself.ogg	Now you try!
@@ -239,6 +253,7 @@ en/ui.daily_hint.ogg	Good morning! Here's a free hint!
 en/ui.thanks.ogg	Thank you!
 en/ui.not_this.ogg	Hmm, not this one…
 en/ui.lab_complete.ogg	You finished the lab! Here's a crown for you!
+en/ui.nudge.ogg	Hmm… shall we try this?
 en/order.o_rabbit_rain.ogg	My garden is all dry!
 en/order.o_penguin_steam.ogg	Brrr! I need something warm.
 en/order.o_penguin_sun.ogg	I've never seen the sun and I'm freezing!

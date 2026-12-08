@@ -221,6 +221,20 @@ tr/fuel.ogg	Roket Yakıtı
 tr/fact.fuel.ogg	Roketler uzaya çıkmak için çok fazla yakıt yakar.
 tr/space_plant.ogg	Uzay Bitkisi
 tr/fact.space_plant.ogg	Astronotlar uzay istasyonunda marul yetiştirdi!
+tr/star_dust.ogg	Yıldız Tozu
+tr/fact.star_dust.ogg	Vücudumuzdaki bazı maddeler çok eskiden yıldızların içinde oluştu: hepimiz biraz yıldız tozuyuz!
+tr/planet_ring.ogg	Gezegen Halkası
+tr/fact.planet_ring.ogg	Satürn'ün halkaları sayısız buz ve taş parçasından oluşur.
+tr/aurora.ogg	Kutup Işıkları
+tr/fact.aurora.ogg	Kutuplara yakın yerlerde gece gökyüzü yeşil ve mor ışıklarla dans eder.
+tr/space_photo.ogg	Uzaydan Fotoğraf
+tr/fact.space_photo.ogg	Uydular uzaydan Dünya'nın fotoğrafını çeker; bulutları ve denizleri görebiliriz.
+tr/solar_battery.ogg	Güneş Pili
+tr/fact.solar_battery.ogg	Güneş pilleri güneş ışığını elektriğe çevirir; uydular da bunlarla çalışır.
+tr/spacewalk.ogg	Uzay Yürüyüşü
+tr/fact.spacewalk.ogg	Astronotlar istasyonun dışına çıkınca bir iple bağlanır, böylece uzaklaşmazlar.
+tr/meteor_shower.ogg	Meteor Yağmuru
+tr/fact.meteor_shower.ogg	Bazı gecelerde onlarca kayan yıldız görülür: buna meteor yağmuru denir.
 tr/ui.hungry.ogg	Karnım aç!
 tr/ui.what_now.ogg	Hmm, ne atsak?
 tr/ui.try_yourself.ogg	Bir de sen dene!
@@ -239,6 +253,7 @@ tr/ui.daily_hint.ogg	Günaydın! Sana bir ipucu hakkı!
 tr/ui.thanks.ogg	Teşekkürler!
 tr/ui.not_this.ogg	Hmm, bu değil…
 tr/ui.lab_complete.ogg	Laboratuvarı tamamladın! İşte sana bir taç!
+tr/ui.nudge.ogg	Hmm… şunu denesek mi?
 tr/order.o_rabbit_rain.ogg	Bahçem kurudu!
 tr/order.o_penguin_steam.ogg	Brr! Biraz sıcaklık lazım.
 tr/order.o_penguin_sun.ogg	Hiç güneş görmedim, çok üşüyorum!

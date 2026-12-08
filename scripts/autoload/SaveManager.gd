@@ -47,6 +47,7 @@ static func default_data() -> Dictionary:
 			"time_limit_min": 0,
 			"music_vol": 0.7,
 			"sfx_vol": 1.0,
+			"vibration": true,
 		},
 	}
 
@@ -82,15 +83,25 @@ static func _merge_into(target: Dictionary, src: Dictionary) -> void:
 
 func load_game() -> void:
 	data = default_data()
-	if FileAccess.file_exists(path):
-		var f := FileAccess.open(path, FileAccess.READ)
-		if f:
-			var parsed = JSON.parse_string(f.get_as_text())
-			if parsed is Dictionary:
-				data = migrate(parsed)
-			else:
-				push_warning("Kayıt okunamadı, yeni kayıt başlatılıyor.")
+	var parsed := _read_json(path)
+	if parsed.is_empty() and FileAccess.file_exists(path + ".bak"):
+		# Ana kayıt bozuk/eksik: bir önceki sağlam kayda dön (çocuğun keşifleri kaybolmasın).
+		parsed = _read_json(path + ".bak")
+		if not parsed.is_empty():
+			push_warning("Kayıt bozuk; yedekten geri yüklendi.")
+	if not parsed.is_empty():
+		data = migrate(parsed)
 	changed.emit()
+
+
+static func _read_json(p: String) -> Dictionary:
+	if not FileAccess.file_exists(p):
+		return {}
+	var f := FileAccess.open(p, FileAccess.READ)
+	if f == null:
+		return {}
+	var parsed = JSON.parse_string(f.get_as_text())
+	return parsed if parsed is Dictionary else {}
 
 
 func save_now() -> void:
@@ -103,7 +114,13 @@ func save_now() -> void:
 	f.store_string(JSON.stringify(data, "\t"))
 	f.close()
 	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(path)
+		# Mevcut sağlam kayıt yedeğe taşınır; yeni kayıt yazılırken bir şey olursa yedek kalır.
+		if not _read_json(path).is_empty():
+			if FileAccess.file_exists(path + ".bak"):
+				DirAccess.remove_absolute(path + ".bak")
+			DirAccess.rename_absolute(path, path + ".bak")
+		else:
+			DirAccess.remove_absolute(path)
 	DirAccess.rename_absolute(tmp, path)
 
 
@@ -120,6 +137,8 @@ func reset_progress() -> void:
 	data.owned_packs_cache = keep_packs
 	mark_dirty()
 	save_now()
+	if FileAccess.file_exists(path + ".bak"):
+		DirAccess.remove_absolute(path + ".bak")
 	stars_changed.emit(0)
 	hints_changed.emit(int(data.hints))
 

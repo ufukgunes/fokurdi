@@ -130,3 +130,18 @@ func set_music_vol(v: float) -> void:
 func set_sfx_vol(v: float) -> void:
 	SaveManager.set_setting("sfx_vol", clampf(v, 0.0, 1.0))
 	settings_changed.emit()
+
+
+func vibration() -> bool:
+	return bool(SaveManager.setting("vibration"))
+
+
+func set_vibration(on: bool) -> void:
+	SaveManager.set_setting("vibration", on)
+	settings_changed.emit()
+
+
+## Kısa dokunsal geri bildirim (yalnızca mobilde etkili).
+func vibrate(ms: int) -> void:
+	if vibration() and OS.has_feature("mobile"):
+		Input.vibrate_handheld(ms)
