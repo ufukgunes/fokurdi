@@ -83,8 +83,31 @@ func play_music(track: String) -> void:
 	if ResourceLoader.exists(file):
 		_music.stream = load(file)
 		_music.play()
+	elif MusicSynth.has_track(track) and DisplayServer.get_name() != "headless":
+		_music.stop()
+		if _music_cache.has(track):
+			_start_music(track, _music_cache[track])
+		else:
+			# Yer tutucu müzik arka planda üretilir; hazır olunca başlar (kare takılması olmaz).
+			WorkerThreadPool.add_task(_synth_music.bind(track))
 	else:
 		_music.stop()
+
+
+var _music_cache: Dictionary = {}
+
+
+func _synth_music(track: String) -> void:
+	var s := MusicSynth.generate(track)
+	_start_music.call_deferred(track, s)
+
+
+func _start_music(track: String, s: AudioStream) -> void:
+	_music_cache[track] = s
+	if _music_track != track:
+		return
+	_music.stream = s
+	_music.play()
 
 
 # ------------------------------------------------------------ sentez

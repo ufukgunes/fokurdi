@@ -35,6 +35,7 @@ func _ready() -> void:
 		"test_store_owned_sync",
 		"test_profiles",
 		"test_week_series",
+		"test_music_synth",
 	]
 	for t in tests:
 		_current = t
@@ -401,3 +402,13 @@ func test_week_series() -> void:
 	for x in ws.discoveries:
 		total += x
 	check(total == 3, "7 günden eski keşif sayılmaz")
+
+func test_music_synth() -> void:
+	var t0 := Time.get_ticks_msec()
+	var s := MusicSynth.generate("lab_home")
+	var ms := Time.get_ticks_msec() - t0
+	print("  müzik üretimi: %d ms, %.1f sn" % [ms, s.data.size() / 2.0 / MusicSynth.RATE])
+	check(s.loop_mode == AudioStreamWAV.LOOP_FORWARD and s.data.size() > MusicSynth.RATE * 2 * 10, "en az 10 sn döngülü müzik")
+	var s2 := MusicSynth.generate("lab_home")
+	check(s.data == s2.data, "aynı parça her seferinde aynı (belirlenimci)")
+	check(MusicSynth.generate("lab_space").data != s.data, "parçalar farklı")
