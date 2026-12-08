@@ -169,6 +169,9 @@ func _update_bubble_color() -> void:
 func play(s: State) -> void:
 	if _anim and _anim.is_valid():
 		_anim.kill()
+		# Yarıda kesilen animasyonu bekleyen akışlar takılmasın.
+		if state != State.SLEEPY:
+			state_finished.emit(state)
 	rotation = 0.0
 	scale = Vector2.ONE
 	position.y = _base_y if _base_y_set else position.y

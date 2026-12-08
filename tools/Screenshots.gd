@@ -4,19 +4,22 @@ extends Node
 ## Kayıt dosyasına dokunmaz: geçici kayıt kullanır.
 
 var out_dir := "user://screens"
+var lang := "tr"
 
 
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out_dir = a.substr(6)
+		if a.begins_with("--lang="):
+			lang = a.substr(7)
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	SaveManager.autosave = false
 	Settings.tracking_enabled = false
 	SaveManager.path = "user://screenshot_save.json"
 	SaveManager.data = SaveManager.default_data()
-	SaveManager.data.settings.lang = "tr"
-	Loc.lang = "tr"
+	SaveManager.data.settings.lang = lang
+	Loc.lang = lang
 	# Örnek ilerleme
 	for id in ["steam", "mud", "lava", "smoke", "lake", "sea", "sun", "wind", "cloud", "rain", "rainbow",
 			"sprout", "flower", "tree", "stone", "sand", "glass", "star", "lightning", "life", "bird", "fish"]:

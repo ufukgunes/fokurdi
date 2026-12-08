@@ -29,3 +29,16 @@ o_cat_lightbulb,cat,lightbulb,25,2
 o_penguin_holiday,penguin,holiday,25,3
 o_owl_robot,owl,robot,25,3
 o_owl_telescope,owl,telescope,0,2
+o_mrabbit_moon,moonrabbit,moon,20,1
+o_dog_rocket,dog,rocket,20,2
+o_mrabbit_constellation,moonrabbit,constellation,22,2
+o_dog_astronaut,dog,astronaut,22,2
+o_dog_fuel,dog,fuel,24,1
+o_dog_space_food,dog,space_food,24,2
+o_mrabbit_crater,moonrabbit,crater,24,2
+o_mrabbit_moon_base,moonrabbit,moon_base,26,2
+o_dog_rover,dog,rover,28,3
+o_mrabbit_night,moonrabbit,night,28,2
+o_dog_probe,dog,probe,30,2
+o_mrabbit_eclipse,moonrabbit,eclipse,30,3
+o_owl_black_hole,owl,black_hole,32,3

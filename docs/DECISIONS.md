@@ -16,7 +16,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 7 | Uzay tarifleri | Roket = Metal + Yıldız, Göktaşı = Taş + Yıldız, Galaksi = Yıldız + Uzay | "(uzayda)" bağlama bağlı tarif ve 3 malzemeli tarif çözümleyicide ifade edilemiyordu |
 | 8 | Deneme tarifleri | Yıldız, Roket, Göktaşı (ücretsiz malzemelerle yapılabiliyor) | Spec 6.3; Göktaşı için "Uzay" malzemesi gerekmesin diye tarifi değişti |
 | 9 | Ev Laboratuvarı | **68 keşif / 69 tarif** (spec'teki 50 + Çay, Ekmek, Kurbağa, Örümcek Ağı, Kale, Uçurtma, Ada, Dağ, Çöl, Kaktüs, Deve, Civciv, Ampul, Ayna, Karlı Dağ, Minik Kazan) | Spec "60'a tamamlanacak" diyordu |
-| 10 | Uzay Laboratuvarı | Şimdilik **16 öğe** (taslak) | Spec 45 diyor; içerik çalışması ayrıca yapılmalı |
+| 10 | Uzay Laboratuvarı | **38 keşif**, 2 yeni müşteri (Kâşif Köpek 🐶, Ay Tavşanı 🐇), 13 yeni sipariş + Baykuş'un 4 uzay siparişi | Spec ~45 diyor; 7 tarif daha eklenebilir |
 | 11 | Metinler | Öğe adları ve bilgi kartları `translations.csv`'de (`item.<id>`, `fact.<id>`) | Spec'teki `fact_key` fikrinin genellemesi; yeni dil = yeni sütun |
 | 12 | Sipariş "yapılabilirlik" | İstenen öğe ya biliniyor ya da bilinenlerden **en çok 2 adımda** yapılabiliyor | İlk sipariş (Yağmur) Buhar → Bulut → Yağmur yolunu gerektiriyor (spec 5.3) |
 | 13 | Ödüller | Her sipariş: yıldız + **1 ipucu hakkı**. Günün ilk girişi: +1 ipucu. Başlangıç: 3 ipucu | Spec 3.4; ipucu asla satılmıyor |
@@ -37,7 +37,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 
 - Gerçek IAP: Google Play Billing ve iOS StoreKit eklentileri (`Store.gd` içinde TODO). Release derlemede satın alma şu an kapalı.
 - Son sanat (öğe ikonları, Fokurdi iskelet animasyonu, arka planlar), müzik, seslendirme.
-- Uzay Laboratuvarı'nın kalan ~29 tarifi ve 10–15 siparişi.
+- Uzay Laboratuvarı için ~7 tarif daha (hedef 45).
 - Gizlilik politikası bağlantısı (alan adı kararı bekleniyor).
 - Çoklu çocuk profili (v1.1).
 
