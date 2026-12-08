@@ -14,10 +14,8 @@ func _ready() -> void:
 		if a.begins_with("--lang="):
 			lang = a.substr(7)
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	SaveManager.autosave = false
+	SaveManager.use_test_storage("screenshots")
 	Settings.tracking_enabled = false
-	SaveManager.path = "user://screenshot_save.json"
-	SaveManager.data = SaveManager.default_data()
 	SaveManager.data.settings.lang = lang
 	Loc.lang = lang
 	# Örnek ilerleme
@@ -76,9 +74,16 @@ func _ready() -> void:
 	await _shot("10_parent_gate")
 	for c in main.overlay_layer.get_children():
 		c.queue_free()
+	SaveManager.add_profile()
 	main.goto("parent")
 	await get_tree().create_timer(0.6).timeout
 	await _shot("11_parent_zone")
+	var pk := ProfilePicker.new()
+	pk.main = main
+	main.add_overlay(pk)
+	await get_tree().create_timer(0.6).timeout
+	await _shot("11c_profile_picker")
+	pk.queue_free()
 	var pz: ParentZoneScreen = main.current
 	pz._scroll.ensure_control_visible(pz._packs_section)
 	await get_tree().create_timer(0.4).timeout
@@ -89,7 +94,7 @@ func _ready() -> void:
 	main._on_time_up()
 	await get_tree().create_timer(1.0).timeout
 	await _shot("13_sleep")
-	DirAccess.remove_absolute(SaveManager.path)
+	SaveManager.cleanup_test_storage()
 	print("Ekran görüntüleri: ", ProjectSettings.globalize_path(out_dir))
 	get_tree().quit()
 

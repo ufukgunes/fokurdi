@@ -97,6 +97,11 @@ func _build() -> void:
 	var wardrobe_btn := UI.icon_button("👒")
 	wardrobe_btn.pressed.connect(func(): main.goto("wardrobe"))
 	left.add_child(wardrobe_btn)
+	if SaveManager.profiles().size() > 1:
+		var avatar_btn := UI.icon_button(SaveManager.avatar())
+		avatar_btn.name = "AvatarButton"
+		avatar_btn.pressed.connect(_pick_profile)
+		left.add_child(avatar_btn)
 
 	var right := HBoxContainer.new()
 	right.name = "TopRight"
@@ -232,8 +237,9 @@ func _start() -> void:
 		Audio.say("ui.hungry")
 		_tutorial_point("water")
 		return
-	if main.has_meta("daily_hint"):
-		main.remove_meta("daily_hint")
+	# Her çocuğun günün ilk girişinde bir ipucu hakkı hediye.
+	if SaveManager.check_daily_login(Settings.today()):
+		SaveManager.add_hints(1)
 		bubble.say(Loc.t("ui.daily_hint"), 3.0, [])
 		Audio.play("star")
 	if step >= 2:
@@ -543,3 +549,10 @@ func _next_paid_pack() -> String:
 		if GameData.packs[p].status == "paid" and not Store.is_pack_owned(p):
 			return p
 	return ""
+
+func _pick_profile() -> void:
+	var picker := ProfilePicker.new()
+	picker.main = main
+	main.add_overlay(picker)
+	await picker.picked
+	main.goto("lab")

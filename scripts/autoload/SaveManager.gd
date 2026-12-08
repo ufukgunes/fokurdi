@@ -1,7 +1,10 @@
 extends Node
-## Kayıt: user://save.json (sürümlü şema). İlerleme ile ilgili tüm okuma/yazma buradan geçer.
+## Kayıt: çocuk başına bir dosya (user://save.json = ilk profil, user://save_<id>.json = diğerleri)
+## + cihaz dosyası user://device.json (profil listesi ve satın alımlar: tüm çocuklar için ortak).
+## İlerleme ile ilgili tüm okuma/yazma buradan geçer.
 
 signal changed
+signal profile_changed
 signal discovered_item(id: String)
 signal stars_changed(total: int)
 signal hints_changed(total: int)
@@ -10,15 +13,183 @@ const SAVE_PATH := "user://save.json"
 const VERSION := 1
 const START_HINTS := 3
 
+const DEVICE_PATH := "user://device.json"
+const MAX_PROFILES := 3
+const AVATARS := ["🦊", "🐼", "🐸", "🦁", "🐨", "🐯", "🐙", "🦄"]
+
 var path: String = SAVE_PATH
 var data: Dictionary = {}
+var device_path: String = DEVICE_PATH
+var save_prefix := "user://save"
+var device: Dictionary = {}
 var autosave := true
 var _dirty := false
 var _save_timer := 0.0
 
 
 func _ready() -> void:
+	load_device()
+	path = profile_path(active_profile())
 	load_game()
+	# Eski sürümden gelen satın alımları cihaz dosyasına taşı.
+	var legacy: Array = data.get("owned_packs_cache", [])
+	for pid in legacy:
+		if not device.owned_packs_cache.has(pid):
+			device.owned_packs_cache.append(pid)
+	if not legacy.is_empty():
+		data.owned_packs_cache = []
+		save_device()
+
+
+## Testler/araçlar gerçek kayıtlara dokunmasın diye ayrı dosyalar kullanır.
+func use_test_storage(prefix: String) -> void:
+	autosave = false
+	device_path = "user://%s_device.json" % prefix
+	save_prefix = "user://%s_save" % prefix
+	path = profile_path("p1")
+	device = default_device()
+	data = default_data()
+
+
+func cleanup_test_storage() -> void:
+	var files: Array = [device_path]
+	for i in range(1, MAX_PROFILES + 2):
+		var p := profile_path("p%d" % i)
+		files.append_array([p, p + ".bak", p + ".tmp"])
+	for p in files:
+		if FileAccess.file_exists(p):
+			DirAccess.remove_absolute(p)
+
+
+# ------------------------------------------------------------- profiller
+
+static func default_device() -> Dictionary:
+	return {
+		"version": 1,
+		"active": "p1",
+		"profiles": [{"id": "p1", "avatar": AVATARS[0]}],
+		"owned_packs_cache": [],   # ürün id'leri; asıl doğrulama mağazadan (tüm çocuklar için ortak)
+	}
+
+
+func load_device() -> void:
+	device = default_device()
+	var raw := _read_json(device_path)
+	for k in raw:
+		if device.has(k) and typeof(device[k]) == typeof(raw[k]):
+			device[k] = raw[k]
+	if device.profiles.is_empty():
+		device.profiles = default_device().profiles
+
+
+func save_device() -> void:
+	var f := FileAccess.open(device_path, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(device, "\t"))
+
+
+func profiles() -> Array:
+	return device.profiles
+
+
+func active_profile() -> String:
+	return String(device.get("active", "p1"))
+
+
+func profile(id: String) -> Dictionary:
+	for p in device.profiles:
+		if p.id == id:
+			return p
+	return {}
+
+
+func avatar() -> String:
+	return String(profile(active_profile()).get("avatar", AVATARS[0]))
+
+
+## İlk profil eski sürümle uyumlu olarak user://save.json kullanır.
+func profile_path(id: String) -> String:
+	return save_prefix + ".json" if id == "p1" else "%s_%s.json" % [save_prefix, id]
+
+
+func switch_profile(id: String) -> void:
+	if profile(id).is_empty():
+		return
+	if _dirty or autosave:
+		save_now()
+	device.active = id
+	save_device()
+	path = profile_path(id)
+	load_game()
+	profile_changed.emit()
+	stars_changed.emit(stars())
+	hints_changed.emit(hints())
+
+
+## Yeni profil ekler; ayarlar (dil, süre, ses) etkin profilden kopyalanır. Dolu ise "" döner.
+func add_profile(av: String = "") -> String:
+	if device.profiles.size() >= MAX_PROFILES:
+		return ""
+	var n := 1
+	while not profile("p%d" % n).is_empty():
+		n += 1
+	var id := "p%d" % n
+	if av == "":
+		av = unused_avatar()
+	device.profiles.append({"id": id, "avatar": av})
+	save_device()
+	var fresh := default_data()
+	fresh.settings = data.settings.duplicate(true)
+	var f := FileAccess.open(profile_path(id), FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(fresh, "\t"))
+	return id
+
+
+func delete_profile(id: String) -> bool:
+	if device.profiles.size() <= 1 or profile(id).is_empty():
+		return false
+	var p := profile_path(id)
+	for file in [p, p + ".bak"]:
+		if FileAccess.file_exists(file):
+			DirAccess.remove_absolute(file)
+	device.profiles.erase(profile(id))
+	save_device()
+	if active_profile() == id:
+		_dirty = false
+		device.active = device.profiles[0].id
+		save_device()
+		path = profile_path(active_profile())
+		load_game()
+		profile_changed.emit()
+	return true
+
+
+func set_avatar(id: String, av: String) -> void:
+	var p := profile(id)
+	if not p.is_empty():
+		p.avatar = av
+		save_device()
+
+
+func unused_avatar() -> String:
+	var used: Array = []
+	for p in device.profiles:
+		used.append(p.avatar)
+	for a in AVATARS:
+		if not used.has(a):
+			return a
+	return AVATARS[0]
+
+
+## Profil özeti (Ebeveyn Alanı için): {discovered, stars}
+func profile_summary(id: String) -> Dictionary:
+	var d := data if id == active_profile() else migrate(_read_json(profile_path(id)))
+	return {"discovered": d.discovered.size(), "stars": int(d.stars)}
+
+
+func owned_packs() -> Array:
+	return device.owned_packs_cache
 
 
 static func default_data() -> Dictionary:
@@ -35,7 +206,7 @@ static func default_data() -> Dictionary:
 		"color_done": [],
 		"active_color_order": "",
 		"wardrobe": {"owned": [], "equipped": ""},
-		"owned_packs_cache": [],   # ürün id'leri; asıl doğrulama mağazadan
+		"owned_packs_cache": [],   # eski sürüm alanı; artık device.json'da
 		"tutorial": 0,
 		"last_login_day": "",
 		"playtime": {},            # "YYYY-MM-DD" -> saniye
@@ -131,10 +302,8 @@ func mark_dirty() -> void:
 
 func reset_progress() -> void:
 	var keep_settings: Dictionary = data.settings.duplicate(true)
-	var keep_packs: Array = data.owned_packs_cache.duplicate()
 	data = default_data()
 	data.settings = keep_settings
-	data.owned_packs_cache = keep_packs
 	mark_dirty()
 	save_now()
 	if FileAccess.file_exists(path + ".bak"):

@@ -51,6 +51,11 @@ func _wake() -> void:
 	Audio.play("discover")
 	Audio.say("ui.lets_mix")
 	await get_tree().create_timer(1.1).timeout
+	if SaveManager.profiles().size() > 1:
+		var picker := ProfilePicker.new()
+		picker.main = main
+		main.add_overlay(picker)
+		await picker.closed
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 0.3)
 	await tw.finished

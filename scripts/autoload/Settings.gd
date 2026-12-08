@@ -13,12 +13,20 @@ var tracking_enabled := true
 
 
 func _ready() -> void:
+	apply_profile_settings()
+	SaveManager.profile_changed.connect(apply_profile_settings)
+
+
+## Etkin profilin dil ayarını uygular (profil değişince de çağrılır).
+func apply_profile_settings() -> void:
+	_time_up_sent = false
+	_accum = 0.0
 	var lang: String = SaveManager.setting("lang")
 	if lang == "" or not GameData.languages.has(lang):
 		lang = "tr" if OS.get_locale_language() == "tr" else "en"
 		SaveManager.set_setting("lang", lang)
-	Loc.lang = lang
-	TranslationServer.set_locale(lang)
+	Loc.set_language(lang)
+	settings_changed.emit()
 
 
 func _notification(what: int) -> void:

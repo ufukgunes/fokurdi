@@ -80,7 +80,7 @@ func all_product_ids() -> PackedStringArray:
 
 
 func owned_products() -> Array:
-	return SaveManager.data.owned_packs_cache
+	return SaveManager.owned_packs()
 
 
 ## Sahip olunan paket id'leri ("space" ...). pack_all hepsini (gelecekteki paketler dahil) açar.
@@ -133,19 +133,19 @@ func restore() -> void:
 ## Mağazanın bildirdiği sahip olunanlar. authoritative=true ise (Play'in tam listesi)
 ## önbellek bununla değiştirilir (iade edilenler kapanır); değilse yalnızca eklenir.
 func _on_owned_list(ids: Array, authoritative: bool) -> void:
-	var cache: Array = SaveManager.data.owned_packs_cache
+	var cache: Array = SaveManager.device.owned_packs_cache
 	var valid := all_product_ids()
 	if authoritative:
 		var fresh: Array = []
 		for id in ids:
 			if valid.has(id) and not fresh.has(id):
 				fresh.append(id)
-		SaveManager.data.owned_packs_cache = fresh
+		SaveManager.device.owned_packs_cache = fresh
 	else:
 		for id in ids:
 			if valid.has(id) and not cache.has(id):
 				cache.append(id)
-	SaveManager.mark_dirty()
+	SaveManager.save_device()
 	for id in ids:
 		if valid.has(id):
 			purchase_completed.emit(id)
@@ -154,16 +154,15 @@ func _on_owned_list(ids: Array, authoritative: bool) -> void:
 func _grant(product_id: String) -> void:
 	if not all_product_ids().has(product_id):
 		return
-	var owned: Array = SaveManager.data.owned_packs_cache
+	var owned: Array = SaveManager.device.owned_packs_cache
 	if not owned.has(product_id):
 		owned.append(product_id)
-	SaveManager.mark_dirty()
-	SaveManager.save_now()
+	SaveManager.save_device()
 	purchase_completed.emit(product_id)
 
 
 ## Sadece debug: test için satın alımları geri al.
 func debug_clear_purchases() -> void:
 	if OS.is_debug_build():
-		SaveManager.data.owned_packs_cache = []
-		SaveManager.mark_dirty()
+		SaveManager.device.owned_packs_cache = []
+		SaveManager.save_device()

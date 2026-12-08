@@ -27,9 +27,7 @@ func _ready() -> void:
 	Settings.time_up.connect(_on_time_up)
 	Store.purchase_completed.connect(_on_purchase_completed)
 	get_tree().set_auto_accept_quit(true)
-	if SaveManager.check_daily_login(Settings.today()):
-		SaveManager.add_hints(1)
-		set_meta("daily_hint", true)
+
 	if not has_meta("skip_splash"):
 		_show_splash()
 	else:

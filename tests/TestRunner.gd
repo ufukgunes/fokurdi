@@ -9,7 +9,7 @@ var _current := ""
 
 
 func _ready() -> void:
-	SaveManager.autosave = false
+	SaveManager.use_test_storage("unit_test")
 	Settings.tracking_enabled = false
 	var tests := [
 		"test_content_valid",
@@ -33,12 +33,14 @@ func _ready() -> void:
 		"test_play_billing_logic",
 		"test_app_store_logic",
 		"test_store_owned_sync",
+		"test_profiles",
 	]
 	for t in tests:
 		_current = t
 		call(t)
 	print("")
 	print("==== %d geçti, %d başarısız ====" % [_passes, _fails])
+	SaveManager.cleanup_test_storage()
 	get_tree().quit(1 if _fails > 0 else 0)
 
 
@@ -85,13 +87,13 @@ func test_resolver_locked_and_trial() -> void:
 
 
 func test_pack_all_unlocks_everything() -> void:
-	var saved: Array = SaveManager.data.owned_packs_cache.duplicate()
-	SaveManager.data.owned_packs_cache = ["pack_all"]
+	var saved: Array = SaveManager.device.owned_packs_cache.duplicate()
+	SaveManager.device.owned_packs_cache = ["pack_all"]
 	check(Store.is_pack_owned("space"), "pack_all -> uzay")
 	check(Store.is_pack_owned("dino"), "pack_all -> gelecekteki paketler")
-	SaveManager.data.owned_packs_cache = ["pack_space"]
+	SaveManager.device.owned_packs_cache = ["pack_space"]
 	check(Store.is_pack_owned("space") and not Store.is_pack_owned("ocean"), "tek paket")
-	SaveManager.data.owned_packs_cache = saved
+	SaveManager.device.owned_packs_cache = saved
 
 
 func test_reachable_steps() -> void:
@@ -341,14 +343,46 @@ func test_app_store_logic() -> void:
 
 
 func test_store_owned_sync() -> void:
-	var saved: Array = SaveManager.data.owned_packs_cache.duplicate()
-	SaveManager.data.owned_packs_cache = ["pack_space", "pack_all"]
+	var saved: Array = SaveManager.device.owned_packs_cache.duplicate()
+	SaveManager.device.owned_packs_cache = ["pack_space", "pack_all"]
 	# Mağaza yetkili listede pack_all yok (iade edildi) -> kapanmalı
 	Store._on_owned_list(["pack_space"], true)
-	check(SaveManager.data.owned_packs_cache == ["pack_space"], "iade edilen ürün önbellekten düşmeli")
+	check(SaveManager.device.owned_packs_cache == ["pack_space"], "iade edilen ürün önbellekten düşmeli")
 	Store._on_owned_list(["pack_all", "pack_ocean", "hile_urun"], false)
-	var c: Array = SaveManager.data.owned_packs_cache
+	var c: Array = SaveManager.device.owned_packs_cache
 	check(c.has("pack_all") and not c.has("hile_urun") and not c.has("pack_ocean"), "bilinmeyen ve henüz satışta olmayan ürünler yok sayılmalı")
 	Store._grant("bilinmeyen")
-	check(not SaveManager.data.owned_packs_cache.has("bilinmeyen"), "bilinmeyen ürün verilmemeli")
-	SaveManager.data.owned_packs_cache = saved
+	check(not SaveManager.device.owned_packs_cache.has("bilinmeyen"), "bilinmeyen ürün verilmemeli")
+	SaveManager.device.owned_packs_cache = saved
+
+func test_profiles() -> void:
+	SaveManager.use_test_storage("profile_test")
+	SaveManager.set_setting("lang", "en")
+	SaveManager.set_setting("time_limit_min", 30)
+	SaveManager.discover("steam")
+	SaveManager.device.owned_packs_cache = ["pack_space"]
+	check(SaveManager.profile_path("p1").ends_with("profile_test_save.json"), "ilk profil eski dosya adını kullanır")
+	var p2 := SaveManager.add_profile()
+	check(p2 == "p2" and SaveManager.profiles().size() == 2, "ikinci profil eklendi")
+	check(SaveManager.profile(p2).avatar != SaveManager.profile("p1").avatar, "yeni profile farklı avatar")
+	SaveManager.switch_profile(p2)
+	check(SaveManager.active_profile() == "p2" and not SaveManager.is_known("steam"), "yeni profilin ilerlemesi boş")
+	check(SaveManager.setting("lang") == "en" and int(SaveManager.setting("time_limit_min")) == 30, "ayarlar kopyalandı")
+	check(Store.is_pack_owned("space"), "satın alımlar profiller arasında ortak")
+	SaveManager.discover("mud")
+	SaveManager.switch_profile("p1")
+	check(SaveManager.is_known("steam") and not SaveManager.is_known("mud"), "profiller birbirinden ayrı")
+	check(SaveManager.profile_summary("p2").discovered == 1, "profil özeti diğer dosyadan okunur")
+	var p3 := SaveManager.add_profile()
+	check(p3 == "p3" and SaveManager.add_profile() == "", "en fazla 3 profil")
+	SaveManager.switch_profile("p3")
+	check(SaveManager.delete_profile("p3") and SaveManager.active_profile() != "p3", "etkin profil silinince başka profile geçilir")
+	check(not FileAccess.file_exists(SaveManager.profile_path("p3")), "silinen profilin dosyası kalkar")
+	SaveManager.delete_profile("p2")
+	check(not SaveManager.delete_profile("p1"), "son profil silinemez")
+	# Yeniden yükleme: cihaz dosyası kalıcı
+	SaveManager.add_profile("🐼")
+	SaveManager.load_device()
+	check(SaveManager.profiles().size() == 2 and SaveManager.owned_packs() == ["pack_space"], "cihaz dosyası kalıcı")
+	SaveManager.cleanup_test_storage()
+	SaveManager.use_test_storage("unit_test")

@@ -7,10 +7,8 @@ var main: Main
 
 
 func _ready() -> void:
-	SaveManager.autosave = false
+	SaveManager.use_test_storage("flow_test")
 	Settings.tracking_enabled = false
-	SaveManager.path = "user://flow_test_save.json"
-	SaveManager.data = SaveManager.default_data()
 	SaveManager.data.settings.lang = "tr"
 	Store.mock_delay = 0.05
 	main = load("res://scenes/Main.tscn").instantiate()
@@ -18,7 +16,7 @@ func _ready() -> void:
 	get_tree().root.add_child.call_deferred(main)
 	await wait(1.5)
 	await run()
-	DirAccess.remove_absolute(SaveManager.path)
+	SaveManager.cleanup_test_storage()
 	print("==== akış testi: %s ====" % ("BAŞARILI" if _fails == 0 else "%d HATA" % _fails))
 	get_tree().quit(1 if _fails > 0 else 0)
 
@@ -335,6 +333,34 @@ func run() -> void:
 	check(SaveManager.owns_hat("hat_crown"), "Ev Laboratuvarı bitince taç verildi")
 	check(card_seen, "bitişte yeni yer önerisi (büyüğünü çağır kartı) gösterildi")
 	await close_overlays()
+
+	# Çocuk profilleri: Ebeveyn Alanı'ndan ekle -> Lab'da avatar -> seçiciden geç
+	main.goto("parent")
+	await wait(0.6)
+	var pz := main.current as ParentZoneScreen
+	pz._add_profile()
+	await wait(0.6)
+	check(SaveManager.profiles().size() == 2, "Ebeveyn Alanı'ndan profil eklendi")
+	main.goto("lab")
+	await wait(0.8)
+	var av_btn: Button = lab().get_node("TopLeft/AvatarButton")
+	check(av_btn != null and av_btn.text == SaveManager.avatar(), "birden çok profilde avatar butonu görünür")
+	await tap(av_btn.get_global_rect().get_center())
+	await wait(0.6)
+	var picker: ProfilePicker = null
+	for c in main.overlay_layer.get_children():
+		if c is ProfilePicker:
+			picker = c
+	check(picker != null, "avatar butonu 'Kim oynuyor?' seçicisini açtı")
+	if picker:
+		picker._pick("p2")
+		await wait(1.0)
+		check(SaveManager.active_profile() == "p2", "seçiciyle profil değişti")
+		check(main.current_name == "lab" and lab().available_items().size() == 4, "yeni çocuğun rafında yalnız temel malzemeler")
+		check(SaveManager.tutorial_step() == 0, "yeni çocuk öğreticiden başlar")
+	SaveManager.switch_profile("p1")
+	main.goto("lab")
+	await wait(0.6)
 
 	# Süre sınırı -> uyku
 	Settings.set_time_limit(15)

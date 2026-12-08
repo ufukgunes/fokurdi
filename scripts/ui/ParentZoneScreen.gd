@@ -41,6 +41,7 @@ func _ready() -> void:
 	_scroll.add_child(_list)
 
 	_build_report()
+	_build_profiles()
 	_build_time()
 	_build_language()
 	_build_audio()
@@ -87,7 +88,10 @@ func _flash(msg: String, col: Color = Color("2e7d32")) -> void:
 # --------------------------------------------------------------- rapor
 
 func _build_report() -> void:
-	var v := _section("📊 " + Loc.t("ui.report"))
+	var title := "📊 " + Loc.t("ui.report")
+	if SaveManager.profiles().size() > 1:
+		title += "  —  " + SaveManager.avatar()
+	var v := _section(title)
 	var r := progress_report()
 	_text(v, Loc.f("ui.report_week", {"n": r.week}))
 	for p in ["home", "space"]:
@@ -308,3 +312,67 @@ func _reset_release() -> void:
 	_reset_hold = 0.0
 	if _reset_btn.text != Loc.t("ui.reset_done"):
 		_reset_btn.text = Loc.t("ui.reset_hold")
+
+# --------------------------------------------------------------- profiller
+
+func _build_profiles() -> void:
+	var v := _section("👧 " + Loc.t("ui.profiles"))
+	_text(v, Loc.t("ui.profiles_note"), 20)
+	for p in SaveManager.profiles():
+		var id := String(p.id)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 16)
+		v.add_child(row)
+		var av := UI.icon_button(p.avatar, 80, 46)
+		av.pressed.connect(_cycle_avatar.bind(id))
+		row.add_child(av)
+		var sm := SaveManager.profile_summary(id)
+		var st := UI.label(Loc.f("ui.profile_stats", {"n": sm.discovered, "s": sm.stars}), 24)
+		st.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(st)
+		if id == SaveManager.active_profile():
+			row.add_child(UI.label("✔ " + Loc.t("ui.playing_now"), 22, Color("2e7d32")))
+		else:
+			var sw := UI.text_button(Loc.t("ui.switch_profile"), 22)
+			sw.pressed.connect(_switch.bind(id))
+			row.add_child(sw)
+		if SaveManager.profiles().size() > 1:
+			var del := HoldButton.new()
+			del.label_text = "🗑️ " + Loc.t("ui.delete_profile_hold")
+			del.add_theme_font_size_override("font_size", 20)
+			del.held.connect(_delete.bind(id))
+			row.add_child(del)
+	if SaveManager.profiles().size() < SaveManager.MAX_PROFILES:
+		var add := UI.text_button("➕ " + Loc.t("ui.add_profile"), 24)
+		add.pressed.connect(_add_profile)
+		v.add_child(add)
+
+
+func _cycle_avatar(id: String) -> void:
+	var cur := String(SaveManager.profile(id).get("avatar", ""))
+	var i := SaveManager.AVATARS.find(cur)
+	for k in SaveManager.AVATARS.size():
+		var cand: String = SaveManager.AVATARS[(i + 1 + k) % SaveManager.AVATARS.size()]
+		var taken := false
+		for p in SaveManager.profiles():
+			if p.avatar == cand and p.id != id:
+				taken = true
+		if not taken:
+			SaveManager.set_avatar(id, cand)
+			break
+	main.goto("parent")
+
+
+func _switch(id: String) -> void:
+	SaveManager.switch_profile(id)
+	main.goto("parent")
+
+
+func _delete(id: String) -> void:
+	SaveManager.delete_profile(id)
+	main.goto("parent")
+
+
+func _add_profile() -> void:
+	SaveManager.add_profile()
+	main.goto("parent")

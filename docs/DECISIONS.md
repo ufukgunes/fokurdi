@@ -37,6 +37,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 28 | Kayıt | Her kayıtta önceki sağlam kayıt \save.json.bak\ olur; bozuk kayıtta yedekten dönülür | Çocuğun keşifleri kaybolmasın |
 | 29 | Laboratuvar bitişi | Taç + Fokurdi "Yeni bir yere gidebilir miyiz?" der ve sahip olunmayan ilk ücretli paketin "büyüğünü çağır" kartını açar | Spec 6.3 |
 | 30 | Raf filtresi | Rafta 16+ öğe olunca solda yazısız kategori düğmeleri çıkar (kitaptaki ikonlar) | Ev + Uzay ~118 öğe: uzun kaydırma küçük çocuk için zor |
+| 31 | Çocuk profilleri | En çok 3 profil, hayvan avatarı (isim yok: veri toplamama ilkesi). İlerleme, yıldız, ayarlar ve süre sınırı çocuğa özel; satın alımlar cihazda ortak (`device.json`). İlk profil eski `save.json` dosyasını kullanır. Yönetim Ebeveyn Alanı'nda; çocuk avatar butonuyla kendi profilini seçebilir | Spec 9.2 (v1.1) |
 
 ## Henüz yapılmayanlar
 
