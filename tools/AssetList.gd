@@ -1,0 +1,83 @@
+extends Node
+## Üretim listesi: içerik tablolarından çizilecek ikonları ve kaydedilecek sesleri çıkarır.
+##   godot --headless --path . res://tools/AssetList.tscn
+## Çıktı: docs/ASSET_LIST.md (+ docs/voice_<lang>.tsv: kayıt stüdyosu için dosya adı <TAB> metin)
+
+const VOICE_LINES := ["ui.hungry", "ui.what_now", "ui.try_yourself", "ui.lets_mix", "ui.known", "ui.sneeze",
+	"ui.discover", "ui.call_adult", "ui.sleep", "ui.no_hints", "ui.more_discoveries", "ui.not_enough_stars",
+	"ui.new_place", "ui.color_ok", "ui.daily_hint", "ui.thanks", "ui.not_this", "ui.lab_complete"]
+const SFX := ["blup", "tap", "mix", "ding", "known", "discover", "big_discover", "sneeze", "star", "wrong",
+	"drop", "pop", "whoosh", "snore"]
+const MUSIC := ["lab_home", "lab_space", "color"]
+
+
+func _ready() -> void:
+	var md := PackedStringArray()
+	md.append("# Varlık listesi (otomatik üretildi — elle düzenlemeyin)")
+	md.append("")
+	md.append("`godot --headless --path . res://tools/AssetList.tscn` ile yeniden üretilir. ✅ = dosya mevcut.")
+	md.append("")
+	var voice: Dictionary = {}
+	for lang in GameData.languages:
+		voice[lang] = PackedStringArray(["file\ttext"])
+
+	for pack in GameData.pack_ids:
+		var ids := GameData.items_in_pack(pack)
+		if ids.is_empty():
+			continue
+		md.append("## %s — %d öğe" % [Loc.t("pack." + pack, "tr"), ids.size()])
+		md.append("")
+		md.append("| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |")
+		md.append("|---|---|---|---|---|---|---|")
+		for id in ids:
+			var art := _has("res://art/items/%s.png" % id)
+			md.append("| %s | `%s` | %s | %s | %s | %s | %s |" % [GameData.icon(id), id, Loc.item_name(id, "tr"), Loc.item_name(id, "en"),
+				art, _has("res://audio/voice/tr/%s.ogg" % id), _has("res://audio/voice/en/%s.ogg" % id)])
+			for lang in GameData.languages:
+				voice[lang].append("%s/%s.ogg\t%s" % [lang, id, Loc.item_name(id, lang)])
+				var fact := Loc.fact(id, lang)
+				if fact != "":
+					voice[lang].append("%s/fact.%s.ogg\t%s" % [lang, id, fact])
+		md.append("")
+
+	md.append("## Fokurdi replikleri ve siparişler")
+	md.append("")
+	var keys: Array = VOICE_LINES.duplicate()
+	for o in GameData.orders:
+		keys.append("order." + String(o.id))
+	md.append("| Anahtar | TR | EN |")
+	md.append("|---|---|---|")
+	for k in keys:
+		md.append("| `%s` | %s | %s |" % [k, Loc.t(k, "tr"), Loc.t(k, "en")])
+		for lang in GameData.languages:
+			voice[lang].append("%s/%s.ogg\t%s" % [lang, k, Loc.t(k, lang)])
+	md.append("")
+
+	md.append("## Efektler ve müzik")
+	md.append("")
+	md.append("| Dosya | Durum |")
+	md.append("|---|---|")
+	for s in SFX:
+		md.append("| `audio/sfx/%s.ogg` | %s |" % [s, _has("res://audio/sfx/%s.ogg" % s)])
+	for m in MUSIC:
+		md.append("| `audio/music/%s.ogg` | %s |" % [m, _has("res://audio/music/%s.ogg" % m)])
+	md.append("")
+	var total_voice := 0
+	for lang in voice:
+		total_voice += voice[lang].size() - 1
+	md.append("**Toplam:** %d öğe ikonu, %d seslendirme kaydı (%d dil)." % [GameData.item_ids.size(), total_voice, voice.size()])
+
+	_write("res://docs/ASSET_LIST.md", "\n".join(md) + "\n")
+	for lang in voice:
+		_write("res://docs/voice_%s.tsv" % lang, "\n".join(voice[lang]) + "\n")
+	print("Yazıldı: docs/ASSET_LIST.md, docs/voice_*.tsv (%d kayıt)" % total_voice)
+	get_tree().quit()
+
+
+func _has(path: String) -> String:
+	return "✅" if ResourceLoader.exists(path) or FileAccess.file_exists(path) else "—"
+
+
+func _write(path: String, text: String) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	f.store_string(text)

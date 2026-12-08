@@ -1,0 +1,214 @@
+# Varlık listesi (otomatik üretildi — elle düzenlemeyin)
+
+`godot --headless --path . res://tools/AssetList.tscn` ile yeniden üretilir. ✅ = dosya mevcut.
+
+## Ev Laboratuvarı — 72 öğe
+
+| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
+|---|---|---|---|---|---|---|
+| 💧 | `water` | Su | Water | — | — | — |
+| 🔥 | `fire` | Ateş | Fire | — | — | — |
+| 🟫 | `earth` | Toprak | Soil | — | — | — |
+| 💨 | `air` | Hava | Air | — | — | — |
+| ♨️ | `steam` | Buhar | Steam | — | — | — |
+| 🟤 | `mud` | Çamur | Mud | — | — | — |
+| 🟠 | `lava` | Lav | Lava | — | — | — |
+| 🌫️ | `smoke` | Duman | Smoke | — | — | — |
+| 🌪️ | `dust` | Toz Bulutu | Dust Cloud | — | — | — |
+| 🏞️ | `lake` | Göl | Lake | — | — | — |
+| 🌊 | `sea` | Deniz | Sea | — | — | — |
+| ☀️ | `sun` | Güneş | Sun | — | — | — |
+| 🌬️ | `wind` | Rüzgâr | Wind | — | — | — |
+| 🥶 | `cold` | Soğuk | Cold | — | — | — |
+| ☁️ | `cloud` | Bulut | Cloud | — | — | — |
+| 🌧️ | `rain` | Yağmur | Rain | — | — | — |
+| 🌈 | `rainbow` | Gökkuşağı | Rainbow | — | — | — |
+| ⛈️ | `storm` | Fırtına | Storm | — | — | — |
+| ⚡ | `lightning` | Şimşek | Lightning | — | — | — |
+| 🧊 | `ice` | Buz | Ice | — | — | — |
+| ❄️ | `snow` | Kar | Snow | — | — | — |
+| ⛄ | `snowman` | Kardan Adam | Snowman | — | — | — |
+| 🪨 | `stone` | Taş | Stone | — | — | — |
+| 🌋 | `volcano` | Volkan | Volcano | — | — | — |
+| 🟨 | `sand` | Kum | Sand | — | — | — |
+| ⛰️ | `mountain` | Dağ | Mountain | — | — | — |
+| 🏜️ | `desert` | Çöl | Desert | — | — | — |
+| 🏝️ | `island` | Ada | Island | — | — | — |
+| 🏖️ | `beach` | Plaj | Beach | — | — | — |
+| 🏔️ | `snowy_mountain` | Karlı Dağ | Snowy Mountain | — | — | — |
+| 🪟 | `glass` | Cam | Glass | — | — | — |
+| ⚙️ | `metal` | Metal | Metal | — | — | — |
+| 🧱 | `brick` | Tuğla | Brick | — | — | — |
+| 🏠 | `house` | Ev | House | — | — | — |
+| 🏘️ | `village` | Köy | Village | — | — | — |
+| 🏙️ | `city` | Şehir | City | — | — | — |
+| 🏰 | `castle` | Kale | Castle | — | — | — |
+| 🪓 | `axe` | Balta | Axe | — | — | — |
+| 🪵 | `wood` | Odun | Wood | — | — | — |
+| 🏕️ | `campfire` | Kamp Ateşi | Campfire | — | — | — |
+| 🪁 | `kite` | Uçurtma | Kite | — | — | — |
+| ⌛ | `hourglass` | Kum Saati | Hourglass | — | — | — |
+| 🫙 | `bottle` | Şişe | Bottle | — | — | — |
+| 💡 | `lightbulb` | Ampul | Light Bulb | — | — | — |
+| 🪞 | `mirror` | Ayna | Mirror | — | — | — |
+| 🫕 | `pot` | Minik Kazan | Little Pot | — | — | — |
+| 🤖 | `robot` | Robot | Robot | — | — | — |
+| 🕶️ | `holiday` | Tatil | Holiday | — | — | — |
+| ✨ | `life` | Hayat Kıvılcımı | Spark of Life | — | — | — |
+| 🌱 | `sprout` | Filiz | Sprout | — | — | — |
+| 🌻 | `flower` | Çiçek | Flower | — | — | — |
+| 🌳 | `tree` | Ağaç | Tree | — | — | — |
+| 🌲 | `forest` | Orman | Forest | — | — | — |
+| 🏡 | `garden` | Bahçe | Garden | — | — | — |
+| 🌵 | `cactus` | Kaktüs | Cactus | — | — | — |
+| 🌾 | `wheat` | Buğday | Wheat | — | — | — |
+| 🐟 | `fish` | Balık | Fish | — | — | — |
+| 🐦 | `bird` | Kuş | Bird | — | — | — |
+| 🪱 | `worm` | Solucan | Worm | — | — | — |
+| 🦋 | `butterfly` | Kelebek | Butterfly | — | — | — |
+| 🐿️ | `squirrel` | Sincap | Squirrel | — | — | — |
+| 🪺 | `nest` | Yuva | Nest | — | — | — |
+| 🥚 | `egg` | Yumurta | Egg | — | — | — |
+| 🐣 | `chick` | Civciv | Chick | — | — | — |
+| 🐝 | `bee` | Arı | Bee | — | — | — |
+| 🐸 | `frog` | Kurbağa | Frog | — | — | — |
+| 🕷️ | `spider` | Örümcek | Spider | — | — | — |
+| 🕸️ | `web` | Örümcek Ağı | Spider Web | — | — | — |
+| 🐪 | `camel` | Deve | Camel | — | — | — |
+| 🍯 | `honey` | Bal | Honey | — | — | — |
+| 🍵 | `tea` | Çay | Tea | — | — | — |
+| 🍞 | `bread` | Ekmek | Bread | — | — | — |
+
+## Uzay Laboratuvarı — 39 öğe
+
+| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
+|---|---|---|---|---|---|---|
+| 🌌 | `space` | Uzay | Space | — | — | — |
+| ⭐ | `star` | Yıldız | Star | — | — | — |
+| 🚀 | `rocket` | Roket | Rocket | — | — | — |
+| ☄️ | `meteor` | Göktaşı | Meteor | — | — | — |
+| 🧑‍🚀 | `astronaut` | Astronot | Astronaut | — | — | — |
+| 🪐 | `planet` | Gezegen | Planet | — | — | — |
+| 🌙 | `moon` | Ay | Moon | — | — | — |
+| 🔵 | `ice_giant` | Neptün | Neptune | — | — | — |
+| 🔴 | `red_planet` | Mars | Mars | — | — | — |
+| 🌍 | `earth_planet` | Dünya | Earth | — | — | — |
+| 🌀 | `galaxy` | Galaksi | Galaxy | — | — | — |
+| 🛰️ | `satellite` | Uydu | Satellite | — | — | — |
+| 🔭 | `telescope` | Teleskop | Telescope | — | — | — |
+| 👽 | `alien` | Uzaylı | Alien | — | — | — |
+| 🛸 | `ufo` | UFO | UFO | — | — | — |
+| 👣 | `footprint` | Ay'da Ayak İzi | Moon Footprint | — | — | — |
+| 🌘 | `eclipse` | Tutulma | Eclipse | — | — | — |
+| 🍎 | `gravity` | Yerçekimi | Gravity | — | — | — |
+| ⚫ | `black_hole` | Kara Delik | Black Hole | — | — | — |
+| 🟡 | `venus` | Venüs | Venus | — | — | — |
+| 🟣 | `jupiter` | Jüpiter | Jupiter | — | — | — |
+| 🥫 | `space_food` | Uzay Yemeği | Space Food | — | — | — |
+| 🏗️ | `space_station` | Uzay İstasyonu | Space Station | — | — | — |
+| 🌑 | `moon_rock` | Ay Taşı | Moon Rock | — | — | — |
+| 🕳️ | `crater` | Krater | Crater | — | — | — |
+| 🚙 | `rover` | Gezgin Robot | Rover | — | — | — |
+| 🌅 | `sunrise` | Gün Doğumu | Sunrise | — | — | — |
+| 🌃 | `night` | Gece | Night | — | — | — |
+| 🌠 | `constellation` | Takımyıldız | Constellation | — | — | — |
+| 💫 | `comet` | Kuyruklu Yıldız | Comet | — | — | — |
+| 🎈 | `floating` | Uzayda Süzülmek | Floating in Space | — | — | — |
+| ⛺ | `moon_base` | Ay Üssü | Moon Base | — | — | — |
+| 🛖 | `alien_house` | Uzaylı Evi | Alien House | — | — | — |
+| 👾 | `alien_family` | Uzaylı Ailesi | Alien Family | — | — | — |
+| 📡 | `probe` | Uzay Sondası | Space Probe | — | — | — |
+| 💥 | `supernova` | Süpernova | Supernova | — | — | — |
+| 🥛 | `milky_way` | Samanyolu | Milky Way | — | — | — |
+| ⛽ | `fuel` | Roket Yakıtı | Rocket Fuel | — | — | — |
+| 🪴 | `space_plant` | Uzay Bitkisi | Space Plant | — | — | — |
+
+## Fokurdi replikleri ve siparişler
+
+| Anahtar | TR | EN |
+|---|---|---|
+| `ui.hungry` | Karnım aç! | I'm hungry! |
+| `ui.what_now` | Hmm, ne atsak? | Hmm, what shall we add? |
+| `ui.try_yourself` | Bir de sen dene! | Now you try! |
+| `ui.lets_mix` | Hadi karıştıralım! | Let's mix! |
+| `ui.known` | Bunu biliyoruz! | We know this one! |
+| `ui.sneeze` | Hapşu! | Achoo! |
+| `ui.discover` | FOKUR-DU! | BUBBLE-DOO! |
+| `ui.call_adult` | Bu kapıyı açmak için bir büyüğünü çağır! | Ask a grown-up to open this door! |
+| `ui.sleep` | Kazan dinlenmeli, yarın görüşürüz! | The pot needs a rest. See you tomorrow! |
+| `ui.no_hints` | İpucu hakkın bitti! Siparişleri tamamlayınca yenisi gelir. | No hints left! Finish orders to earn more. |
+| `ui.more_discoveries` | Önce evde biraz daha keşif yapalım! | Let's discover a bit more at home first! |
+| `ui.not_enough_stars` | Biraz daha yıldız toplayalım! | Let's collect a few more stars! |
+| `ui.new_place` | Yeni bir yere gidebilir miyiz? | Can we go somewhere new? |
+| `ui.color_ok` | Tam istediğim renk! | That's exactly my color! |
+| `ui.daily_hint` | Günaydın! Sana bir ipucu hakkı! | Good morning! Here's a free hint! |
+| `ui.thanks` | Teşekkürler! | Thank you! |
+| `ui.not_this` | Hmm, bu değil… | Hmm, not this one… |
+| `ui.lab_complete` | Laboratuvarı tamamladın! İşte sana bir taç! | You finished the lab! Here's a crown for you! |
+| `order.o_rabbit_rain` | Bahçem kurudu! | My garden is all dry! |
+| `order.o_penguin_steam` | Brr! Biraz sıcaklık lazım. | Brrr! I need something warm. |
+| `order.o_penguin_sun` | Hiç güneş görmedim, çok üşüyorum! | I've never seen the sun and I'm freezing! |
+| `order.o_cat_mud` | Kahverengi boyam bitti! | I ran out of brown paint! |
+| `order.o_rabbit_sprout` | Yeni bir bitki dikmek istiyorum. | I want to plant something new. |
+| `order.o_rabbit_flower` | Bahçeme renk lazım! | My garden needs some color! |
+| `order.o_cat_rainbow` | Tüm renkleri bir arada görmek istiyorum! | I want to see every color at once! |
+| `order.o_rabbit_tree` | Gölgede dinlenmek istiyorum. | I'd love some shade to rest in. |
+| `order.o_owl_lightning` | Gökyüzünde parlayan o şey neydi? | What was that flash in the sky? |
+| `order.o_owl_snowman` | Kışın oynayacak bir arkadaş istiyorum. | I want a winter friend to play with. |
+| `order.o_penguin_tea` | Sıcacık bir içecek alabilir miyim? | Could I have a warm drink? |
+| `order.o_rabbit_garden` | Kocaman bir bahçe hayalim var! | I dream of a great big garden! |
+| `order.o_penguin_house` | Rüzgârdan saklanacak bir yer lazım. | I need a place to hide from the wind. |
+| `order.o_bear_wood` | Kış için hazırlık yapıyorum. | I'm getting ready for winter. |
+| `order.o_bear_bread` | Karnım zil çalıyor! | My tummy is rumbling! |
+| `order.o_owl_hourglass` | Zamanı nasıl ölçeriz? | How can we measure time? |
+| `order.o_penguin_campfire` | Isınacak bir yer arıyorum. | I'm looking for a place to warm up. |
+| `order.o_cat_butterfly` | Resmime renkli bir model lazım. | I need a colorful model for my painting. |
+| `order.o_bear_fish` | Nehirde balık kalmamış. | There are no fish left in the river. |
+| `order.o_owl_nest` | Yumurtalarım için bir yer lazım. | I need a place for my eggs. |
+| `order.o_owl_castle` | Krallar nerede yaşarmış? | Where did kings live? |
+| `order.o_rabbit_bee` | Çiçeklerime bir yardımcı lazım! | My flowers need a little helper! |
+| `order.o_owl_star` | Gece gökyüzünde parlayan ne? | What shines in the night sky? |
+| `order.o_bear_honey` | En sevdiğim tatlı nerede? | Where is my favorite sweet treat? |
+| `order.o_cat_mirror` | Kendi resmimi yapacağım! | I'm going to paint myself! |
+| `order.o_owl_rocket` | Uzaya nasıl gidilir? | How do you get to space? |
+| `order.o_cat_lightbulb` | Atölyem çok karanlık. | My studio is too dark. |
+| `order.o_penguin_holiday` | Sıcak bir yere gitmek istiyorum! | I want to go somewhere warm! |
+| `order.o_owl_robot` | Akıllı bir makine görmek istiyorum! | I want to see a clever machine! |
+| `order.o_owl_telescope` | Yıldızlara yakından bakmak istiyorum. | I want to look at the stars up close. |
+| `order.o_mrabbit_moon` | Evimi göremiyorum, gökyüzünde nerede? | I can't see my home, where is it in the sky? |
+| `order.o_dog_rocket` | Uzaya gitmek istiyorum, hav! | I want to go to space, woof! |
+| `order.o_mrabbit_constellation` | Yıldızlardan bir resim çizmek istiyorum. | I want to draw a picture with the stars. |
+| `order.o_dog_astronaut` | Uzay yolculuğu için bir arkadaş lazım. | I need a friend for my space trip. |
+| `order.o_dog_fuel` | Roketimin deposu boş! | My rocket's tank is empty! |
+| `order.o_dog_space_food` | Uzayda karnım acıkırsa ne yerim? | What do I eat if I get hungry in space? |
+| `order.o_mrabbit_crater` | Ay'daki çukurlar nereden geliyor? | Where do the holes on the Moon come from? |
+| `order.o_mrabbit_moon_base` | Ay'da kalacak bir yer arıyorum. | I'm looking for a place to stay on the Moon. |
+| `order.o_dog_rover` | Mars'ı keşfedecek bir araba lazım! | I need a car to explore Mars! |
+| `order.o_mrabbit_night` | Uykum geldi, gece ne zaman olacak? | I'm sleepy, when will it be night? |
+| `order.o_dog_probe` | Çok uzaklara bir haberci göndermek istiyorum. | I want to send a messenger very far away. |
+| `order.o_mrabbit_eclipse` | Güneş bir an kaybolsun istiyorum! | I want the Sun to disappear for a moment! |
+| `order.o_owl_black_hole` | Işığı bile yutan şey ne? | What swallows even light? |
+
+## Efektler ve müzik
+
+| Dosya | Durum |
+|---|---|
+| `audio/sfx/blup.ogg` | — |
+| `audio/sfx/tap.ogg` | — |
+| `audio/sfx/mix.ogg` | — |
+| `audio/sfx/ding.ogg` | — |
+| `audio/sfx/known.ogg` | — |
+| `audio/sfx/discover.ogg` | — |
+| `audio/sfx/big_discover.ogg` | — |
+| `audio/sfx/sneeze.ogg` | — |
+| `audio/sfx/star.ogg` | — |
+| `audio/sfx/wrong.ogg` | — |
+| `audio/sfx/drop.ogg` | — |
+| `audio/sfx/pop.ogg` | — |
+| `audio/sfx/whoosh.ogg` | — |
+| `audio/sfx/snore.ogg` | — |
+| `audio/music/lab_home.ogg` | — |
+| `audio/music/lab_space.ogg` | — |
+| `audio/music/color.ogg` | — |
+
+**Toplam:** 111 öğe ikonu, 566 seslendirme kaydı (2 dil).

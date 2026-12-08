@@ -38,8 +38,8 @@ func _draw() -> void:
 				draw_circle(Vector2(s.x * w, s.y * h), s.z, Color(1, 1, 0.9, tw))
 			draw_circle(Vector2(w * 0.12, h * 0.2), 46, Color("f2e9c9"))
 			draw_circle(Vector2(w * 0.12 + 14, h * 0.2 - 8), 12, Color("dcd2ae"))
-			draw_circle(Vector2(w * 0.62, h * 0.14), 34, Color("e98a5c"))
-			draw_arc(Vector2(w * 0.62, h * 0.14), 52, 0.3, PI - 0.3, 24, Color("f6c79a"), 6.0, true)
+			draw_circle(Vector2(w * 0.36, h * 0.13), 34, Color("e98a5c"))
+			draw_arc(Vector2(w * 0.36, h * 0.13), 52, 0.3, PI - 0.3, 24, Color("f6c79a"), 6.0, true)
 			draw_rect(Rect2(0, h * 0.78, w, h * 0.22), Color("2a2550"))
 		"night":
 			_gradient(Color("f4efe9"), Color("e8e0d6"))

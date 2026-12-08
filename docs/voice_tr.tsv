@@ -1,0 +1,284 @@
+file	text
+tr/water.ogg	Su
+tr/fact.water.ogg	Su, tüm canlıların ihtiyaç duyduğu bir sıvıdır.
+tr/fire.ogg	Ateş
+tr/fact.fire.ogg	Ateş ısı ve ışık verir, ama ona asla dokunmayız!
+tr/earth.ogg	Toprak
+tr/fact.earth.ogg	Bitkiler köklerini toprağa salar.
+tr/air.ogg	Hava
+tr/fact.air.ogg	Hava görünmez ama her yerde vardır.
+tr/steam.ogg	Buhar
+tr/fact.steam.ogg	Su ısınınca buhara dönüşür.
+tr/mud.ogg	Çamur
+tr/fact.mud.ogg	Toprak ile su karışınca çamur olur.
+tr/lava.ogg	Lav
+tr/fact.lava.ogg	Lav, eriyip sıvı olmuş sıcacık taştır.
+tr/smoke.ogg	Duman
+tr/fact.smoke.ogg	Bir şey yanınca duman çıkar.
+tr/dust.ogg	Toz Bulutu
+tr/fact.dust.ogg	Rüzgâr kuru toprağı havaya kaldırır.
+tr/lake.ogg	Göl
+tr/fact.lake.ogg	Göl, etrafı karayla çevrili büyük bir sudur.
+tr/sea.ogg	Deniz
+tr/fact.sea.ogg	Deniz suyu tuzludur.
+tr/sun.ogg	Güneş
+tr/fact.sun.ogg	Güneş, dev ve sıcacık bir ateş topudur.
+tr/wind.ogg	Rüzgâr
+tr/fact.wind.ogg	Rüzgâr, hareket eden havadır.
+tr/cold.ogg	Soğuk
+tr/fact.cold.ogg	Soğuk havada nefesimiz buhar gibi görünür.
+tr/cloud.ogg	Bulut
+tr/fact.cloud.ogg	Bulutlar minicik su damlalarından oluşur.
+tr/rain.ogg	Yağmur
+tr/fact.rain.ogg	Bulutlardaki damlalar ağırlaşınca yağmur yağar.
+tr/rainbow.ogg	Gökkuşağı
+tr/fact.rainbow.ogg	Güneş ışığı yağmur damlalarından geçince renklere ayrılır.
+tr/storm.ogg	Fırtına
+tr/fact.storm.ogg	Fırtınada rüzgâr çok hızlı eser.
+tr/lightning.ogg	Şimşek
+tr/fact.lightning.ogg	Şimşek, bulutlardaki dev bir elektrik kıvılcımıdır.
+tr/ice.ogg	Buz
+tr/fact.ice.ogg	Su donunca buz olur.
+tr/snow.ogg	Kar
+tr/fact.snow.ogg	Kar taneleri donmuş su damlalarıdır; her biri farklıdır.
+tr/snowman.ogg	Kardan Adam
+tr/fact.snowman.ogg	Hava ısınınca kardan adam erir ve yine su olur.
+tr/stone.ogg	Taş
+tr/fact.stone.ogg	Lav soğuyunca taşa döner.
+tr/volcano.ogg	Volkan
+tr/fact.volcano.ogg	Volkanın içinden sıcak lav fışkırır.
+tr/sand.ogg	Kum
+tr/fact.sand.ogg	Kum, rüzgâr ve suyun ufaladığı minik taşlardır.
+tr/mountain.ogg	Dağ
+tr/fact.mountain.ogg	Dağlar milyonlarca yılda yükselir.
+tr/desert.ogg	Çöl
+tr/fact.desert.ogg	Çölde çok az yağmur yağar.
+tr/island.ogg	Ada
+tr/fact.island.ogg	Ada, her yanı suyla çevrili bir kara parçasıdır.
+tr/beach.ogg	Plaj
+tr/fact.beach.ogg	Plajdaki kum, dalgaların ufaladığı taşlardır.
+tr/snowy_mountain.ogg	Karlı Dağ
+tr/fact.snowy_mountain.ogg	Yüksek dağların tepesi yazın bile karlı olabilir.
+tr/glass.ogg	Cam
+tr/fact.glass.ogg	Cam, erimiş kumdan yapılır.
+tr/metal.ogg	Metal
+tr/fact.metal.ogg	Metaller taşların içinden çıkarılır ve ısıyla şekil alır.
+tr/brick.ogg	Tuğla
+tr/fact.brick.ogg	Tuğla, fırında pişirilmiş çamurdur.
+tr/house.ogg	Ev
+tr/fact.house.ogg	Evler bizi yağmurdan ve soğuktan korur.
+tr/village.ogg	Köy
+tr/fact.village.ogg	Köyde az sayıda ev ve bol tarla olur.
+tr/city.ogg	Şehir
+tr/fact.city.ogg	Şehirlerde çok sayıda insan bir arada yaşar.
+tr/castle.ogg	Kale
+tr/fact.castle.ogg	Eskiden krallar kalın duvarlı kalelerde yaşardı.
+tr/axe.ogg	Balta
+tr/fact.axe.ogg	Balta, odun kesmek için kullanılan bir alettir.
+tr/wood.ogg	Odun
+tr/fact.wood.ogg	Odun ağaçlardan gelir.
+tr/campfire.ogg	Kamp Ateşi
+tr/fact.campfire.ogg	Kamp ateşi ısıtır, ama yanında hep bir büyük olmalı.
+tr/kite.ogg	Uçurtma
+tr/fact.kite.ogg	Uçurtma rüzgârla havada kalır.
+tr/hourglass.ogg	Kum Saati
+tr/fact.hourglass.ogg	Kum saatinde kum, zamanı ölçmek için akar.
+tr/bottle.ogg	Şişe
+tr/fact.bottle.ogg	Cam şişeler yıkanıp tekrar kullanılabilir.
+tr/lightbulb.ogg	Ampul
+tr/fact.lightbulb.ogg	Ampul elektrikle ışık verir.
+tr/mirror.ogg	Ayna
+tr/fact.mirror.ogg	Ayna, ışığı geri yansıtır.
+tr/pot.ogg	Minik Kazan
+tr/fact.pot.ogg	Bu benim minik kuzenim! Kazanlarda ateşte yemek pişer.
+tr/robot.ogg	Robot
+tr/fact.robot.ogg	Robotlar, insanların yaptığı akıllı makinelerdir.
+tr/holiday.ogg	Tatil
+tr/fact.holiday.ogg	Tatilde dinlenir, güneşten korunmak için şapka takarız.
+tr/life.ogg	Hayat Kıvılcımı
+tr/fact.life.ogg	Canlılar büyür, beslenir ve nefes alır.
+tr/sprout.ogg	Filiz
+tr/fact.sprout.ogg	Bitkiler suyla büyür.
+tr/flower.ogg	Çiçek
+tr/fact.flower.ogg	Bitkiler güneş ışığıyla beslenir.
+tr/tree.ogg	Ağaç
+tr/fact.tree.ogg	Ağaçlar havayı temizler ve bize oksijen verir.
+tr/forest.ogg	Orman
+tr/fact.forest.ogg	Ormanlar birçok hayvanın evidir.
+tr/garden.ogg	Bahçe
+tr/fact.garden.ogg	Bahçede çiçekler, böcekler ve kuşlar bir arada yaşar.
+tr/cactus.ogg	Kaktüs
+tr/fact.cactus.ogg	Kaktüsler gövdelerinde su biriktirir.
+tr/wheat.ogg	Buğday
+tr/fact.wheat.ogg	Ekmek yapılan un, buğdaydan elde edilir.
+tr/fish.ogg	Balık
+tr/fact.fish.ogg	Balıklar solungaçlarıyla suyun içinde nefes alır.
+tr/bird.ogg	Kuş
+tr/fact.bird.ogg	Kuşların tüyleri ve içi boş, hafif kemikleri vardır.
+tr/worm.ogg	Solucan
+tr/fact.worm.ogg	Solucanlar toprağı havalandırır.
+tr/butterfly.ogg	Kelebek
+tr/fact.butterfly.ogg	Kelebek, hayata önce tırtıl olarak başlar.
+tr/squirrel.ogg	Sincap
+tr/fact.squirrel.ogg	Sincaplar kış için fındık saklar.
+tr/nest.ogg	Yuva
+tr/fact.nest.ogg	Kuşlar yuvalarını dallar ve otlarla örer.
+tr/egg.ogg	Yumurta
+tr/fact.egg.ogg	Birçok yavru kuş yumurtadan çıkar.
+tr/chick.ogg	Civciv
+tr/fact.chick.ogg	Yumurta sıcak tutulursa içinden civciv çıkar.
+tr/bee.ogg	Arı
+tr/fact.bee.ogg	Arılar çiçekten çiçeğe uçarak polen taşır.
+tr/frog.ogg	Kurbağa
+tr/fact.frog.ogg	Kurbağalar hem suda hem karada yaşayabilir.
+tr/spider.ogg	Örümcek
+tr/fact.spider.ogg	Örümceklerin sekiz bacağı vardır.
+tr/web.ogg	Örümcek Ağı
+tr/fact.web.ogg	Örümcek ağı ince ama çok sağlamdır.
+tr/camel.ogg	Deve
+tr/fact.camel.ogg	Develer uzun süre su içmeden yaşayabilir.
+tr/honey.ogg	Bal
+tr/fact.honey.ogg	Arılar çiçeklerin özünden bal yapar.
+tr/tea.ogg	Çay
+tr/fact.tea.ogg	Çay, sıcak suda demlenen yapraklardan yapılır.
+tr/bread.ogg	Ekmek
+tr/fact.bread.ogg	Ekmek, un hamurunun fırında pişmesiyle yapılır.
+tr/space.ogg	Uzay
+tr/fact.space.ogg	Uzay çok büyük ve karanlıktır; orada hava yoktur.
+tr/star.ogg	Yıldız
+tr/fact.star.ogg	Güneş de bir yıldızdır! Gece gördüğümüz yıldızlar çok uzaktaki güneşlerdir.
+tr/rocket.ogg	Roket
+tr/fact.rocket.ogg	Roketler uzaya gitmek için çok güçlü motorlar kullanır.
+tr/meteor.ogg	Göktaşı
+tr/fact.meteor.ogg	Kayan yıldızlar aslında havada yanan küçük taşlardır.
+tr/astronaut.ogg	Astronot
+tr/fact.astronaut.ogg	Astronotlar uzayda nefes almak için özel giysiler giyer.
+tr/planet.ogg	Gezegen
+tr/fact.planet.ogg	Gezegenler bir yıldızın etrafında döner.
+tr/moon.ogg	Ay
+tr/fact.moon.ogg	Ay, Dünya'nın etrafında döner.
+tr/ice_giant.ogg	Neptün
+tr/fact.ice_giant.ogg	Neptün buzlu ve rüzgârlı dev bir gezegendir.
+tr/red_planet.ogg	Mars
+tr/fact.red_planet.ogg	Mars'ın kızıl rengi paslı tozundan gelir.
+tr/earth_planet.ogg	Dünya
+tr/fact.earth_planet.ogg	Dünya, canlıların yaşadığını bildiğimiz tek gezegendir.
+tr/galaxy.ogg	Galaksi
+tr/fact.galaxy.ogg	Galaksiler milyarlarca yıldızdan oluşur.
+tr/satellite.ogg	Uydu
+tr/fact.satellite.ogg	Uydular Dünya'nın etrafında döner ve bize görüntü yollar.
+tr/telescope.ogg	Teleskop
+tr/fact.telescope.ogg	Teleskop uzaktaki yıldızları yakınmış gibi gösterir.
+tr/alien.ogg	Uzaylı
+tr/fact.alien.ogg	Uzaylılar masallarda yaşar; bilim insanları başka gezegenlerde canlı arıyor.
+tr/ufo.ogg	UFO
+tr/fact.ufo.ogg	UFO, 'tanımlanamayan uçan cisim' demektir.
+tr/footprint.ogg	Ay'da Ayak İzi
+tr/fact.footprint.ogg	Ay'da rüzgâr olmadığı için ayak izleri yıllarca kalır.
+tr/eclipse.ogg	Tutulma
+tr/fact.eclipse.ogg	Ay, Güneş'in önüne geçince tutulma olur.
+tr/gravity.ogg	Yerçekimi
+tr/fact.gravity.ogg	Elma ağaçtan yere düşer, çünkü Dünya her şeyi kendine çeker: buna yerçekimi denir.
+tr/black_hole.ogg	Kara Delik
+tr/fact.black_hole.ogg	Kara delik o kadar güçlü çeker ki ışık bile kaçamaz.
+tr/venus.ogg	Venüs
+tr/fact.venus.ogg	Venüs kalın bulutlarla kaplıdır ve çok sıcaktır.
+tr/jupiter.ogg	Jüpiter
+tr/fact.jupiter.ogg	Jüpiter en büyük gezegendir; üstündeki dev leke yüzyıllardır süren bir fırtınadır.
+tr/space_food.ogg	Uzay Yemeği
+tr/fact.space_food.ogg	Astronotlar yemeklerini uzaya kurutulmuş paketlerde götürür.
+tr/space_station.ogg	Uzay İstasyonu
+tr/fact.space_station.ogg	Uzay istasyonunda astronotlar aylarca yaşar ve deney yapar.
+tr/moon_rock.ogg	Ay Taşı
+tr/fact.moon_rock.ogg	Astronotlar Ay'dan taş getirip incelemiştir.
+tr/crater.ogg	Krater
+tr/fact.crater.ogg	Göktaşları çarpınca Ay'da kocaman çukurlar oluşur.
+tr/rover.ogg	Gezgin Robot
+tr/fact.rover.ogg	Mars'ta tekerlekli robotlar dolaşıp fotoğraf çeker.
+tr/sunrise.ogg	Gün Doğumu
+tr/fact.sunrise.ogg	Dünya döndüğü için Güneş her sabah doğuyormuş gibi görünür.
+tr/night.ogg	Gece
+tr/fact.night.ogg	Dünya'nın Güneş'e bakmayan yarısında gece olur.
+tr/constellation.ogg	Takımyıldız
+tr/fact.constellation.ogg	Yıldızları hayalî çizgilerle birleştirince şekiller çıkar: takımyıldızlar.
+tr/comet.ogg	Kuyruklu Yıldız
+tr/fact.comet.ogg	Kuyruklu yıldızlar buz ve tozdan oluşur; Güneş'e yaklaşınca kuyrukları uzar.
+tr/floating.ogg	Uzayda Süzülmek
+tr/fact.floating.ogg	Uzay istasyonunda her şey havada süzülür, su bile damla damla uçar!
+tr/moon_base.ogg	Ay Üssü
+tr/fact.moon_base.ogg	Bir gün insanlar Ay'da üs kurup orada yaşayabilir.
+tr/alien_house.ogg	Uzaylı Evi
+tr/fact.alien_house.ogg	Bu bir masal evi! Uzaylılar sadece hikâyelerimizde yaşıyor.
+tr/alien_family.ogg	Uzaylı Ailesi
+tr/fact.alien_family.ogg	Masallarda uzaylıların da aileleri var.
+tr/probe.ogg	Uzay Sondası
+tr/fact.probe.ogg	Uzay sondaları insanların gidemediği uzak gezegenlere gider.
+tr/supernova.ogg	Süpernova
+tr/fact.supernova.ogg	Bazı dev yıldızlar ömrünün sonunda kocaman bir patlamayla parlar.
+tr/milky_way.ogg	Samanyolu
+tr/fact.milky_way.ogg	Dünya, Samanyolu adlı galaksinin içinde yer alır.
+tr/fuel.ogg	Roket Yakıtı
+tr/fact.fuel.ogg	Roketler uzaya çıkmak için çok fazla yakıt yakar.
+tr/space_plant.ogg	Uzay Bitkisi
+tr/fact.space_plant.ogg	Astronotlar uzay istasyonunda marul yetiştirdi!
+tr/ui.hungry.ogg	Karnım aç!
+tr/ui.what_now.ogg	Hmm, ne atsak?
+tr/ui.try_yourself.ogg	Bir de sen dene!
+tr/ui.lets_mix.ogg	Hadi karıştıralım!
+tr/ui.known.ogg	Bunu biliyoruz!
+tr/ui.sneeze.ogg	Hapşu!
+tr/ui.discover.ogg	FOKUR-DU!
+tr/ui.call_adult.ogg	Bu kapıyı açmak için bir büyüğünü çağır!
+tr/ui.sleep.ogg	Kazan dinlenmeli, yarın görüşürüz!
+tr/ui.no_hints.ogg	İpucu hakkın bitti! Siparişleri tamamlayınca yenisi gelir.
+tr/ui.more_discoveries.ogg	Önce evde biraz daha keşif yapalım!
+tr/ui.not_enough_stars.ogg	Biraz daha yıldız toplayalım!
+tr/ui.new_place.ogg	Yeni bir yere gidebilir miyiz?
+tr/ui.color_ok.ogg	Tam istediğim renk!
+tr/ui.daily_hint.ogg	Günaydın! Sana bir ipucu hakkı!
+tr/ui.thanks.ogg	Teşekkürler!
+tr/ui.not_this.ogg	Hmm, bu değil…
+tr/ui.lab_complete.ogg	Laboratuvarı tamamladın! İşte sana bir taç!
+tr/order.o_rabbit_rain.ogg	Bahçem kurudu!
+tr/order.o_penguin_steam.ogg	Brr! Biraz sıcaklık lazım.
+tr/order.o_penguin_sun.ogg	Hiç güneş görmedim, çok üşüyorum!
+tr/order.o_cat_mud.ogg	Kahverengi boyam bitti!
+tr/order.o_rabbit_sprout.ogg	Yeni bir bitki dikmek istiyorum.
+tr/order.o_rabbit_flower.ogg	Bahçeme renk lazım!
+tr/order.o_cat_rainbow.ogg	Tüm renkleri bir arada görmek istiyorum!
+tr/order.o_rabbit_tree.ogg	Gölgede dinlenmek istiyorum.
+tr/order.o_owl_lightning.ogg	Gökyüzünde parlayan o şey neydi?
+tr/order.o_owl_snowman.ogg	Kışın oynayacak bir arkadaş istiyorum.
+tr/order.o_penguin_tea.ogg	Sıcacık bir içecek alabilir miyim?
+tr/order.o_rabbit_garden.ogg	Kocaman bir bahçe hayalim var!
+tr/order.o_penguin_house.ogg	Rüzgârdan saklanacak bir yer lazım.
+tr/order.o_bear_wood.ogg	Kış için hazırlık yapıyorum.
+tr/order.o_bear_bread.ogg	Karnım zil çalıyor!
+tr/order.o_owl_hourglass.ogg	Zamanı nasıl ölçeriz?
+tr/order.o_penguin_campfire.ogg	Isınacak bir yer arıyorum.
+tr/order.o_cat_butterfly.ogg	Resmime renkli bir model lazım.
+tr/order.o_bear_fish.ogg	Nehirde balık kalmamış.
+tr/order.o_owl_nest.ogg	Yumurtalarım için bir yer lazım.
+tr/order.o_owl_castle.ogg	Krallar nerede yaşarmış?
+tr/order.o_rabbit_bee.ogg	Çiçeklerime bir yardımcı lazım!
+tr/order.o_owl_star.ogg	Gece gökyüzünde parlayan ne?
+tr/order.o_bear_honey.ogg	En sevdiğim tatlı nerede?
+tr/order.o_cat_mirror.ogg	Kendi resmimi yapacağım!
+tr/order.o_owl_rocket.ogg	Uzaya nasıl gidilir?
+tr/order.o_cat_lightbulb.ogg	Atölyem çok karanlık.
+tr/order.o_penguin_holiday.ogg	Sıcak bir yere gitmek istiyorum!
+tr/order.o_owl_robot.ogg	Akıllı bir makine görmek istiyorum!
+tr/order.o_owl_telescope.ogg	Yıldızlara yakından bakmak istiyorum.
+tr/order.o_mrabbit_moon.ogg	Evimi göremiyorum, gökyüzünde nerede?
+tr/order.o_dog_rocket.ogg	Uzaya gitmek istiyorum, hav!
+tr/order.o_mrabbit_constellation.ogg	Yıldızlardan bir resim çizmek istiyorum.
+tr/order.o_dog_astronaut.ogg	Uzay yolculuğu için bir arkadaş lazım.
+tr/order.o_dog_fuel.ogg	Roketimin deposu boş!
+tr/order.o_dog_space_food.ogg	Uzayda karnım acıkırsa ne yerim?
+tr/order.o_mrabbit_crater.ogg	Ay'daki çukurlar nereden geliyor?
+tr/order.o_mrabbit_moon_base.ogg	Ay'da kalacak bir yer arıyorum.
+tr/order.o_dog_rover.ogg	Mars'ı keşfedecek bir araba lazım!
+tr/order.o_mrabbit_night.ogg	Uykum geldi, gece ne zaman olacak?
+tr/order.o_dog_probe.ogg	Çok uzaklara bir haberci göndermek istiyorum.
+tr/order.o_mrabbit_eclipse.ogg	Güneş bir an kaybolsun istiyorum!
+tr/order.o_owl_black_hole.ogg	Işığı bile yutan şey ne?

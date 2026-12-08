@@ -102,7 +102,7 @@ func _build() -> void:
 	_book_btn = UI.icon_button("📖")
 	_book_btn.pressed.connect(func(): main.goto("book", {"pack": lab_pack}))
 	book_box.add_child(_book_btn)
-	_book_count = UI.label("", 20, UI.COPPER_DARK)
+	_book_count = UI.label("", 20, Color("f2e9c9") if lab_pack == "space" else UI.COPPER_DARK)
 	_book_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	book_box.add_child(_book_count)
 	right.add_child(book_box)
@@ -157,6 +157,17 @@ func available_items() -> Array[String]:
 	for id in SaveManager.data.discovered:
 		if GameData.has_item(id) and RecipeResolver.is_available(GameData.item(id), owned):
 			out.append(id)
+	if lab_pack != "home":
+		# Paket laboratuvarında önce o paketin öğeleri gelsin.
+		var first: Array[String] = []
+		var rest: Array[String] = []
+		for id in out:
+			if GameData.pack_of(id) == lab_pack:
+				first.append(id)
+			else:
+				rest.append(id)
+		first.append_array(rest)
+		return first
 	return out
 
 
