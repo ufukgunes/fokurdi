@@ -394,11 +394,22 @@ func run() -> void:
 	main.goto("book", {"pack": "dino"})
 	await wait(0.6)
 	check((main.current as BookScreen).pack == "dino", "kitapta dinozor sayfası")
+	# Android geri tuşu: uygulama kapanmaz, son laboratuvara (Dinozor) döner
+	check(not get_tree().quit_on_go_back, "geri tuşu uygulamayı kapatmaz")
+	main._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	await wait(0.6)
+	check(main.current_name == "lab" and lab().lab_pack == "dino", "geri tuşu kitaptan Dinozor laboratuvarına döndü")
+	main.goto("wardrobe")
+	await wait(0.4)
+	main._go_back()
+	await wait(0.6)
+	check(lab().lab_pack == "dino", "gardıroptan geri: aynı laboratuvar")
 	GameData.include_unreleased = false
 	GameData.load_all(GameData.DATA_DIR)
 	SaveManager.device.owned_packs_cache = []
 	main.goto("lab")
 	await wait(0.6)
+	check(lab().lab_pack == "home", "artık açık olmayan laboratuvar yerine Ev'e dönülür")
 
 	# Süre sınırı -> uyku
 	Settings.set_time_limit(15)

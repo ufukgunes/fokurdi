@@ -8,6 +8,9 @@ var background: Background
 var current: Control
 var current_name := ""
 var _sleep: Control
+## Son açılan laboratuvar: geri tuşu oraya döner.
+var last_lab_pack := "home"
+var _last_lab_profile := ""
 
 
 func _ready() -> void:
@@ -27,6 +30,8 @@ func _ready() -> void:
 	Settings.time_up.connect(_on_time_up)
 	Store.purchase_completed.connect(_on_purchase_completed)
 	get_tree().set_auto_accept_quit(true)
+	# Android geri tuşu uygulamayı kapatmasın; _go_back ekranlar arasında geri götürür.
+	get_tree().set_quit_on_go_back(false)
 
 	if not has_meta("skip_splash"):
 		_show_splash()
@@ -48,6 +53,9 @@ func goto(screen: String, params: Dictionary = {}) -> void:
 	if current:
 		current.queue_free()
 		current = null
+	if screen == "lab" and not params.has("pack"):
+		# Geri düğmeleri: çocuğun en son bulunduğu laboratuvara dön (hâlâ açıksa).
+		params = {"pack": last_lab_pack if _last_lab_profile == SaveManager.active_profile() and can_enter_lab(last_lab_pack) else "home"}
 	var node: Control
 	match screen:
 		"lab": node = LabScreen.new()
@@ -67,7 +75,10 @@ func goto(screen: String, params: Dictionary = {}) -> void:
 	var lab_pack: String = params.get("pack", "home")
 	var bg := "home"
 	match screen:
-		"lab": bg = lab_pack
+		"lab":
+			bg = lab_pack
+			last_lab_pack = lab_pack
+			_last_lab_profile = SaveManager.active_profile()
 		"parent": bg = "night"
 		"color": bg = "color"
 	background.set_theme_name(bg)
@@ -152,6 +163,10 @@ func _notification(what: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_go_back()
+
+
+static func can_enter_lab(pack: String) -> bool:
+	return GameData.lab_packs().has(pack) and (GameData.is_free_pack(pack) or Store.is_pack_owned(pack))
 
 
 func _go_back() -> void:
