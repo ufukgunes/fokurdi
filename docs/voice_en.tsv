@@ -235,6 +235,74 @@ en/spacewalk.ogg	Spacewalk
 en/fact.spacewalk.ogg	Astronauts on a spacewalk are tied on with a cord so they don't float away.
 en/meteor_shower.ogg	Meteor Shower
 en/fact.meteor_shower.ogg	On some nights you can see lots of shooting stars: a meteor shower.
+en/fossil.ogg	Fossil
+en/fact.fossil.ogg	Fossils are traces of living things from millions of years ago, turned to stone.
+en/sauropod.ogg	Long-Neck Dinosaur
+en/fact.sauropod.ogg	Long-necked dinosaurs ate leaves from the tops of trees.
+en/trex.ogg	T. rex
+en/fact.trex.ogg	A T. rex had teeth as big as bananas!
+en/pterosaur.ogg	Pterosaur
+en/fact.pterosaur.ogg	Pterosaurs were not dinosaurs, but they flew in the same skies.
+en/amber.ogg	Amber
+en/fact.amber.ogg	Amber is hardened tree resin from long ago; tiny bugs can be trapped inside.
+en/paleontologist.ogg	Paleontologist
+en/fact.paleontologist.ogg	Paleontologists are scientists who find and study fossils.
+en/brush.ogg	Dig Brush
+en/fact.brush.ogg	Soil is brushed away gently so fossils don't break.
+en/dig.ogg	Dig Site
+en/fact.dig.ogg	Fossils are carefully dug out from deep in the rocks.
+en/museum.ogg	Natural History Museum
+en/fact.museum.ogg	In museums we can see dinosaur skeletons up close.
+en/tooth.ogg	Dinosaur Tooth
+en/fact.tooth.ogg	Meat-eating dinosaurs had sharp teeth; plant-eaters had flat ones.
+en/crocodile.ogg	Crocodile
+en/fact.crocodile.ogg	Crocodiles have lived since the time of the dinosaurs.
+en/turtle.ogg	Turtle
+en/fact.turtle.ogg	Turtles lived at the same time as the dinosaurs.
+en/lizard.ogg	Lizard
+en/fact.lizard.ogg	Lizards love to warm up in the sun.
+en/snake.ogg	Snake
+en/fact.snake.ogg	Snakes have no legs; they move by wiggling.
+en/swamp.ogg	Swamp
+en/fact.swamp.ogg	Swamps are muddy, wet places full of life.
+en/fern.ogg	Fern
+en/fact.fern.ogg	Ferns are even older than the dinosaurs.
+en/palm.ogg	Palm Tree
+en/fact.palm.ogg	Palm-like trees were a favorite food of dinosaurs.
+en/leaves.ogg	Leaves
+en/fact.leaves.ogg	Plant-eating dinosaurs ate huge piles of leaves every day.
+en/mammoth.ogg	Mammoth
+en/fact.mammoth.ogg	Mammoths were hairy elephants that lived in the Ice Age.
+en/feathered_dino.ogg	Feathered Dinosaur
+en/fact.feathered_dino.ogg	Some dinosaurs had feathers; today's birds are their grandchildren!
+en/ammonite.ogg	Ammonite
+en/fact.ammonite.ogg	Ammonites were shelled sea creatures; their fossils are very common.
+en/trilobite.ogg	Trilobite
+en/fact.trilobite.ogg	Trilobites lived in the seas long before the dinosaurs.
+en/mosquito.ogg	Mosquito in Amber
+en/fact.mosquito.ogg	Insects millions of years old can be found inside amber.
+en/dino_baby.ogg	Baby Dinosaur
+en/fact.dino_baby.ogg	Some dinosaurs looked after their babies in nests.
+en/triceratops.ogg	Triceratops
+en/fact.triceratops.ogg	Triceratops had three horns and a huge frill.
+en/snail.ogg	Snail
+en/fact.snail.ogg	Snails carry spiral shells, just like ammonites did.
+en/dino_robot.ogg	Robot Dinosaur
+en/fact.dino_robot.ogg	Some museums have moving robot dinosaurs!
+en/puzzle.ogg	Bone Puzzle
+en/fact.puzzle.ogg	Paleontologists put bones together like a puzzle.
+en/dragon.ogg	Dragon
+en/fact.dragon.ogg	Dragons are make-believe, but dinosaurs were real!
+en/ladybug.ogg	Ladybug
+en/fact.ladybug.ogg	Ladybugs eat tiny bugs that harm plants.
+en/peacock.ogg	Peacock
+en/fact.peacock.ogg	The peacock is a faraway grandchild of the dinosaurs too.
+en/dodo.ogg	Dodo
+en/fact.dodo.ogg	The dodo is extinct; that's why we must protect living things.
+en/flamingo.ogg	Flamingo
+en/fact.flamingo.ogg	Flamingos are pink because of the tiny shrimp they eat.
+en/backpack.ogg	Explorer Backpack
+en/fact.backpack.ogg	Explorers take brushes, hammers and notebooks to a dig.
 en/ui.hungry.ogg	I'm hungry!
 en/ui.what_now.ogg	Hmm, what shall we add?
 en/ui.try_yourself.ogg	Now you try!
@@ -297,3 +365,13 @@ en/order.o_mrabbit_night.ogg	I'm sleepy, when will it be night?
 en/order.o_dog_probe.ogg	I want to send a messenger very far away.
 en/order.o_mrabbit_eclipse.ogg	I want the Sun to disappear for a moment!
 en/order.o_owl_black_hole.ogg	What swallows even light?
+en/order.o_hamster_trex.ogg	I want to see the king of the dinosaurs!
+en/order.o_hamster_dig.ogg	I wonder what's under the ground?
+en/order.o_hamster_brush.ogg	How do I clean fossils without breaking them?
+en/order.o_hamster_museum.ogg	I want to show everyone what I found.
+en/order.o_hamster_puzzle.ogg	How do these bones fit together?
+en/order.o_hedgehog_sauropod.ogg	Which dinosaur had the longest neck?
+en/order.o_hedgehog_fern.ogg	What did dinosaurs eat?
+en/order.o_hedgehog_mammoth.ogg	Who lived in the Ice Age?
+en/order.o_hedgehog_feathered.ogg	Where did birds come from?
+en/order.o_hedgehog_dodo.ogg	Is there a bird we can never see anymore?

@@ -19,6 +19,9 @@ var wardrobe: Array[Dictionary] = []
 var strings: Dictionary = {}          # lang -> {key: text}
 var languages: Array[String] = []
 var load_errors: PackedStringArray = PackedStringArray()
+## false: "soon" (henüz satışta olmayan) paketlerin öğe/tarif/siparişleri oyuna yüklenmez.
+## İçerik doğrulayıcı taslakları denetlemek için true ile ayrı bir örnek kullanır.
+var include_unreleased := false
 
 
 func _init() -> void:
@@ -39,6 +42,9 @@ func load_all(dir: String) -> void:
 
 	for row in read_csv(dir + "items.csv"):
 		var id: String = row.id
+		var row_pack: String = row.get("pack", "home")
+		if not include_unreleased and packs.get(row_pack, {}).get("status", "") == "soon":
+			continue
 		if items.has(id):
 			load_errors.append("items.csv: tekrar eden id '%s'" % id)
 			continue
@@ -55,6 +61,8 @@ func load_all(dir: String) -> void:
 		item_ids.append(id)
 
 	for row in read_csv(dir + "recipes.csv"):
+		if not include_unreleased and not (items.has(row.a) and items.has(row.b) and items.has(row.result)):
+			continue
 		var k := RecipeResolver.key(row.a, row.b)
 		if recipes.has(k):
 			load_errors.append("recipes.csv: '%s + %s' iki kez tanımlı" % [row.a, row.b])
@@ -69,6 +77,8 @@ func load_all(dir: String) -> void:
 		customers[row.id] = row
 
 	for row in read_csv(dir + "orders.csv"):
+		if not include_unreleased and not items.has(row.get("wants", "")):
+			continue
 		row["min_discoveries"] = int(row.get("min_discoveries", "0"))
 		row["stars"] = int(row.get("stars", "1"))
 		orders.append(row)

@@ -38,6 +38,10 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 29 | Laboratuvar bitişi | Taç + Fokurdi "Yeni bir yere gidebilir miyiz?" der ve sahip olunmayan ilk ücretli paketin "büyüğünü çağır" kartını açar | Spec 6.3 |
 | 30 | Raf filtresi | Rafta 16+ öğe olunca solda yazısız kategori düğmeleri çıkar (kitaptaki ikonlar) | Ev + Uzay ~118 öğe: uzun kaydırma küçük çocuk için zor |
 | 31 | Çocuk profilleri | En çok 3 profil, hayvan avatarı (isim yok: veri toplamama ilkesi). İlerleme, yıldız, ayarlar ve süre sınırı çocuğa özel; satın alımlar cihazda ortak (`device.json`). İlk profil eski `save.json` dosyasını kullanır. Yönetim Ebeveyn Alanı'nda; çocuk avatar butonuyla kendi profilini seçebilir | Spec 9.2 (v1.1) |
+| 32 | Dinozor Laboratuvarı | **Taslak** 33 keşif, 2 müşteri (Kazıcı Hamster 🐹, Meraklı Kirpi 🦔), 10 sipariş; durum `soon`, oyuna yüklenmiyor. Açmak için `packs.csv`'de `status=paid` yapmak yeterli | Spec 16: ilk ücretli paket Uzay mı Dinozor mu? İkisi de hazır olsun, kapalı testte karar verilsin |
+| 33 | Yayında olmayan içerik | `soon` paketlerin öğe/tarif/siparişleri oyuna yüklenmez (doğrulayıcı ve varlık listesi ayrıca kapsar) | Çocuk satılmayan bir paket için "büyüğünü çağır" görmesin |
+| 34 | Müzik | Gerçek müzik gelene kadar laboratuvar başına kodla üretilen sakin pentatonik döngü | Spec 8: her laboratuvara 1 döngü |
+| 35 | Ebeveyn raporu | Son 7 günün keşif ve oyun süresi için iki ayrı küçük çubuk grafik | Spec 9.2 |
 
 ## Henüz yapılmayanlar
 

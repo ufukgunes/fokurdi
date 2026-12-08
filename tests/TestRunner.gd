@@ -36,6 +36,7 @@ func _ready() -> void:
 		"test_profiles",
 		"test_week_series",
 		"test_music_synth",
+		"test_unreleased_content",
 	]
 	for t in tests:
 		_current = t
@@ -412,3 +413,21 @@ func test_music_synth() -> void:
 	var s2 := MusicSynth.generate("lab_home")
 	check(s.data == s2.data, "aynı parça her seferinde aynı (belirlenimci)")
 	check(MusicSynth.generate("lab_space").data != s.data, "parçalar farklı")
+
+func test_unreleased_content() -> void:
+	# Oyun: "soon" paketlerin içeriği yüklenmez -> satılmayan paket için "büyüğünü çağır" çıkmaz.
+	check(not GameData.has_item("trex"), "yayında olmayan Dinozor öğeleri oyunda yok")
+	var r := RecipeResolver.resolve("life", "tree", GameData.recipes, GameData.items, [])
+	check(r.status == RecipeResolver.Status.NONE, "yayında olmayan paketin tarifi hapşırık verir")
+	for o in GameData.orders:
+		check(GameData.has_item(o.wants), "sipariş yayındaki öğeyi ister: %s" % o.id)
+	# Taslak: tüm paketlerle doğrulanır.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var res := ContentValidator.validate(full)
+	for e in res.errors:
+		printerr("  taslak hata: ", e)
+	check(res.errors.is_empty(), "taslak paketler dahil içerik hatasız (%d hata)" % res.errors.size())
+	print("  Dinozor taslağı: %d keşif" % full.discoverable_in_pack("dino").size())
+	full.free()

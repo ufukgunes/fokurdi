@@ -42,3 +42,13 @@ o_mrabbit_night,moonrabbit,night,28,2
 o_dog_probe,dog,probe,30,2
 o_mrabbit_eclipse,moonrabbit,eclipse,30,3
 o_owl_black_hole,owl,black_hole,32,3
+o_hamster_trex,hamster,trex,20,2
+o_hamster_dig,hamster,dig,22,2
+o_hamster_brush,hamster,brush,22,1
+o_hamster_museum,hamster,museum,26,3
+o_hamster_puzzle,hamster,puzzle,24,2
+o_hedgehog_sauropod,hedgehog,sauropod,20,2
+o_hedgehog_fern,hedgehog,fern,22,1
+o_hedgehog_mammoth,hedgehog,mammoth,24,2
+o_hedgehog_feathered,hedgehog,feathered_dino,26,3
+o_hedgehog_dodo,hedgehog,dodo,30,3

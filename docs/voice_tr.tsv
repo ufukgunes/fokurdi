@@ -235,6 +235,74 @@ tr/spacewalk.ogg	Uzay Yürüyüşü
 tr/fact.spacewalk.ogg	Astronotlar istasyonun dışına çıkınca bir iple bağlanır, böylece uzaklaşmazlar.
 tr/meteor_shower.ogg	Meteor Yağmuru
 tr/fact.meteor_shower.ogg	Bazı gecelerde onlarca kayan yıldız görülür: buna meteor yağmuru denir.
+tr/fossil.ogg	Fosil
+tr/fact.fossil.ogg	Fosiller, milyonlarca yıl önce yaşamış canlıların taşa dönüşmüş izleridir.
+tr/sauropod.ogg	Uzun Boyunlu Dinozor
+tr/fact.sauropod.ogg	Uzun boyunlu dinozorlar ağaçların en üstündeki yaprakları yerdi.
+tr/trex.ogg	T-Rex
+tr/fact.trex.ogg	T-Rex'in muz büyüklüğünde dişleri vardı!
+tr/pterosaur.ogg	Uçan Sürüngen
+tr/fact.pterosaur.ogg	Uçan sürüngenler dinozor değildi ama onlarla aynı gökyüzünde uçtular.
+tr/amber.ogg	Kehribar
+tr/fact.amber.ogg	Kehribar, eski ağaçların sertleşmiş reçinesidir; içinde minik böcekler saklanabilir.
+tr/paleontologist.ogg	Paleontolog
+tr/fact.paleontologist.ogg	Paleontologlar fosilleri bulup inceleyen bilim insanlarıdır.
+tr/brush.ogg	Kazı Fırçası
+tr/fact.brush.ogg	Fosiller kırılmasın diye toprak fırçayla yavaşça temizlenir.
+tr/dig.ogg	Kazı
+tr/fact.dig.ogg	Fosiller kayaların derinliklerinden dikkatlice kazılarak çıkarılır.
+tr/museum.ogg	Doğa Tarihi Müzesi
+tr/fact.museum.ogg	Müzelerde dinozor iskeletlerini yakından görebiliriz.
+tr/tooth.ogg	Dinozor Dişi
+tr/fact.tooth.ogg	Et yiyen dinozorların dişleri sivri, ot yiyenlerinki düzdü.
+tr/crocodile.ogg	Timsah
+tr/fact.crocodile.ogg	Timsahlar dinozorlar zamanından beri yaşıyor.
+tr/turtle.ogg	Kaplumbağa
+tr/fact.turtle.ogg	Kaplumbağalar da dinozorlarla aynı dönemde yaşadı.
+tr/lizard.ogg	Kertenkele
+tr/fact.lizard.ogg	Kertenkeleler güneşte ısınmayı sever.
+tr/snake.ogg	Yılan
+tr/fact.snake.ogg	Yılanların bacağı yoktur; kıvrılarak ilerler.
+tr/swamp.ogg	Bataklık
+tr/fact.swamp.ogg	Bataklıklar çamurlu, ıslak ve canlılarla dolu yerlerdir.
+tr/fern.ogg	Eğrelti Otu
+tr/fact.fern.ogg	Eğrelti otları dinozorlardan bile daha eskidir.
+tr/palm.ogg	Palmiye
+tr/fact.palm.ogg	Palmiyeye benzeyen ağaçlar dinozorların en sevdiği yemekti.
+tr/leaves.ogg	Yapraklar
+tr/fact.leaves.ogg	Ot yiyen dinozorlar her gün kocaman yığınlarla yaprak yerdi.
+tr/mammoth.ogg	Mamut
+tr/fact.mammoth.ogg	Mamutlar buz çağında yaşayan tüylü fillerdi.
+tr/feathered_dino.ogg	Tüylü Dinozor
+tr/fact.feathered_dino.ogg	Bazı dinozorların tüyleri vardı; bugünkü kuşlar onların torunlarıdır!
+tr/ammonite.ogg	Amonit
+tr/fact.ammonite.ogg	Amonitler denizde yaşayan kabuklu canlılardı; fosilleri çok yaygındır.
+tr/trilobite.ogg	Trilobit
+tr/fact.trilobite.ogg	Trilobitler dinozorlardan çok önce denizlerde yaşadı.
+tr/mosquito.ogg	Kehribardaki Sivrisinek
+tr/fact.mosquito.ogg	Kehribarın içinde milyonlarca yıllık böcekler bulunabilir.
+tr/dino_baby.ogg	Yavru Dinozor
+tr/fact.dino_baby.ogg	Bazı dinozorlar yuvalarında yavrularına bakardı.
+tr/triceratops.ogg	Triseratops
+tr/fact.triceratops.ogg	Triseratopsun üç boynuzu ve kocaman bir yakası vardı.
+tr/snail.ogg	Salyangoz
+tr/fact.snail.ogg	Salyangozlar da amonitler gibi sarmal kabuk taşır.
+tr/dino_robot.ogg	Robot Dinozor
+tr/fact.dino_robot.ogg	Bazı müzelerde hareket eden robot dinozorlar var!
+tr/puzzle.ogg	Kemik Bulmacası
+tr/fact.puzzle.ogg	Paleontologlar kemikleri bir bulmaca gibi birleştirir.
+tr/dragon.ogg	Ejderha
+tr/fact.dragon.ogg	Ejderhalar masaldır, ama dinozorlar gerçekten yaşadı!
+tr/ladybug.ogg	Uğur Böceği
+tr/fact.ladybug.ogg	Uğur böcekleri bitkilere zarar veren minik böcekleri yer.
+tr/peacock.ogg	Tavus Kuşu
+tr/fact.peacock.ogg	Tavus kuşu da dinozorların uzak bir torunudur.
+tr/dodo.ogg	Dodo
+tr/fact.dodo.ogg	Dodo kuşunun nesli tükendi; bu yüzden canlıları korumalıyız.
+tr/flamingo.ogg	Flamingo
+tr/fact.flamingo.ogg	Flamingolar yedikleri minik karidesler yüzünden pembedir.
+tr/backpack.ogg	Kâşif Çantası
+tr/fact.backpack.ogg	Kâşifler kazıya fırça, çekiç ve defterlerini götürür.
 tr/ui.hungry.ogg	Karnım aç!
 tr/ui.what_now.ogg	Hmm, ne atsak?
 tr/ui.try_yourself.ogg	Bir de sen dene!
@@ -297,3 +365,13 @@ tr/order.o_mrabbit_night.ogg	Uykum geldi, gece ne zaman olacak?
 tr/order.o_dog_probe.ogg	Çok uzaklara bir haberci göndermek istiyorum.
 tr/order.o_mrabbit_eclipse.ogg	Güneş bir an kaybolsun istiyorum!
 tr/order.o_owl_black_hole.ogg	Işığı bile yutan şey ne?
+tr/order.o_hamster_trex.ogg	Dinozorların kralını görmek istiyorum!
+tr/order.o_hamster_dig.ogg	Toprağın altında ne var acaba?
+tr/order.o_hamster_brush.ogg	Fosilleri kırmadan nasıl temizlerim?
+tr/order.o_hamster_museum.ogg	Bulduklarımı herkese göstermek istiyorum.
+tr/order.o_hamster_puzzle.ogg	Bu kemikler nasıl birleşiyor?
+tr/order.o_hedgehog_sauropod.ogg	En uzun boyunlu dinozor hangisi?
+tr/order.o_hedgehog_fern.ogg	Dinozorlar ne yerdi?
+tr/order.o_hedgehog_mammoth.ogg	Buz çağında kim yaşardı?
+tr/order.o_hedgehog_feathered.ogg	Kuşlar nereden geldi?
+tr/order.o_hedgehog_dodo.ogg	Artık hiç görmediğimiz bir kuş var mı?

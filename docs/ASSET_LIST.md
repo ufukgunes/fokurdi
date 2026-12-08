@@ -130,6 +130,45 @@
 | 🪢 | `spacewalk` | Uzay Yürüyüşü | Spacewalk | — | — | — |
 | 🎇 | `meteor_shower` | Meteor Yağmuru | Meteor Shower | — | — | — |
 
+## Dinozor Laboratuvarı — 34 öğe (taslak — henüz satışta değil)
+
+| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
+|---|---|---|---|---|---|---|
+| 🦴 | `fossil` | Fosil | Fossil | — | — | — |
+| 🦕 | `sauropod` | Uzun Boyunlu Dinozor | Long-Neck Dinosaur | — | — | — |
+| 🦖 | `trex` | T-Rex | T. rex | — | — | — |
+| 🦅 | `pterosaur` | Uçan Sürüngen | Pterosaur | — | — | — |
+| 🟧 | `amber` | Kehribar | Amber | — | — | — |
+| 🧑‍🔬 | `paleontologist` | Paleontolog | Paleontologist | — | — | — |
+| 🪥 | `brush` | Kazı Fırçası | Dig Brush | — | — | — |
+| ⛏️ | `dig` | Kazı | Dig Site | — | — | — |
+| 🏛️ | `museum` | Doğa Tarihi Müzesi | Natural History Museum | — | — | — |
+| 🦷 | `tooth` | Dinozor Dişi | Dinosaur Tooth | — | — | — |
+| 🐊 | `crocodile` | Timsah | Crocodile | — | — | — |
+| 🐢 | `turtle` | Kaplumbağa | Turtle | — | — | — |
+| 🦎 | `lizard` | Kertenkele | Lizard | — | — | — |
+| 🐍 | `snake` | Yılan | Snake | — | — | — |
+| 🟩 | `swamp` | Bataklık | Swamp | — | — | — |
+| 🌿 | `fern` | Eğrelti Otu | Fern | — | — | — |
+| 🌴 | `palm` | Palmiye | Palm Tree | — | — | — |
+| 🍃 | `leaves` | Yapraklar | Leaves | — | — | — |
+| 🦣 | `mammoth` | Mamut | Mammoth | — | — | — |
+| 🪶 | `feathered_dino` | Tüylü Dinozor | Feathered Dinosaur | — | — | — |
+| 🐚 | `ammonite` | Amonit | Ammonite | — | — | — |
+| 🪲 | `trilobite` | Trilobit | Trilobite | — | — | — |
+| 🦟 | `mosquito` | Kehribardaki Sivrisinek | Mosquito in Amber | — | — | — |
+| 🐲 | `dino_baby` | Yavru Dinozor | Baby Dinosaur | — | — | — |
+| 🦏 | `triceratops` | Triseratops | Triceratops | — | — | — |
+| 🐌 | `snail` | Salyangoz | Snail | — | — | — |
+| 🦾 | `dino_robot` | Robot Dinozor | Robot Dinosaur | — | — | — |
+| 🧩 | `puzzle` | Kemik Bulmacası | Bone Puzzle | — | — | — |
+| 🐉 | `dragon` | Ejderha | Dragon | — | — | — |
+| 🐞 | `ladybug` | Uğur Böceği | Ladybug | — | — | — |
+| 🦚 | `peacock` | Tavus Kuşu | Peacock | — | — | — |
+| 🦤 | `dodo` | Dodo | Dodo | — | — | — |
+| 🦩 | `flamingo` | Flamingo | Flamingo | — | — | — |
+| 🎒 | `backpack` | Kâşif Çantası | Explorer Backpack | — | — | — |
+
 ## Fokurdi replikleri ve siparişler
 
 | Anahtar | TR | EN |
@@ -196,6 +235,16 @@
 | `order.o_dog_probe` | Çok uzaklara bir haberci göndermek istiyorum. | I want to send a messenger very far away. |
 | `order.o_mrabbit_eclipse` | Güneş bir an kaybolsun istiyorum! | I want the Sun to disappear for a moment! |
 | `order.o_owl_black_hole` | Işığı bile yutan şey ne? | What swallows even light? |
+| `order.o_hamster_trex` | Dinozorların kralını görmek istiyorum! | I want to see the king of the dinosaurs! |
+| `order.o_hamster_dig` | Toprağın altında ne var acaba? | I wonder what's under the ground? |
+| `order.o_hamster_brush` | Fosilleri kırmadan nasıl temizlerim? | How do I clean fossils without breaking them? |
+| `order.o_hamster_museum` | Bulduklarımı herkese göstermek istiyorum. | I want to show everyone what I found. |
+| `order.o_hamster_puzzle` | Bu kemikler nasıl birleşiyor? | How do these bones fit together? |
+| `order.o_hedgehog_sauropod` | En uzun boyunlu dinozor hangisi? | Which dinosaur had the longest neck? |
+| `order.o_hedgehog_fern` | Dinozorlar ne yerdi? | What did dinosaurs eat? |
+| `order.o_hedgehog_mammoth` | Buz çağında kim yaşardı? | Who lived in the Ice Age? |
+| `order.o_hedgehog_feathered` | Kuşlar nereden geldi? | Where did birds come from? |
+| `order.o_hedgehog_dodo` | Artık hiç görmediğimiz bir kuş var mı? | Is there a bird we can never see anymore? |
 
 ## Efektler ve müzik
 
@@ -219,4 +268,4 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
 
-**Toplam:** 118 öğe ikonu, 596 seslendirme kaydı (2 dil).
+**Toplam:** 152 öğe ikonu, 752 seslendirme kaydı (2 dil).

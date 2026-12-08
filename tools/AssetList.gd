@@ -12,6 +12,9 @@ const MUSIC := ["lab_home", "lab_space", "color"]
 
 
 func _ready() -> void:
+	# Taslak (henüz satışta olmayan) paketler de üretim planına girsin.
+	GameData.include_unreleased = true
+	GameData.load_all(GameData.DATA_DIR)
 	var md := PackedStringArray()
 	md.append("# Varlık listesi (otomatik üretildi — elle düzenlemeyin)")
 	md.append("")
@@ -25,7 +28,8 @@ func _ready() -> void:
 		var ids := GameData.items_in_pack(pack)
 		if ids.is_empty():
 			continue
-		md.append("## %s — %d öğe" % [Loc.t("pack." + pack, "tr"), ids.size()])
+		var draft: String = " (taslak — henüz satışta değil)" if GameData.packs[pack].status == "soon" else ""
+		md.append("## %s — %d öğe%s" % [Loc.t("pack." + pack, "tr"), ids.size(), draft])
 		md.append("")
 		md.append("| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |")
 		md.append("|---|---|---|---|---|---|---|")
