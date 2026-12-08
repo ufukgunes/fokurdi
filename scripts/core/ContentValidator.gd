@@ -65,7 +65,7 @@ static func validate(gd: Node) -> Dictionary:
 				errors.append("[%s] eksik ad: item.%s" % [lang, id])
 			if not table.has("fact." + id):
 				warnings.append("[%s] bilgi kartı yok: fact.%s" % [lang, id])
-		for cat in GameData.CATEGORY_ORDER:
+		for cat in gd.CATEGORY_ORDER:
 			if not table.has("cat." + cat):
 				errors.append("[%s] eksik kategori adı: cat.%s" % [lang, cat])
 		for pack in gd.pack_ids:
@@ -86,7 +86,7 @@ static func validate(gd: Node) -> Dictionary:
 
 	# Kategoriler
 	for id in gd.item_ids:
-		if not GameData.CATEGORY_ORDER.has(items[id].category):
+		if not gd.CATEGORY_ORDER.has(items[id].category):
 			errors.append("Öğe '%s' bilinmeyen kategoride: %s" % [id, items[id].category])
 
 	# Siparişler

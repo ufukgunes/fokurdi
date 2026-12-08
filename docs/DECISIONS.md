@@ -1,0 +1,49 @@
+# Kararlar ve spec'ten sapmalar (v0.1 prototip)
+
+Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki kararların hepsi geri alınabilir;
+çoğu yalnızca `data/*.csv` düzenlemesi gerektirir.
+
+## Alınan kararlar
+
+| # | Konu | Karar | Neden |
+|---|---|---|---|
+| 1 | Ekran yönü | **Yatay** (sensörlü yatay) | Spec'in önerisi; kazan + raf + müşteri kapısı yan yana sığıyor |
+| 2 | İkon tekrarları | Lav 🟠 / Volkan 🌋, Toz Bulutu 🌪️, Kum 🟨, Kum Saati ⌛ | Spec'te 🌋, 🧱, 💨 ikişer kez geçiyordu; okuma bilmeyen çocuk için ikon tek ayırt edici |
+| 3 | Duvar | Kaldırıldı: **Tuğla + Tuğla = Ev** | Duvar ile Tuğla aynı ikonu paylaşıyordu, ara adım gereksizdi |
+| 4 | Hayat | Tek id: `life` = "Hayat Kıvılcımı" | Spec'te iki farklı adla geçiyordu |
+| 5 | Kar / Buz | Yeni öğe **Soğuk** 🥶 (Rüzgâr + Rüzgâr). Su + Soğuk = Buz, Yağmur + Soğuk = Kar, Buz + Ateş = Su | "Yağmur + Rüzgâr = Kar" bilimsel olarak yanlıştı; bilgi kartı "su donunca buz olur" ile tutarlı |
+| 6 | Kum | **Taş + Rüzgâr** = Kum | Bilgi kartı "rüzgâr taşları ufalar" diyordu |
+| 7 | Uzay tarifleri | Roket = Metal + Yıldız, Göktaşı = Taş + Yıldız, Galaksi = Yıldız + Uzay | "(uzayda)" bağlama bağlı tarif ve 3 malzemeli tarif çözümleyicide ifade edilemiyordu |
+| 8 | Deneme tarifleri | Yıldız, Roket, Göktaşı (ücretsiz malzemelerle yapılabiliyor) | Spec 6.3; Göktaşı için "Uzay" malzemesi gerekmesin diye tarifi değişti |
+| 9 | Ev Laboratuvarı | **68 keşif / 69 tarif** (spec'teki 50 + Çay, Ekmek, Kurbağa, Örümcek Ağı, Kale, Uçurtma, Ada, Dağ, Çöl, Kaktüs, Deve, Civciv, Ampul, Ayna, Karlı Dağ, Minik Kazan) | Spec "60'a tamamlanacak" diyordu |
+| 10 | Uzay Laboratuvarı | Şimdilik **16 öğe** (taslak) | Spec 45 diyor; içerik çalışması ayrıca yapılmalı |
+| 11 | Metinler | Öğe adları ve bilgi kartları `translations.csv`'de (`item.<id>`, `fact.<id>`) | Spec'teki `fact_key` fikrinin genellemesi; yeni dil = yeni sütun |
+| 12 | Sipariş "yapılabilirlik" | İstenen öğe ya biliniyor ya da bilinenlerden **en çok 2 adımda** yapılabiliyor | İlk sipariş (Yağmur) Buhar → Bulut → Yağmur yolunu gerektiriyor (spec 5.3) |
+| 13 | Ödüller | Her sipariş: yıldız + **1 ipucu hakkı**. Günün ilk girişi: +1 ipucu. Başlangıç: 3 ipucu | Spec 3.4; ipucu asla satılmıyor |
+| 14 | Dokunma | Raftaki öğeye **kısa dokunuş = kazana atar**; sürüklemek de çalışır | 4 yaş için sürüklemekten kolay; yatay kaydırma ile sürükleme hareket yönünden ayrılıyor |
+| 15 | Sipariş teslimi | İstenen öğe kazanda yapılınca **otomatik teslim**; raftan müşteriye sürüklemek de çalışır | Küçük çocuklar "sürükleyip teslim et" adımını kaçırabiliyor |
+| 16 | Renk siparişleri | Hedef renk `R2Y1` gibi damla tarifinden hesaplanıyor (spec'teki `target_rgb` yerine) | Her sipariş garanti yapılabilir; test, farklı renklerin birbirine karışmadığını kontrol ediyor |
+| 17 | Renk karışımı | RYB küpü ara değerleme + beyaz/siyah oranı | Okul öncesi renk kuralları (K+S=Turuncu, S+M=Yeşil) doğru çıkıyor |
+| 18 | Süre sınırı | **Günlük** toplam süre (oturum değil); ebeveyn kilidiyle +15 dk | Uygulamayı kapatıp açmak sınırı sıfırlamasın |
+| 19 | Harita önizlemesi | Uzay kapısı, Ev %60'a ulaşınca "büyüğünü çağır" kartını açıyor | Spec 5.4 |
+| 20 | Ebeveyn kilidi sorusu | İki sayı (3–9) toplama, sayılar yazıyla | Spec 9.1 |
+| 21 | Gardırop | 8 şapka; Taç = Ev Laboratuvarı tamamlama ödülü (satılmaz), Uzay Şapkası = paket kostümü | Spec 4 / 5.2 |
+| 22 | Sahne yapısı | Ekranlar `.tscn` yerine kodla kuruluyor (`scripts/ui/*Screen.gd`), giriş `scenes/Main.tscn` | Yer tutucu aşamasında hızlı yineleme; son sanatta sahnelere taşınabilir |
+| 23 | Seslendirme / efekt | Efektler kodla sentezleniyor; ses dosyası eklenince otomatik onu kullanıyor | Varlık yokken de oyun sesli |
+| 24 | Fiyatlar | Mock mağazada ₺49,99 / ₺149,99 **örnek** metin | Gerçek fiyatlar mağaza kademelerinden gelecek |
+| 25 | Paket kimliği | `com.guneslabs.fokurdi` (yer tutucu) | `export_presets.cfg` |
+
+## Henüz yapılmayanlar
+
+- Gerçek IAP: Google Play Billing ve iOS StoreKit eklentileri (`Store.gd` içinde TODO). Release derlemede satın alma şu an kapalı.
+- Son sanat (öğe ikonları, Fokurdi iskelet animasyonu, arka planlar), müzik, seslendirme.
+- Uzay Laboratuvarı'nın kalan ~29 tarifi ve 10–15 siparişi.
+- Gizlilik politikası bağlantısı (alan adı kararı bekleniyor).
+- Çoklu çocuk profili (v1.1).
+
+## Sizin kararınızı bekleyen sorular
+
+1. Yukarıdaki tarif değişiklikleri (özellikle **Soğuk** öğesi ve Duvar'ın kaldırılması) uygun mu?
+2. Raftaki **dokununca kazana atma** davranışı kalsın mı, yoksa spec'teki gibi yalnızca sürükleme mi olsun?
+3. **Otomatik sipariş teslimi** kalsın mı?
+4. Spec 16'daki açık kararlar hâlâ açık: yaş bandı, ilk ücretli paket (Uzay/Dinozor), seslendirme yöntemi, fiyat kademeleri, alan adı.
