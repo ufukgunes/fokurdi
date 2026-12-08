@@ -44,6 +44,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 35 | Ebeveyn raporu | Son 7 günün keşif ve oyun süresi için iki ayrı küçük çubuk grafik | Spec 9.2 |
 | 36 | Küçük cilalar | Fokurdi konuşurken ağzı oynar (müşteri replikleri hariç); Renk Kazanı'nda hedefin yanında "senin rengin" dairesi; renk şişesine dokununca renk adı seslendirilir | Okuma bilmeyen çocuk için karşılaştırma ve ses ipucu |
 | 37 | Kitapta "yeni" | Keşfedilip kitapta açılmamış öğelerde parlayan 🌟; Lab'daki kitap sayacında da 🌟. Renk Kazanı'na ilk girişte el, sıradaki gereken şişeyi gösterir | Bilgi kartlarını okumaya teşvik; ilk renk siparişinde takılmasın |
+| 38 | Evde Deneyin (spec 15 backlog) | Ebeveyn Alanı'nda 11 güvenli mini deney kartı (`data/experiments.csv`); çocuk ilgili öğeyi keşfedince açılır (ör. Buz → Buz Yarışı). Ateş, sıcak su, kesici alet yok; hepsi "yetişkin eşliğinde". Seslendirme gerekmez (ebeveyn okur) | Oyundaki keşfi gerçek hayata taşır; ebeveyne değer gösterir, veri toplamadan |
 
 ## Henüz yapılmayanlar
 

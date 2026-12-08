@@ -41,6 +41,7 @@ func _ready() -> void:
 	_scroll.add_child(_list)
 
 	_build_report()
+	_build_experiments()
 	_build_profiles()
 	_build_time()
 	_build_language()
@@ -276,6 +277,50 @@ func _buy(product_id: String, p: String) -> void:
 
 
 # --------------------------------------------------------------- sıfırlama
+
+# --------------------------------------------------------------- evde deneyin
+
+func _build_experiments() -> void:
+	var v := _section("🔬 " + Loc.t("ui.experiments"))
+	_text(v, Loc.t("ui.experiments_note"), 20)
+	var open: Array[Dictionary] = []
+	var locked: Array[Dictionary] = []
+	for e in GameData.experiments:
+		if experiment_unlocked(e):
+			open.append(e)
+		else:
+			locked.append(e)
+	for e in open:
+		var b := UI.text_button("%s  %s  ▸" % [e.icon, Loc.t("exp.%s.title" % e.id)], 24)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.name = "exp_" + String(e.id)
+		v.add_child(b)
+		var body := VBoxContainer.new()
+		body.visible = false
+		body.add_theme_constant_override("separation", 4)
+		v.add_child(body)
+		for part in ["need", "do", "why"]:
+			var l := _text(body, "%s: %s" % [Loc.t("ui.exp_" + part), Loc.t("exp.%s.%s" % [e.id, part])], 21)
+			l.add_theme_color_override("font_color", UI.INK.lightened(0.1 if part != "why" else 0.25))
+		b.pressed.connect(_toggle_experiment.bind(b, body, e))
+	for e in locked:
+		var l := _text(v, "🔒  %s  %s — %s" % [e.icon, Loc.t("exp.%s.title" % e.id),
+				Loc.f("ui.experiment_locked", {"item": GameData.icon(e.unlock) + " " + Loc.item_name(e.unlock)})], 20)
+		l.add_theme_color_override("font_color", UI.INK.lightened(0.45))
+
+
+static func experiment_unlocked(e: Dictionary) -> bool:
+	var u: String = e.get("unlock", "")
+	return u == "" or SaveManager.is_known(u)
+
+
+func _toggle_experiment(b: Button, body: Control, e: Dictionary) -> void:
+	body.visible = not body.visible
+	b.text = "%s  %s  %s" % [e.icon, Loc.t("exp.%s.title" % e.id), "▾" if body.visible else "▸"]
+	if body.visible:
+		await get_tree().process_frame
+		_scroll.ensure_control_visible(body)
+
 
 func _build_reset() -> void:
 	var v := _section("♻️ " + Loc.t("ui.reset"))

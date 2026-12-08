@@ -16,6 +16,7 @@ var customers: Dictionary = {}        # id -> {id, icon, color}
 var orders: Array[Dictionary] = []
 var color_orders: Array[Dictionary] = []
 var wardrobe: Array[Dictionary] = []
+var experiments: Array[Dictionary] = []  # {id, icon, unlock}: Ebeveyn Alanı "Evde Deneyin" kartları
 var strings: Dictionary = {}          # lang -> {key: text}
 var languages: Array[String] = []
 var load_errors: PackedStringArray = PackedStringArray()
@@ -31,7 +32,7 @@ func _init() -> void:
 func load_all(dir: String) -> void:
 	items.clear(); item_ids.clear(); recipes.clear(); recipes_by_result.clear()
 	packs.clear(); pack_ids.clear(); customers.clear(); orders.clear()
-	color_orders.clear(); wardrobe.clear(); strings.clear(); languages.clear()
+	color_orders.clear(); wardrobe.clear(); experiments.clear(); strings.clear(); languages.clear()
 	load_errors = PackedStringArray()
 
 	for row in read_csv(dir + "packs.csv"):
@@ -94,6 +95,12 @@ func load_all(dir: String) -> void:
 	for row in read_csv(dir + "wardrobe.csv"):
 		row["cost"] = int(row.get("cost", "0"))
 		wardrobe.append(row)
+
+	for row in read_csv(dir + "experiments.csv"):
+		# Kilidi yayında olmayan bir öğeye bağlı deney gösterilmez
+		if not include_unreleased and row.get("unlock", "") != "" and not items.has(row.unlock):
+			continue
+		experiments.append(row)
 
 	_load_strings(dir + "translations.csv")
 

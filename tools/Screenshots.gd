@@ -96,6 +96,13 @@ func _ready() -> void:
 	await _shot("11c_profile_picker")
 	pk.queue_free()
 	var pz: ParentZoneScreen = main.current
+	var eb := pz.find_child("exp_rainbow_glass", true, false) as Button
+	if eb:
+		eb.pressed.emit()
+		await get_tree().create_timer(0.4).timeout
+		pz._scroll.ensure_control_visible(eb)
+		await get_tree().create_timer(0.3).timeout
+		await _shot("11d_experiments")
 	pz._scroll.ensure_control_visible(pz._packs_section)
 	await get_tree().create_timer(0.4).timeout
 	await _shot("11b_parent_packs")

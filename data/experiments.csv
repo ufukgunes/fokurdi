@@ -1,0 +1,14 @@
+# Evde deney kartları (Ebeveyn Alanı). unlock: çocuk bu öğeyi keşfedince kart açılır; boşsa hep açık.
+# Metinler translations.csv: exp.<id>.title / .need / .do / .why. Ateş, sıcak su, kesici alet YOK.
+id,icon,unlock
+colors,🎨,
+mirror_fog,🪞,steam
+ice_race,🧊,ice
+freeze_grow,🥶,cold
+rain_jar,🌧️,rain
+rainbow_glass,🌈,rainbow
+bean_sprout,🌱,sprout
+float_sink,🛁,wood
+shadow_clock,☀️,sun
+moon_diary,🌙,moon
+fossil_print,🐚,fossil

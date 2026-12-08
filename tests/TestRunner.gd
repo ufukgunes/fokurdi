@@ -39,6 +39,7 @@ func _ready() -> void:
 		"test_unreleased_content",
 		"test_no_stray_whitespace",
 		"test_item_names_fit_book",
+		"test_experiments",
 	]
 	for t in tests:
 		_current = t
@@ -462,3 +463,30 @@ func test_item_names_fit_book() -> void:
 				printerr("  keşif penceresine sığmayan ad: [%s] %s = %s" % [lang, k, t])
 	check(bad == 0, "tüm öğe adları kitap hücresine 2 satırda sığar")
 	check(UI.text_lines("Uzun Boyunlu Dinozor", font, 20, 122) > 2, "ölçüm uzun adı 20 puntoda taşan olarak görür")
+
+
+func test_experiments() -> void:
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	check(full.experiments.size() >= 10, "en az 10 deney kartı")
+	var ids := {}
+	for e in full.experiments:
+		check(not ids.has(e.id), "deney id tekrar etmez: %s" % e.id)
+		ids[e.id] = true
+		check(e.unlock == "" or full.has_item(e.unlock), "deney kilidi var olan öğe: %s" % e.id)
+		for lang in ["tr", "en"]:
+			for part in ["title", "need", "do", "why"]:
+				var k := "exp.%s.%s" % [e.id, part]
+				check(full.strings[lang].has(k) and full.strings[lang][k] != "", "çeviri var: [%s] %s" % [lang, k])
+	full.free()
+	# Yayında olmayan paketin deneyi (fosil) oyunda görünmez
+	for e in GameData.experiments:
+		check(e.unlock == "" or GameData.has_item(e.unlock), "yüklenen deneyin kilidi oyunda: %s" % e.id)
+	# Açılma: yeni kayıtta yalnız kilitsizler açık
+	SaveManager.data = SaveManager.default_data()
+	var open := GameData.experiments.filter(func(e): return ParentZoneScreen.experiment_unlocked(e))
+	check(open.size() == 1 and open[0].id == "colors", "yeni kayıtta yalnız renk deneyi açık")
+	SaveManager.discover("ice")
+	check(ParentZoneScreen.experiment_unlocked({"unlock": "ice"}), "buz keşfedilince buz deneyi açılır")
+	SaveManager.data = SaveManager.default_data()

@@ -314,6 +314,18 @@ func run() -> void:
 		gate._check()
 		await wait(0.6)
 		check(main.current_name == "parent", "doğru cevap Ebeveyn Alanı'nı açtı")
+		# Evde Deneyin: renk deneyi hep açık; dokununca ayrıntı açılır
+		var pz0 := main.current as ParentZoneScreen
+		var eb := pz0.find_child("exp_colors", true, false) as Button
+		check(eb != null, "Evde Deneyin bölümünde renk deneyi var")
+		if eb:
+			pz0._scroll.ensure_control_visible(eb)
+			await wait(0.3)
+			await tap(eb.get_global_rect().get_center())
+			await wait(0.3)
+			var body := eb.get_parent().get_child(eb.get_index() + 1) as Control
+			check(body.visible, "deney kartına dokununca ayrıntı açıldı")
+		check(pz0.find_child("exp_moon_diary", true, false) == null, "keşfedilmemiş öğenin deneyi kilitli")
 
 	# Ev Laboratuvarı'nı bitirme -> taç + yeni yer önerisi (büyüğünü çağır kartı)
 	Store.debug_clear_purchases()
