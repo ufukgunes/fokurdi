@@ -68,9 +68,11 @@ func _build() -> void:
 
 	_pending_icon = ItemIcon.make("water", 96)
 	_pending_icon.visible = false
-	_pending_icon.mouse_filter = Control.MOUSE_FILTER_STOP
 	_pending_icon.gui_input.connect(_on_pending_input)
-	add_child(_pending_icon)
+	# Bırakma alanının çocuğu: ikonun üstüne bırakılan malzeme de kazana gider.
+	drop_zone.add_child(_pending_icon)
+	# ItemIcon._ready IGNORE yapar; sonra ayarla. PASS: dokunuşu alır, bırakmayı bırakma alanına iletir.
+	_pending_icon.mouse_filter = Control.MOUSE_FILTER_PASS
 
 	bubble = SpeechBubble.new()
 	add_child(bubble)
@@ -140,7 +142,7 @@ func _layout() -> void:
 
 
 func _place_pending() -> void:
-	var m := fokurdi.mouth_global() - get_global_transform().origin
+	var m := fokurdi.mouth_global() - drop_zone.get_global_transform().origin
 	_pending_icon.position = m - _pending_icon.size / 2.0 + Vector2(0, -36)
 
 

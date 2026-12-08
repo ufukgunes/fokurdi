@@ -65,6 +65,50 @@ func mix(a: String, b: String) -> void:
 		t += 0.1
 
 
+func _mouse_button(pos: Vector2, pressed: bool) -> void:
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = pressed
+	ev.position = pos
+	ev.global_position = pos
+	ev.button_mask = MOUSE_BUTTON_MASK_LEFT if pressed else 0
+	get_viewport().push_input(ev, true)
+
+
+func _mouse_move(pos: Vector2, rel: Vector2, held: bool) -> void:
+	var ev := InputEventMouseMotion.new()
+	ev.position = pos
+	ev.global_position = pos
+	ev.relative = rel
+	ev.button_mask = MOUSE_BUTTON_MASK_LEFT if held else 0
+	get_viewport().push_input(ev, true)
+
+
+func drag(from: Vector2, to: Vector2) -> void:
+	_mouse_move(from, Vector2.ZERO, false)
+	await get_tree().process_frame
+	_mouse_button(from, true)
+	await get_tree().process_frame
+	var steps := 12
+	var prev := from
+	for i in range(1, steps + 1):
+		var p := from.lerp(to, float(i) / steps)
+		_mouse_move(p, p - prev, true)
+		prev = p
+		await get_tree().process_frame
+	_mouse_button(to, false)
+	await get_tree().process_frame
+
+
+func tap(pos: Vector2) -> void:
+	_mouse_move(pos, Vector2.ZERO, false)
+	await get_tree().process_frame
+	_mouse_button(pos, true)
+	await get_tree().process_frame
+	_mouse_button(pos, false)
+	await get_tree().process_frame
+
+
 func run() -> void:
 	check(main.current_name == "lab", "laboratuvar açıldı")
 	check(SaveManager.tutorial_step() == 0, "öğretici adım 0")
@@ -141,6 +185,62 @@ func run() -> void:
 	await cs._add_drop("Y", bottle)
 	await wait(0.3)
 	check(SaveManager.data.color_done.has("c_orange"), "kırmızı + sarı = turuncu siparişi tamam")
+
+	# Gerçek girdi olaylarıyla raf hareketleri
+	main.goto("lab")
+	await wait(1.0)
+	var l := lab()
+	var water_pos := l.shelf.slot_global_center("water")
+	var mouth := l.fokurdi.mouth_global()
+	await drag(water_pos, mouth + Vector2(0, 20))
+	await wait(0.3)
+	check(l.pending == "water", "raftan kazana sürükle-bırak çalışıyor")
+	# Yüzen ikonun tam üstüne bırakmak da çalışmalı
+	var fire_pos := l.shelf.slot_global_center("fire")
+	await drag(fire_pos, l._pending_icon.get_global_rect().get_center())
+	var t2 := 0.0
+	while t2 < 4.0 and (l.busy or main.has_overlay()):
+		if main.has_overlay():
+			await close_overlays()
+		await wait(0.1)
+		t2 += 0.1
+	check(SaveManager.data.made_counts.get("steam", 0) >= 3, "yüzen ikonun üstüne bırakınca da karışım oldu")
+	# Kısa dokunuş = kazana at
+	await tap(l.shelf.slot_global_center("air"))
+	await wait(0.8)
+	check(l.pending == "air", "kısa dokunuş öğeyi kazana attı")
+	check(l.pending == "air", "(ön koşul) kazanda hava yüzüyor")
+	await tap(l._pending_icon.get_global_rect().get_center())
+	await wait(0.2)
+	check(l.pending == "", "yüzen öğeye dokununca geri döndü")
+	# Yatay kaydırma sürükleme başlatmamalı
+	var before := l.shelf._scroll
+	await drag(l.shelf.slot_global_center("steam"), l.shelf.slot_global_center("steam") + Vector2(-300, 0))
+	await wait(0.3)
+	check(l.pending == "" and not get_viewport().gui_is_dragging(), "yatay hareket sürükleme başlatmadı")
+	check(l.shelf._scroll != before or l.shelf._max_scroll() == 0.0, "yatay hareket rafı kaydırdı")
+
+	# Raftan müşteriye sürükleyerek teslim
+	var waited := 0.0
+	while not l.customer.has_order() and waited < 6.0:
+		await wait(0.2)
+		waited += 0.2
+	if l.customer.has_order():
+		var want := l.customer.wants()
+		if not SaveManager.is_known(want):
+			SaveManager.discover(want)
+			l._refresh_shelf()
+			await wait(0.1)
+		l.shelf.scroll_to_item(want)
+		await wait(0.6)
+		var done_before: int = SaveManager.data.orders_done.size()
+		var stars0 := SaveManager.stars()
+		await drag(l.shelf.slot_global_center(want), l.customer.target_global())
+		await wait(1.0)
+		check(SaveManager.stars() > stars0, "raftan müşteriye sürükleyerek teslim (%s)" % want)
+		check(SaveManager.data.orders_done.size() >= done_before, "sipariş kaydı tutarlı")
+	else:
+		check(false, "teslim testi için müşteri gelmedi")
 
 	# Süre sınırı -> uyku
 	Settings.set_time_limit(15)

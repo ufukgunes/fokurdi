@@ -1,7 +1,7 @@
 class_name Shelf
 extends Control
 ## Malzeme Rafı: yatay kaydırmalı ikon dizisi.
-## Yatay parmak hareketi = kaydır, yukarı/dikey hareket = sürükle, kısa dokunuş = kazana at.
+## Neredeyse yatay hareket = kaydır, yukarı/çapraz hareket = sürükle, kısa dokunuş = kazana at.
 
 signal item_tapped(id: String, global_pos: Vector2)
 
@@ -178,7 +178,9 @@ func _gui_input(event: InputEvent) -> void:
 			return
 		var d := mm.position - _press_pos
 		if _mode == 0 and d.length() > DRAG_START:
-			if absf(d.x) > absf(d.y) * 1.2 or _press_id == "":
+			# Raf ekranın altında: yukarı doğru belirgin bir bileşen = sürükle (çapraz dahil),
+			# neredeyse yatay hareket = kaydır.
+			if _press_id == "" or -d.y < absf(d.x) * 0.45:
 				_mode = 1
 			else:
 				_mode = 2
