@@ -287,6 +287,31 @@ func run() -> void:
 		await wait(0.6)
 		check(main.current_name == "parent", "doğru cevap Ebeveyn Alanı'nı açtı")
 
+	# Ev Laboratuvarı'nı bitirme -> taç + yeni yer önerisi (büyüğünü çağır kartı)
+	Store.debug_clear_purchases()
+	for id in GameData.discoverable_in_pack("home"):
+		if id != "bread":
+			SaveManager.discover(id)
+	main.goto("lab")
+	await wait(1.0)
+	lab().customer.order = {}
+	lab()._add_to_pot("wheat")
+	await wait(0.1)
+	lab()._add_to_pot("fire")
+	var card_seen := false
+	var tw := 0.0
+	while tw < 14.0 and not card_seen:
+		for c in main.overlay_layer.get_children():
+			if c is DiscoveryPopup:
+				c.close()
+			elif c is CallAdultCard:
+				card_seen = true
+		await wait(0.2)
+		tw += 0.2
+	check(SaveManager.owns_hat("hat_crown"), "Ev Laboratuvarı bitince taç verildi")
+	check(card_seen, "bitişte yeni yer önerisi (büyüğünü çağır kartı) gösterildi")
+	await close_overlays()
+
 	# Süre sınırı -> uyku
 	Settings.set_time_limit(15)
 	SaveManager.data.playtime[Settings.today()] = 16 * 60.0

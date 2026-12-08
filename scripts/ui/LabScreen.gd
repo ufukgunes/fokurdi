@@ -377,7 +377,15 @@ func _after_discovery(rid: String) -> void:
 		SaveManager.mark_dirty()
 		fokurdi.play(Fokurdi.State.HAPPY)
 		bubble.say(Loc.t("ui.lab_complete"), 4.0)
-		await get_tree().create_timer(3.0).timeout
+		Audio.say("ui.lab_complete")
+		await get_tree().create_timer(3.5).timeout
+		# Spec 6.3: bitiş anında heyecanla yeni yer önerisi -> ebeveyne gösterilecek kart.
+		var next_pack := _next_paid_pack()
+		if next_pack != "":
+			bubble.say(Loc.t("ui.new_place"), 2.5)
+			Audio.say("ui.new_place")
+			await get_tree().create_timer(2.0).timeout
+			await main.show_call_adult(next_pack)
 	# %60'ta yeni yerlerin önizlemesi açılır.
 	var ratio := float(SaveManager.discovered_count("home")) / maxf(1.0, GameData.discoverable_in_pack("home").size())
 	if lab_pack == "home" and ratio >= 0.6 and not SaveManager.data.badges.has("map_preview"):
@@ -488,3 +496,11 @@ func _hide_hand() -> void:
 
 func sleep() -> void:
 	fokurdi.play(Fokurdi.State.SLEEPY)
+
+
+## Sahip olunmayan ilk ücretli paket (yoksa "").
+func _next_paid_pack() -> String:
+	for p in GameData.pack_ids:
+		if GameData.packs[p].status == "paid" and not Store.is_pack_owned(p):
+			return p
+	return ""

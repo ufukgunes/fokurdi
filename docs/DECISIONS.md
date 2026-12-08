@@ -31,10 +31,11 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 22 | Sahne yapısı | Ekranlar `.tscn` yerine kodla kuruluyor (`scripts/ui/*Screen.gd`), giriş `scenes/Main.tscn` | Yer tutucu aşamasında hızlı yineleme; son sanatta sahnelere taşınabilir |
 | 23 | Seslendirme / efekt | Efektler kodla sentezleniyor; ses dosyası eklenince otomatik onu kullanıyor | Varlık yokken de oyun sesli |
 | 24 | Fiyatlar | Mock mağazada ₺49,99 / ₺149,99 **örnek** metin | Gerçek fiyatlar mağaza kademelerinden gelecek |
+| 25 | Paket kimliği | `com.guneslabs.fokurdi` (yer tutucu) | `export_presets.cfg` |
 | 26 | Takılma yardımı | ~50 sn hareketsizlikte Fokurdi yapılabilecek yeni bir tarifin **bir** malzemesini parlatır; bir sonrakinde ikisini. Aktif siparişe giden yol önceliklidir | Spec 14: \"küçük çocuk takılıp bırakır\" riski; ipucu hakkı harcatmaz |
 | 27 | Hapşırık | Malzemeler rafa geri uçar + kısa titreşim (Ebeveyn Alanı'ndan kapatılabilir) | Spec 3.1 |
 | 28 | Kayıt | Her kayıtta önceki sağlam kayıt \save.json.bak\ olur; bozuk kayıtta yedekten dönülür | Çocuğun keşifleri kaybolmasın |
-| 25 | Paket kimliği | `com.guneslabs.fokurdi` (yer tutucu) | `export_presets.cfg` |
+| 29 | Laboratuvar bitişi | Taç + Fokurdi "Yeni bir yere gidebilir miyiz?" der ve sahip olunmayan ilk ücretli paketin "büyüğünü çağır" kartını açar | Spec 6.3 |
 
 ## Henüz yapılmayanlar
 
