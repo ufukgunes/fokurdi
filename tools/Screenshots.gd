@@ -79,6 +79,10 @@ func _ready() -> void:
 	main.goto("parent")
 	await get_tree().create_timer(0.6).timeout
 	await _shot("11_parent_zone")
+	var pz: ParentZoneScreen = main.current
+	pz._scroll.ensure_control_visible(pz._packs_section)
+	await get_tree().create_timer(0.4).timeout
+	await _shot("11b_parent_packs")
 	main.goto("lab", {"pack": "space"})
 	await get_tree().create_timer(1.0).timeout
 	await _shot("12_space_lab")
