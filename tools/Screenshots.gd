@@ -110,6 +110,15 @@ func _ready() -> void:
 	main.goto("lab", {"pack": "dino"})
 	await get_tree().create_timer(1.0).timeout
 	await _shot("12b_dino_lab")
+	for id in GameData.discoverable_in_pack("dino"):
+		SaveManager.discover(id)
+	main.goto("book", {"pack": "dino"})
+	await get_tree().create_timer(0.8).timeout
+	await _shot("12c_dino_book")
+	var book: BookScreen = main.current
+	book._scroll.scroll_vertical = 100000
+	await get_tree().create_timer(0.3).timeout
+	await _shot("12d_dino_book_end")
 	main._on_time_up()
 	await get_tree().create_timer(1.0).timeout
 	await _shot("13_sleep")

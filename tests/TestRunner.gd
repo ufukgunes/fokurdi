@@ -38,6 +38,7 @@ func _ready() -> void:
 		"test_music_synth",
 		"test_unreleased_content",
 		"test_no_stray_whitespace",
+		"test_item_names_fit_book",
 	]
 	for t in tests:
 		_current = t
@@ -442,3 +443,18 @@ func test_no_stray_whitespace() -> void:
 				bad += 1
 				printerr("  boşluk/satır sonu artığı: [%s] %s" % [lang, k])
 	check(bad == 0, "çeviri metinlerinde baş/son boşluk veya \\r yok")
+
+func test_item_names_fit_book() -> void:
+	# Kitap hücresi: 122 px genişlik, en çok 2 satır, en küçük 15 punto (BookScreen._make_cell)
+	var font: Font = ThemeDB.fallback_font
+	var bad := 0
+	for lang in GameData.strings:
+		for k in GameData.strings[lang]:
+			if not String(k).begins_with("item."):
+				continue
+			var t: String = GameData.strings[lang][k]
+			if UI.text_lines(t, font, 15, 122) > 2:
+				bad += 1
+				printerr("  kitapta sığmayan ad: [%s] %s = %s" % [lang, k, t])
+	check(bad == 0, "tüm öğe adları kitap hücresine 2 satırda sığar")
+	check(UI.text_lines("Uzun Boyunlu Dinozor", font, 20, 122) > 2, "ölçüm uzun adı 20 puntoda taşan olarak görür")

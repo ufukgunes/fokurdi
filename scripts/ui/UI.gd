@@ -95,6 +95,37 @@ static func label(text: String, font_size: int = 28, color: Color = INK) -> Labe
 	return l
 
 
+## Metin `width` genişliğinde en çok `max_lines` satıra sığana kadar yazı boyutunu küçültür
+## (min_size'a kadar). Etiketi de o satır sayısıyla sınırlar.
+static func fit_label(l: Label, width: float, max_lines: int = 2, min_size: int = 14) -> void:
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.max_lines_visible = max_lines
+	var font: Font = l.get_theme_font("font")
+	var fs: int = l.get_theme_font_size("font_size")
+	while fs > min_size and text_lines(l.text, font, fs, width) > max_lines:
+		fs -= 1
+	l.add_theme_font_size_override("font_size", fs)
+
+
+static func text_lines(text: String, font: Font, font_size: int, width: float) -> int:
+	var lines := 0
+	for para in text.split("\n"):
+		var words := para.split(" ", false)
+		var cur := ""
+		lines += 1
+		for w in words:
+			# Tek kelime bile sığmıyorsa bölünür: fazladan satır say
+			if font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > width:
+				lines += 1
+			var trial: String = w if cur == "" else cur + " " + w
+			if cur != "" and font.get_string_size(trial, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > width:
+				lines += 1
+				cur = w
+			else:
+				cur = trial
+	return lines
+
+
 static func emoji_label(icon: String, font_size: int) -> Label:
 	var l := Label.new()
 	l.text = icon

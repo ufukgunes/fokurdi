@@ -135,7 +135,7 @@ func _refresh() -> void:
 func _make_cell(id: String) -> Control:
 	var known := SaveManager.is_known(id)
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(130, 158)
+	b.custom_minimum_size = Vector2(130, 170)
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	b.add_theme_stylebox_override("hover", UI.box(Color(1, 0.9, 0.8, 0.5), 20))
@@ -143,7 +143,7 @@ func _make_cell(id: String) -> Control:
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.alignment = BoxContainer.ALIGNMENT_BEGIN
 	b.add_child(v)
 	var hold := CenterContainer.new()
 	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -161,8 +161,8 @@ func _make_cell(id: String) -> Control:
 	var txt := Loc.item_name(id) if known else ("💡".repeat(lvl) if lvl > 0 else "?")
 	var l := UI.label(txt, 20 if known else 24, UI.INK if known else UI.COPPER_DARK)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = 126
+	UI.fit_label(l, 122, 2, 15)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(l)
 	b.pressed.connect(_on_cell.bind(id))
