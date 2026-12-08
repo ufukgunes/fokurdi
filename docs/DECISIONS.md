@@ -38,7 +38,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 
 ## Henüz yapılmayanlar
 
-- Gerçek IAP: Google Play Billing ve iOS StoreKit eklentileri (`Store.gd` içinde TODO). Release derlemede satın alma şu an kapalı.
+- IAP arka uçları yazıldı (`scripts/store/`) ama eklentiler projeye kurulmadı ve gerçek cihazda test hesabıyla denenmedi. Play `product_details` içindeki fiyat alanının adı belgelerde yok; fiyat boş gelirse buton fiyatsız görünür.
 - Son sanat (öğe ikonları, Fokurdi iskelet animasyonu, arka planlar), müzik, seslendirme.
 - Gizlilik politikası bağlantısı (alan adı kararı bekleniyor).
 - Çoklu çocuk profili (v1.1).

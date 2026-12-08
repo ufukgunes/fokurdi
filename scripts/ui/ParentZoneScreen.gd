@@ -50,6 +50,7 @@ func _ready() -> void:
 
 	Store.purchase_failed.connect(func(_id, _r): _flash(Loc.t("ui.purchase_fail"), Color("c62828")))
 	Store.restore_finished.connect(func(): _flash(Loc.t("ui.restore_done")))
+	Store.purchase_pending.connect(func(_id): _flash(Loc.t("ui.purchase_pending"), UI.COPPER_DARK))
 	if params.has("focus_pack"):
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -210,6 +211,8 @@ func _build_packs() -> Control:
 	var v := _section("🧪 " + Loc.t("ui.packs"))
 	if Store.is_mock():
 		_text(v, "🧪 " + Loc.t("ui.store_mock"), 20)
+	elif not Store.is_available():
+		_text(v, "⚠️ " + Loc.t("ui.store_unavailable"), 20)
 	_pack_row(v, "all", Store.PACK_ALL)
 	for p in GameData.pack_ids:
 		var info: Dictionary = GameData.packs[p]
@@ -242,7 +245,8 @@ func _pack_row(v: VBoxContainer, p: String, product_id: String) -> void:
 	elif soon:
 		row.add_child(UI.label("⏳ " + Loc.t("ui.coming_soon"), 24, UI.COPPER_DARK))
 	else:
-		var b := UI.text_button("%s  %s" % [Loc.t("ui.buy"), Store.price(product_id)], 26)
+		var b := UI.text_button(("%s  %s" % [Loc.t("ui.buy"), Store.price(product_id)]).strip_edges(), 26)
+		b.disabled = not Store.is_available()
 		b.pressed.connect(_buy.bind(product_id, p))
 		row.add_child(b)
 

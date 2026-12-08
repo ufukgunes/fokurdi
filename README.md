@@ -62,9 +62,22 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 3. `translations.csv`'ye `item.<id>` ve `fact.<id>` (tr + en) ekle.
 4. `TestRunner`'ı çalıştır: doğrulayıcı ulaşılamayan öğe, eksik çeviri, ikon tekrarı gibi hataları yakalar.
 
-## Dışa aktarma
+## Dışa aktarma ve satın alma
 
 `export_presets.cfg` Android ve iOS ön ayarlarını içerir. `data/*.csv` dosyaları "keep" içe aktarıcısıyla
-pakete ham olarak girer (`include_filter`), `tests/` ve `tools/` dışarıda kalır. Gerçek IAP eklentileri
-henüz bağlı değil: debug derlemede sahte (mock) mağaza çalışır, release derlemede satın alma kapalıdır
-(bkz. `scripts/autoload/Store.gd`).
+pakete ham olarak girer (`include_filter`), `tests/` ve `tools/` dışarıda kalır.
+
+Satın alma `Store.gd` üzerinden, platforma göre seçilen arka uçla çalışır (`scripts/store/`):
+
+| Ortam | Arka uç | Gereken |
+|---|---|---|
+| Android | `PlayBillingBackend` | [godot-google-play-billing](https://github.com/godot-sdk-integrations/godot-google-play-billing) eklentisi `addons/GodotGooglePlayBilling/` altına kurulup etkinleştirilmeli; Android ön ayarında `gradle_build/use_gradle_build = true` |
+| iOS | `AppStoreBackend` | [godot-ios-plugins](https://github.com/godot-sdk-integrations/godot-ios-plugins) içindeki `inappstore` eklentisi |
+| Editör / debug | `MockBackend` | — (gerçek ödeme yok) |
+| Eklentisiz release | yok | Satın alma butonları kapalı, "mağaza kullanılamıyor" yazar |
+
+Ürün kimlikleri `data/packs.csv` içindeki `product_id` + `pack_all`. Mağaza konsollarında aynı kimliklerle
+**tek seferlik (non-consumable)** ürün olarak tanımlanmalı. Play'de açılışta satın alımlar sorgulanır ve
+iade edilen ürünler kapanır; onaylanmamış satın alımlar otomatik onaylanır (3 gün kuralı).
+⚠️ İki gerçek arka uç da belgelere göre yazıldı ve sahte istemciyle test edildi, ancak gerçek cihazda
+test hesabıyla henüz denenmedi.

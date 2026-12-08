@@ -30,6 +30,9 @@ func _ready() -> void:
 		"test_home_lab_size",
 		"test_suggest_pair",
 		"test_save_backup_recovery",
+		"test_play_billing_logic",
+		"test_app_store_logic",
+		"test_store_owned_sync",
 	]
 	for t in tests:
 		_current = t
@@ -264,3 +267,88 @@ func test_save_backup_recovery() -> void:
 	DirAccess.remove_absolute(SaveManager.path + ".bak")
 	SaveManager.path = prev_path
 	SaveManager.data = prev_data
+
+func _play_backend() -> Array:
+	var be := PlayBillingBackend.new()
+	add_child(be)
+	var fake: Node = load("res://tests/FakeBillingClient.gd").new()
+	be.add_child(fake)
+	be.client = fake
+	be._ready_flag = true
+	return [be, fake]
+
+
+func test_play_billing_logic() -> void:
+	var pair := _play_backend()
+	var be: PlayBillingBackend = pair[0]
+	var fake = pair[1]
+	var granted: Array = []
+	var pending: Array = []
+	var failed: Array = []
+	be.purchased.connect(func(id): granted.append(id))
+	be.purchase_pending.connect(func(id): pending.append(id))
+	be.purchase_failed.connect(func(id, r): failed.append(r))
+	# Onaylanmamış başarılı satın alma -> içerik açılır + acknowledge çağrılır
+	be._on_purchase_updated({"response_code": 0, "purchases": [
+		{"product_ids": ["pack_space"], "purchase_state": 1, "is_acknowledged": false, "purchase_token": "tok1"}]})
+	check(granted == ["pack_space"], "PURCHASED -> içerik açılmalı")
+	check(fake.acknowledged == ["tok1"], "onaylanmamış satın alma acknowledge edilmeli")
+	# Zaten onaylı -> tekrar acknowledge yok
+	be._on_purchase_updated({"response_code": 0, "purchases": [
+		{"product_ids": ["pack_all"], "purchase_state": 1, "is_acknowledged": true, "purchase_token": "tok2"}]})
+	check(fake.acknowledged.size() == 1, "onaylı satın alma tekrar onaylanmamalı")
+	# Bekleyen ödeme -> içerik açılmaz
+	be._on_purchase_updated({"response_code": 0, "purchases": [
+		{"product_ids": ["pack_dino"], "purchase_state": 2, "is_acknowledged": false, "purchase_token": "tok3"}]})
+	check(pending == ["pack_dino"] and not granted.has("pack_dino"), "PENDING içerik açmamalı")
+	# Kullanıcı iptali
+	be._on_purchase_updated({"response_code": 1, "purchases": []})
+	check(failed.has("cancelled"), "iptal bildirilmeli")
+	# purchase() zaten sahip -> açılır
+	fake.purchase_result = {"response_code": 7, "debug_message": ""}
+	be.purchase("pack_ocean")
+	check(granted.has("pack_ocean"), "ITEM_ALREADY_OWNED içerik açmalı")
+	# Geri yükleme listesi
+	var lists: Array = []
+	be.owned_list.connect(func(ids, auth): lists.append([ids, auth]))
+	be._on_query_purchases({"response_code": 0, "purchases": [
+		{"product_ids": ["pack_space"], "purchase_state": 1, "is_acknowledged": true}]})
+	check(lists.size() == 1 and lists[0][0] == ["pack_space"] and lists[0][1], "sorgu yetkili sahiplik listesi vermeli")
+	be._on_query_purchases({"response_code": 6, "purchases": []})
+	check(lists[1][1] == false, "hatalı sorgu yetkili sayılmamalı (önbellek silinmesin)")
+	be.queue_free()
+
+
+func test_app_store_logic() -> void:
+	var be := AppStoreBackend.new()
+	add_child(be)
+	var granted: Array = []
+	var prices: Dictionary = {}
+	var restored: Array = []
+	var done := [false]
+	be.purchased.connect(func(id): granted.append(id))
+	be.prices_updated.connect(func(p): prices.merge(p))
+	be.owned_list.connect(func(ids, _a): restored.append_array(ids))
+	be.restore_done.connect(func(): done[0] = true)
+	be._handle({"type": "product_info", "result": "ok", "ids": ["pack_space", "pack_all"], "localized_prices": ["$1.99", "$6.99"]})
+	check(prices.get("pack_all", "") == "$6.99", "iOS fiyatları eşlenmeli")
+	be._handle({"type": "purchase", "result": "ok", "product_id": "pack_space"})
+	check(granted == ["pack_space"], "iOS satın alma içerik açmalı")
+	be._handle({"type": "restore", "result": "ok", "product_id": "pack_all"})
+	be._handle({"type": "completed", "result": "ok"})
+	check(restored == ["pack_all"] and done[0], "iOS geri yükleme")
+	be.queue_free()
+
+
+func test_store_owned_sync() -> void:
+	var saved: Array = SaveManager.data.owned_packs_cache.duplicate()
+	SaveManager.data.owned_packs_cache = ["pack_space", "pack_all"]
+	# Mağaza yetkili listede pack_all yok (iade edildi) -> kapanmalı
+	Store._on_owned_list(["pack_space"], true)
+	check(SaveManager.data.owned_packs_cache == ["pack_space"], "iade edilen ürün önbellekten düşmeli")
+	Store._on_owned_list(["pack_all", "pack_ocean", "hile_urun"], false)
+	var c: Array = SaveManager.data.owned_packs_cache
+	check(c.has("pack_all") and not c.has("hile_urun") and not c.has("pack_ocean"), "bilinmeyen ve henüz satışta olmayan ürünler yok sayılmalı")
+	Store._grant("bilinmeyen")
+	check(not SaveManager.data.owned_packs_cache.has("bilinmeyen"), "bilinmeyen ürün verilmemeli")
+	SaveManager.data.owned_packs_cache = saved

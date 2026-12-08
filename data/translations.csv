@@ -423,3 +423,5 @@ fact.spacewalk,"Astronotlar istasyonun dışına çıkınca bir iple bağlanır,
 fact.meteor_shower,"Bazı gecelerde onlarca kayan yıldız görülür: buna meteor yağmuru denir.","On some nights you can see lots of shooting stars: a meteor shower."
 ui.nudge,"Hmm… şunu denesek mi?","Hmm… shall we try this?"
 ui.vibration,"Titreşim","Vibration"
+ui.purchase_pending,"Ödeme onay bekliyor; onaylanınca paket otomatik açılacak.","Payment is pending; the pack will open automatically once approved."
+ui.store_unavailable,"Mağaza şu an kullanılamıyor. İnternet bağlantınızı kontrol edip tekrar deneyin.","The store is not available right now. Check your connection and try again."

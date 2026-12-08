@@ -1,0 +1,35 @@
+extends Node
+## Testler için BillingClient taklidi (API belgesindeki sinyal/metot adlarıyla).
+
+signal connected
+signal disconnected
+signal connect_error(code: int, msg: String)
+signal query_product_details_response(r: Dictionary)
+signal query_purchases_response(r: Dictionary)
+signal on_purchase_updated(r: Dictionary)
+signal acknowledge_purchase_response(r: Dictionary)
+
+var acknowledged: Array = []
+var purchase_result := {"response_code": 0, "debug_message": ""}
+var purchased_ids: Array = []
+
+
+func start_connection() -> void:
+	pass
+
+
+func query_product_details(_ids: PackedStringArray, _type: int) -> void:
+	pass
+
+
+func query_purchases(_type: int) -> void:
+	pass
+
+
+func purchase(product_id: String) -> Dictionary:
+	purchased_ids.append(product_id)
+	return purchase_result
+
+
+func acknowledge_purchase(token: String) -> void:
+	acknowledged.append(token)
