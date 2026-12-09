@@ -51,7 +51,6 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 - IAP arka uçları yazıldı (`scripts/store/`) ama eklentiler projeye kurulmadı ve gerçek cihazda test hesabıyla denenmedi. Play `product_details` içindeki fiyat alanının adı belgelerde yok; fiyat boş gelirse buton fiyatsız görünür.
 - Son sanat (öğe ikonları, Fokurdi iskelet animasyonu, arka planlar), müzik, seslendirme.
 - Gizlilik politikası bağlantısı (alan adı kararı bekleniyor).
-- Çoklu çocuk profili (v1.1).
 
 ## Sizin kararınızı bekleyen sorular
 
@@ -59,3 +58,4 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 2. Raftaki **dokununca kazana atma** davranışı kalsın mı, yoksa spec'teki gibi yalnızca sürükleme mi olsun?
 3. **Otomatik sipariş teslimi** kalsın mı?
 4. Spec 16'daki açık kararlar hâlâ açık: yaş bandı, ilk ücretli paket (Uzay/Dinozor), seslendirme yöntemi, fiyat kademeleri, alan adı.
+5. **Emoji yazı tipi gömülsün mü?** Son çizimler gelene kadar ikonlar sistem emojisi. 🪺 Yuva ve 🫙 Şişe Android 13, 🦣 🛖 🫕 🪥 gibileri Android 11 ister; daha eski tabletlerde kutu (□) görünür. `art/fonts/emoji.ttf` olarak Noto Color Emoji (OFL, ~10 MB) konursa kod otomatik kullanır ve her cihazda aynı görünür. Alternatif: en düşük Android sürümünü yükseltmek ya da bu öğelere öncelikli çizim yapmak.

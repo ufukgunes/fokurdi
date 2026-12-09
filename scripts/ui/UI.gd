@@ -34,6 +34,14 @@ static func category_color(cat: String) -> Color:
 static func make_theme() -> Theme:
 	var th := Theme.new()
 	th.default_font_size = 28
+	var emoji := emoji_font()
+	if emoji:
+		# Gömülü emoji yazı tipi: eski Android'lerde yeni emojiler (🪺 🫙…) kutu görünmesin,
+		# her cihazda aynı çizim. Metin yine varsayılan yazı tipinden gelir.
+		var f := FontVariation.new()
+		f.base_font = ThemeDB.fallback_font
+		f.fallbacks = [emoji]
+		th.default_font = f
 	th.set_color("font_color", "Label", INK)
 	th.set_color("font_color", "Button", INK)
 	th.set_color("font_hover_color", "Button", INK)
@@ -50,6 +58,16 @@ static func make_theme() -> Theme:
 	th.set_stylebox("disabled", "Button", box(Color(1, 1, 1, 0.4), 22, 2, Color(0, 0, 0, 0.1)))
 	th.set_stylebox("panel", "PanelContainer", box(CREAM, 28, 4, COPPER.lightened(0.3)))
 	return th
+
+
+const EMOJI_FONT_PATH := "res://art/fonts/emoji.ttf"
+
+
+## art/fonts/emoji.ttf varsa (ör. Noto Color Emoji, OFL lisanslı) onu döndürür; yoksa null (sistem emojisi).
+static func emoji_font() -> Font:
+	if ResourceLoader.exists(EMOJI_FONT_PATH):
+		return load(EMOJI_FONT_PATH) as Font
+	return null
 
 
 static func box(bg: Color, radius: int = 20, border: int = 0, border_color: Color = Color.TRANSPARENT) -> StyleBoxFlat:

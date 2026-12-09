@@ -1,0 +1,65 @@
+# Gerçek Cihaz Test Listesi
+
+Bilgisayarda (`./run_tests.ps1`) doğrulanamayan, yalnız telefonda/tablette görülebilecek maddeler.
+Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android tablet** ve **bir iPhone** ile geçilmeli.
+
+## Hazırlık
+
+- [ ] Android: [godot-google-play-billing](https://github.com/godot-sdk-integrations/godot-google-play-billing) `addons/` altında ve etkin;
+      Android ön ayarında `gradle_build/use_gradle_build=true` (eklenti Gradle derlemesi ister; şu an `false`).
+      *Proje > Android Derleme Şablonunu Yükle* bir kez çalıştırılmalı.
+- [ ] `package/unique_name` (`com.guneslabs.fokurdi`) son hâline getirildi — mağazaya yüklendikten sonra değişmez.
+- [ ] Play Console'da `pack_space` ve `pack_all` **tek seferlik (non-consumable)** ürün olarak tanımlı; test hesabı "lisans testçisi".
+- [ ] iOS: `inappstore` eklentisi kurulu; App Store Connect'te aynı ürün kimlikleri.
+- [ ] **Release** derlemesi (hata ayıklama derlemesi sahte mağazayı kullanır, gerçek ödeme akışını test etmez).
+
+## Satın alma (en riskli bölüm)
+
+- [ ] Ebeveyn Alanı > Laboratuvarlar: fiyatlar mağazadan geliyor (yerel para birimiyle). *Play'de fiyat alanının adı cihazda doğrulanmadı.*
+- [ ] Uzay satın al → ödeme sayfası → onay → Uzay hemen açılır, 🛸 şapka verilir.
+- [ ] Ödeme sayfasında **vazgeç** → hata mesajı yok/nazik, kilit açılmaz.
+- [ ] "Bekleyen" ödeme (Play test kartı: *yavaş onaylanan*) → içerik açılmaz, mesaj "bekliyor"; onaylanınca uygulama yeniden açıldığında açılır.
+- [ ] Uygulamayı silip yeniden kur → **Satın alımları geri yükle** → Uzay geri gelir.
+- [ ] Play: satın almadan 3 gün sonra iade edilmediğini kontrol et (onaylama/acknowledge çalışıyor demektir).
+- [ ] İnternet kapalıyken Ebeveyn Alanı açılır, çökmez; satın al düğmesi anlaşılır bir hata verir.
+- [ ] Paket satın alındıktan sonra **ikinci çocuk profilinde** de açık.
+
+## Android'e özgü
+
+- [ ] **Geri tuşu / geri hareketi:** kitap, harita, gardırop, renk kazanı, Ebeveyn Alanı'ndan geri → laboratuvar; uygulama **kapanmaz**.
+      Açık bir pencerede (keşif kartı, ipucu, ebeveyn kilidi) geri → yalnız pencere kapanır.
+- [ ] Uzay Laboratuvarı'ndan kitaba git → geri → yine Uzay.
+- [ ] **Çentik / kamera deliği:** telefonu iki yöne de yatay çevir; sol/sağ üst düğmeler (Harita, Gardırop, kilit) tamamen görünür ve dokunulabilir.
+- [ ] Titreşim: malzeme kazana düşünce kısa, keşifte biraz uzun titreşim (Ebeveyn Alanı'nda kapatılabiliyorsa kapalıyken hiç).
+- [ ] Ekran zaman aşımı: oyun açıkken ekran kararmıyor.
+
+## iOS'a özgü
+
+- [ ] Ana ekran çubuğu (home indicator) ve çentik rafın/düğmelerin üstünü örtmüyor.
+- [ ] Sessiz anahtarı açıkken efektler susuyor mu? (Beklenen davranışı seç ve kaydet.)
+
+## Yaşam döngüsü
+
+- [ ] Oyunu arka plana al, 10 dk bekle, dön → Ebeveyn Alanı'ndaki "bugün oynanan" süre bu 10 dakikayı **içermez**.
+- [ ] Keşif yaptıktan hemen sonra uygulamayı görev yöneticisinden kapat → yeniden aç → keşif kayıtlı.
+- [ ] Gece yarısını geçen oturum: ertesi gün süre sıfırdan başlar, grafik iki güne bölünür.
+- [ ] Telefon araması / bildirim gelince müzik durur, dönünce devam eder.
+
+## Süre sınırı ve ebeveyn kilidi
+
+- [ ] 15 dk sınır → Fokurdi uyur; uyurken hiçbir düğme oyunu açmaz; ebeveyn kilidiyle +15 dk verilebilir.
+- [ ] Ebeveyn kilidi: 2 sn basılı tut + yazıyla sorulan toplama; 4–5 yaşındaki bir çocuk rastgele dokunarak geçememeli.
+
+## Ses ve görüntü
+
+- [ ] Müzik ilk açılışta takılma yapmıyor (kodla üretilen müzik arka planda hazırlanır); düşük segment telefonda da.
+- [ ] Emoji ikonları doğru görünüyor. Sistem emojisi kullanılıyorsa (gömülü `art/fonts/emoji.ttf` yoksa):
+      🪺 Yuva ve 🫙 Şişe **Android 13**, 🦣 🦤 🛖 🫕 🪥 🪨 🪵 🪶 **Android 11** ister — daha eski bir tablette kitapta bunlara bak.
+- [ ] Tablet (4:3) ve uzun telefon (20:9) düzeni: raf, kazan ve müşteri kapısı üst üste binmiyor.
+- [ ] Ses seviyeleri: müzik, efektlerin ve seslendirmenin altında kalıyor.
+
+## Mağaza uyumu (yayından önce)
+
+- [ ] Ağ isteği yok: `permissions/internet=false` (yalnız `vibrate` açık). Faturalandırma eklentisinin eklediği izinler dışında izin yok.
+- [ ] Gizlilik politikası bağlantısı Ebeveyn Alanı'nda (ebeveyn kilidi arkasında) — **adres henüz yok**.
+- [ ] Apple Kids kategorisi ve Google Play Aileler politikası güncel hâlleriyle tekrar okundu.
