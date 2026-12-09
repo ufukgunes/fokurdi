@@ -642,6 +642,7 @@ func test_device_file_recovery() -> void:
 	SaveManager.load_device()
 	check(SaveManager.profiles().size() == 2 and not SaveManager.profile("p2").is_empty(),
 			"cihaz dosyası kaybolunca ikinci çocuğun profili diskten geri kurulur")
+	check(SaveManager.profile("p2").get("avatar", "") == "🐼", "geri kurulan profilin avatarı korunur")
 	# 3) Doğrulanamayan yazım sağlam dosyanın yerine geçmez
 	var p := "user://recovery_probe.json"
 	check(SaveManager.write_json_safely(p, {"a": 1}), "güvenli yazım başarılı")

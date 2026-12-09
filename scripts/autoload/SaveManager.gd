@@ -80,10 +80,15 @@ func load_device() -> void:
 			device[k] = raw[k]
 	if raw.is_empty():
 		# Cihaz dosyası ve yedeği yok/bozuk: diskteki çocuk kayıtlarından profil listesini yeniden kur.
+		var first_av: String = String(read_json_with_backup(profile_path("p1")).get("avatar", ""))
+		if first_av != "":
+			device.profiles[0].avatar = first_av
 		for i in range(2, MAX_PROFILES + 1):
 			var id := "p%d" % i
 			if FileAccess.file_exists(profile_path(id)) or FileAccess.file_exists(profile_path(id) + ".bak"):
-				device.profiles.append({"id": id, "avatar": AVATARS[(i - 1) % AVATARS.size()]})
+				var saved := read_json_with_backup(profile_path(id))
+				var av: String = String(saved.get("avatar", ""))
+				device.profiles.append({"id": id, "avatar": av if av != "" else AVATARS[(i - 1) % AVATARS.size()]})
 	if device.profiles.is_empty():
 		device.profiles = default_device().profiles
 
@@ -144,6 +149,7 @@ func add_profile(av: String = "") -> String:
 	save_device()
 	var fresh := default_data()
 	fresh.settings = data.settings.duplicate(true)
+	fresh.avatar = av
 	write_json_safely(profile_path(id), fresh)
 	return id
 
@@ -172,6 +178,15 @@ func set_avatar(id: String, av: String) -> void:
 	if not p.is_empty():
 		p.avatar = av
 		save_device()
+		# Kopyası çocuğun kendi kaydında da dursun
+		if id == active_profile():
+			data.avatar = av
+			mark_dirty()
+		else:
+			var d := _read_json(profile_path(id))
+			if not d.is_empty():
+				d.avatar = av
+				write_json_safely(profile_path(id), d)
 
 
 func unused_avatar() -> String:
@@ -203,6 +218,7 @@ static func default_data() -> Dictionary:
 		"stars": 0,
 		"hints": START_HINTS,
 		"hint_levels": {},         # id -> 0..3
+		"avatar": "",              # profil avatarının kopyası (cihaz dosyası kaybolursa geri kurmak için)
 		"orders_done": [],
 		"active_order": "",
 		"color_done": [],
@@ -260,6 +276,10 @@ func load_game() -> void:
 	var parsed := read_json_with_backup(path)
 	if not parsed.is_empty():
 		data = migrate(parsed)
+	# Avatarın kopyası çocuğun kaydında da tutulur (eski kayıtlarda boştur).
+	if String(data.get("avatar", "")) != avatar():
+		data.avatar = avatar()
+		_dirty = true
 	changed.emit()
 
 
