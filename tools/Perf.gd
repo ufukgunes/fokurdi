@@ -36,6 +36,8 @@ func _ready() -> void:
 				await get_tree().process_frame
 				worst = maxf(worst, (Time.get_ticks_usec() - f0) / 1000.0)
 			var key: String = s[0] + " " + String(s[1].get("pack", ""))
+			if round == 0:
+				print("%-14s İLK açılış %6.1f ms   sonraki en uzun kare %5.1f ms" % [key, build_ms, worst])
 			if round > 0:
 				best[key] = minf(best.get(key, 1e9), build_ms)
 				worst_frame[key] = maxf(worst_frame.get(key, 0.0), worst)

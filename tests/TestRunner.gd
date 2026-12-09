@@ -46,6 +46,7 @@ func _ready() -> void:
 		"test_voiced_lines_listed",
 		"test_orders_prefer_lab",
 		"test_icon_silhouette",
+		"test_emoji_warmer",
 	]
 	for t in tests:
 		_current = t
@@ -603,3 +604,14 @@ func test_icon_silhouette() -> void:
 	ic.silhouette = false
 	check(glyph.modulate == Color.WHITE, "gölge kalkınca emoji renkli")
 	ic.queue_free()
+
+
+func test_emoji_warmer() -> void:
+	# Isıtılan boyutlar raf ve kitap simgelerinin gerçekte çizdiği boyutlarla aynı olmalı.
+	var shelf_fs := int(Shelf.SLOT * ItemIcon.EMOJI_SCALE)
+	var book_fs := int(104 * ItemIcon.EMOJI_SCALE)
+	check(EmojiWarmer.sizes().has(shelf_fs) and EmojiWarmer.sizes().has(book_fs), "ısıtıcı raf ve kitap boyutlarını kapsar")
+	var src := FileAccess.get_file_as_string("res://scripts/ui/BookScreen.gd")
+	check(src.contains("ItemIcon.make(id, 104"), "kitap simge boyutu 104 (ısıtıcıyla eşleşmeli)")
+	var jobs := EmojiWarmer.build_jobs(["water", "water", "fire"])
+	check(jobs.size() == 2 * EmojiWarmer.sizes().size(), "aynı emoji iki kez ısıtılmaz")

@@ -19,6 +19,10 @@ func _ready() -> void:
 	background = Background.new()
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
+	# İlk kitap/raf açılışında takılma olmasın: emojileri arka planda önbelleğe al.
+	var warmer := EmojiWarmer.new()
+	warmer.start(GameData.item_ids)
+	add_child(warmer)
 	screen_layer = Control.new()
 	screen_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	screen_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
