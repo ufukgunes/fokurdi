@@ -19,6 +19,8 @@ var _hints: Label
 var _cat_bar: HBoxContainer
 var _bubble: SpeechBubble
 var _scroll: ScrollContainer
+## Hücre stilleri tüm hücrelerde paylaşılır (yüzlerce kopya oluşturulmasın).
+static var _cell_styles: Dictionary = {}
 
 
 func _ready() -> void:
@@ -137,9 +139,11 @@ func _make_cell(id: String) -> Control:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(130, 170)
 	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	b.add_theme_stylebox_override("hover", UI.box(Color(1, 0.9, 0.8, 0.5), 20))
-	b.add_theme_stylebox_override("pressed", UI.box(Color(1, 0.85, 0.7, 0.7), 20))
+	if _cell_styles.is_empty():
+		_cell_styles = {"normal": StyleBoxEmpty.new(), "hover": UI.box(Color(1, 0.9, 0.8, 0.5), 20),
+			"pressed": UI.box(Color(1, 0.85, 0.7, 0.7), 20)}
+	for k in _cell_styles:
+		b.add_theme_stylebox_override(k, _cell_styles[k])
 	var v := VBoxContainer.new()
 	v.set_anchors_preset(Control.PRESET_FULL_RECT)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE

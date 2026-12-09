@@ -45,6 +45,7 @@ func _ready() -> void:
 		"test_plural_one",
 		"test_voiced_lines_listed",
 		"test_orders_prefer_lab",
+		"test_icon_silhouette",
 	]
 	for t in tests:
 		_current = t
@@ -591,3 +592,14 @@ func test_orders_prefer_lab() -> void:
 	# Tercih edilen pakette uygun sipariş yoksa diğerleri gelir
 	var any := OrderManager.pick(GameData.orders, ["o_rabbit_rain"], disc, base, GameData.recipes, GameData.items, owned, rng, "", "dino")
 	check(not any.is_empty(), "tercih edilen pakette sipariş yoksa yine de sipariş gelir")
+
+
+func test_icon_silhouette() -> void:
+	# Renkli emojiye çizim rengi uygulanmaz: gölge, emojiyi çizen düğümün modulate'i ile yapılmalı.
+	var ic := ItemIcon.make("rain", 100, true)
+	add_child(ic)
+	var glyph: CanvasItem = ic._glyph if ic._glyph else ic._tex
+	check(glyph != null and glyph.modulate == ItemIcon.SILHOUETTE, "gölge simgede emoji karartılır")
+	ic.silhouette = false
+	check(glyph.modulate == Color.WHITE, "gölge kalkınca emoji renkli")
+	ic.queue_free()

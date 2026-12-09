@@ -2,6 +2,11 @@ class_name ItemIcon
 extends Control
 ## Bir öğenin görseli: kategori renginde daire + ikon. Gölge (siluet) modunu destekler.
 ## Son çizimler gelince burada emoji yerine art/items/<id>.png kullanılır.
+## Emoji, Label düğümü yerine doğrudan _draw içinde çizilir: kitap/raf yüzlerce ikon kurar ve
+## emoji Label'ı (yedek yazı tipi araması + yerleşim) ~6 kat yavaştır (tools/Perf.tscn).
+
+const SILHOUETTE := Color(0.16, 0.1, 0.08, 0.92)
+const EMOJI_SCALE := 0.56
 
 var item_id: String = ""
 var silhouette := false:
@@ -11,8 +16,8 @@ var silhouette := false:
 var show_bg := true
 var ring_color := Color.TRANSPARENT
 
-var _label: Label
 var _tex: TextureRect
+var _glyph: _Glyph
 
 
 static func make(id: String, px: float, shadow: bool = false) -> ItemIcon:
@@ -37,36 +42,53 @@ func _ready() -> void:
 		_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_tex)
 	else:
-		_label = UI.emoji_label(GameData.icon(item_id), int(custom_minimum_size.x * 0.56))
-		_label.set_anchors_preset(Control.PRESET_FULL_RECT)
-		add_child(_label)
+		# Siluet için modulate gerekir (renkli emojiye çizim rengi uygulanmaz): hafif alt düğüm.
+		_glyph = _Glyph.new()
+		_glyph.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_glyph)
 	_refresh()
 	resized.connect(queue_redraw)
 
 
 func set_item(id: String) -> void:
 	item_id = id
-	if _label:
-		_label.text = GameData.icon(id)
 	_refresh()
 
 
 func _refresh() -> void:
-	var target: CanvasItem = _label if _label else _tex
+	var target: CanvasItem = _tex if _tex else _glyph
 	if target:
-		target.modulate = Color(0.16, 0.1, 0.08, 0.92) if silhouette else Color.WHITE
+		target.modulate = SILHOUETTE if silhouette else Color.WHITE
+	if _glyph:
+		_glyph.text = GameData.icon(item_id)
+		_glyph.queue_redraw()
 	queue_redraw()
 
 
 func _draw() -> void:
-	if not show_bg:
-		return
 	var r := minf(size.x, size.y) / 2.0
 	var c := size / 2.0
-	var col := Color("e8e0d8") if silhouette else UI.category_color(GameData.item(item_id).get("category", ""))
-	draw_circle(c + Vector2(0, 3), r - 2, Color(0, 0, 0, 0.08))
-	draw_circle(c, r - 3, col)
-	if ring_color.a > 0.0:
-		draw_arc(c, r - 3, 0, TAU, 48, ring_color, 5.0, true)
-	elif GameData.is_big(item_id) and not silhouette:
-		draw_arc(c, r - 3, 0, TAU, 48, UI.GOLD, 4.0, true)
+	if show_bg:
+		var col := Color("e8e0d8") if silhouette else UI.category_color(GameData.item(item_id).get("category", ""))
+		draw_circle(c + Vector2(0, 3), r - 2, Color(0, 0, 0, 0.08))
+		draw_circle(c, r - 3, col)
+		if ring_color.a > 0.0:
+			draw_arc(c, r - 3, 0, TAU, 48, ring_color, 5.0, true)
+		elif GameData.is_big(item_id) and not silhouette:
+			draw_arc(c, r - 3, 0, TAU, 48, UI.GOLD, 4.0, true)
+
+
+## Emojiyi Label olmadan çizer (yazı tipi şekillendirme önbelleğini kullanır).
+class _Glyph extends Control:
+	var text := ""
+
+	func _ready() -> void:
+		resized.connect(queue_redraw)
+
+	func _draw() -> void:
+		var fs := int(minf(size.x, size.y) * ItemIcon.EMOJI_SCALE)
+		var f := get_theme_default_font()
+		var w := f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var base_y := size.y / 2.0 + (f.get_ascent(fs) - f.get_descent(fs)) / 2.0
+		draw_string(f, Vector2(size.x / 2.0 - w / 2.0, base_y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
