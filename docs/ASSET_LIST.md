@@ -207,6 +207,7 @@
 | `ui.who_plays` | Kim oynuyor? | Who's playing? |
 | `ui.color_close` | Çok yaklaştın! | So close! |
 | `ui.color_all_done` | Bütün renkleri yaptın, harikasın! | You made every color, you're amazing! |
+| `ui.locked_elsewhere` | Bu tarif başka bir laboratuvarda! | This recipe is in another lab! |
 | `drop.R` | Kırmızı | Red |
 | `drop.Y` | Sarı | Yellow |
 | `drop.B` | Mavi | Blue |
@@ -292,4 +293,4 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
 
-**Toplam:** 164 öğe ikonu, 824 seslendirme kaydı (2 dil).
+**Toplam:** 164 öğe ikonu, 826 seslendirme kaydı (2 dil).

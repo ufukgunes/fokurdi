@@ -386,8 +386,14 @@ func _add_to_pot(id: String) -> void:
 			fokurdi.play(Fokurdi.State.HUNGRY)
 			var pack_name := Loc.t("pack." + String(res.pack))
 			bubble.say(Loc.f("ui.locked_recipe", {"pack": pack_name}), 2.5, ["shadow:" + String(res.result)])
-			await get_tree().create_timer(1.6).timeout
-			await main.show_call_adult(res.pack)
+			Audio.say("ui.locked_elsewhere")
+			# Tam ekran "büyüğünü çağır" kartı paket başına oturumda bir kez (spec 6.3: ısrarcı satış pop-up'ı yok);
+			# sonrakilerde yalnız balon + gölge.
+			if main.first_locked_hint(res.pack):
+				await get_tree().create_timer(1.6).timeout
+				await main.show_call_adult(res.pack)
+			else:
+				await get_tree().create_timer(1.2).timeout
 		RecipeResolver.Status.OK:
 			await _on_result(res.result)
 	busy = false

@@ -4,6 +4,7 @@ extends Node
 ## en kötü durum). Düşük oran = çocuk tıkanır; ipucu ve "şunu denesek mi?" dürtmesi orada devreye girmeli.
 ##   godot --headless --path . res://tools/Balance.tscn [-- --pack=space [--focus]]
 ## --focus: çocuk yeni paketin öğeleriyle oynar (çiftin en az biri o paketten).
+## --unreleased: "Yakında" paketleri de yükler (ör. --pack=dino --unreleased).
 
 const RUNS := 30
 
@@ -16,6 +17,9 @@ func _ready() -> void:
 			pack = a.substr(7)
 		if a == "--focus":
 			focus = true
+		if a == "--unreleased":
+			GameData.include_unreleased = true
+			GameData.load_all(GameData.DATA_DIR)
 	var owned: Array = ["home", "color"] if pack == "home" else ["home", "color", pack]
 	var base := GameData.base_items(owned)
 	var start: Array = base.duplicate()

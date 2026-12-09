@@ -598,3 +598,4 @@ exp.fossil_print.do,"Hamuru düzleştirip nesneyi bastırın ve kaldırın. İzd
 exp.fossil_print.why,"Fosiller de böyle oluşur: yumuşak çamurdaki iz zamanla taşa dönüşür.","Fossils form this way too: a print in soft mud slowly turns to stone."
 ui.report_week.one,"Bu hafta {n} yeni keşif","{n} new discovery this week"
 ui.profile_stats.one,"{n} keşif · 🌟 {s}","{n} discovery · 🌟 {s}"
+ui.locked_elsewhere,"Bu tarif başka bir laboratuvarda!","This recipe is in another lab!"

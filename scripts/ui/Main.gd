@@ -10,6 +10,7 @@ var current_name := ""
 var _sleep: Control
 ## Son açılan laboratuvar: geri tuşu oraya döner.
 var last_lab_pack := "home"
+var _locked_hint_shown := {}
 var _last_lab_profile := ""
 
 
@@ -133,6 +134,14 @@ func open_parent_gate(on_success: Callable) -> void:
 	var ok: bool = await g.done
 	if ok:
 		on_success.call()
+
+
+## Laboratuvarda kilitli tarif: tam ekran kart bu oturumda bu paket için ilk kez mi? (Harita kapısı her zaman açar.)
+func first_locked_hint(pack: String) -> bool:
+	if _locked_hint_shown.has(pack):
+		return false
+	_locked_hint_shown[pack] = true
+	return true
 
 
 ## "Büyüğünü çağır" kartı (kilitli paket).

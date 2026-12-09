@@ -163,6 +163,20 @@ func run() -> void:
 	check(not SaveManager.is_known("telescope"), "kilitli öğe keşfedilmedi")
 	await close_overlays()
 	await wait(0.5)
+	# İkinci kilitli deneme: tam ekran kart yine açılmaz (ısrarcı satış yok), balon + ses yeter
+	Audio.said_log.clear()
+	lab()._add_to_pot("glass")
+	await wait(0.1)
+	lab()._add_to_pot("star")
+	await wait(3.0)
+	var card_again := false
+	for c in main.overlay_layer.get_children():
+		if c is CallAdultCard:
+			card_again = true
+	check(not card_again, "aynı paketin ikinci kilitli tarifinde kart tekrar açılmaz")
+	check(Audio.said_log.has("ui.locked_elsewhere"), "kilitli tarif seslendirilir")
+	check(not lab().busy, "kilitli tariften sonra kazan yeniden kullanılabilir")
+	await close_overlays()
 
 	# Satın alma (mock) -> teleskop açılır
 	Store.purchase("pack_space")
