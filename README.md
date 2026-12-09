@@ -13,6 +13,8 @@ godot --headless --path . res://tests/TestRunner.tscn   # birim testleri + içer
 godot --headless --path . res://tests/FlowTest.tscn     # uçtan uca akış testi (oyunu otomatik oynar)
 godot --path . res://tools/Screenshots.tscn -- --out=C:/klasor [--lang=en]   # tüm ekranların görüntüsü
 godot --headless --path . res://tools/AssetList.tscn     # docs/ASSET_LIST.md + seslendirme metinleri (docs/voice_*.tsv)
+godot --path . res://tools/Perf.tscn                     # ekran kurulum süreleri (değişiklik öncesi/sonrası karşılaştırma)
+./run_tests.ps1                                           # iki testi birden çalıştırır (zaman aşımı korumalı)
 ```
 
 Testlerin çıkış kodu 0 ise her şey geçti. Kayıt dosyası: `user://save.json`
