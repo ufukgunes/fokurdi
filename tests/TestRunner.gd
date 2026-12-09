@@ -47,6 +47,7 @@ func _ready() -> void:
 		"test_orders_prefer_lab",
 		"test_icon_silhouette",
 		"test_emoji_warmer",
+		"test_device_file_recovery",
 	]
 	for t in tests:
 		_current = t
@@ -615,3 +616,42 @@ func test_emoji_warmer() -> void:
 	check(src.contains("ItemIcon.make(id, 104"), "kitap simge boyutu 104 (ısıtıcıyla eşleşmeli)")
 	var jobs := EmojiWarmer.build_jobs(["water", "water", "fire"])
 	check(jobs.size() == 2 * EmojiWarmer.sizes().size(), "aynı emoji iki kez ısıtılmaz")
+
+
+func test_device_file_recovery() -> void:
+	var prev_dev: Dictionary = SaveManager.device.duplicate(true)
+	var prev_data: Dictionary = SaveManager.data.duplicate(true)
+	var prev_path := SaveManager.path
+	SaveManager.use_test_storage("recovery")
+	# 1) Bozuk device.json -> yedekten dön (iki profil ve satın alım korunur)
+	SaveManager.load_device()
+	SaveManager.add_profile("🐼")
+	SaveManager.device.owned_packs_cache = ["pack_space"]
+	SaveManager.save_device()
+	SaveManager.save_device()   # önceki sağlam hâl .bak olur
+	check(FileAccess.file_exists(SaveManager.device_path + ".bak"), "cihaz dosyası yedeği oluşur")
+	var f := FileAccess.open(SaveManager.device_path, FileAccess.WRITE)
+	f.store_string("{yarım kal")
+	f.close()
+	SaveManager.load_device()
+	check(SaveManager.profiles().size() == 2 and SaveManager.device.owned_packs_cache.has("pack_space"),
+			"bozuk cihaz dosyasında profiller ve satın alımlar yedekten döner")
+	# 2) Cihaz dosyası ve yedeği tamamen kayıp -> diskteki çocuk kayıtlarından profil listesi
+	DirAccess.remove_absolute(SaveManager.device_path)
+	DirAccess.remove_absolute(SaveManager.device_path + ".bak")
+	SaveManager.load_device()
+	check(SaveManager.profiles().size() == 2 and not SaveManager.profile("p2").is_empty(),
+			"cihaz dosyası kaybolunca ikinci çocuğun profili diskten geri kurulur")
+	# 3) Doğrulanamayan yazım sağlam dosyanın yerine geçmez
+	var p := "user://recovery_probe.json"
+	check(SaveManager.write_json_safely(p, {"a": 1}), "güvenli yazım başarılı")
+	check(SaveManager.write_json_safely(p, {"a": 2}), "ikinci güvenli yazım başarılı")
+	check(int(SaveManager.read_json_with_backup(p).a) == 2 and int(SaveManager._read_json(p + ".bak").a) == 1, "yeni dosya + önceki yedek")
+	check(not FileAccess.file_exists(p + ".tmp"), "geçici dosya kalmaz")
+	for x in [p, p + ".bak"]:
+		DirAccess.remove_absolute(x)
+	SaveManager.cleanup_test_storage()
+	SaveManager.use_test_storage("unit_test")
+	SaveManager.device = prev_dev
+	SaveManager.data = prev_data
+	SaveManager.path = prev_path

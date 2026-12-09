@@ -52,7 +52,7 @@ func use_test_storage(prefix: String) -> void:
 
 
 func cleanup_test_storage() -> void:
-	var files: Array = [device_path]
+	var files: Array = [device_path, device_path + ".bak", device_path + ".tmp"]
 	for i in range(1, MAX_PROFILES + 2):
 		var p := profile_path("p%d" % i)
 		files.append_array([p, p + ".bak", p + ".tmp"])
@@ -74,18 +74,22 @@ static func default_device() -> Dictionary:
 
 func load_device() -> void:
 	device = default_device()
-	var raw := _read_json(device_path)
+	var raw := read_json_with_backup(device_path)
 	for k in raw:
 		if device.has(k) and typeof(device[k]) == typeof(raw[k]):
 			device[k] = raw[k]
+	if raw.is_empty():
+		# Cihaz dosyası ve yedeği yok/bozuk: diskteki çocuk kayıtlarından profil listesini yeniden kur.
+		for i in range(2, MAX_PROFILES + 1):
+			var id := "p%d" % i
+			if FileAccess.file_exists(profile_path(id)) or FileAccess.file_exists(profile_path(id) + ".bak"):
+				device.profiles.append({"id": id, "avatar": AVATARS[(i - 1) % AVATARS.size()]})
 	if device.profiles.is_empty():
 		device.profiles = default_device().profiles
 
 
 func save_device() -> void:
-	var f := FileAccess.open(device_path, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(device, "\t"))
+	write_json_safely(device_path, device)
 
 
 func profiles() -> Array:
@@ -140,9 +144,7 @@ func add_profile(av: String = "") -> String:
 	save_device()
 	var fresh := default_data()
 	fresh.settings = data.settings.duplicate(true)
-	var f := FileAccess.open(profile_path(id), FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(fresh, "\t"))
+	write_json_safely(profile_path(id), fresh)
 	return id
 
 
@@ -150,7 +152,7 @@ func delete_profile(id: String) -> bool:
 	if device.profiles.size() <= 1 or profile(id).is_empty():
 		return false
 	var p := profile_path(id)
-	for file in [p, p + ".bak"]:
+	for file in [p, p + ".bak", p + ".tmp"]:
 		if FileAccess.file_exists(file):
 			DirAccess.remove_absolute(file)
 	device.profiles.erase(profile(id))
@@ -255,12 +257,7 @@ static func _merge_into(target: Dictionary, src: Dictionary) -> void:
 
 func load_game() -> void:
 	data = default_data()
-	var parsed := _read_json(path)
-	if parsed.is_empty() and FileAccess.file_exists(path + ".bak"):
-		# Ana kayıt bozuk/eksik: bir önceki sağlam kayda dön (çocuğun keşifleri kaybolmasın).
-		parsed = _read_json(path + ".bak")
-		if not parsed.is_empty():
-			push_warning("Kayıt bozuk; yedekten geri yüklendi.")
+	var parsed := read_json_with_backup(path)
 	if not parsed.is_empty():
 		data = migrate(parsed)
 	changed.emit()
@@ -278,22 +275,42 @@ static func _read_json(p: String) -> Dictionary:
 
 func save_now() -> void:
 	_dirty = false
-	var tmp := path + ".tmp"
+	if not write_json_safely(path, data):
+		_dirty = true  # bir sonraki otomatik kayıtta yeniden dene
+
+
+## Güvenli yazma: geçici dosyaya yaz, geri okuyup doğrula, sağlam eski dosyayı .bak yap, sonra yerine koy.
+## Yazma yarıda kalırsa (pil bitti, disk doldu) eski kayıt ya da yedeği her zaman sağlam kalır.
+static func write_json_safely(p: String, d: Dictionary) -> bool:
+	var tmp := p + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
-		push_error("Kayıt yazılamadı: %s" % FileAccess.get_open_error())
-		return
-	f.store_string(JSON.stringify(data, "\t"))
+		push_error("Kayıt yazılamadı: %s (%s)" % [p, FileAccess.get_open_error()])
+		return false
+	f.store_string(JSON.stringify(d, "	"))
 	f.close()
-	if FileAccess.file_exists(path):
-		# Mevcut sağlam kayıt yedeğe taşınır; yeni kayıt yazılırken bir şey olursa yedek kalır.
-		if not _read_json(path).is_empty():
-			if FileAccess.file_exists(path + ".bak"):
-				DirAccess.remove_absolute(path + ".bak")
-			DirAccess.rename_absolute(path, path + ".bak")
+	if _read_json(tmp).is_empty():
+		push_error("Kayıt doğrulanamadı (disk dolu olabilir): " + p)
+		DirAccess.remove_absolute(tmp)
+		return false
+	if FileAccess.file_exists(p):
+		if not _read_json(p).is_empty():
+			if FileAccess.file_exists(p + ".bak"):
+				DirAccess.remove_absolute(p + ".bak")
+			DirAccess.rename_absolute(p, p + ".bak")
 		else:
-			DirAccess.remove_absolute(path)
-	DirAccess.rename_absolute(tmp, path)
+			DirAccess.remove_absolute(p)
+	return DirAccess.rename_absolute(tmp, p) == OK
+
+
+## Ana dosya bozuk/eksikse bir önceki sağlam kopyaya (.bak) döner.
+static func read_json_with_backup(p: String) -> Dictionary:
+	var parsed := _read_json(p)
+	if parsed.is_empty() and FileAccess.file_exists(p + ".bak"):
+		parsed = _read_json(p + ".bak")
+		if not parsed.is_empty():
+			push_warning("Kayıt bozuk; yedekten geri yüklendi: " + p.get_file())
+	return parsed
 
 
 func mark_dirty() -> void:
