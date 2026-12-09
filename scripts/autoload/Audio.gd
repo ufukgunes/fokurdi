@@ -56,14 +56,38 @@ func play(sfx_name: String, pitch: float = 1.0) -> void:
 
 ## Öğe adını veya repliği seslendirir. İki dil modunda önce İngilizce sonra Türkçe.
 func say(key: String) -> void:
+	say_seq([key])
+
+
+## Birkaç kaydı art arda söyler (ör. "FOKUR-DU!" + öğe adı). Çalan sesi keser.
+func say_seq(keys: Array) -> void:
 	_voice_queue.clear()
+	for k in keys:
+		_enqueue(String(k))
+	_voice.stop()
+	_on_voice_finished()
+
+
+## Çalan sesi kesmeden sıraya ekler (ör. günün ipucu bitince sipariş repliği).
+func say_after(key: String) -> void:
+	_enqueue(key)
+	if not _voice.playing:
+		_on_voice_finished()
+
+
+## Son seslendirme istekleri (anahtar), kayıt dosyası olmasa da tutulur: testler için.
+var said_log: Array[String] = []
+
+
+func _enqueue(key: String) -> void:
+	said_log.append(key)
+	if said_log.size() > 30:
+		said_log.pop_front()
 	if Settings.bilingual():
 		_voice_queue.append("en/" + key)
 		_voice_queue.append("tr/" + key)
 	else:
 		_voice_queue.append(Loc.lang + "/" + key)
-	_voice.stop()
-	_on_voice_finished()
 
 
 func _on_voice_finished() -> void:

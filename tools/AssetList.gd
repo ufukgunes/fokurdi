@@ -5,7 +5,7 @@ extends Node
 
 const VOICE_LINES := ["ui.hungry", "ui.what_now", "ui.try_yourself", "ui.lets_mix", "ui.known", "ui.sneeze",
 	"ui.discover", "ui.call_adult", "ui.sleep", "ui.no_hints", "ui.more_discoveries", "ui.not_enough_stars",
-	"ui.new_place", "ui.color_ok", "ui.daily_hint", "ui.thanks", "ui.not_this", "ui.lab_complete", "ui.nudge", "ui.who_plays", "drop.R", "drop.Y", "drop.B", "drop.W", "drop.K"]
+	"ui.new_place", "ui.color_ok", "ui.daily_hint", "ui.thanks", "ui.not_this", "ui.lab_complete", "ui.nudge", "ui.who_plays", "ui.color_close", "ui.color_all_done", "drop.R", "drop.Y", "drop.B", "drop.W", "drop.K"]
 const SFX := ["blup", "tap", "mix", "ding", "known", "discover", "big_discover", "sneeze", "star", "wrong",
 	"drop", "pop", "whoosh", "snore"]
 const MUSIC := ["lab_home", "lab_space", "color"]

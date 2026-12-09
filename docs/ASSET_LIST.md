@@ -205,6 +205,8 @@
 | `ui.lab_complete` | Laboratuvarı tamamladın! İşte sana bir taç! | You finished the lab! Here's a crown for you! |
 | `ui.nudge` | Hmm… şunu denesek mi? | Hmm… shall we try this? |
 | `ui.who_plays` | Kim oynuyor? | Who's playing? |
+| `ui.color_close` | Çok yaklaştın! | So close! |
+| `ui.color_all_done` | Bütün renkleri yaptın, harikasın! | You made every color, you're amazing! |
 | `drop.R` | Kırmızı | Red |
 | `drop.Y` | Sarı | Yellow |
 | `drop.B` | Mavi | Blue |
@@ -290,4 +292,4 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
 
-**Toplam:** 164 öğe ikonu, 820 seslendirme kaydı (2 dil).
+**Toplam:** 164 öğe ikonu, 824 seslendirme kaydı (2 dil).

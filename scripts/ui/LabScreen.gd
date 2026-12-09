@@ -243,6 +243,7 @@ func _start() -> void:
 	if SaveManager.check_daily_login(Settings.today()):
 		SaveManager.add_hints(1)
 		bubble.say(Loc.t("ui.daily_hint"), 3.0, [])
+		Audio.say("ui.daily_hint")
 		Audio.play("star")
 	if step >= 2:
 		_resume_or_next_order(1.2)
@@ -353,6 +354,7 @@ func _add_to_pot(id: String) -> void:
 		RecipeResolver.Status.NONE:
 			fokurdi.play(Fokurdi.State.SNEEZE)
 			bubble.say(Loc.t("ui.sneeze"), 1.4)
+			Audio.say("ui.sneeze")
 			Settings.vibrate(25)
 			await get_tree().create_timer(0.35).timeout
 			# Malzemeler hapşırıkla rafa geri uçar (ceza değil, komik an).
@@ -395,7 +397,7 @@ func _on_result(rid: String) -> void:
 	else:
 		fokurdi.play(Fokurdi.State.KNOWN)
 		Audio.play("known")
-		Audio.say(rid)
+		Audio.say_seq([rid, "ui.known"])
 		bubble.say(Loc.t("ui.known"), 1.8, [rid])
 		await fokurdi.state_finished
 	if customer.has_order() and customer.wants() == rid:
@@ -498,6 +500,7 @@ func _try_deliver(id: String, from_g: Vector2) -> void:
 	if id != customer.wants():
 		customer.shake()
 		bubble.say(Loc.t("ui.not_this"), 1.6)
+		Audio.say("ui.not_this")
 		return
 	var o := customer.order.duplicate()
 	await _fly(id, from_g, customer.target_global(), 0.45)
@@ -510,6 +513,7 @@ func _try_deliver(id: String, from_g: Vector2) -> void:
 	customer.leave_happy()
 	fokurdi.play(Fokurdi.State.HAPPY)
 	bubble.say(Loc.t("ui.thanks") + "  " + "🌟".repeat(int(o.stars)) + "  +💡", 2.5)
+	Audio.say("ui.thanks")
 	if SaveManager.tutorial_step() < 3:
 		SaveManager.set_tutorial_step(3)
 	_schedule_order(_pick_order(o.id), 4.0)

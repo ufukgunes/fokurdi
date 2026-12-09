@@ -194,6 +194,7 @@ func _check() -> void:
 		_success()
 	elif d <= float(order.tolerance) * 2.2 and ColorMixer.total(drops) >= ColorMixer.total(order.drops):
 		_bubble.say(Loc.t("ui.color_close"), 1.5)
+		Audio.say("ui.color_close")
 
 
 func _success() -> void:
@@ -241,6 +242,7 @@ func _next_order(delay: float) -> void:
 			SaveManager.data.badges.append("complete_color")
 			SaveManager.mark_dirty()
 			_bubble.say(Loc.t("ui.color_all_done"), 3.0)
+			Audio.say_after("ui.color_all_done")
 	order = next
 	SaveManager.data.active_color_order = "" if order.get("repeat", false) else String(order.id)
 	SaveManager.mark_dirty()

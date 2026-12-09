@@ -43,6 +43,7 @@ func _ready() -> void:
 		"test_safe_insets",
 		"test_playtime_big_delta",
 		"test_plural_one",
+		"test_voiced_lines_listed",
 	]
 	for t in tests:
 		_current = t
@@ -526,3 +527,40 @@ func test_plural_one() -> void:
 	check(Loc.f("ui.report_week", {"n": 3}, "en") == "3 new discoveries this week", "İngilizce çoğul")
 	check(Loc.f("ui.report_week", {"n": 1}, "tr") == "Bu hafta 1 yeni keşif", "Türkçe tekil")
 	check(Loc.f("ui.report_week", {"n": 11}, "en").begins_with("11 new discoveries"), "11 çoğul kalır")
+
+
+func test_voiced_lines_listed() -> void:
+	# Kodda seslendirilen her "ui.*" repliği kayıt listesinde (tools/AssetList VOICE_LINES) olmalı.
+	var listed: Array = load("res://tools/AssetList.gd").VOICE_LINES
+	var re := RegEx.create_from_string(r"Audio\.say(?:_seq|_after)?\(([^\n]*)\)")
+	var key_re := RegEx.create_from_string(r'"(ui\.[a-z_]+)"')
+	var found := 0
+	for path in _script_files("res://scripts"):
+		var src := FileAccess.get_file_as_string(path)
+		for m in re.search_all(src):
+			for k in key_re.search_all(m.get_string(1)):
+				found += 1
+				check(listed.has(k.get_string(1)), "seslendirilen replik kayıt listesinde: %s (%s)" % [k.get_string(1), path.get_file()])
+	check(found >= 15, "seslendirme çağrıları bulundu (%d)" % found)
+	# Ters yön: listedeki her ui.* repliği kodda bir yerde seslendiriliyor (boşuna kayıt yok)
+	var all_src := ""
+	for path in _script_files("res://scripts"):
+		all_src += FileAccess.get_file_as_string(path)
+	for k in listed:
+		if String(k).begins_with("ui."):
+			check(all_src.contains("Audio.say(\"%s\")" % k) or all_src.contains("Audio.say_after(\"%s\")" % k) or all_src.contains("\"%s\"]" % k) or all_src.contains("[\"%s\"" % k),
+					"kayıt listesindeki replik kodda seslendiriliyor: %s" % k)
+	# say_seq günlüğe sırayla düşer
+	Audio.said_log.clear()
+	Audio.say_seq(["ui.discover", "rainbow"])
+	check(Audio.said_log == ["ui.discover", "rainbow"], "say_seq sırayla söyler")
+
+
+func _script_files(dir: String) -> Array[String]:
+	var out: Array[String] = []
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".gd"):
+			out.append(dir.path_join(f))
+	for d in DirAccess.get_directories_at(dir):
+		out.append_array(_script_files(dir.path_join(d)))
+	return out

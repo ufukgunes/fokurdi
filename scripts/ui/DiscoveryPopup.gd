@@ -55,7 +55,11 @@ func build() -> void:
 	var ok := UI.icon_button("✔️")
 	ok.pressed.connect(close)
 	row.add_child(ok)
-	Audio.say(item_id)
+	# Yeni keşifte önce "FOKUR-DU!", sonra öğenin adı
+	if info_mode:
+		Audio.say(item_id)
+	else:
+		Audio.say_seq(["ui.discover", item_id])
 	_auto_close = 0.0 if info_mode else (6.0 if big else 4.5)
 
 

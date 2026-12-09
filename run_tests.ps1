@@ -1,10 +1,21 @@
 # Tüm testleri çalıştırır. Kullanım: ./run_tests.ps1  (godot komutu PATH'te olmalı veya $env:GODOT ayarlanmalı)
 $godot = if ($env:GODOT) { $env:GODOT } else { (Get-Command godot*console*, godot -ErrorAction SilentlyContinue | Select-Object -First 1).Source }
 if (-not $godot) { Write-Error "Godot bulunamadı. `$env:GODOT ile yolunu verin."; exit 2 }
+
+# Betikte ayrıştırma hatası olursa sahne hiç kapanmaz: zaman aşımıyla başarısız say.
+function Invoke-GodotScene([string]$scene, [int]$timeoutSec = 300) {
+	$p = Start-Process $godot -ArgumentList '--headless', '--path', "`"$PSScriptRoot`"", $scene -NoNewWindow -PassThru
+	$null = $p.Handle  # ExitCode okunabilsin diye tutamacı al
+	if (-not $p.WaitForExit($timeoutSec * 1000)) {
+		$p.Kill()
+		Write-Host "ZAMAN AŞIMI: $scene $timeoutSec sn içinde bitmedi (betik ayrıştırma hatası olabilir)" -ForegroundColor Red
+		return 124
+	}
+	return $p.ExitCode
+}
+
 & $godot --headless --path $PSScriptRoot --import | Out-Null
-& $godot --headless --path $PSScriptRoot res://tests/TestRunner.tscn
-$unit = $LASTEXITCODE
-& $godot --headless --path $PSScriptRoot res://tests/FlowTest.tscn
-$flow = $LASTEXITCODE
+$unit = Invoke-GodotScene "res://tests/TestRunner.tscn"
+$flow = Invoke-GodotScene "res://tests/FlowTest.tscn"
 if ($unit -eq 0 -and $flow -eq 0) { Write-Host "TÜM TESTLER GEÇTİ" -ForegroundColor Green; exit 0 }
 Write-Host "BAŞARISIZ (birim=$unit, akış=$flow)" -ForegroundColor Red; exit 1

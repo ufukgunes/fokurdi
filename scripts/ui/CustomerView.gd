@@ -89,7 +89,7 @@ func arrive(o: Dictionary) -> void:
 	var tw := create_tween()
 	tw.tween_property(_body, "position:x", (size.x - _body.size.x) / 2.0, 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(_bubble_in)
-	Audio.say("order." + String(o.id))
+	Audio.say_after("order." + String(o.id))
 
 
 func _bubble_in() -> void:
