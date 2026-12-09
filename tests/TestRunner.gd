@@ -44,6 +44,7 @@ func _ready() -> void:
 		"test_playtime_big_delta",
 		"test_plural_one",
 		"test_voiced_lines_listed",
+		"test_orders_prefer_lab",
 	]
 	for t in tests:
 		_current = t
@@ -564,3 +565,29 @@ func _script_files(dir: String) -> Array[String]:
 	for d in DirAccess.get_directories_at(dir):
 		out.append_array(_script_files(dir.path_join(d)))
 	return out
+
+
+func test_orders_prefer_lab() -> void:
+	# Ev'in çoğu ve Uzay'ın temeli biliniyor: Uzay laboratuvarında Uzay siparişi gelmeli.
+	var owned := ["home", "color", "space"]
+	var disc: Array = []
+	for id in GameData.discoverable_in_pack("home"):
+		disc.append(id)
+	var rng := RandomNumberGenerator.new()
+	var base := GameData.base_items(owned)
+	var space_hits := 0
+	var home_hits := 0
+	for i in 20:
+		rng.seed = i
+		var o := OrderManager.pick(GameData.orders, ["o_rabbit_rain"], disc, base, GameData.recipes, GameData.items, owned, rng, "", "space")
+		if not o.is_empty() and GameData.pack_of(o.wants) == "space":
+			space_hits += 1
+		rng.seed = i
+		var h := OrderManager.pick(GameData.orders, ["o_rabbit_rain"], disc, base, GameData.recipes, GameData.items, owned, rng, "", "home")
+		if not h.is_empty() and GameData.pack_of(h.wants) == "home":
+			home_hits += 1
+	check(space_hits == 20, "Uzay laboratuvarında Uzay siparişi öncelikli (%d/20)" % space_hits)
+	check(home_hits == 20 or home_hits == 0, "Ev'de uygun Ev siparişi varsa hep o (%d/20)" % home_hits)
+	# Tercih edilen pakette uygun sipariş yoksa diğerleri gelir
+	var any := OrderManager.pick(GameData.orders, ["o_rabbit_rain"], disc, base, GameData.recipes, GameData.items, owned, rng, "", "dino")
+	check(not any.is_empty(), "tercih edilen pakette sipariş yoksa yine de sipariş gelir")

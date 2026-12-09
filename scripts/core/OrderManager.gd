@@ -24,7 +24,8 @@ static func is_doable(order: Dictionary, known: Array, recipes: Dictionary, item
 ## Uygun bir sipariş döndürür; yoksa {}.
 ## Önce yapılmamış siparişler (en düşük eşikten); hepsi bittiyse tekrar siparişleri (1 yıldız).
 static func pick(orders: Array, done: Array, discovered: Array, base: Array, recipes: Dictionary,
-		items: Dictionary, owned_packs: Array, rng: RandomNumberGenerator, exclude: String = "") -> Dictionary:
+		items: Dictionary, owned_packs: Array, rng: RandomNumberGenerator, exclude: String = "",
+		prefer_pack: String = "") -> Dictionary:
 	var known := known_list(discovered, base)
 	var n_disc := discovered.size()
 	if not done.has(FIRST_ORDER):
@@ -39,6 +40,7 @@ static func pick(orders: Array, done: Array, discovered: Array, base: Array, rec
 			continue
 		if is_doable(o, known, recipes, items, owned_packs):
 			fresh.append(o)
+	fresh = _prefer(fresh, items, prefer_pack)
 	if not fresh.is_empty():
 		fresh.sort_custom(func(x, y): return int(x.min_discoveries) < int(y.min_discoveries))
 		var window := mini(3, fresh.size())
@@ -50,7 +52,20 @@ static func pick(orders: Array, done: Array, discovered: Array, base: Array, rec
 			repeat.append(o)
 	if repeat.is_empty():
 		return {}
+	repeat = _prefer(repeat, items, prefer_pack)
 	var r: Dictionary = repeat[rng.randi_range(0, repeat.size() - 1)].duplicate()
 	r["stars"] = 1
 	r["repeat"] = true
 	return r
+
+
+## O anki laboratuvarın öğesini isteyen siparişler varsa yalnız onlar (Dinozor'da Kazıcı Hamster gelsin);
+## yoksa liste aynen kalır.
+static func _prefer(list: Array, items: Dictionary, pack: String) -> Array:
+	if pack == "":
+		return list
+	var mine: Array = []
+	for o in list:
+		if String(items.get(o.wants, {}).get("pack", "")) == pack:
+			mine.append(o)
+	return mine if not mine.is_empty() else list

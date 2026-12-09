@@ -475,7 +475,7 @@ func _resume_or_next_order(delay: float) -> void:
 func _pick_order(exclude: String = "") -> Dictionary:
 	var owned := Store.owned_pack_ids()
 	return OrderManager.pick(GameData.orders, SaveManager.data.orders_done, SaveManager.data.discovered,
-		GameData.base_items(owned), GameData.recipes, GameData.items, owned, _rng, exclude)
+		GameData.base_items(owned), GameData.recipes, GameData.items, owned, _rng, exclude, lab_pack)
 
 
 func _schedule_order(o: Dictionary, delay: float) -> void:
