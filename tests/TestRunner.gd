@@ -42,6 +42,7 @@ func _ready() -> void:
 		"test_experiments",
 		"test_safe_insets",
 		"test_playtime_big_delta",
+		"test_plural_one",
 	]
 	for t in tests:
 		_current = t
@@ -518,3 +519,10 @@ func test_playtime_big_delta() -> void:
 	Settings.tracking_enabled = was
 	Settings._accum = 0.0
 	SaveManager.data = SaveManager.default_data()
+
+
+func test_plural_one() -> void:
+	check(Loc.f("ui.report_week", {"n": 1}, "en") == "1 new discovery this week", "İngilizce tekil")
+	check(Loc.f("ui.report_week", {"n": 3}, "en") == "3 new discoveries this week", "İngilizce çoğul")
+	check(Loc.f("ui.report_week", {"n": 1}, "tr") == "Bu hafta 1 yeni keşif", "Türkçe tekil")
+	check(Loc.f("ui.report_week", {"n": 11}, "en").begins_with("11 new discoveries"), "11 çoğul kalır")

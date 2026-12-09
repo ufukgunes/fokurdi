@@ -20,6 +20,9 @@ func t(key: String, l: String = "") -> String:
 
 
 func f(key: String, args: Dictionary, l: String = "") -> String:
+	# Tekil biçim: n == 1 ise "<anahtar>.one" (varsa) kullanılır ("1 new discovery").
+	if args.has("n") and str(args.n) == "1" and GameData.strings.get(l if l != "" else lang, {}).has(key + ".one"):
+		key += ".one"
 	return t(key, l).format(args)
 
 
