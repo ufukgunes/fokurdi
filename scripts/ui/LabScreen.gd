@@ -180,15 +180,32 @@ func available_items() -> Array[String]:
 			out.append(id)
 	if lab_pack != "home":
 		# Paket laboratuvarında önce o paketin öğeleri gelsin.
+		# Ardından bu paketin tariflerinde malzeme olan öğeler (Uzay'da Toprak, Taş, Metal...):
+		# 70+ Ev öğesi arasında işe yarayanlar rafın başında görünsün (tools/Balance.tscn).
+		var useful := pack_ingredients(lab_pack)
 		var first: Array[String] = []
+		var helpers: Array[String] = []
 		var rest: Array[String] = []
 		for id in out:
 			if GameData.pack_of(id) == lab_pack:
 				first.append(id)
+			elif useful.has(id):
+				helpers.append(id)
 			else:
 				rest.append(id)
+		first.append_array(helpers)
 		first.append_array(rest)
 		return first
+	return out
+
+
+## Sonucu bu pakette olan tariflerin malzemeleri.
+static func pack_ingredients(pack: String) -> Dictionary:
+	var out := {}
+	for r in GameData.recipes.values():
+		if GameData.pack_of(r.result) == pack:
+			out[r.a] = true
+			out[r.b] = true
 	return out
 
 

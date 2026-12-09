@@ -48,6 +48,7 @@ func _ready() -> void:
 		"test_icon_silhouette",
 		"test_emoji_warmer",
 		"test_device_file_recovery",
+		"test_pack_ingredients",
 	]
 	for t in tests:
 		_current = t
@@ -656,3 +657,10 @@ func test_device_file_recovery() -> void:
 	SaveManager.device = prev_dev
 	SaveManager.data = prev_data
 	SaveManager.path = prev_path
+
+
+func test_pack_ingredients() -> void:
+	var u := LabScreen.pack_ingredients("space")
+	check(u.has("earth") and u.has("stone") and u.has("metal"), "Uzay tariflerinin Ev malzemeleri bulunur")
+	check(not u.has("snowman") and not u.has("honey"), "Uzay'da kullanılmayan Ev öğeleri yardımcı sayılmaz")
+	check(u.size() < GameData.discoverable_in_pack("home").size() / 2, "yardımcılar Ev öğelerinin azınlığı (%d)" % u.size())

@@ -46,6 +46,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 37 | Kitapta "yeni" | Keşfedilip kitapta açılmamış öğelerde parlayan 🌟; Lab'daki kitap sayacında da 🌟. Renk Kazanı'na ilk girişte el, sıradaki gereken şişeyi gösterir | Bilgi kartlarını okumaya teşvik; ilk renk siparişinde takılmasın |
 | 38 | Evde Deneyin (spec 15 backlog) | Ebeveyn Alanı'nda 11 güvenli mini deney kartı (`data/experiments.csv`); çocuk ilgili öğeyi keşfedince açılır (ör. Buz → Buz Yarışı). Ateş, sıcak su, kesici alet yok; hepsi "yetişkin eşliğinde". Seslendirme gerekmez (ebeveyn okur) | Oyundaki keşfi gerçek hayata taşır; ebeveyne değer gösterir, veri toplamadan |
 | 39 | Laboratuvara göre sipariş | Siparişler o an bulunulan laboratuvarın öğelerini isteyenlerden seçilir (Uzay'da Ay Tavşanı/Baykuş, Dinozor'da Hamster/Kirpi); uygun yoksa diğerleri gelir | Sahne tutarlılığı; raf zaten ortak olduğu için her sipariş her yerde yapılabilir |
+| 40 | Paket laboratuvarında raf sırası | Önce paketin öğeleri, sonra o paketin tariflerinde malzeme olan Ev öğeleri (Uzay'da 18 tane: Toprak, Taş, Metal, Canlılık, Güneş...), sonra diğerleri. Hiçbir şey gizlenmez | `tools/Balance.tscn` ölçümü: rastgele deneyen çocukta Ev'in ilk 10 keşfi ~4, 10–20 arası ~25, 50+ ~360 denemede bir; Uzay'a girişte rafta 70+ Ev öğesi olduğundan ilk keşifler ~37 denemede bir (odaklı oynasa bile). **Tempo tasarımı için bakılmalı:** Uzay'ın başına 2–3 kolay tarif daha eklemek düşünülebilir |
 
 ## Henüz yapılmayanlar
 
