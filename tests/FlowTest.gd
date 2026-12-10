@@ -457,6 +457,13 @@ func run() -> void:
 	main.goto("lab")
 	await wait(0.6)
 	check(lab().lab_pack == "home", "artık açık olmayan laboratuvar yerine Ev'e dönülür")
+	# Kitapta satın alınmamış Uzay sayfasından geri: kilitli Uzay laboratuvarı değil, gelinen Ev
+	main.goto("book", {"pack": "space"})
+	await wait(0.6)
+	check((main.current as BookScreen).pack == "space", "(ön koşul) kitapta alınmamış Uzay sayfası")
+	(main.current.find_child("Back", true, false) as Button).pressed.emit()
+	await wait(0.6)
+	check(main.current_name == "lab" and lab().lab_pack == "home", "kitaptan geri: alınmamış pakete değil, gelinen laboratuvara")
 
 	# Süre sınırı -> uyku
 	Settings.set_time_limit(15)
