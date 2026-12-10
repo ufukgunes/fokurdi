@@ -50,6 +50,7 @@ func _ready() -> void:
 		"test_device_file_recovery",
 		"test_pack_ingredients",
 		"test_pack_recipes_use_pack_item",
+		"test_bubble_icons_replaced",
 	]
 	for t in tests:
 		_current = t
@@ -264,6 +265,15 @@ func test_suggest_pair() -> void:
 		check(RecipeResolver.is_available(GameData.item(s.result), []), "kilitli öneri: %s" % s.result)
 		all_known.append(s.result)
 	check(all_known.size() >= 4 + GameData.discoverable_in_pack("home").size(), "önerileri izleyerek tüm Ev Laboratuvarı bitirilebilmeli (%d)" % all_known.size())
+	# Paket laboratuvarında o paketin tarifi önerilir (Ev'de yapılacak iş kalmış olsa bile)
+	var sp: Array = GameData.base_items(["space"])
+	sp.append_array(["sun", "star", "sand", "glass", "fire"])
+	var home_first := HintManager.suggest_pair(sp, GameData.recipes, GameData.items, ["space"])
+	var in_space := HintManager.suggest_pair(sp, GameData.recipes, GameData.items, ["space"], "", "space")
+	check(GameData.pack_of(home_first.get("result", "")) == "home", "Ev laboratuvarında Ev tarifi önerilir: %s" % home_first)
+	check(GameData.pack_of(in_space.get("result", "")) == "space", "Uzay laboratuvarında Uzay tarifi önerilir: %s" % in_space)
+	# Aynı paket içinde CSV'de önce gelen (temel) tarif: başlangıçta su + ateş = buhar
+	check(HintManager.suggest_pair(GameData.base_items([]), GameData.recipes, GameData.items, []).get("result", "") == GameData.recipes.values().filter(func(r): return GameData.base_items([]).has(r.a) and GameData.base_items([]).has(r.b))[0].result, "en temel tarif önce önerilir")
 
 
 func test_save_backup_recovery() -> void:
@@ -690,3 +700,15 @@ func test_pack_recipes_use_pack_item() -> void:
 			bad.append("%s+%s->%s" % [r.a, r.b, r.result])
 	check(bad.is_empty(), "paket tarifleri en az bir paket öğesi ister (deneme öğeleri hariç) %s" % [bad])
 	full.free()
+
+
+func test_bubble_icons_replaced() -> void:
+	# Art arda iki ikonlu balon: eski ikonlar hemen çıkar, balon genişlemez
+	var b := SpeechBubble.new()
+	add_child(b)
+	b.say("Hmm", 0.0, ["water", "+", "fire"])
+	var w1 := b.size.x
+	b.say("Hmm", 0.0, ["water", "+", "fire"])
+	check(b._icons.get_child_count() == 3, "balonda yalnız yeni ikonlar var (%d)" % b._icons.get_child_count())
+	check(absf(b.size.x - w1) < 1.0, "ikinci ikonlu balon genişlemedi (%d -> %d)" % [w1, b.size.x])
+	b.queue_free()

@@ -37,7 +37,10 @@ func _ready() -> void:
 	top.add_theme_constant_override("separation", 14)
 	root.add_child(top)
 	var back := UI.icon_button("⬅️")
-	back.pressed.connect(func(): main.goto("lab", {"pack": pack}))
+	# Geri: çocuğun geldiği laboratuvar (Android geri tuşuyla aynı). Kitabın açık sayfası satın
+	# alınmamış bir paket olabilir; oraya girmek kilitli bir laboratuvar açardı.
+	back.name = "Back"
+	back.pressed.connect(func(): main.goto("lab"))
 	top.add_child(back)
 	for p in GameData.lab_packs():
 		var b := UI.icon_button(GameData.packs[p].icon)

@@ -224,6 +224,9 @@ const TABS_MIN_ITEMS := 16
 func _refresh_tabs() -> void:
 	var tabs: GridContainer = get_node("ShelfTabs")
 	for c in tabs.get_children():
+		# Hemen ızgaradan çıkar: yoksa ertelenmiş _layout eski + yeni düğmeleri birlikte ölçer,
+		# ızgara iki kat uzun sanılıp üst düğmelerin üstüne kayar.
+		tabs.remove_child(c)
 		c.queue_free()
 	var cats := shelf.categories()
 	tabs.visible = available_items().size() >= TABS_MIN_ITEMS and cats.size() > 1
@@ -260,13 +263,60 @@ func _start() -> void:
 		_tutorial_point("water")
 		return
 	# Her çocuğun günün ilk girişinde bir ipucu hakkı hediye.
-	if SaveManager.check_daily_login(Settings.today()):
+	var daily := SaveManager.check_daily_login(Settings.today())
+	if daily:
 		SaveManager.add_hints(1)
 		bubble.say(Loc.t("ui.daily_hint"), 3.0, [])
 		Audio.say("ui.daily_hint")
 		Audio.play("star")
+	var intro := pack_intro_pair()
 	if step >= 2:
-		_resume_or_next_order(1.2)
+		_resume_or_next_order(5.5 if not intro.is_empty() else 1.2)
+	if not intro.is_empty():
+		if daily:
+			await get_tree().create_timer(3.2).timeout
+			if not is_inside_tree():
+				return
+		_show_pack_intro(intro)
+
+
+## Paket laboratuvarına ilk giriş (çocuk başına bir kez): paketin temel öğesi (🌌, 🦴) ve onunla
+## yeni bir şey yapan, rafta olan bir malzeme. Ölçümde çocuklar en çok burada takılıyor (DECISIONS #40).
+func pack_intro_pair() -> Array:
+	if lab_pack == "home" or SaveManager.data.badges.has("lab_intro_" + lab_pack):
+		return []
+	var have := {}
+	for id in available_items():
+		have[id] = true
+	var owned := Store.owned_pack_ids()
+	for base in GameData.base_items([lab_pack]):
+		if GameData.pack_of(base) != lab_pack:
+			continue
+		for r in GameData.recipes.values():
+			var other := ""
+			if r.a == base:
+				other = r.b
+			elif r.b == base:
+				other = r.a
+			else:
+				continue
+			if have.has(other) and not have.has(r.result) and RecipeResolver.is_available(GameData.item(r.result), owned):
+				return [base, other]
+	return []
+
+
+func _show_pack_intro(pair: Array) -> void:
+	SaveManager.data.badges.append("lab_intro_" + lab_pack)
+	SaveManager.mark_dirty()
+	fokurdi.play(Fokurdi.State.HAPPY)
+	bubble.say(Loc.t("ui.lab_intro"), 4.5, [pair[0], "+", pair[1]])
+	Audio.say("ui.lab_intro")
+	_clear_nudge()
+	_nudged = pair.duplicate()
+	shelf.set_filter("")
+	for id in _nudged:
+		shelf.highlight(id, true)
+	shelf.scroll_to_item(pair[0])
 
 
 func _process(delta: float) -> void:
@@ -291,7 +341,7 @@ func _nudge() -> void:
 	var owned := Store.owned_pack_ids()
 	var known: Array = GameData.base_items(owned)
 	known.append_array(SaveManager.data.discovered)
-	var r := HintManager.suggest_pair(known, GameData.recipes, GameData.items, owned, customer.wants())
+	var r := HintManager.suggest_pair(known, GameData.recipes, GameData.items, owned, customer.wants(), lab_pack)
 	if r.is_empty():
 		bubble.say(Loc.t("ui.what_now"), 2.5)
 		return

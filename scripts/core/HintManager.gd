@@ -21,7 +21,8 @@ static func choose_recipe(item_id: String, recipes_by_result: Dictionary, known:
 ## Takılan çocuk için: şu an yapılabilecek, henüz keşfedilmemiş bir tarif önerir.
 ## Öncelik: (1) aktif siparişin istediği öğe, (2) ona giden yoldaki bir ara adım, (3) en "kolay" yeni keşif.
 ## Sonuç: {a, b, result} ya da {}.
-static func suggest_pair(known: Array, recipes: Dictionary, items: Dictionary, owned_packs: Array, prefer: String = "") -> Dictionary:
+## lab_pack: çocuğun bulunduğu laboratuvar; o paketin tarifleri önce önerilir (Uzay'da takılana Ev tarifi değil).
+static func suggest_pair(known: Array, recipes: Dictionary, items: Dictionary, owned_packs: Array, prefer: String = "", lab_pack: String = "home") -> Dictionary:
 	var have := {}
 	for id in known:
 		have[id] = true
@@ -46,17 +47,23 @@ static func suggest_pair(known: Array, recipes: Dictionary, items: Dictionary, o
 			for c in candidates:
 				if c.result == pr.a or c.result == pr.b:
 					return c
-	# Ev paketi önce, sonra CSV sırasına yakın (daha temel) olanlar
-	candidates.sort_custom(func(x, y): return _easier(x, y, items))
-	return candidates[0]
+	# Önce bulunulan laboratuvarın paketi, sonra Ev, sonra diğerleri; aynı sıradakilerde CSV'de önce
+	# gelen (daha temel) tarif. candidates CSV sırasında toplandı.
+	var best: Dictionary = candidates[0]
+	var best_rank := _rank(best, items, lab_pack)
+	for c in candidates:
+		var rk := _rank(c, items, lab_pack)
+		if rk < best_rank:
+			best = c
+			best_rank = rk
+	return best
 
 
-static func _easier(x: Dictionary, y: Dictionary, items: Dictionary) -> bool:
-	var px := 0 if items.get(x.result, {}).get("pack", "") == "home" else 1
-	var py := 0 if items.get(y.result, {}).get("pack", "") == "home" else 1
-	if px != py:
-		return px < py
-	return String(x.result) < String(y.result)
+static func _rank(r: Dictionary, items: Dictionary, lab_pack: String) -> int:
+	var pack: String = items.get(r.result, {}).get("pack", "")
+	if pack == lab_pack:
+		return 0
+	return 1 if pack == "home" else 2
 
 
 ## İpucu içeriği: {level, category, first, second, second_known}
