@@ -430,7 +430,7 @@ func _on_result(rid: String) -> void:
 		bubble.say(Loc.t("ui.discover"), 1.2)
 		await get_tree().create_timer(0.55).timeout
 		await main.show_discovery(rid)
-		shelf.add_item(rid)
+		shelf.add_item(rid, true, available_items().find(rid))
 		_refresh_tabs()
 		customer.refresh_known()
 		_refresh_counters()

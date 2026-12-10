@@ -14,7 +14,7 @@ godot --headless --path . res://tests/FlowTest.tscn     # uçtan uca akış test
 godot --path . res://tools/Screenshots.tscn -- --out=C:/klasor [--lang=en]   # tüm ekranların görüntüsü
 godot --headless --path . res://tools/AssetList.tscn     # docs/ASSET_LIST.md + seslendirme metinleri (docs/voice_*.tsv)
 godot --path . res://tools/Perf.tscn                     # ekran kurulum süreleri (değişiklik öncesi/sonrası karşılaştırma)
-godot --headless --path . res://tools/Balance.tscn [-- --pack=space --focus]  # tempo eğrisi: keşif başına deneme sayısı
+godot --headless --path . res://tools/Balance.tscn [-- --pack=space --focus --shelf=10]  # tempo eğrisi: keşif başına deneme sayısı (--shelf: yalnız rafın ilk N öğesi)
 ./run_tests.ps1                                           # iki testi birden çalıştırır (zaman aşımı korumalı)
 ```
 

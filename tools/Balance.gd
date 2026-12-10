@@ -5,6 +5,8 @@ extends Node
 ##   godot --headless --path . res://tools/Balance.tscn [-- --pack=space [--focus]]
 ## --focus: çocuk yeni paketin öğeleriyle oynar (çiftin en az biri o paketten).
 ## --unreleased: "Yakında" paketleri de yükler (ör. --pack=dino --unreleased).
+## --shelf=N: çocuk yalnız rafın ilk N öğesiyle oynar (laboratuvardaki raf sırası: paket öğeleri,
+## sonra paket tariflerinin malzemeleri, sonra diğerleri). Ekranda ~10 öğe görünür.
 
 const RUNS := 30
 
@@ -12,11 +14,14 @@ const RUNS := 30
 func _ready() -> void:
 	var pack := "home"
 	var focus := false
+	var shelf_n := 0
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--pack="):
 			pack = a.substr(7)
 		if a == "--focus":
 			focus = true
+		if a.begins_with("--shelf="):
+			shelf_n = int(a.substr(8))
 		if a == "--unreleased":
 			GameData.include_unreleased = true
 			GameData.load_all(GameData.DATA_DIR)
@@ -27,6 +32,10 @@ func _ready() -> void:
 		# Başka paket: Ev Laboratuvarı'nın tamamı biliniyor varsay
 		for id in GameData.discoverable_in_pack("home"):
 			start.append(id)
+		# Deneme (trial) öğeleri Ev'de zaten bulunmuş olur (Yıldız = Güneş + Güneş ...)
+		for id in GameData.discoverable_in_pack(pack):
+			if GameData.items[id].get("trial", false):
+				start.append(id)
 	var target := GameData.discoverable_in_pack(pack)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42
@@ -35,11 +44,18 @@ func _ready() -> void:
 	for run in RUNS:
 		var known: Array = start.duplicate()
 		var found := 0
+		for id in known:
+			if GameData.pack_of(id) == pack and not GameData.items[id].get("is_base", false):
+				found += 1
 		while found < target.size():
-			var good := good_pairs(known, owned, pack if focus else "")
+			var pool: Array = shelf_order(known, pack).slice(0, shelf_n) if shelf_n > 0 else known
+			var good := good_pairs(pool, owned, pack if focus else "", known)
 			var rate: float = good.rate
 			sum_rate[found] = sum_rate.get(found, 0.0) + rate
 			cnt[found] = cnt.get(found, 0) + 1
+			if good.results.is_empty() and shelf_n > 0:
+				# Görünen rafta yeni bir şey kalmadı: çocuk rafı kaydırır (oran 0 olarak kaydedildi)
+				good = good_pairs(known, owned, pack if focus else "")
 			if good.results.is_empty():
 				break
 			# Yeni öğe veren çiftlerden biri (ağırlıklı) bulunur
@@ -53,7 +69,7 @@ func _ready() -> void:
 			known.append(res)
 			if GameData.pack_of(res) == pack:
 				found += 1
-	print("Paket: %s  (%d keşif, %d simülasyon, ipucusuz rastgele deneme%s)" % [pack, target.size(), RUNS, ", odaklı: en az bir öğe bu paketten" if focus else ""])
+	print("Paket: %s  (%d keşif, %d simülasyon, ipucusuz rastgele deneme%s%s)" % [pack, target.size(), RUNS, ", odaklı: en az bir öğe bu paketten" if focus else "", (", rafın ilk %d öğesi" % shelf_n) if shelf_n > 0 else ""])
 	print("keşif  yeni-veren deneme oranı  ~deneme/keşif")
 	var buckets := [[0, 10], [10, 20], [20, 35], [35, 50], [50, target.size()]]
 	for bk in buckets:
@@ -79,12 +95,31 @@ func _ready() -> void:
 
 ## Bilinenlerden rastgele seçilen bir çiftin (sıra önemsiz, aynı öğe iki kez dahil) yeni öğe verme olasılığı
 ## ve yeni öğe veren çiftler: {rate, weight, results: [[sonuç, ağırlık]]}.
-static func good_pairs(known: Array, owned: Array, focus_pack: String = "") -> Dictionary:
+## Laboratuvar rafının sırası (LabScreen.available_items ile aynı kural).
+static func shelf_order(known: Array, pack: String) -> Array:
+	if pack == "home":
+		return known
+	var useful := LabScreen.pack_ingredients(pack)
+	var first: Array = []
+	var helpers: Array = []
+	var rest: Array = []
+	for id in known:
+		if GameData.pack_of(id) == pack:
+			first.append(id)
+		elif useful.has(id):
+			helpers.append(id)
+		else:
+			rest.append(id)
+	return first + helpers + rest
+
+
+## all_known: sonucun zaten bilinip bilinmediği buna göre (varsayılan: known).
+static func good_pairs(known: Array, owned: Array, focus_pack: String = "", all_known: Array = []) -> Dictionary:
 	var weight := 0
 	var total := 0
 	var results: Array = []
 	var known_set := {}
-	for k in known:
+	for k in (all_known if not all_known.is_empty() else known):
 		known_set[k] = true
 	for i in known.size():
 		for j in range(i, known.size()):

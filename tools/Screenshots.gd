@@ -112,6 +112,8 @@ func _ready() -> void:
 	pz._scroll.ensure_control_visible(pz._packs_section)
 	await get_tree().create_timer(0.4).timeout
 	await _shot("11b_parent_packs")
+	# Uzay paketi satın alınmış gibi: rafta 🌌 Uzay temel öğesi de olsun
+	SaveManager.device.owned_packs_cache = ["pack_space"]
 	main.goto("lab", {"pack": "space"})
 	await get_tree().create_timer(1.0).timeout
 	await _shot("12_space_lab")

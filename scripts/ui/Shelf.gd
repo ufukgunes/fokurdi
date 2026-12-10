@@ -88,13 +88,24 @@ func ensure_visible(id: String) -> void:
 		set_filter("")
 
 
-func add_item(id: String, scroll_to: bool = true) -> void:
+## at: rafta yerleşeceği sıra (-1: sona). Paket laboratuvarında yeni paket öğesi
+## diğer paket öğelerinin yanına girer, 80 Ev öğesinin arkasına değil.
+func add_item(id: String, scroll_to: bool = true, at: int = -1) -> void:
 	if _all.has(id):
 		return
-	_all.append(id)
+	if at < 0 or at >= _all.size():
+		_all.append(id)
+	else:
+		_all.insert(at, id)
 	if not _matches(id):
 		set_filter("")
 	var ic: ItemIcon = _slots[id] if _slots.has(id) else _add_slot(id)
+	# Görünen sıra _all'u izlesin
+	var order: Array[String] = []
+	for x in _all:
+		if _slots.has(x):
+			order.append(x)
+	_order = order
 	_layout()
 	if scroll_to:
 		scroll_to_item(id)

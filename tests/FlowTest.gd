@@ -25,6 +25,15 @@ func wait(t: float) -> void:
 	await get_tree().create_timer(t).timeout
 
 
+## Yük altında (yavaş makine) sabit beklemeler yetmeyebilir: koşul sağlanana kadar en çok `limit` sn bekle.
+func wait_until(cond: Callable, limit: float = 5.0) -> bool:
+	var t := 0.0
+	while not cond.call() and t < limit:
+		await get_tree().process_frame
+		t += get_process_delta_time()
+	return cond.call()
+
+
 func check(cond: bool, msg: String) -> void:
 	if not cond:
 		_fails += 1
@@ -423,10 +432,15 @@ func run() -> void:
 	check(lab().available_items().has("fossil") and lab().available_items()[0] == "fossil", "rafta önce fosil")
 	await mix("life", "volcano")
 	check(SaveManager.is_known("trex"), "dinozor laboratuvarında T-Rex keşfedildi")
+	var shelf_order: Array = lab().shelf._order
+	check(shelf_order.find("trex") == 1 and shelf_order.find("trex") < shelf_order.find("water"),
+		"yeni dinozor öğesi rafta fosilin yanına girdi (Ev öğelerinin arkasına değil)")
+	check(shelf_order == lab().available_items(), "raf sırası laboratuvar sırasıyla aynı")
 	main.goto("book", {"pack": "dino"})
 	await wait(0.6)
 	check((main.current as BookScreen).pack == "dino", "kitapta dinozor sayfası")
-	check((main.current as BookScreen)._grid.get_child_count() == GameData.items_in_pack("dino").size(), "kitabın tüm hücreleri kademeli kuruldu")
+	var all_cells := func() -> bool: return (main.current as BookScreen)._grid.get_child_count() == GameData.items_in_pack("dino").size()
+	check(await wait_until(all_cells), "kitabın tüm hücreleri kademeli kuruldu")
 	# Android geri tuşu: uygulama kapanmaz, son laboratuvara (Dinozor) döner
 	check(not get_tree().quit_on_go_back, "geri tuşu uygulamayı kapatmaz")
 	main._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
