@@ -22,7 +22,7 @@ tr/fact.lake.ogg	Göl, etrafı karayla çevrili büyük bir sudur.
 tr/sea.ogg	Deniz
 tr/fact.sea.ogg	Deniz suyu tuzludur.
 tr/sun.ogg	Güneş
-tr/fact.sun.ogg	Güneş, dev ve sıcacık bir ateş topudur.
+tr/fact.sun.ogg	Güneş, dev ve sıcacık, parlayan bir gaz topudur; bize ışık ve ısı verir.
 tr/wind.ogg	Rüzgâr
 tr/fact.wind.ogg	Rüzgâr, hareket eden havadır.
 tr/cold.ogg	Soğuk
@@ -40,7 +40,7 @@ tr/fact.lightning.ogg	Şimşek, bulutlardaki dev bir elektrik kıvılcımıdır.
 tr/ice.ogg	Buz
 tr/fact.ice.ogg	Su donunca buz olur.
 tr/snow.ogg	Kar
-tr/fact.snow.ogg	Kar taneleri donmuş su damlalarıdır; her biri farklıdır.
+tr/fact.snow.ogg	Kar taneleri bulutlarda oluşan minik buz kristalleridir; her biri farklıdır.
 tr/snowman.ogg	Kardan Adam
 tr/fact.snowman.ogg	Hava ısınınca kardan adam erir ve yine su olur.
 tr/stone.ogg	Taş
@@ -124,7 +124,7 @@ tr/fact.squirrel.ogg	Sincaplar kış için fındık saklar.
 tr/nest.ogg	Yuva
 tr/fact.nest.ogg	Kuşlar yuvalarını dallar ve otlarla örer.
 tr/egg.ogg	Yumurta
-tr/fact.egg.ogg	Birçok yavru kuş yumurtadan çıkar.
+tr/fact.egg.ogg	Bütün kuşlar yumurtadan çıkar; kaplumbağalar ve balıkların çoğu da!
 tr/chick.ogg	Civciv
 tr/fact.chick.ogg	Yumurta sıcak tutulursa içinden civciv çıkar.
 tr/bee.ogg	Arı
@@ -268,7 +268,7 @@ tr/fact.swamp.ogg	Bataklıklar çamurlu, ıslak ve canlılarla dolu yerlerdir.
 tr/fern.ogg	Eğrelti Otu
 tr/fact.fern.ogg	Eğrelti otları dinozorlardan bile daha eskidir.
 tr/palm.ogg	Palmiye
-tr/fact.palm.ogg	Palmiyeye benzeyen ağaçlar dinozorların en sevdiği yemekti.
+tr/fact.palm.ogg	Palmiyeye benzeyen bu ağaçlar ot yiyen dinozorların besinlerindendi.
 tr/leaves.ogg	Yapraklar
 tr/fact.leaves.ogg	Ot yiyen dinozorlar her gün kocaman yığınlarla yaprak yerdi.
 tr/mammoth.ogg	Mamut
@@ -306,7 +306,7 @@ tr/fact.backpack.ogg	Kâşifler kazıya fırça, çekiç ve defterlerini götür
 tr/dino_tracks.ogg	Dinozor İzi
 tr/fact.dino_tracks.ogg	Dinozorlar yumuşak çamura bastı; çamur taşlaşınca izleri bugüne kaldı.
 tr/coal.ogg	Kömür
-tr/fact.coal.ogg	Kömür, milyonlarca yıl önce toprağa gömülen dev eğreltiotlarından oluştu.
+tr/fact.coal.ogg	Kömür, milyonlarca yıl önce toprağa gömülen bataklık ormanlarından oluştu.
 tr/shark.ogg	Köpek Balığı
 tr/fact.shark.ogg	Köpek balıkları dinozorlardan bile önce vardı ve dişleri hep yenilenir.
 tr/squid.ogg	Mürekkep Balığı
@@ -357,7 +357,7 @@ tr/drop.W.ogg	Beyaz
 tr/drop.K.ogg	Siyah
 tr/order.o_rabbit_rain.ogg	Bahçem kurudu!
 tr/order.o_penguin_steam.ogg	Brr! Biraz sıcaklık lazım.
-tr/order.o_penguin_sun.ogg	Hiç güneş görmedim, çok üşüyorum!
+tr/order.o_penguin_sun.ogg	Güneşi çok özledim, çok üşüyorum!
 tr/order.o_cat_mud.ogg	Kahverengi boyam bitti!
 tr/order.o_rabbit_sprout.ogg	Yeni bir bitki dikmek istiyorum.
 tr/order.o_rabbit_flower.ogg	Bahçeme renk lazım!

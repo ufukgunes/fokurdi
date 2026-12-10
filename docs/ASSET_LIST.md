@@ -215,7 +215,7 @@
 | `drop.K` | Siyah | Black |
 | `order.o_rabbit_rain` | Bahçem kurudu! | My garden is all dry! |
 | `order.o_penguin_steam` | Brr! Biraz sıcaklık lazım. | Brrr! I need something warm. |
-| `order.o_penguin_sun` | Hiç güneş görmedim, çok üşüyorum! | I've never seen the sun and I'm freezing! |
+| `order.o_penguin_sun` | Güneşi çok özledim, çok üşüyorum! | I miss the sun so much, I'm freezing! |
 | `order.o_cat_mud` | Kahverengi boyam bitti! | I ran out of brown paint! |
 | `order.o_rabbit_sprout` | Yeni bir bitki dikmek istiyorum. | I want to plant something new. |
 | `order.o_rabbit_flower` | Bahçeme renk lazım! | My garden needs some color! |

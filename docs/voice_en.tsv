@@ -22,7 +22,7 @@ en/fact.lake.ogg	A lake is a big pool of water with land all around it.
 en/sea.ogg	Sea
 en/fact.sea.ogg	Sea water is salty.
 en/sun.ogg	Sun
-en/fact.sun.ogg	The Sun is a giant, hot ball of fire.
+en/fact.sun.ogg	The Sun is a giant ball of hot, glowing gas that gives us light and heat.
 en/wind.ogg	Wind
 en/fact.wind.ogg	Wind is air on the move.
 en/cold.ogg	Cold
@@ -40,7 +40,7 @@ en/fact.lightning.ogg	Lightning is a giant electric spark in the clouds.
 en/ice.ogg	Ice
 en/fact.ice.ogg	When water freezes, it becomes ice.
 en/snow.ogg	Snow
-en/fact.snow.ogg	Snowflakes are frozen water, and no two are the same.
+en/fact.snow.ogg	Snowflakes are tiny ice crystals that form in clouds, and no two are the same.
 en/snowman.ogg	Snowman
 en/fact.snowman.ogg	When it gets warm, a snowman melts back into water.
 en/stone.ogg	Stone
@@ -124,7 +124,7 @@ en/fact.squirrel.ogg	Squirrels hide nuts for the winter.
 en/nest.ogg	Nest
 en/fact.nest.ogg	Birds build nests from twigs and grass.
 en/egg.ogg	Egg
-en/fact.egg.ogg	Many baby birds hatch from eggs.
+en/fact.egg.ogg	All birds hatch from eggs, and so do turtles and most fish!
 en/chick.ogg	Chick
 en/fact.chick.ogg	Kept warm, an egg can hatch into a chick.
 en/bee.ogg	Bee
@@ -268,7 +268,7 @@ en/fact.swamp.ogg	Swamps are muddy, wet places full of life.
 en/fern.ogg	Fern
 en/fact.fern.ogg	Ferns are even older than the dinosaurs.
 en/palm.ogg	Palm Tree
-en/fact.palm.ogg	Palm-like trees were a favorite food of dinosaurs.
+en/fact.palm.ogg	Palm-like trees like these were food for plant-eating dinosaurs.
 en/leaves.ogg	Leaves
 en/fact.leaves.ogg	Plant-eating dinosaurs ate huge piles of leaves every day.
 en/mammoth.ogg	Mammoth
@@ -306,7 +306,7 @@ en/fact.backpack.ogg	Explorers take brushes, hammers and notebooks to a dig.
 en/dino_tracks.ogg	Dinosaur Tracks
 en/fact.dino_tracks.ogg	Dinosaurs stepped in soft mud; when it turned to stone, their tracks stayed for us.
 en/coal.ogg	Coal
-en/fact.coal.ogg	Coal formed from giant ferns buried in the ground millions of years ago.
+en/fact.coal.ogg	Coal formed from swampy forests buried in the ground millions of years ago.
 en/shark.ogg	Shark
 en/fact.shark.ogg	Sharks lived even before dinosaurs, and their teeth keep growing back.
 en/squid.ogg	Squid
@@ -357,7 +357,7 @@ en/drop.W.ogg	White
 en/drop.K.ogg	Black
 en/order.o_rabbit_rain.ogg	My garden is all dry!
 en/order.o_penguin_steam.ogg	Brrr! I need something warm.
-en/order.o_penguin_sun.ogg	I've never seen the sun and I'm freezing!
+en/order.o_penguin_sun.ogg	I miss the sun so much, I'm freezing!
 en/order.o_cat_mud.ogg	I ran out of brown paint!
 en/order.o_rabbit_sprout.ogg	I want to plant something new.
 en/order.o_rabbit_flower.ogg	My garden needs some color!
