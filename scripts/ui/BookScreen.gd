@@ -75,7 +75,7 @@ func _ready() -> void:
 	_bubble.position = Vector2(400, 260)
 	SaveManager.hints_changed.connect(func(_n): _refresh_header())
 	_build_categories()
-	_refresh()
+	_refresh(true)
 	resized.connect(_on_resize)
 	_on_resize()
 
@@ -112,7 +112,7 @@ func _build_categories() -> void:
 
 func _set_category(c: String) -> void:
 	category = c
-	_refresh()
+	_refresh(true)
 	if c != "":
 		_bubble.say(Loc.t("cat." + c), 1.2)
 
@@ -123,15 +123,35 @@ func _refresh_header() -> void:
 	_hints.text = "💡 %d" % SaveManager.hints()
 
 
-func _refresh() -> void:
+## Kademeli: ekrandaki ilk hücreler hemen, gerisi sonraki karelerde küçük gruplarla kurulur
+## (ilk açılış zayıf cihazda tek karede ~70 hücre kurmasın). Bilgi kartı dönüşünde kaydırma
+## konumu korunsun diye tam kurulum yapılır.
+const FIRST_CELLS := 24
+const CELLS_PER_FRAME := 12
+var _build_gen := 0
+
+
+func _refresh(incremental: bool = false) -> void:
 	_refresh_header()
+	_build_gen += 1
+	var gen := _build_gen
 	for c in _grid.get_children():
 		c.queue_free()
+	var ids: Array[String] = []
 	for id in GameData.items_in_pack(pack):
-		var it := GameData.item(id)
-		if category != "" and it.category != category:
-			continue
-		_grid.add_child(_make_cell(id))
+		if category == "" or GameData.item(id).category == category:
+			ids.append(id)
+	var first := mini(FIRST_CELLS, ids.size()) if incremental else ids.size()
+	for n in first:
+		_grid.add_child(_make_cell(ids[n]))
+	var i := first
+	while i < ids.size():
+		await get_tree().process_frame
+		if gen != _build_gen or not is_inside_tree():
+			return  # bu arada yeniden kuruldu / ekran kapandı
+		for k in mini(CELLS_PER_FRAME, ids.size() - i):
+			_grid.add_child(_make_cell(ids[i + k]))
+		i += CELLS_PER_FRAME
 
 
 func _make_cell(id: String) -> Control:

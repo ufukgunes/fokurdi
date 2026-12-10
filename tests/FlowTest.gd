@@ -426,6 +426,7 @@ func run() -> void:
 	main.goto("book", {"pack": "dino"})
 	await wait(0.6)
 	check((main.current as BookScreen).pack == "dino", "kitapta dinozor sayfası")
+	check((main.current as BookScreen)._grid.get_child_count() == GameData.items_in_pack("dino").size(), "kitabın tüm hücreleri kademeli kuruldu")
 	# Android geri tuşu: uygulama kapanmaz, son laboratuvara (Dinozor) döner
 	check(not get_tree().quit_on_go_back, "geri tuşu uygulamayı kapatmaz")
 	main._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
