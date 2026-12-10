@@ -145,6 +145,24 @@ func run() -> void:
 	await mix("water", "fire")
 	check(SaveManager.data.made_counts.get("steam", 0) == 2, "bilinen tarif tekrar yapılabilir")
 
+	# Beklemeden art arda hapşıran (aktif ama takılan) çocuk da yardım alır
+	lab()._clear_nudge()
+	lab()._hungry_count = 0
+	lab()._fail_streak = 0
+	var known: Array = lab().available_items()
+	var bad_pairs: Array = []
+	for i in known.size():
+		for j in range(i, known.size()):
+			if bad_pairs.size() < LabScreen.FAIL_NUDGE and RecipeResolver.resolve(known[i], known[j], GameData.recipes, GameData.items, Store.owned_pack_ids()).status == RecipeResolver.Status.NONE:
+				bad_pairs.append([known[i], known[j]])
+	for p in bad_pairs:
+		lab()._idle = 0.0
+		await mix(p[0], p[1])
+	check(lab()._fail_streak == LabScreen.FAIL_NUDGE, "art arda hapşırıklar sayıldı (%d)" % lab()._fail_streak)
+	check(lab()._nudged.size() >= 1, "art arda %d hapşırıktan sonra malzeme gösterildi" % LabScreen.FAIL_NUDGE)
+	lab()._clear_nudge()
+	lab()._fail_streak = 0
+
 	# Kilitli tarif -> "Büyüğünü çağır"
 	SaveManager.discover("sand")
 	SaveManager.discover("glass")

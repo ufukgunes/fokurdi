@@ -8,6 +8,8 @@ const LIQUID_BY_CATEGORY := {
 	"food": Color("ffb35c"), "space": Color("7c83f0"),
 }
 const IDLE_HUNGRY_SEC := 25.0
+## Art arda bu kadar hapşırıkta (beklemeden, aktif deneyen ama takılan çocuk) dürtme gelir; iki katında iki malzeme.
+const FAIL_NUDGE := 6
 
 var main: Main
 var params: Dictionary = {}
@@ -32,6 +34,7 @@ var _idle := 0.0
 var _rng := RandomNumberGenerator.new()
 var _order_timer: SceneTreeTimer
 var _hungry_count := 0
+var _fail_streak := 0
 var _nudged: Array = []
 
 
@@ -304,6 +307,18 @@ func _nudge() -> void:
 		shelf.scroll_to_item(id)
 
 
+func _on_failed_try() -> void:
+	_fail_streak += 1
+	if SaveManager.tutorial_step() < 1:
+		return
+	if _fail_streak == FAIL_NUDGE:
+		_hungry_count = maxi(_hungry_count, 2)
+		_nudge()
+	elif _fail_streak == FAIL_NUDGE * 2:
+		_hungry_count = maxi(_hungry_count, 3)
+		_nudge()
+
+
 func _clear_nudge() -> void:
 	for id in _nudged:
 		shelf.highlight(id, false)
@@ -382,6 +397,8 @@ func _add_to_pot(id: String) -> void:
 				await fokurdi.state_finished
 			if SaveManager.tutorial_step() == 0:
 				_tutorial_point("water")
+			else:
+				_on_failed_try()
 		RecipeResolver.Status.LOCKED:
 			fokurdi.play(Fokurdi.State.HUNGRY)
 			var pack_name := Loc.t("pack." + String(res.pack))
@@ -405,6 +422,7 @@ func _on_result(rid: String) -> void:
 	fokurdi.set_liquid(LIQUID_BY_CATEGORY.get(cat, Fokurdi.DEFAULT_LIQUID))
 	if is_new:
 		_hungry_count = 0
+		_fail_streak = 0
 		_clear_nudge()
 		Settings.vibrate(80 if GameData.is_big(rid) else 40)
 		fokurdi.play(Fokurdi.State.DISCOVER)
