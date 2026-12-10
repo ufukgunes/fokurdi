@@ -120,9 +120,18 @@ static func fit_label(l: Label, width: float, max_lines: int = 2, min_size: int 
 	l.max_lines_visible = max_lines
 	var font: Font = l.get_theme_font("font")
 	var fs: int = l.get_theme_font_size("font_size")
-	while fs > min_size and text_lines(l.text, font, fs, width) > max_lines:
+	# Kelime ortadan bölünmesin: en uzun kelime de tek satıra sığana kadar küçült
+	while fs > min_size and (text_lines(l.text, font, fs, width) > max_lines \
+			or widest_word(l.text, font, fs) > width):
 		fs -= 1
 	l.add_theme_font_size_override("font_size", fs)
+
+
+static func widest_word(text: String, font: Font, font_size: int) -> float:
+	var best := 0.0
+	for w in text.replace("\n", " ").split(" ", false):
+		best = maxf(best, font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	return best
 
 
 static func text_lines(text: String, font: Font, font_size: int, width: float) -> int:

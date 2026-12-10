@@ -463,7 +463,7 @@ func test_item_names_fit_book() -> void:
 			if not String(k).begins_with("item."):
 				continue
 			var t: String = GameData.strings[lang][k]
-			if UI.text_lines(t, font, 15, 122) > 2:
+			if UI.text_lines(t, font, 15, 122) > 2 or UI.widest_word(t, font, 15) > 122:
 				bad += 1
 				printerr("  kitapta sığmayan ad: [%s] %s = %s" % [lang, k, t])
 			# Keşif penceresi: 500 px, tek satır, en küçük 34 punto (DiscoveryPopup.build)
@@ -472,6 +472,14 @@ func test_item_names_fit_book() -> void:
 				printerr("  keşif penceresine sığmayan ad: [%s] %s = %s" % [lang, k, t])
 	check(bad == 0, "tüm öğe adları kitap hücresine 2 satırda sığar")
 	check(UI.text_lines("Uzun Boyunlu Dinozor", font, 20, 122) > 2, "ölçüm uzun adı 20 puntoda taşan olarak görür")
+	var l := Label.new()
+	l.text = "Paleontologist"
+	l.add_theme_font_override("font", font)
+	l.add_theme_font_size_override("font_size", 22)
+	UI.fit_label(l, 122, 2, 12)
+	check(UI.widest_word(l.text, font, l.get_theme_font_size("font_size")) <= 122,
+		"tek uzun kelime ortadan bölünmez, punto küçülür")
+	l.free()
 
 
 func test_experiments() -> void:
