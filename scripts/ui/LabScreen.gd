@@ -291,7 +291,7 @@ func _nudge() -> void:
 	var owned := Store.owned_pack_ids()
 	var known: Array = GameData.base_items(owned)
 	known.append_array(SaveManager.data.discovered)
-	var r := HintManager.suggest_pair(known, GameData.recipes, GameData.items, owned, customer.wants())
+	var r := HintManager.suggest_pair(known, GameData.recipes, GameData.items, owned, customer.wants(), lab_pack)
 	if r.is_empty():
 		bubble.say(Loc.t("ui.what_now"), 2.5)
 		return

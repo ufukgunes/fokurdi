@@ -263,6 +263,15 @@ func test_suggest_pair() -> void:
 		check(RecipeResolver.is_available(GameData.item(s.result), []), "kilitli öneri: %s" % s.result)
 		all_known.append(s.result)
 	check(all_known.size() >= 4 + GameData.discoverable_in_pack("home").size(), "önerileri izleyerek tüm Ev Laboratuvarı bitirilebilmeli (%d)" % all_known.size())
+	# Paket laboratuvarında o paketin tarifi önerilir (Ev'de yapılacak iş kalmış olsa bile)
+	var sp: Array = GameData.base_items(["space"])
+	sp.append_array(["sun", "star", "sand", "glass", "fire"])
+	var home_first := HintManager.suggest_pair(sp, GameData.recipes, GameData.items, ["space"])
+	var in_space := HintManager.suggest_pair(sp, GameData.recipes, GameData.items, ["space"], "", "space")
+	check(GameData.pack_of(home_first.get("result", "")) == "home", "Ev laboratuvarında Ev tarifi önerilir: %s" % home_first)
+	check(GameData.pack_of(in_space.get("result", "")) == "space", "Uzay laboratuvarında Uzay tarifi önerilir: %s" % in_space)
+	# Aynı paket içinde CSV'de önce gelen (temel) tarif: başlangıçta su + ateş = buhar
+	check(HintManager.suggest_pair(GameData.base_items([]), GameData.recipes, GameData.items, []).get("result", "") == GameData.recipes.values().filter(func(r): return GameData.base_items([]).has(r.a) and GameData.base_items([]).has(r.b))[0].result, "en temel tarif önce önerilir")
 
 
 func test_save_backup_recovery() -> void:
