@@ -290,6 +290,13 @@ func run() -> void:
 		if GameData.item(id).category != "weather":
 			only_weather = false
 	check(only_weather and l.shelf._order.size() > 0, "filtre yalnız hava olaylarını gösterir")
+	await wait(0.1)
+	var tabs_y_before: float = tabs.position.y
+	l.shelf.set_filter("")
+	check(tabs.get_child_count() == l.shelf.categories().size() + 1, "eski kategori düğmeleri hemen ızgaradan çıkarıldı (%d)" % tabs.get_child_count())
+	await wait(0.1)
+	check(absf(tabs.position.y - tabs_y_before) < 1.0 and tabs.position.y > 120.0, "kategoriye dokununca düğmeler yerinde kalır (y=%d)" % tabs.position.y)
+	l.shelf.set_filter("weather")
 	l.shelf.highlight("water", true)
 	check(l.shelf.filter == "" and l.shelf._order.has("water"), "gizli öğe parlatılınca filtre kalkar")
 	l.shelf.highlight("water", false)
@@ -430,6 +437,8 @@ func run() -> void:
 	await wait(0.8)
 	check(main.background.theme_name == "dino", "dinozor arka planı")
 	check(lab().available_items().has("fossil") and lab().available_items()[0] == "fossil", "rafta önce fosil")
+	check(lab()._nudged.size() == 2 and lab()._nudged[0] == "fossil", "ilk girişte tanıtım: fosil ve onunla karışan malzeme parlıyor %s" % [lab()._nudged])
+	check(SaveManager.data.badges.has("lab_intro_dino"), "tanıtım bir kez gösterildi olarak kaydedildi")
 	await mix("life", "volcano")
 	check(SaveManager.is_known("trex"), "dinozor laboratuvarında T-Rex keşfedildi")
 	var shelf_order: Array = lab().shelf._order
@@ -451,6 +460,7 @@ func run() -> void:
 	main._go_back()
 	await wait(0.6)
 	check(lab().lab_pack == "dino", "gardıroptan geri: aynı laboratuvar")
+	check(lab()._nudged.is_empty() and lab().pack_intro_pair().is_empty(), "tanıtım ikinci girişte tekrarlanmaz")
 	GameData.include_unreleased = false
 	GameData.load_all(GameData.DATA_DIR)
 	SaveManager.device.owned_packs_cache = []
