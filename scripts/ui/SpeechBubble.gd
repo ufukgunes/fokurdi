@@ -35,6 +35,8 @@ func say(text: String, seconds: float = 2.8, icons: Array = [], by_speaker: bool
 	_label.text = text
 	_label.visible = text != ""
 	for c in _icons.get_children():
+		# Hemen çıkar: aşağıdaki reset_size() eski ikonları da ölçüp balonu geniş bırakmasın
+		_icons.remove_child(c)
 		c.queue_free()
 	for id in icons:
 		if id == "+":

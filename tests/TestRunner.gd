@@ -49,6 +49,7 @@ func _ready() -> void:
 		"test_emoji_warmer",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
+		"test_bubble_icons_replaced",
 	]
 	for t in tests:
 		_current = t
@@ -681,3 +682,15 @@ func test_pack_ingredients() -> void:
 	check(u.has("earth") and u.has("stone") and u.has("metal"), "Uzay tariflerinin Ev malzemeleri bulunur")
 	check(not u.has("snowman") and not u.has("honey"), "Uzay'da kullanılmayan Ev öğeleri yardımcı sayılmaz")
 	check(u.size() < GameData.discoverable_in_pack("home").size() / 2, "yardımcılar Ev öğelerinin azınlığı (%d)" % u.size())
+
+
+func test_bubble_icons_replaced() -> void:
+	# Art arda iki ikonlu balon: eski ikonlar hemen çıkar, balon genişlemez
+	var b := SpeechBubble.new()
+	add_child(b)
+	b.say("Hmm", 0.0, ["water", "+", "fire"])
+	var w1 := b.size.x
+	b.say("Hmm", 0.0, ["water", "+", "fire"])
+	check(b._icons.get_child_count() == 3, "balonda yalnız yeni ikonlar var (%d)" % b._icons.get_child_count())
+	check(absf(b.size.x - w1) < 1.0, "ikinci ikonlu balon genişlemedi (%d -> %d)" % [w1, b.size.x])
+	b.queue_free()
