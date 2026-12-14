@@ -50,6 +50,13 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] 15 dk sınır → Fokurdi uyur; uyurken hiçbir düğme oyunu açmaz; ebeveyn kilidiyle +15 dk verilebilir.
 - [ ] Ebeveyn kilidi: 2 sn basılı tut + yazıyla sorulan toplama; 4–5 yaşındaki bir çocuk rastgele dokunarak geçememeli.
 
+## Oyun akışı (yeni çocukla, laboratuvar başına bir kez görülür)
+
+- [ ] Uzay'ı satın aldıktan sonra laboratuvara ilk giriş: Fokurdi "Yeni bir malzeme!" der, 🌌 ve bir Ev malzemesi rafta parlar; ikinci girişte tekrarlamaz.
+- [ ] Uzay'da yeni bir keşif rafın **başındaki** Uzay öğelerinin yanına girer (en sona değil); raf oraya kayar.
+- [ ] Rafın kategori düğmelerine art arda dokun: düğmeler yerinde kalır, üstteki Harita düğmesinin üstüne kaymaz.
+- [ ] Uzay'ı almamış profilde kitapta Uzay sayfasına geç → geri: kilitli Uzay'a değil Ev'e döner.
+
 ## Ses ve görüntü
 
 - [ ] Müzik ilk açılışta takılma yapmıyor (kodla üretilen müzik arka planda hazırlanır); düşük segment telefonda da.
