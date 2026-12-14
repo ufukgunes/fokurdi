@@ -170,6 +170,8 @@ func delete_profile(id: String) -> bool:
 		path = profile_path(active_profile())
 		load_game()
 		profile_changed.emit()
+		stars_changed.emit(stars())
+		hints_changed.emit(hints())
 	return true
 
 
