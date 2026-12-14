@@ -50,6 +50,7 @@ func _ready() -> void:
 		"test_device_file_recovery",
 		"test_pack_ingredients",
 		"test_bubble_icons_replaced",
+		"test_used_keys_translated",
 	]
 	for t in tests:
 		_current = t
@@ -694,3 +695,18 @@ func test_bubble_icons_replaced() -> void:
 	check(b._icons.get_child_count() == 3, "balonda yalnız yeni ikonlar var (%d)" % b._icons.get_child_count())
 	check(absf(b.size.x - w1) < 1.0, "ikinci ikonlu balon genişlemedi (%d -> %d)" % [w1, b.size.x])
 	b.queue_free()
+
+
+func test_used_keys_translated() -> void:
+	# Kodda sabit yazılmış her metin anahtarı (Loc.t/f, Audio.say, balon) iki dilde de var.
+	# Önek ile kurulanlar ("item." + id gibi) bu taramaya girmez; onları test_content_valid denetler.
+	var re := RegEx.create_from_string(r'(?:Loc\.[tf]|Audio\.say(?:_after)?|\.say)\("([a-z_]+\.[a-z_0-9.]*[a-z0-9])"')
+	var found := 0
+	for path in _script_files("res://scripts") + _script_files("res://tools"):
+		var src := FileAccess.get_file_as_string(path)
+		for m in re.search_all(src):
+			var k := m.get_string(1)
+			found += 1
+			for l in ["tr", "en"]:
+				check(Loc.has_key(k, l), "metin anahtarı %s dilinde var: %s (%s)" % [l, k, path.get_file()])
+	check(found >= 50, "metin anahtarı kullanımları bulundu (%d)" % found)
