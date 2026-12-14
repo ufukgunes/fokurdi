@@ -18,6 +18,7 @@ var _bottles: HBoxContainer
 var _bubble: SpeechBubble
 var _cat: Label
 var _busy := false
+var _in_flight := 0  # havada (kazana düşmekte) olan damlalar
 var _hand: Label
 var _hand_tw: Tween
 var _rng := RandomNumberGenerator.new()
@@ -150,10 +151,13 @@ func _redraw_dots() -> void:
 func _add_drop(k: String, bottle: Control) -> void:
 	if _busy or order.is_empty():
 		return
-	if ColorMixer.total(drops) >= ColorMixer.MAX_DROPS:
+	# Hızlı dokunuşlarda havadaki damlalar da sayılır; yoksa sınır aşılır.
+	if ColorMixer.total(drops) + _in_flight >= ColorMixer.MAX_DROPS:
 		UI.wobble(_fok, 0.06)
 		Audio.play("wrong")
 		return
+	_in_flight += 1
+	var for_order := order
 	Audio.play("drop", 0.9 + _rng.randf() * 0.2)
 	Audio.say("drop." + k)
 	# Damla şişeden kazana düşer
@@ -167,6 +171,11 @@ func _add_drop(k: String, bottle: Control) -> void:
 	tw.tween_property(dl, "position", to, 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_callback(dl.queue_free)
 	await tw.finished
+	_in_flight -= 1
+	# Sipariş bu damla havadayken tamamlandıysa (ya da değiştiyse) damla yeni karışıma sayılmaz:
+	# aynı sipariş iki kez ödüllenmesin, sonraki sipariş atlanmasın.
+	if _busy or not is_same(order, for_order):
+		return
 	drops[k] = int(drops[k]) + 1
 	_update_hand_hint()
 	Audio.play("blup")

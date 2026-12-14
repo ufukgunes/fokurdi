@@ -231,6 +231,24 @@ func run() -> void:
 	await wait(0.3)
 	check(SaveManager.data.color_done.has("c_orange"), "kırmızı + sarı = turuncu siparişi tamam")
 	check(not cs._hand.visible and SaveManager.data.badges.has("color_tutorial"), "başarıdan sonra el gizlendi, öğretici bitti")
+	# Hızlı dokunuş: damlalar havadayken sipariş tamamlanırsa geç düşenler ikinci kez ödüllendirmez
+	await wait(2.8)
+	cs.order = GameData.color_order("c_orange")
+	for k in cs.drops:
+		cs.drops[k] = 0
+	var color_stars := SaveManager.stars()
+	for k in ["R", "Y", "R", "Y"]:
+		cs._add_drop(k, bottle)
+		await wait(0.05)
+	await wait(0.6)
+	check(SaveManager.stars() == color_stars + 1, "hızlı damlalar siparişi bir kez ödüllendirdi (%d -> %d)" % [color_stars, SaveManager.stars()])
+	await wait(2.8)
+	for k in cs.drops:
+		cs.drops[k] = 0
+	for i in 14:
+		cs._add_drop("B", bottle)
+	await wait(0.6)
+	check(ColorMixer.total(cs.drops) <= ColorMixer.MAX_DROPS, "havadaki damlalar da sınıra sayılır (%d)" % ColorMixer.total(cs.drops))
 	# Kitapta yeni işareti
 	check(SaveManager.unseen_count() > 0, "keşifler kitapta 'yeni' sayılır")
 	SaveManager.mark_seen("steam")
