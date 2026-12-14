@@ -57,6 +57,8 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] Uzay'da yeni bir keşif rafın **başındaki** Uzay öğelerinin yanına girer (en sona değil); raf oraya kayar.
 - [ ] Rafın kategori düğmelerine art arda dokun: düğmeler yerinde kalır, üstteki Harita düğmesinin üstüne kaymaz.
 - [ ] Uzay'ı almamış profilde kitapta Uzay sayfasına geç → geri: kilitli Uzay'a değil Ev'e döner.
+- [ ] Renk Kazanı'nda şişelere çok hızlı art arda dokun: kazanda en çok 9 damla olur, sipariş tutunca yıldız bir kez gelir, sonraki sipariş atlanmaz.
+- [ ] Müşterinin istediği öğeyi sürükleyip hemen tekrar sürükle: yıldız ve ipucu bir kez verilir.
 
 ## Ses ve görüntü
 
