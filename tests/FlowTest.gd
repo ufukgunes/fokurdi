@@ -334,9 +334,14 @@ func run() -> void:
 		await wait(0.6)
 		var done_before: int = SaveManager.data.orders_done.size()
 		var stars0 := SaveManager.stars()
+		var hints0 := SaveManager.hints()
+		var o_stars := int(l.customer.order.stars)
 		await drag(l.shelf.slot_global_center(want), l.customer.target_global())
+		# Öğe müşteriye uçarken aynı öğe tekrar bırakılırsa ikinci ödül yok
+		l._try_deliver(want, l.customer.target_global())
 		await wait(1.0)
 		check(SaveManager.stars() > stars0, "raftan müşteriye sürükleyerek teslim (%s)" % want)
+		check(SaveManager.stars() == stars0 + o_stars and SaveManager.hints() == hints0 + 1, "uçuş sırasında ikinci bırakış ikinci kez ödüllendirmedi (yıldız %d -> %d, ipucu %d -> %d)" % [stars0, SaveManager.stars(), hints0, SaveManager.hints()])
 		check(SaveManager.data.orders_done.size() >= done_before, "sipariş kaydı tutarlı")
 	else:
 		check(false, "teslim testi için müşteri gelmedi")

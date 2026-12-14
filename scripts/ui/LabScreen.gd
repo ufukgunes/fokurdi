@@ -22,6 +22,7 @@ var customer: CustomerView
 var drop_zone: DropZone
 var pending := ""
 var busy := false
+var _delivering := false
 
 var _pending_icon: ItemIcon
 var _hand: Label
@@ -600,15 +601,20 @@ func _schedule_order(o: Dictionary, delay: float) -> void:
 
 
 func _try_deliver(id: String, from_g: Vector2) -> void:
-	if not customer.has_order():
+	if not customer.has_order() or _delivering:
 		return
 	if id != customer.wants():
 		customer.shake()
 		bubble.say(Loc.t("ui.not_this"), 1.6)
 		Audio.say("ui.not_this")
 		return
+	# Uçuş sürerken sipariş hâlâ açık görünür; ikinci bırakış ikinci kez ödüllendirmesin.
+	_delivering = true
 	var o := customer.order.duplicate()
 	await _fly(id, from_g, customer.target_global(), 0.45)
+	_delivering = false
+	if not is_inside_tree():
+		return
 	if not o.get("repeat", false) and not SaveManager.data.orders_done.has(o.id):
 		SaveManager.data.orders_done.append(o.id)
 	SaveManager.data.active_order = ""
