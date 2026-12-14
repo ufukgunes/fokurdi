@@ -485,3 +485,11 @@ func run() -> void:
 		if c is SleepOverlay:
 			sleeping = true
 	check(sleeping, "süre dolunca Fokurdi uyudu")
+	# Ertesi gün: bugünün süresi sıfır (sınır yerinde); Fokurdi ebeveyn kilidi olmadan uyanır
+	SaveManager.data.playtime[Settings.today()] = 0.0
+	await wait(1.5)
+	var still := false
+	for c in main.overlay_layer.get_children():
+		if c is SleepOverlay and not c.is_queued_for_deletion():
+			still = true
+	check(not still and not main.has_overlay(), "süre artık dolu değilken Fokurdi kendiliğinden uyandı")

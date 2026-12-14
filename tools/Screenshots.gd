@@ -138,6 +138,8 @@ func _ready() -> void:
 	book._scroll.scroll_vertical = 100000
 	await get_tree().create_timer(0.3).timeout
 	await _shot("12d_dino_book_end")
+	Settings.set_time_limit(15)
+	SaveManager.data.playtime[Settings.today()] = 16 * 60.0
 	main._on_time_up()
 	await get_tree().create_timer(1.0).timeout
 	await _shot("13_sleep")

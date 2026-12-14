@@ -48,6 +48,7 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 ## Süre sınırı ve ebeveyn kilidi
 
 - [ ] 15 dk sınır → Fokurdi uyur; uyurken hiçbir düğme oyunu açmaz; ebeveyn kilidiyle +15 dk verilebilir.
+- [ ] Uyku ekranında uygulamayı arka plana alıp ertesi sabah açın → Fokurdi kendiliğinden uyanır, oyun açılır.
 - [ ] Ebeveyn kilidi: 2 sn basılı tut + yazıyla sorulan toplama; 4–5 yaşındaki bir çocuk rastgele dokunarak geçememeli.
 
 ## Oyun akışı (yeni çocukla, laboratuvar başına bir kez görülür)

@@ -636,10 +636,6 @@ func _hide_hand() -> void:
 	shelf.highlight("fire", false)
 
 
-func sleep() -> void:
-	fokurdi.play(Fokurdi.State.SLEEPY)
-
-
 ## Sahip olunmayan ilk ücretli paket (yoksa "").
 func _next_paid_pack() -> String:
 	for p in GameData.pack_ids:

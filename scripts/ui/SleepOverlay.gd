@@ -1,9 +1,11 @@
 class_name SleepOverlay
 extends Control
-## Günlük süre dolunca: Fokurdi uyur. Nazik kapanış; sadece ebeveyn kilidiyle uzatılabilir.
+## Günlük süre dolunca: Fokurdi uyur. Nazik kapanış; o gün yalnız ebeveyn kilidiyle uzatılır,
+## ertesi gün kendiliğinden uyanır.
 
 var main: Main
 var _fok: Fokurdi
+var _check := 0.0
 
 
 func _ready() -> void:
@@ -37,6 +39,18 @@ func _ready() -> void:
 	_fok.play(Fokurdi.State.SLEEPY)
 	Audio.play("snore")
 	Audio.say("ui.sleep")
+
+
+## Yeni gün başladıysa (uygulama gece açık kaldı ya da arka plandan sabah döndü)
+## ya da ebeveyn sınırı kaldırdıysa Fokurdi kendiliğinden uyanır.
+func _process(delta: float) -> void:
+	_check += delta
+	if _check < 1.0:
+		return
+	_check = 0.0
+	if not Settings.is_time_up():
+		set_process(false)
+		queue_free()
 
 
 func _extend() -> void:
