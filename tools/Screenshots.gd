@@ -1,6 +1,6 @@
 extends Node
 ## Geliştirme aracı: ekranları sırayla açıp ekran görüntüsü alır (görsel kontrol için).
-##   godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor
+##   godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor [--lang=en] [--size=1024x768]
 ## Kayıt dosyasına dokunmaz: geçici kayıt kullanır.
 
 var out_dir := "user://screens"
@@ -13,6 +13,10 @@ func _ready() -> void:
 			out_dir = a.substr(6)
 		if a.begins_with("--lang="):
 			lang = a.substr(7)
+		if a.begins_with("--size="):
+			# Tablet (4:3) / uzun telefon (20:9) düzeni için: --size=1024x768, --size=1600x720
+			var wh := a.substr(7).split("x")
+			get_window().size = Vector2i(int(wh[0]), int(wh[1]))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	SaveManager.use_test_storage("screenshots")
 	Settings.tracking_enabled = false

@@ -11,7 +11,7 @@ Godot 4.7 ile projeyi aç ve F5'e bas. Komut satırından:
 godot --path .                                   # oyunu başlat
 godot --headless --path . res://tests/TestRunner.tscn   # birim testleri + içerik doğrulama
 godot --headless --path . res://tests/FlowTest.tscn     # uçtan uca akış testi (oyunu otomatik oynar)
-godot --path . res://tools/Screenshots.tscn -- --out=C:/klasor [--lang=en]   # tüm ekranların görüntüsü
+godot --path . res://tools/Screenshots.tscn -- [--size=1024x768] --out=C:/klasor [--lang=en]   # tüm ekranların görüntüsü
 godot --headless --path . res://tools/AssetList.tscn     # docs/ASSET_LIST.md + seslendirme metinleri (docs/voice_*.tsv)
 godot --path . res://tools/Perf.tscn                     # ekran kurulum süreleri (değişiklik öncesi/sonrası karşılaştırma)
 godot --headless --path . res://tools/Balance.tscn [-- --pack=space --focus --shelf=10]  # tempo eğrisi: keşif başına deneme sayısı (--shelf: yalnız rafın ilk N öğesi)

@@ -65,8 +65,9 @@ func _tile(p: String) -> Control:
 	v.add_child(ic)
 	var name_lbl := UI.label(Loc.t("pack." + p), 22)
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	name_lbl.custom_minimum_size.x = 230
+	name_lbl.custom_minimum_size.x = 220
+	# Uzun adlar ("Okyanus Laboratuvarı") kutunun kenarına değmesin: tek satıra sığana kadar küçült
+	UI.fit_label(name_lbl, 220, 1, 16)
 	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.add_child(name_lbl)
 	var badge := ""
