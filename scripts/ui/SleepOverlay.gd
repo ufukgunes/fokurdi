@@ -50,6 +50,10 @@ func _process(delta: float) -> void:
 	_check = 0.0
 	if not Settings.is_time_up():
 		set_process(false)
+		# Katmandan hemen çıkar (has_overlay doğru olsun); yeni günse laboratuvar günün hediyesini verir.
+		get_parent().remove_child(self)
+		if main and main.current and main.current.has_method("check_daily"):
+			main.current.call("check_daily")
 		queue_free()
 
 

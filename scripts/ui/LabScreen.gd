@@ -262,13 +262,7 @@ func _start() -> void:
 		Audio.say("ui.hungry")
 		_tutorial_point("water")
 		return
-	# Her çocuğun günün ilk girişinde bir ipucu hakkı hediye.
-	var daily := SaveManager.check_daily_login(Settings.today())
-	if daily:
-		SaveManager.add_hints(1)
-		bubble.say(Loc.t("ui.daily_hint"), 3.0, [])
-		Audio.say("ui.daily_hint")
-		Audio.play("star")
+	var daily := check_daily()
 	var intro := pack_intro_pair()
 	if step >= 2:
 		_resume_or_next_order(5.5 if not intro.is_empty() else 1.2)
@@ -278,6 +272,26 @@ func _start() -> void:
 			if not is_inside_tree():
 				return
 		_show_pack_intro(intro)
+
+
+## Her çocuğun günün ilk girişinde bir ipucu hakkı hediye. Laboratuvara girerken, uygulama
+## arka plandan dönünce ve Fokurdi yeni günde uyanınca denenir (gece açık kalan uygulama).
+func check_daily() -> bool:
+	if SaveManager.tutorial_step() == 0 or Settings.is_time_up():
+		return false
+	if not SaveManager.check_daily_login(Settings.today()):
+		return false
+	SaveManager.add_hints(1)
+	bubble.say(Loc.t("ui.daily_hint"), 3.0, [])
+	Audio.say("ui.daily_hint")
+	Audio.play("star")
+	return true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		if is_inside_tree() and not busy and main != null and not main.has_overlay():
+			check_daily()
 
 
 ## Paket laboratuvarına ilk giriş (çocuk başına bir kez): paketin temel öğesi (🌌, 🦴) ve onunla

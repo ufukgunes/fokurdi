@@ -485,6 +485,8 @@ func run() -> void:
 		if c is SleepOverlay:
 			sleeping = true
 	check(sleeping, "süre dolunca Fokurdi uyudu")
+	SaveManager.data.last_login_day = "2000-01-01"
+	var sleep_hints := SaveManager.hints()
 	# Ertesi gün: bugünün süresi sıfır (sınır yerinde); Fokurdi ebeveyn kilidi olmadan uyanır
 	SaveManager.data.playtime[Settings.today()] = 0.0
 	await wait(1.5)
@@ -493,3 +495,9 @@ func run() -> void:
 		if c is SleepOverlay and not c.is_queued_for_deletion():
 			still = true
 	check(not still and not main.has_overlay(), "süre artık dolu değilken Fokurdi kendiliğinden uyandı")
+	check(SaveManager.hints() == sleep_hints + 1 and SaveManager.data.last_login_day == Settings.today(), "uyanınca yeni günün ipucu hediyesi verildi (%d -> %d)" % [sleep_hints, SaveManager.hints()])
+	# Uygulama arka plandan dönünce de (laboratuvar açıkken) yeni günün hediyesi verilir, bir kez
+	SaveManager.data.last_login_day = "2000-01-01"
+	lab().notification(NOTIFICATION_APPLICATION_RESUMED)
+	lab().notification(NOTIFICATION_APPLICATION_FOCUS_IN)
+	check(SaveManager.hints() == sleep_hints + 2, "arka plandan dönüşte günün hediyesi bir kez verildi (%d)" % SaveManager.hints())
