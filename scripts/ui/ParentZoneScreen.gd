@@ -346,7 +346,7 @@ func _process(delta: float) -> void:
 func _build_privacy() -> void:
 	var v := _section("🛡️ " + Loc.t("ui.privacy_title"))
 	_text(v, Loc.t("ui.privacy"))
-	_text(v, "Fokurdi v0.1 — Güneş Labs / idilplay", 18)
+	_text(v, "Fokurdi v%s — Güneş Labs / idilplay" % ProjectSettings.get_setting("application/config/version", "?"), 18)
 
 
 func _extend() -> void:

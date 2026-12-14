@@ -71,6 +71,10 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 `export_presets.cfg` Android ve iOS ön ayarlarını içerir. `data/*.csv` dosyaları "keep" içe aktarıcısıyla
 pakete ham olarak girer (`include_filter`), `tests/` ve `tools/` dışarıda kalır.
 
+Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
+`export_presets.cfg` içindeki `version/name` ve `application/short_version` da aynı yapılmalı; `test_version_in_sync`
+farkı yakalar. `version/code` (Android) ve `application/version` (iOS) her yüklemede artırılır.
+
 Satın alma `Store.gd` üzerinden, platforma göre seçilen arka uçla çalışır (`scripts/store/`):
 
 | Ortam | Arka uç | Gereken |

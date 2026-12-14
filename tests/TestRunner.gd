@@ -51,6 +51,7 @@ func _ready() -> void:
 		"test_pack_ingredients",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
+		"test_version_in_sync",
 	]
 	for t in tests:
 		_current = t
@@ -710,3 +711,20 @@ func test_used_keys_translated() -> void:
 			for l in ["tr", "en"]:
 				check(Loc.has_key(k, l), "metin anahtarı %s dilinde var: %s (%s)" % [l, k, path.get_file()])
 	check(found >= 50, "metin anahtarı kullanımları bulundu (%d)" % found)
+
+
+func test_version_in_sync() -> void:
+	# Sürüm tek yerde (project.godot); dışa aktarım ayarları onunla aynı olmalı.
+	var v: String = ProjectSettings.get_setting("application/config/version", "")
+	check(v != "", "project.godot'ta sürüm var")
+	var cfg := ConfigFile.new()
+	check(cfg.load("res://export_presets.cfg") == OK, "export_presets.cfg okundu")
+	var n := 0
+	for s in cfg.get_sections():
+		if not s.ends_with(".options"):
+			continue
+		for key in ["version/name", "application/short_version"]:
+			if cfg.has_section_key(s, key):
+				n += 1
+				check(str(cfg.get_value(s, key)) == v, "%s %s = %s (project.godot: %s)" % [s, key, cfg.get_value(s, key), v])
+	check(n >= 2, "Android ve iOS sürüm adları bulundu (%d)" % n)
