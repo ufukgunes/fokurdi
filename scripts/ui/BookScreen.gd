@@ -70,8 +70,12 @@ func _ready() -> void:
 	_grid.columns = 8
 	_grid.add_theme_constant_override("h_separation", 12)
 	_grid.add_theme_constant_override("v_separation", 12)
-	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(_grid)
+	# Ortalı: geniş ekranda (20:9) sütunlar sığınca artan boşluk sağda toplanmasın
+	var center := HBoxContainer.new()
+	center.alignment = BoxContainer.ALIGNMENT_CENTER
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(center)
+	center.add_child(_grid)
 
 	_bubble = SpeechBubble.new()
 	add_child(_bubble)
