@@ -770,6 +770,14 @@ func test_pack_ingredients() -> void:
 	check(u.has("earth") and u.has("stone") and u.has("metal"), "Uzay tariflerinin Ev malzemeleri bulunur")
 	check(not u.has("snowman") and not u.has("honey"), "Uzay'da kullanılmayan Ev öğeleri yardımcı sayılmaz")
 	check(u.size() < GameData.discoverable_in_pack("home").size() / 2, "yardımcılar Ev öğelerinin azınlığı (%d)" % u.size())
+	# Raf sırası: paket öğesi, sonra paketin başlangıç öğesiyle (Fosil) doğrudan tarif verenler, sonra diğer yardımcılar, sonra kalanlar
+	var st := LabScreen.pack_starters("dino")
+	check(st.has("stone") and st.has("sand") and st.has("mud") and not st.has("fossil") and not st.has("water"), "Fosil'in tarif ortakları başlangıç yardımcısı")
+	var order := LabScreen.pack_shelf_order(["water", "honey", "stone", "fire", "fossil", "volcano", "sand"], "dino")
+	check(order[0] == "fossil", "rafta önce paket öğesi (%s)" % [order])
+	check(order.slice(1, 3) == ["stone", "sand"], "sonra Fosil'le tarif verenler, kendi sıralarıyla (%s)" % [order])
+	check(order.find("volcano") < order.find("honey") and order.find("water") < order.find("honey"), "sonra diğer yardımcılar, en sonda işe yaramayanlar (%s)" % [order])
+	check(order.size() == 7, "hiçbir öğe gizlenmez")
 
 
 func test_pack_recipes_use_pack_item() -> void:

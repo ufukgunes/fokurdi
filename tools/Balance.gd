@@ -99,18 +99,7 @@ func _ready() -> void:
 static func shelf_order(known: Array, pack: String) -> Array:
 	if pack == "home":
 		return known
-	var useful := LabScreen.pack_ingredients(pack)
-	var first: Array = []
-	var helpers: Array = []
-	var rest: Array = []
-	for id in known:
-		if GameData.pack_of(id) == pack:
-			first.append(id)
-		elif useful.has(id):
-			helpers.append(id)
-		else:
-			rest.append(id)
-	return first + helpers + rest
+	return LabScreen.pack_shelf_order(known, pack)
 
 
 ## all_known: sonucun zaten bilinip bilinmediği buna göre (varsayılan: known).

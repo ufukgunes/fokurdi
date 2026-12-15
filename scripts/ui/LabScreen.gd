@@ -183,23 +183,50 @@ func available_items() -> Array[String]:
 		if GameData.has_item(id) and RecipeResolver.is_available(GameData.item(id), owned):
 			out.append(id)
 	if lab_pack != "home":
-		# Paket laboratuvarında önce o paketin öğeleri gelsin.
-		# Ardından bu paketin tariflerinde malzeme olan öğeler (Uzay'da Toprak, Taş, Metal...):
-		# 70+ Ev öğesi arasında işe yarayanlar rafın başında görünsün (tools/Balance.tscn).
-		var useful := pack_ingredients(lab_pack)
-		var first: Array[String] = []
-		var helpers: Array[String] = []
-		var rest: Array[String] = []
-		for id in out:
-			if GameData.pack_of(id) == lab_pack:
-				first.append(id)
-			elif useful.has(id):
-				helpers.append(id)
-			else:
-				rest.append(id)
-		first.append_array(helpers)
-		first.append_array(rest)
-		return first
+		return pack_shelf_order(out, lab_pack)
+	return out
+
+
+## Paket laboratuvarının raf sırası (tools/Balance.tscn de bunu kullanır). Hiçbir şey gizlenmez, yalnız sıralanır:
+## 1) paketin öğeleri; 2) paketin başlangıç öğesiyle (Dinozor'da Fosil) doğrudan tarif veren Ev öğeleri;
+## 3) paketin diğer tariflerinde malzeme olanlar (Uzay'da Toprak, Taş, Metal...); 4) kalanlar.
+## Sıra sabittir (keşif durumuna göre değişmez): çocuğun kullandığı öğe yer değiştirmesin.
+static func pack_shelf_order(items: Array, pack: String) -> Array[String]:
+	var useful := pack_ingredients(pack)
+	var starters := pack_starters(pack)
+	var first: Array[String] = []
+	var start: Array[String] = []
+	var helpers: Array[String] = []
+	var rest: Array[String] = []
+	for id in items:
+		if GameData.pack_of(id) == pack:
+			first.append(id)
+		elif starters.has(id):
+			start.append(id)
+		elif useful.has(id):
+			helpers.append(id)
+		else:
+			rest.append(id)
+	first.append_array(start)
+	first.append_array(helpers)
+	first.append_array(rest)
+	return first
+
+
+## Paketin başlangıç öğeleriyle (is_base) bu pakette bir sonuç veren diğer malzemeler.
+static func pack_starters(pack: String) -> Dictionary:
+	var bases := {}
+	for id in GameData.item_ids:
+		if GameData.items[id].is_base and GameData.items[id].pack == pack:
+			bases[id] = true
+	var out := {}
+	for r in GameData.recipes.values():
+		if GameData.pack_of(r.result) != pack:
+			continue
+		if bases.has(r.a) and not bases.has(r.b):
+			out[r.b] = true
+		elif bases.has(r.b) and not bases.has(r.a):
+			out[r.a] = true
 	return out
 
 
