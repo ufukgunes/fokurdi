@@ -57,7 +57,7 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 | `art/items/<id>.png` (256×256) | Öğe ikonu olarak emoji yerine kullanılır |
 | `audio/sfx/<ad>.ogg` | Sentez efektin yerine geçer (`blup, mix, ding, discover, big_discover, sneeze, known, star, wrong, drop, pop, whoosh, snore, tap`) |
 | `audio/music/<parça>.ogg` | `lab_home`, `lab_space`, `lab_dino`, `color` |
-| `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi (ör. Noto Color Emoji); yoksa cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` soru 5 |
+| `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi: Noto Color Emoji, bayraksız sürüm (SIL OFL 1.1, lisans `art/fonts/OFL.txt`). Silinirse cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` #50 |
 | `audio/voice/<tr\|en>/<anahtar>.ogg` | Seslendirme. Anahtar = öğe id'si (`rainbow`), bilgi kartı (`fact.rainbow`), replik (`ui.hungry`) veya sipariş (`order.o_rabbit_rain`) |
 
 ## Yeni içerik ekleme

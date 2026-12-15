@@ -63,7 +63,7 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 ## Ses ve görüntü
 
 - [ ] Müzik ilk açılışta takılma yapmıyor (kodla üretilen müzik arka planda hazırlanır); düşük segment telefonda da.
-- [ ] Emoji ikonları doğru görünüyor. Sistem emojisi kullanılıyorsa (gömülü `art/fonts/emoji.ttf` yoksa):
+- [ ] Emoji ikonları gömülü Noto yazı tipiyle her cihazda aynı görünüyor (kutu □ yok). Eski bir tablette (Android 8–10) kitapta şunlara bak:
       🪺 Yuva ve 🫙 Şişe **Android 13**, 🦣 🦤 🛖 🫕 🪥 🪨 🪵 🪶 **Android 11** ister — daha eski bir tablette kitapta bunlara bak.
 - [ ] Tablet (4:3) ve uzun telefon (20:9) düzeni: raf, kazan ve müşteri kapısı üst üste binmiyor.
 - [ ] Ses seviyeleri: müzik, efektlerin ve seslendirmenin altında kalıyor.
