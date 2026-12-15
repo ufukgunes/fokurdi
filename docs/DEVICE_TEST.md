@@ -82,7 +82,8 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 ## Mağaza uyumu (yayından önce)
 
 - [ ] Ağ isteği yok: `permissions/internet=false` (yalnız `vibrate` açık). AAB'deki diğer izinler yalnız Play Billing kütüphanesinden gelir:
-      `com.android.vending.BILLING` ve `android.permission.INTERNET` (ödeme Play ile konuşur; oyun kodu ağa çıkmaz). Play Console
+      `com.android.vending.BILLING`, `android.permission.INTERNET` ve `ACCESS_NETWORK_STATE` (ödeme Play ile konuşur; oyun kodu ağa
+      çıkmaz). **Reklam kimliği (`AD_ID`) izni yok** — Play Console'daki "Reklam kimliği" beyanında "Hayır" (2026-12-15 AAB'si incelendi). Play Console
       "Veri güvenliği" formunda: veri toplanmıyor, paylaşılmıyor; satın alma Google Play tarafından işlenir.
 - [ ] Gizlilik politikası bağlantısı Ebeveyn Alanı'nda (ebeveyn kilidi arkasında) — **adres henüz yok**.
 - [ ] Apple Kids kategorisi ve Google Play Aileler politikası güncel hâlleriyle tekrar okundu.
