@@ -62,7 +62,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 
 - IAP arka uçları yazıldı (`scripts/store/`) ama eklentiler projeye kurulmadı ve gerçek cihazda test hesabıyla denenmedi. Play `product_details` içindeki fiyat alanının adı belgelerde yok; fiyat boş gelirse buton fiyatsız görünür.
 - Son sanat (öğe ikonları, Fokurdi iskelet animasyonu, arka planlar), müzik, seslendirme.
-- Gizlilik politikası bağlantısı (alan adı kararı bekleniyor).
+- Gizlilik politikası: metin taslağı `docs/PRIVACY.md` (TR+EN); iletişim e-postası, adres ve barındırma adresi (alan adı) kullanıcıda.
 
 ## Eski açık soruların sonucu (2026-12-15)
 
