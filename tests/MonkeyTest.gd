@@ -26,34 +26,48 @@ var _log := ErrorCounter.new()
 var _fails: Array[String] = []
 var _actions := {}
 var _screens := {}
+var _max_step := 0
+var _fresh := false
 
 
 func _ready() -> void:
 	var seconds := 45.0
 	var seed_v := 1
+	var fresh := false
+	var lang := "tr"
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--seconds="):
 			seconds = float(a.get_slice("=", 1))
 		elif a.begins_with("--seed="):
 			seed_v = int(a.get_slice("=", 1))
+		elif a == "--fresh":
+			fresh = true
+			_fresh = true
+		elif a.begins_with("--lang="):
+			lang = a.get_slice("=", 1)
 	_rng.seed = seed_v
 	OS.add_logger(_log)
 	SaveManager.use_test_storage("monkey_test")
 	Settings.tracking_enabled = false
-	SaveManager.data.settings.lang = "tr"
+	SaveManager.data.settings.lang = lang
+	Loc.set_language(lang)
 	Store.mock_delay = 0.05
-	# Öğretici bitmiş, birkaç keşfi olan bir çocuk: tüm ekranlar ve siparişler açık.
-	SaveManager.set_tutorial_step(3)
-	for id in ["steam", "cloud", "rain", "mud", "sprout", "lava", "stone", "sand", "glass"]:
-		SaveManager.discover(id)
-	SaveManager.add_stars(20)
-	SaveManager.add_hints(3)
-	Store._grant("pack_space")
+	if not fresh:
+		# Öğretici bitmiş, birkaç keşfi olan bir çocuk: tüm ekranlar ve siparişler açık.
+		SaveManager.set_tutorial_step(3)
+		for id in ["steam", "cloud", "rain", "mud", "sprout", "lava", "stone", "sand", "glass"]:
+			SaveManager.discover(id)
+		SaveManager.add_stars(20)
+		SaveManager.add_hints(3)
+		Store._grant("pack_space")
+	# --fresh: ilk kez açan çocuk (öğretici başında, keşif yok)
 	main = load("res://scenes/Main.tscn").instantiate()
 	main.set_meta("skip_splash", true)
 	get_tree().root.add_child.call_deferred(main)
 	await get_tree().create_timer(1.5).timeout
 	await _run(seconds)
+	var final_step := SaveManager.tutorial_step()
+	var final_found := SaveManager.discovered_count()
 	OS.remove_logger(_log)
 	SaveManager.cleanup_test_storage()
 	print("eylemler: ", _actions)
@@ -63,7 +77,7 @@ func _ready() -> void:
 	for f in _fails.slice(0, 20):
 		printerr("TUTARSIZLIK: ", f)
 	var ok := _log.errors.is_empty() and _fails.is_empty()
-	print("==== maymun testi (tohum %d, %d sn): %s ====" % [seed_v, int(seconds),
+	print("==== maymun testi (tohum %d, %d sn%s, %s, öğretici adımı %d, %d keşif): %s ====" % [seed_v, int(seconds), ", yeni çocuk" if fresh else "", lang, final_step, final_found,
 		"BAŞARILI" if ok else "%d hata, %d tutarsızlık" % [_log.errors.size(), _fails.size()]])
 	get_tree().quit(0 if ok else 1)
 
@@ -90,6 +104,30 @@ func _random_action() -> float:
 	var p := Vector2(_rng.randf() * vp.x, _rng.randf() * vp.y)
 	var r := _rng.randf()
 	var start := Time.get_ticks_msec()
+	if _rng.randf() < 0.45 and main.current is LabScreen and not main.has_overlay():
+		# Çocuk gibi: raftaki bir öğeye dokun ya da kazana/müşteriye sürükle.
+		var l := main.current as LabScreen
+		var on_screen: Array[String] = []
+		var shelf_rect := l.shelf.get_global_rect()
+		for id in l.shelf._order:
+			if shelf_rect.has_point(l.shelf.slot_global_center(id)):
+				on_screen.append(id)
+		if not on_screen.is_empty():
+			var item: String = on_screen[_rng.randi_range(0, on_screen.size() - 1)]
+			var from := l.shelf.slot_global_center(item)
+			var k := _rng.randf()
+			if k < 0.5:
+				_count("öğeye dokun")
+				await _tap(from)
+			elif k < 0.85:
+				_count("öğeyi kazana sürükle")
+				await _drag(from, l.fokurdi.mouth_global() + Vector2(_rng.randf_range(-40, 40), _rng.randf_range(-20, 40)), _rng.randi_range(4, 14))
+			else:
+				_count("öğeyi müşteriye sürükle")
+				await _drag(from, l.customer.target_global(), _rng.randi_range(4, 14))
+			await _frames(_rng.randi_range(1, 20))
+			_screens[main.current_name] = int(_screens.get(main.current_name, 0)) + 1
+			return maxf((Time.get_ticks_msec() - start) / 1000.0, 0.016)
 	if r < 0.5:
 		_count("dokun")
 		await _tap(p)
@@ -111,7 +149,7 @@ func _random_action() -> float:
 		_count("geri")
 		main._go_back()
 		await _frames(3)
-	elif r < 0.96 and not main.has_overlay():
+	elif r < 0.96 and not main.has_overlay() and not _fresh:
 		# Rastgele dokunuşların az bulduğu ekranlara doğrudan gidilir (çocuk düğmeyle de gidebilir).
 		var s: String = ["lab", "book", "map", "color", "wardrobe", "lab"][_rng.randi_range(0, 5)]
 		_count("ekrana git")
@@ -146,6 +184,11 @@ func _check_invariants() -> void:
 		var l := main.current as LabScreen
 		if l.pending != "" and not SaveManager.is_known(l.pending) and not GameData.base_items(Store.owned_pack_ids()).has(l.pending):
 			_fails.append("kazanda bilinmeyen öğe: %s — %s" % [l.pending, where])
+	if SaveManager.tutorial_step() < _max_step:
+		_fails.append("öğretici geri gitti: %d -> %d — %s" % [_max_step, SaveManager.tutorial_step(), where])
+	_max_step = maxi(_max_step, SaveManager.tutorial_step())
+	if SaveManager.tutorial_step() == 0 and SaveManager.discovered_count() > 0 and not (main.current is LabScreen and (main.current as LabScreen).busy) and not main.has_overlay():
+		_fails.append("keşif var ama öğretici adım 0'da kaldı (%d keşif)" % SaveManager.discovered_count())
 	for id in SaveManager.data.discovered:
 		if not GameData.items.has(id):
 			_fails.append("kayıtta bilinmeyen keşif: %s" % id)

@@ -447,6 +447,10 @@ func run() -> void:
 		check(SaveManager.active_profile() == "p2", "seçiciyle profil değişti")
 		check(main.current_name == "lab" and lab().available_items().size() == 4, "yeni çocuğun rafında yalnız temel malzemeler")
 		check(SaveManager.tutorial_step() == 0, "yeni çocuk öğreticiden başlar")
+		# Eli izlemeyen çocuk: ilk keşfi buhar değil çamur olsa da öğretici ilerler
+		await mix("water", "earth")
+		check(SaveManager.is_known("mud") and SaveManager.tutorial_step() == 1, "ilk keşif buhar olmasa da öğretici ilerledi (adım %d)" % SaveManager.tutorial_step())
+		check(not lab()._hand.visible, "öğretici eli gizlendi")
 	SaveManager.switch_profile("p1")
 	main.goto("lab")
 	await wait(0.6)

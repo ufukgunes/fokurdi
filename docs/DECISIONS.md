@@ -51,6 +51,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 42 | Aktif ama takılan çocuğa yardım | Art arda 6 hapşırıkta (yeni keşif olmadan) rafta bir malzeme parlar, 12'de iki malzeme. Önceden yardım yalnız 25 sn hiç dokunmayınca geliyordu | `tools/Balance`: Ev'de 10–20. keşifler arası ~25 deneme; durmadan deneyen çocuk hiç beklemediği için yardım almıyordu. Eşik `LabScreen.FAIL_NUDGE` |
 | 43 | Paket laboratuvarına ilk giriş | Çocuk başına paket başına bir kez Fokurdi "Yeni bir malzeme! Bunu neyle karıştıralım?" der (yeni seslendirme repliği `ui.lab_intro`) ve paketin temel öğesini (🌌, 🦴) onunla yeni bir şey yapan raftaki bir malzemeyle birlikte parlatır (Uzay + Toprak, Fosil + Taş). Sipariş bu yüzden 5,5 sn sonra gelir | #40 ölçümü: çocuklar en çok yeni laboratuvarın başında takılıyor |
 | 44 | Takılma yardımı ve kitap geri düğmesi | Yardım önce bulunulan laboratuvarın paketinden tarif önerir (önceden Uzay'da da Ev tarifi gösteriyordu); aynı paket içinde CSV sırası. Kitabın geri düğmesi her zaman gelinen laboratuvara döner (alınmamış paketin kitap sayfasından kilitli laboratuvara giriliyordu) | Hata düzeltmesi |
+| 45 | Öğretici her ilk keşifte ilerler | Öğretici su + ateşi gösterir, ama eli izlemeden önce başka bir şey (ör. çamur) keşfeden çocukta adım 0'da kalıyordu: sipariş, günün ipucu hediyesi ve takılma yardımı hiç başlamıyordu (maymun testi buldu). Artık adım 0'daki ilk keşif ne olursa olsun "Şimdi sen dene!" ile ilerler | Hata düzeltmesi |
 
 ## Henüz yapılmayanlar
 

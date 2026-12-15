@@ -513,7 +513,9 @@ func _on_result(rid: String) -> void:
 
 func _after_discovery(rid: String) -> void:
 	var step := SaveManager.tutorial_step()
-	if step == 0 and rid == "steam":
+	# Öğretici su + ateşi gösterir; eli izlemeden başka bir şey keşfeden çocuk da karıştırmayı öğrenmiştir.
+	# (Yalnız buharda ilerlerse öğretici adım 0'da kalıyor, siparişler hiç başlamıyordu.)
+	if step == 0:
 		SaveManager.set_tutorial_step(1)
 		_hide_hand()
 		fokurdi.play(Fokurdi.State.HAPPY)

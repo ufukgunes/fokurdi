@@ -19,6 +19,7 @@ $unit = Invoke-GodotScene "res://tests/TestRunner.tscn"
 $flow = Invoke-GodotScene "res://tests/FlowTest.tscn"
 # Maymun testi: rastgele dokunuşlar, her çalıştırmada başka tohum (hata olursa tohum yazılır, tekrarlanabilir).
 $seed = if ($env:MONKEY_SEED) { $env:MONKEY_SEED } else { Get-Random -Maximum 100000 }
-$monkey = Invoke-GodotScene "res://tests/MonkeyTest.tscn -- --seconds=30 --seed=$seed"
+$fresh = if ([int]$seed % 2 -eq 1) { " --fresh" } else { "" }  # tek tohumlarda ilk kez açan çocuk
+$monkey = Invoke-GodotScene "res://tests/MonkeyTest.tscn -- --seconds=30 --seed=$seed$fresh"
 if ($unit -eq 0 -and $flow -eq 0 -and $monkey -eq 0) { Write-Host "TÜM TESTLER GEÇTİ" -ForegroundColor Green; exit 0 }
 Write-Host "BAŞARISIZ (birim=$unit, akış=$flow, maymun=$monkey tohum=$seed)" -ForegroundColor Red; exit 1
