@@ -902,6 +902,13 @@ func test_app_icons() -> void:
 			check(not str(cfg.get_value(s, "exclude_filter", "")).contains(", "), "%s exclude_filter virgülden sonra boşluksuz" % s)
 		if cfg.has_section_key(s, "application/bundle_identifier"):
 			ios_icon = str(cfg.get_value(s, "icons/icon_1024x1024", ""))
+			# Başlatma ekranı: ayarlanmazsa iOS açılışta Godot motoru logosunu gösterir
+			for key in ["storyboard/custom_image@2x", "storyboard/custom_image@3x"]:
+				var p := str(cfg.get_value(s, key, ""))
+				check(p != "" and FileAccess.file_exists(p), "iOS başlatma ekranı görseli %s: %s" % [key, p])
+			check(cfg.get_value(s, "storyboard/use_custom_bg_color", false) == true \
+				and cfg.get_value(s, "storyboard/custom_bg_color", Color.BLACK) == ProjectSettings.get_setting("application/boot_splash/bg_color"), \
+				"iOS başlatma ekranı rengi oyunun açılış rengiyle aynı")
 	check(android == 2, "iki Android ön ayarı (%d)" % android)
 	check(ios_icon.ends_with(".png") and FileAccess.file_exists(ios_icon), "iOS simgesi PNG: %s" % ios_icon)
 	if not FileAccess.file_exists(ios_icon):

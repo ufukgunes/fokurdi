@@ -28,6 +28,7 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] iOS: *Ayarlar > Ekran Süresi > İçerik ve Gizlilik Sınırlamaları*'nda uygulama içi satın almayı kapat → Satın al →
       "Bu cihazda uygulama içi satın alma kapalı" yazısı çıkar (sessiz kalmaz).
 - [ ] iOS: **Satın alımları geri yükle** → bitince "Satın alımlar kontrol edildi" yazısı çıkar.
+- [ ] iOS: uygulama açılırken krem zemin üstünde kazan görünür (Godot logosu değil); ana ekran simgesi keskin.
 
 ## Android'e özgü
 
