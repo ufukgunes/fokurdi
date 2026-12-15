@@ -20,4 +20,4 @@ sistem bir sonuca birden çok tarifi zaten destekliyor (ipucu bilinen malzemeler
 | `--pack=space --shelf=10` (yalnız ekrandaki ilk 10 öğe) | 14 | 10 |
 
 Buz, Toz ve Cam bu tariflerle Uzay rafında öne gelir. Tüm testler geçiyor.
-Almak için: `git merge proposal/uzay-baslangic`. Daha büyük etki için 2–3 yeni kolay öğe gerekir (içerik kararı).
+**Onaylandı, 2026-12-15'te main'e alındı.** Daha büyük etki için 2–3 yeni kolay öğe gerekir (içerik kararı).
