@@ -8,6 +8,11 @@ var _fact: Label
 var _rays: Control
 var _t := 0.0
 var _auto_close := 0.0
+var _hero: Control
+var _hero_size := 0
+
+const HERO_SIZE := 230
+const HERO_MIN := 110
 
 
 func build() -> void:
@@ -15,13 +20,10 @@ func build() -> void:
 	panel.add_theme_stylebox_override("panel", UI.box(UI.CREAM, 36, 8 if big else 4, UI.GOLD if big else UI.COPPER.lightened(0.3)))
 	panel.custom_minimum_size = Vector2(560, 0)
 	_rays = Control.new()
-	_rays.custom_minimum_size = Vector2(300, 260)
 	_rays.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_rays.draw.connect(_draw_rays)
 	body.add_child(_rays)
-	var ic := ItemIcon.make(item_id, 230)
-	_rays.add_child(ic)
-	ic.position = Vector2(35, 15)
+	_set_hero(HERO_SIZE)
 	var name_lbl := UI.label(Loc.item_name(item_id), 54, UI.INK)
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_lbl.custom_minimum_size.x = 500
@@ -82,6 +84,33 @@ func _show_fact() -> void:
 	_fact.visible = true
 	_auto_close = 0.0
 	Audio.say("fact." + item_id)
+	await get_tree().process_frame
+	if is_inside_tree():
+		fit_height()
+
+
+## Büyük ikon (ışınların ortasında). Boyutu değişince ışınlar da ona göre çizilir.
+func _set_hero(s: int) -> void:
+	if _hero:
+		_rays.remove_child(_hero)
+		_hero.queue_free()
+	_hero_size = s
+	_hero = ItemIcon.make(item_id, s)
+	_rays.add_child(_hero)
+	_hero.position = Vector2(150 - s / 2.0, 15)
+	_rays.custom_minimum_size = Vector2(300, s + 30)
+	_rays.queue_redraw()
+
+
+func _before_show() -> void:
+	fit_height()
+
+
+## Kart ekrandan uzunsa (iki tarif, iki dilli ad, uzun bilgi metni) büyük ikon gerektiği kadar küçülür.
+func fit_height() -> void:
+	var over := panel.get_combined_minimum_size().y - (get_viewport_rect().size.y - 12.0)
+	if over > 0.0 and _hero_size > HERO_MIN:
+		_set_hero(maxi(HERO_MIN, _hero_size - ceili(over)))
 
 
 func _process(delta: float) -> void:
@@ -94,11 +123,11 @@ func _process(delta: float) -> void:
 
 
 func _draw_rays() -> void:
-	var c := Vector2(150, 130)
+	var c := Vector2(150, _rays.size.y / 2.0)
 	var n := 12
 	for i in n:
 		var a := _t * 0.6 + TAU * i / n
 		var p1 := c + Vector2(cos(a - 0.12), sin(a - 0.12)) * 300.0
 		var p2 := c + Vector2(cos(a + 0.12), sin(a + 0.12)) * 300.0
 		_rays.draw_colored_polygon(PackedVector2Array([c, p1, p2]), Color(1.0, 0.85, 0.4, 0.18))
-	_rays.draw_circle(c, 125, Color(1, 0.95, 0.8, 0.6))
+	_rays.draw_circle(c, (_rays.size.y - 30.0) / 2.0 + 10.0,Color(1, 0.95, 0.8, 0.6))

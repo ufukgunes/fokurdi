@@ -121,6 +121,21 @@ func _ready() -> void:
 	main.goto("lab", {"pack": "space"})
 	await get_tree().create_timer(1.0).timeout
 	await _shot("12_space_lab")
+	# İki tarifli öğenin bilgi kartı (Uzay + Cam ya da Yıldız + ... = Teleskop)
+	SaveManager.discover("telescope")
+	main.show_info("telescope")
+	await get_tree().create_timer(0.8).timeout
+	await _shot("12a_two_recipes")
+	for c in main.overlay_layer.get_children():
+		c.queue_free()
+	# En kalabalık hâli: iki dilli ad da açık
+	SaveManager.data.settings.bilingual = true
+	main.show_info("comet")
+	await get_tree().create_timer(0.8).timeout
+	await _shot("12a2_two_recipes_bilingual")
+	SaveManager.data.settings.bilingual = false
+	for c in main.overlay_layer.get_children():
+		c.queue_free()
 	GameData.include_unreleased = true
 	GameData.load_all(GameData.DATA_DIR)
 	SaveManager.device.owned_packs_cache = ["pack_all"]

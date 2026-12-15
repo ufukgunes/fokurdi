@@ -28,11 +28,17 @@ func _ready() -> void:
 	panel.add_child(body)
 	build()
 	await get_tree().process_frame
+	_before_show()
 	UI.pop_in(panel, 0.3)
 
 
 ## Alt sınıflar içerik ekler.
 func build() -> void:
+	pass
+
+
+## İlk yerleşimden sonra, görünmeden hemen önce (ör. boyut ayarı için).
+func _before_show() -> void:
 	pass
 
 

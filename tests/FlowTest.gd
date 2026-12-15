@@ -212,6 +212,28 @@ func run() -> void:
 	check(SaveManager.owns_hat("hat_ufo"), "paket kostümü açıldı")
 	await mix("glass", "star")
 	check(SaveManager.is_known("telescope"), "satın almadan sonra teleskop keşfedildi")
+	# En kalabalık bilgi kartı (iki tarif + iki dilli ad + üç satırlık İngilizce bilgi) ekrana sığar
+	# (başsız pencere kare açılıyor; bu kontrol için telefon oranı)
+	var win_before := get_window().size
+	get_window().size = Vector2i(1280, 720)
+	await wait(0.1)
+	var lang_before := Loc.lang
+	Loc.lang = "en"
+	SaveManager.data.settings.bilingual = true
+	main.show_info("comet")
+	await wait(0.6)
+	var info_card: DiscoveryPopup = null
+	for c in main.overlay_layer.get_children():
+		if c is DiscoveryPopup:
+			info_card = c
+	var card_h := info_card.panel.get_combined_minimum_size().y if info_card else 9999.0
+	var view_h := main.get_viewport_rect().size.y
+	check(view_h == 720.0 and card_h <= view_h, "iki tarifli bilgi kartı ekrana sığar (%d / %d px)" % [card_h, view_h])
+	SaveManager.data.settings.bilingual = false
+	Loc.lang = lang_before
+	await close_overlays()
+	get_window().size = win_before
+	await wait(0.1)
 
 	# Diğer ekranlar açılıp kapanabiliyor mu?
 	for s in ["book", "map", "color", "wardrobe", "parent", "lab"]:
