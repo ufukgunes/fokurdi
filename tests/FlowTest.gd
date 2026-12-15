@@ -513,6 +513,9 @@ func run() -> void:
 	check(main.background.theme_name == "dino", "dinozor arka planı")
 	check(lab().available_items().has("fossil") and lab().available_items()[0] == "fossil", "rafta önce fosil")
 	check(lab()._nudged.size() == 2 and lab()._nudged[0] == "fossil", "ilk girişte tanıtım: fosil ve onunla karışan malzeme parlıyor %s" % [lab()._nudged])
+	var bub: SpeechBubble = lab().bubble
+	check(bub.visible and bub.position.x + bub.size.x <= lab().fokurdi.face_left_x() + 0.5,
+		"tanıtım balonu Fokurdi'nin yüzünü kapatmaz (sağ kenar %d, yüz %d)" % [bub.position.x + bub.size.x, lab().fokurdi.face_left_x()])
 	check(SaveManager.data.badges.has("lab_intro_dino"), "tanıtım bir kez gösterildi olarak kaydedildi")
 	await mix("life", "volcano")
 	check(SaveManager.is_known("trex"), "dinozor laboratuvarında T-Rex keşfedildi")

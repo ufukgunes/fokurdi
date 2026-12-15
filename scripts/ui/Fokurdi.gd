@@ -132,6 +132,11 @@ func _center() -> Vector2:
 	return Vector2(size.x / 2.0, size.y / 2.0 + 30)
 
 
+## Sol gözün dış kenarı (ebeveyn koordinatında x): konuşma balonu bunun soluna yaslanır, yüzü kapatmaz.
+func face_left_x() -> float:
+	return position.x + _center().x - 56.0 - 34.0 - 8.0
+
+
 ## Kazanın ağzının (malzemelerin düştüğü yer) global konumu.
 func mouth_global() -> Vector2:
 	return get_global_transform() * (_center() + Vector2(0, -95))

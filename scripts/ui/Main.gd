@@ -89,7 +89,7 @@ func goto(screen: String, params: Dictionary = {}) -> void:
 		"parent": bg = "night"
 		"color": bg = "color"
 		"map": bg = "map"
-		"book": bg = "plain"
+		"book", "wardrobe": bg = "plain"
 	background.set_theme_name(bg)
 	match screen:
 		"lab": Audio.play_music("lab_" + lab_pack)

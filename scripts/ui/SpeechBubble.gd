@@ -6,6 +6,8 @@ var _label: Label
 var _icons: HBoxContainer
 var _timer: SceneTreeTimer
 var tail_left := true
+## >= 0 ise balonun sağ kenarı bu x'te durur (genişlik her konuşmada değiştiği için say() içinde uygulanır).
+var right_edge := -1.0
 ## Konuşan karakter (talk(sn) metodu varsa ağzı oynar).
 var speaker: Node = null
 
@@ -48,6 +50,8 @@ func say(text: String, seconds: float = 2.8, icons: Array = [], by_speaker: bool
 	_icons.visible = not icons.is_empty()
 	visible = true
 	reset_size()
+	if right_edge >= 0.0:
+		position.x = maxf(8.0, right_edge - size.x)
 	await get_tree().process_frame
 	UI.pop_in(self, 0.25)
 	if seconds > 0.0:
