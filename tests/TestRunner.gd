@@ -53,6 +53,7 @@ func _ready() -> void:
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
+		"test_app_icons",
 		"test_voice_text",
 		"test_record_discovery",
 	]
@@ -880,6 +881,44 @@ func test_version_in_sync() -> void:
 	check(ios != "", "iOS ön ayarı bulundu")
 	for key in ["privacy/camera_usage_description", "privacy/microphone_usage_description", "privacy/photolibrary_usage_description"]:
 		check(ios != "" and str(cfg.get_value(ios, key, "")).length() > 10, "iOS %s dolu" % key)
+
+
+## Uygulama simgeleri: Android uyarlanabilir katmanlar (ön/arka/tek renkli) ve iOS 1024 simgesi ön ayarda tanımlı;
+## iOS simgesi alfa kanalsız (App Store ITMS-90717) ve SVG kaynağıyla güncel (tools/MakeIcons.gd).
+func test_app_icons() -> void:
+	var cfg := ConfigFile.new()
+	check(cfg.load("res://export_presets.cfg") == OK, "export_presets.cfg okunur")
+	var android := 0
+	var ios_icon := ""
+	for s in cfg.get_sections():
+		if not s.ends_with(".options"):
+			continue
+		if cfg.has_section_key(s, "package/unique_name"):
+			android += 1
+			for layer in ["foreground", "background", "monochrome"]:
+				var p := str(cfg.get_value(s, "launcher_icons/adaptive_%s_432x432" % layer, ""))
+				check(p != "" and FileAccess.file_exists(p), "%s Android simge katmanı %s: %s" % [s, layer, p])
+			check(cfg.get_value(s, "user_data_backup/allow", false) == true, "%s kayıt Android yedeğine girer" % s)
+			check(not str(cfg.get_value(s, "exclude_filter", "")).contains(", "), "%s exclude_filter virgülden sonra boşluksuz" % s)
+		if cfg.has_section_key(s, "application/bundle_identifier"):
+			ios_icon = str(cfg.get_value(s, "icons/icon_1024x1024", ""))
+	check(android == 2, "iki Android ön ayarı (%d)" % android)
+	check(ios_icon.ends_with(".png") and FileAccess.file_exists(ios_icon), "iOS simgesi PNG: %s" % ios_icon)
+	if not FileAccess.file_exists(ios_icon):
+		return
+	var b := FileAccess.get_file_as_bytes(ios_icon)
+	# PNG IHDR: genişlik/yükseklik büyük-endian (16..23), renk tipi 25
+	var be_w := (b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19]
+	var be_h := (b[20] << 24) | (b[21] << 16) | (b[22] << 8) | b[23]
+	check(be_w == 1024 and be_h == 1024, "iOS simgesi 1024x1024 (%dx%d)" % [be_w, be_h])
+	check(b[25] == 2, "iOS simgesi alfa kanalsız RGB (PNG renk tipi %d)" % b[25])
+	var svg := Image.new()
+	svg.load_svg_from_string(FileAccess.get_file_as_string("res://art/icon/icon_square.svg"), 1.0)
+	svg.convert(Image.FORMAT_RGB8)
+	var png := Image.new()
+	png.load_png_from_buffer(b)
+	png.convert(Image.FORMAT_RGB8)
+	check(svg.get_data() == png.get_data(), "iOS simgesi SVG kaynağıyla güncel (değiştiyse: godot --headless -s res://tools/MakeIcons.gd)")
 
 
 func test_record_discovery() -> void:

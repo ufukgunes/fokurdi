@@ -16,6 +16,7 @@ godot --path . res://tools/Screenshots.tscn -- [--size=1024x768] --out=C:/klasor
 godot --headless --path . res://tools/AssetList.tscn     # docs/ASSET_LIST.md + seslendirme metinleri (docs/voice_*.tsv)
 godot --path . res://tools/Perf.tscn                     # ekran kurulum süreleri (değişiklik öncesi/sonrası karşılaştırma)
 godot --headless --path . res://tools/Balance.tscn [-- --pack=space --focus --shelf=10]  # tempo eğrisi: keşif başına deneme sayısı (--shelf: yalnız rafın ilk N öğesi)
+godot --headless --path . -s res://tools/MakeIcons.gd   # art/icon/icon_square.svg -> alfasız iOS simgesi PNG (simge değişince)
 ./run_tests.ps1                                           # üç testi birden çalıştırır (maymun 30 sn, rastgele tohum; $env:MONKEY_SEED ile sabitlenir)
 ```
 

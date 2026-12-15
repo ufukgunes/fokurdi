@@ -29,7 +29,9 @@ Oyunun çalışması için aşağıdakiler **yalnızca cihazınızda** saklanır
 
 Bu bilgileri silmek için Ebeveyn Alanı'ndan ilerlemeyi sıfırlayabilir, ek profilleri silebilir ya da
 uygulamayı kaldırabilirsiniz.
-Cihazınızın yedekleme ayarları açıksa işletim sistemi bu dosyaları kendi yedeğine dahil edebilir.
+Cihazınızın yedekleme ayarları açıksa işletim sistemi (Android yedeklemesi, iCloud) bu dosyaları kendi yedeğine
+dahil eder; böylece yeni cihaza geçince ilerleme korunur. Bu yedek sizin hesabınızda durur, bize gönderilmez ve
+biz erişemeyiz.
 
 ### Satın almalar
 Ücretli paketler Google Play ya da App Store üzerinden satın alınır. Ödeme bilgileriniz yalnızca ilgili mağaza
@@ -71,8 +73,9 @@ The following is stored **only on your device** so the game can work, and is nev
 - The list of purchased packs (the confirmation received from the store).
 
 To delete this information, reset progress or remove extra profiles in the Parent Area, or uninstall the
-app. If your device's
-backup settings are on, the operating system may include these files in its own backup.
+app. If your device's backup settings are on, the operating system (Android backup, iCloud) includes these
+files in its own backup, so progress carries over to a new device. That backup stays in your account; it is
+never sent to us and we cannot access it.
 
 ### Purchases
 Paid packs are bought through Google Play or the App Store. Payment details are handled only by the store; we

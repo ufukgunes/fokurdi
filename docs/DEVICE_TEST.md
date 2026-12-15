@@ -31,6 +31,11 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 
 ## Android'e özgü
 
+- [ ] **Simge:** ana ekranda kazanın kulpları ve kabarcıkları kesilmiyor (yuvarlak ve yuvarlak-kare simge şekillerinde).
+      Android 13+: *Duvar kağıdı ve stil > Temalı simgeler* açıkken Fokurdi kazan silueti görünüyor (Godot logosu değil).
+- [ ] **Yedekleme:** *Ayarlar > Sistem > Yedekleme*'den yedek al → uygulamayı sil → yeniden kur (ya da yeni telefona geç) →
+      keşifler ve profiller geri geliyor. (Test: `adb shell bmgr backupnow com.guneslabs.fokurdi`, sonra kaldır/kur.)
+
 - [ ] **Geri tuşu / geri hareketi:** kitap, harita, gardırop, renk kazanı, Ebeveyn Alanı'ndan geri → laboratuvar; uygulama **kapanmaz**.
       Açık bir pencerede (keşif kartı, ipucu, ebeveyn kilidi) geri → yalnız pencere kapanır.
 - [ ] Uzay Laboratuvarı'ndan kitaba git → geri → yine Uzay.

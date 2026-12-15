@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 256 256">
+  <!-- Android uyarlanabilir simge ön katmanı: başlatıcı maskesi yalnız ortadaki daireyi (çapın ~%61'i) kesin gösterir;
+       kazan (kulplar, kabarcıklar, gölge dahil) o daireye sığacak ölçekte. Kaynak: res://icon.svg -->
+  <g transform="translate(128 128) scale(0.64) translate(-128 -132)">
+    <ellipse cx="128" cy="214" rx="84" ry="12" fill="#000" opacity="0.12"/>
+    <path d="M40 104 a20 20 0 1 0 0 40" fill="none" stroke="#8e4a22" stroke-width="10"/>
+    <path d="M216 104 a20 20 0 1 1 0 40" fill="none" stroke="#8e4a22" stroke-width="10"/>
+    <ellipse cx="128" cy="140" rx="92" ry="72" fill="#c8743b"/>
+    <ellipse cx="96" cy="112" rx="22" ry="12" fill="#e39a5e" opacity="0.6"/>
+    <ellipse cx="128" cy="82" rx="86" ry="20" fill="#6e3a1c"/>
+    <ellipse cx="128" cy="82" rx="72" ry="13" fill="#7fd1ae"/>
+    <circle cx="98" cy="130" r="18" fill="#fff"/>
+    <circle cx="158" cy="130" r="18" fill="#fff"/>
+    <circle cx="101" cy="133" r="8" fill="#2b1a10"/>
+    <circle cx="161" cy="133" r="8" fill="#2b1a10"/>
+    <circle cx="72" cy="158" r="10" fill="#ff8fa3" opacity="0.6"/>
+    <circle cx="184" cy="158" r="10" fill="#ff8fa3" opacity="0.6"/>
+    <path d="M112 166 q16 14 32 0" fill="none" stroke="#5a2e14" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="110" cy="58" r="7" fill="#b9f0d9"/>
+    <circle cx="140" cy="48" r="10" fill="#b9f0d9"/>
+    <circle cx="160" cy="62" r="5" fill="#b9f0d9"/>
+  </g>
+</svg>
