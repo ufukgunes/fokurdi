@@ -105,3 +105,46 @@ Fokurdi jumps for joy; when it's wrong, it sneezes in the funniest way.
 The Home Lab and the Color Cauldron are completely free. No subscriptions.
 
 **Keywords (App Store, ≤100):** kids,educational,science,experiment,mixing,discovery,colors,preschool,alchemy,dinosaur,space
+
+---
+
+## Mağaza görselleri
+
+Ekran görüntüleri oyunun kendisinden `tools/Screenshots.tscn` ile üretilir. Çıktı alfasızdır (RGB PNG), yani iki mağaza da kabul eder.
+Her dil için ayrı set çekin; TR varsayılan, EN için `--lang=en` ekleyin.
+
+| Mağaza / cihaz | Boyut (yatay) | Komut eki |
+|---|---|---|
+| App Store iPhone 6.9" | 2868×1320 | `--size=2868x1320` |
+| App Store iPad 13" (uygulama iPad'i de destekliyor, bu set zorunlu) | 2752×2064 | `--size=2752x2064` |
+| Google Play telefon + tablet | 1920×1080 (16:9; her kenar 1080–7680 px) | `--size=1920x1080` |
+
+```
+godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor --size=2868x1320
+godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor_en --size=2868x1320 --lang=en
+```
+
+- **Apple:** 1–10 görüntü. Her cihaz ailesi için yalnız en büyük boyut gerekir, küçükleri Apple ölçekler.
+- **Play:** en az 2, oyunlarda cihaz türü başına en fazla 8 görüntü. Tablet bölümünde de görünmek için en az 4 tablet görüntüsü gerekir; 1920×1080 seti tablete de yüklenebilir.
+- Pencere ekrandan büyük olsa da çekim keskin çıkar (ör. 1536×864 ekranda 2868×1320).
+
+**Önerilen sıra** (spec 13: ilk görüntü gökkuşağı keşfi):
+
+1. `03_discovery`: Gökkuşağı keşif kartı.
+2. `01_lab`: Ev laboratuvarı, kazan ve raf.
+3. `08_color`: Renk Kazanı.
+4. `04_book`: Keşif kitabı.
+5. `12_space_lab`: Uzay laboratuvarı.
+6. `12b_dino_lab`: Dinozor laboratuvarı.
+7. `11d_experiments`: "Evde Deneyin" (ebeveyn tarafı).
+8. `09_wardrobe` veya `06_map`.
+
+Görüntülerin üstüne yazı veya rozet ("Reklamsız · İnternetsiz · Güvenli") eklemek tasarım işidir; ham çekimler bunun tabanıdır.
+`10_parent_gate`, `13_sleep` ve `07_call_adult` mağaza için uygun değildir; bunlar iç doğrulama içindir.
+
+**Hâlâ çizilmesi gereken:** Play öne çıkan görseli 1024×500 (JPEG veya alfasız 24-bit PNG; düz beyaz/siyah arka plandan kaçının).
+Önizleme videosu isteğe bağlıdır.
+
+Kaynaklar:
+- https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+- https://support.google.com/googleplay/android-developer/answer/9866151
