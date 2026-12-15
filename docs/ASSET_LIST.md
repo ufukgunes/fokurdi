@@ -130,7 +130,7 @@
 | 🪢 | `spacewalk` | Uzay Yürüyüşü | Spacewalk | — | — | — |
 | 🎇 | `meteor_shower` | Meteor Yağmuru | Meteor Shower | — | — | — |
 
-## Dinozor Laboratuvarı — 46 öğe (taslak — henüz satışta değil)
+## Dinozor Laboratuvarı — 46 öğe
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
 |---|---|---|---|---|---|---|
@@ -208,6 +208,7 @@
 | `ui.color_close` | Çok yaklaştın! | So close! |
 | `ui.color_all_done` | Bütün renkleri yaptın, harikasın! | You made every color, you're amazing! |
 | `ui.locked_elsewhere` | Bu tarif başka bir laboratuvarda! | This recipe is in another lab! |
+| `ui.lab_intro` | Yeni bir malzeme! Bunu neyle karıştıralım? | A new ingredient! What shall we mix it with? |
 | `drop.R` | Kırmızı | Red |
 | `drop.Y` | Sarı | Yellow |
 | `drop.B` | Mavi | Blue |
@@ -293,4 +294,4 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
 
-**Toplam:** 164 öğe ikonu, 826 seslendirme kaydı (2 dil).
+**Toplam:** 164 öğe ikonu, 828 seslendirme kaydı (2 dil).

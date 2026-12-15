@@ -317,7 +317,8 @@ func _build_experiments() -> void:
 
 static func experiment_unlocked(e: Dictionary) -> bool:
 	var u: String = e.get("unlock", "")
-	return u == "" or SaveManager.is_known(u)
+	# Paketin temel öğesi (Fosil gibi) her zaman "bilinen" sayılır; paket alınmadan deneyi açılmaz.
+	return u == "" or (Store.is_pack_owned(GameData.pack_of(u)) and SaveManager.is_known(u))
 
 
 func _toggle_experiment(b: Button, body: Control, e: Dictionary) -> void:

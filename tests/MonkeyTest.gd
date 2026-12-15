@@ -60,6 +60,7 @@ func _ready() -> void:
 		SaveManager.add_stars(20)
 		SaveManager.add_hints(3)
 		Store._grant("pack_space")
+		Store._grant("pack_dino")
 		# İkinci çocuk: avatar düğmesi ve "Kim oynuyor?" seçicisi de denenir
 		SaveManager.add_profile()
 	# --fresh: ilk kez açan çocuk (öğretici başında, keşif yok)
@@ -174,7 +175,7 @@ func _random_action() -> float:
 		var s: String = ["lab", "book", "map", "color", "wardrobe", "lab", "parent"][_rng.randi_range(0, 6)]
 		_count("ekrana git")
 		if s == "lab":
-			main.goto("lab", {"pack": ["home", "space"][_rng.randi_range(0, 1)]})
+			main.goto("lab", {"pack": ["home", "space", "dino"][_rng.randi_range(0, 2)]})
 		else:
 			main.goto(s)
 		await get_tree().create_timer(0.3).timeout

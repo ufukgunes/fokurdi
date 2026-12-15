@@ -443,9 +443,14 @@ func test_music_synth() -> void:
 
 func test_unreleased_content() -> void:
 	# Oyun: "soon" paketlerin içeriği yüklenmez -> satılmayan paket için "büyüğünü çağır" çıkmaz.
-	check(not GameData.has_item("trex"), "yayında olmayan Dinozor öğeleri oyunda yok")
-	var r := RecipeResolver.resolve("life", "tree", GameData.recipes, GameData.items, [])
-	check(r.status == RecipeResolver.Status.NONE, "yayında olmayan paketin tarifi hapşırık verir")
+	for id in GameData.items:
+		check(GameData.packs[GameData.items[id].pack].status != "soon", "yayında olmayan paketin öğesi oyunda yok: %s" % id)
+	# Dinozor yayında (karar #48): alınmamışsa tarifi kilitli, alınınca açık
+	check(GameData.has_item("trex"), "Dinozor öğeleri oyunda")
+	var r := RecipeResolver.resolve("fossil", "sand", GameData.recipes, GameData.items, [])
+	check(r.status == RecipeResolver.Status.LOCKED and r.pack == "dino", "Dinozor alınmadan fosil + kum kilitli")
+	r = RecipeResolver.resolve("fossil", "sand", GameData.recipes, GameData.items, ["dino"])
+	check(r.status == RecipeResolver.Status.OK and r.result == "lizard", "Dinozor ile fosil + kum = kertenkele")
 	for o in GameData.orders:
 		check(GameData.has_item(o.wants), "sipariş yayındaki öğeyi ister: %s" % o.id)
 	# Taslak: tüm paketlerle doğrulanır.
@@ -456,7 +461,7 @@ func test_unreleased_content() -> void:
 	for e in res.errors:
 		printerr("  taslak hata: ", e)
 	check(res.errors.is_empty(), "taslak paketler dahil içerik hatasız (%d hata)" % res.errors.size())
-	print("  Dinozor taslağı: %d keşif" % full.discoverable_in_pack("dino").size())
+	print("  Dinozor: %d keşif" % full.discoverable_in_pack("dino").size())
 	full.free()
 
 func test_no_stray_whitespace() -> void:
@@ -512,7 +517,7 @@ func test_experiments() -> void:
 				var k := "exp.%s.%s" % [e.id, part]
 				check(full.strings[lang].has(k) and full.strings[lang][k] != "", "çeviri var: [%s] %s" % [lang, k])
 	full.free()
-	# Yayında olmayan paketin deneyi (fosil) oyunda görünmez
+	# Yüklenen her deneyin kilidi oyunda var olan bir öğe
 	for e in GameData.experiments:
 		check(e.unlock == "" or GameData.has_item(e.unlock), "yüklenen deneyin kilidi oyunda: %s" % e.id)
 	# Açılma: yeni kayıtta yalnız kilitsizler açık
@@ -521,6 +526,13 @@ func test_experiments() -> void:
 	check(open.size() == 1 and open[0].id == "colors", "yeni kayıtta yalnız renk deneyi açık")
 	SaveManager.discover("ice")
 	check(ParentZoneScreen.experiment_unlocked({"unlock": "ice"}), "buz keşfedilince buz deneyi açılır")
+	# Paketin temel öğesine bağlı deney (Fosil İzi) paket alınınca açılır
+	var owned_before: Array = SaveManager.device.owned_packs_cache.duplicate()
+	SaveManager.device.owned_packs_cache = []
+	check(not ParentZoneScreen.experiment_unlocked({"unlock": "fossil"}), "Dinozor alınmadan fosil deneyi kapalı")
+	SaveManager.device.owned_packs_cache = ["pack_dino"]
+	check(ParentZoneScreen.experiment_unlocked({"unlock": "fossil"}), "Dinozor alınınca fosil deneyi açık")
+	SaveManager.device.owned_packs_cache = owned_before
 	SaveManager.data = SaveManager.default_data()
 
 

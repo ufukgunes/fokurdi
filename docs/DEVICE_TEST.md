@@ -9,7 +9,7 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
       Android ön ayarında `gradle_build/use_gradle_build=true` (eklenti Gradle derlemesi ister; şu an `false`).
       *Proje > Android Derleme Şablonunu Yükle* bir kez çalıştırılmalı.
 - [ ] `package/unique_name` (`com.guneslabs.fokurdi`) son hâline getirildi — mağazaya yüklendikten sonra değişmez.
-- [ ] Play Console'da `pack_space` ve `pack_all` **tek seferlik (non-consumable)** ürün olarak tanımlı; test hesabı "lisans testçisi".
+- [ ] Play Console'da `pack_space`, `pack_dino` ve `pack_all` **tek seferlik (non-consumable)** ürün olarak tanımlı; test hesabı "lisans testçisi".
 - [ ] iOS: `inappstore` eklentisi kurulu; App Store Connect'te aynı ürün kimlikleri.
 - [ ] **Release** derlemesi (hata ayıklama derlemesi sahte mağazayı kullanır, gerçek ödeme akışını test etmez).
 

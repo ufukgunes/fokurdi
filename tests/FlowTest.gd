@@ -477,7 +477,7 @@ func run() -> void:
 	main.goto("lab")
 	await wait(0.6)
 
-	# Dinozor paketi yayına alınırsa (taslak içerik yüklenir) kod değişmeden çalışmalı
+	# Dinozor paketi (yayında; include_unreleased burada etkisiz ama zararsız)
 	GameData.include_unreleased = true
 	GameData.load_all(GameData.DATA_DIR)
 	SaveManager.device.owned_packs_cache = ["pack_all"]

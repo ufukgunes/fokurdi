@@ -38,7 +38,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 29 | Laboratuvar bitişi | Taç + Fokurdi "Yeni bir yere gidebilir miyiz?" der ve sahip olunmayan ilk ücretli paketin "büyüğünü çağır" kartını açar | Spec 6.3 |
 | 30 | Raf filtresi | Rafta 16+ öğe olunca solda yazısız kategori düğmeleri çıkar (kitaptaki ikonlar) | Ev + Uzay ~118 öğe: uzun kaydırma küçük çocuk için zor |
 | 31 | Çocuk profilleri | En çok 3 profil, hayvan avatarı (isim yok: veri toplamama ilkesi). İlerleme, yıldız, ayarlar ve süre sınırı çocuğa özel; satın alımlar cihazda ortak (`device.json`). İlk profil eski `save.json` dosyasını kullanır. Yönetim Ebeveyn Alanı'nda; çocuk avatar butonuyla kendi profilini seçebilir | Spec 9.2 (v1.1) |
-| 32 | Dinozor Laboratuvarı | **Taslak** 45 keşif (spec hedefi), 2 müşteri (Kazıcı Hamster 🐹, Meraklı Kirpi 🦔), 14 sipariş; Buzul Çağı ve "kuşlar dinozordur" bağlantıları dahil; durum `soon`, oyuna yüklenmiyor. Açmak için `packs.csv`'de `status=paid` yapmak yeterli | Spec 16: ilk ücretli paket Uzay mı Dinozor mu? İkisi de hazır olsun, kapalı testte karar verilsin |
+| 32 | Dinozor Laboratuvarı | 45 keşif (spec hedefi), 2 müşteri (Kazıcı Hamster 🐹, Meraklı Kirpi 🦔), 14 sipariş; Buzul Çağı ve "kuşlar dinozordur" bağlantıları dahil; durum `paid` (#48) | Spec 16: ilk ücretli paket Uzay mı Dinozor mu? İkisi de hazır olsun, kapalı testte karar verilsin |
 | 33 | Yayında olmayan içerik | `soon` paketlerin öğe/tarif/siparişleri oyuna yüklenmez (doğrulayıcı ve varlık listesi ayrıca kapsar) | Çocuk satılmayan bir paket için "büyüğünü çağır" görmesin |
 | 34 | Müzik | Gerçek müzik gelene kadar laboratuvar başına kodla üretilen sakin pentatonik döngü | Spec 8: her laboratuvara 1 döngü |
 | 35 | Ebeveyn raporu | Son 7 günün keşif ve oyun süresi için iki ayrı küçük çubuk grafik | Spec 9.2 |
@@ -54,6 +54,8 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 | 45 | Öğretici her ilk keşifte ilerler | Öğretici su + ateşi gösterir, ama eli izlemeden önce başka bir şey (ör. çamur) keşfeden çocukta adım 0'da kalıyordu: sipariş, günün ipucu hediyesi ve takılma yardımı hiç başlamıyordu (maymun testi buldu). Artık adım 0'daki ilk keşif ne olursa olsun "Şimdi sen dene!" ile ilerler | Hata düzeltmesi |
 | 46 | Keşfin kalıcı sonuçları hemen kaydedilir | Öğretici adımı ve "laboratuvar tamamlandı" tacı keşif kartı kapandıktan sonra veriliyordu; aradaki 0,55 sn'de çocuk haritaya ya da avatarına dokunursa kayboluyordu (son keşifse taç bir daha hiç verilmezdi). Artık keşif anında kaydedilir, kutlama sonra gelir. Ayrıca tamamlama, bulunulan laboratuvara değil keşfin kendi paketine bakar: son Ev öğesi Uzay laboratuvarında bulunursa Ev tacı verilir | Hata düzeltmesi |
 | 47 | Seslendirme yöntemi (spec 16) | Hedef: profesyonel kayıt (`audio/voice/<dil>/<anahtar>.ogg`). Kayıt gelene kadar, kaydı olmayan her söz cihazın metin okuma (TTS) sesiyle, biraz ince ve yavaş okunur (`Audio.voice_text`: emoji atılır, `{...}` yeri olan metin okunmaz). Cihazda o dilin sesi yoksa sessiz kalır (yanlış dilde okumaz). Ebeveyn Alanı'nda kapatılabilir ("Seslendirmesi olmayan sözleri cihazın sesiyle oku", varsayılan açık). Kayıtlar geldikçe dosya otomatik önce gelir. Deneme: `tools/VoiceCheck.tscn` | Okuma bilmeyen çocuk için oyun şu an sessizdi; Android'de Google TTS Türkçe ses içerir |
+| 48 | Dinozor yayında (spec 16: ilk ücretli paket) | Uzay ve Dinozor açılışta birlikte ücretli paket (`pack_dino`); `packs.csv` durumu `paid`. İçerik tamam (45 keşif), dengelendi (soru 6), testler ve maymun testi Dinozor laboratuvarını da kapsıyor. Bu sırada bulunan hata: paketin temel öğesi (Fosil) herkese "bilinen" sayıldığı için fosil deneyi paket alınmadan Ebeveyn Alanı'nda açılıyordu; artık paket de gerekir | İki paket "Sonsuz Kazan"ı anlamlı kılar; kapalı testte hangisinin daha çok seçildiği ölçülebilir |
+| 49 | Yaş bandı ve fiyatlar (spec 16) | Hedef yaş 5–8. Google Play Aileler: "5 ve altı" + "6–8"; App Store Çocuklar: "6–8". Fiyat: her paket 1,99 USD kademesi, Sonsuz Kazan 4,99 USD (iki paket varken; yeni paketler geldikçe spec'teki 6,99–9,99'a çıkarılabilir). Türkiye'de mağazanın önerdiği yerel kademe (global fiyatın TL karşılığı değil) | Okuma gerektirmeyen tasarım 5 yaşı destekler; spec 6.2 |
 
 ## Henüz yapılmayanlar
 
@@ -61,14 +63,16 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 - Son sanat (öğe ikonları, Fokurdi iskelet animasyonu, arka planlar), müzik, seslendirme.
 - Gizlilik politikası bağlantısı (alan adı kararı bekleniyor).
 
-## Sizin kararınızı bekleyen sorular
+## Eski açık soruların sonucu (2026-12-15)
 
-1. Yukarıdaki tarif değişiklikleri (özellikle **Soğuk** öğesi ve Duvar'ın kaldırılması) uygun mu?
-2. Raftaki **dokununca kazana atma** davranışı kalsın mı, yoksa spec'teki gibi yalnızca sürükleme mi olsun?
-3. **Otomatik sipariş teslimi** kalsın mı?
-4. Spec 16'daki açık kararlar hâlâ açık: yaş bandı, ilk ücretli paket (Uzay/Dinozor), seslendirme yöntemi, fiyat kademeleri, alan adı.
-5. **Emoji yazı tipi gömülsün mü?** Son çizimler gelene kadar ikonlar sistem emojisi. 🪺 Yuva ve 🫙 Şişe Android 13, 🦣 🛖 🫕 🪥 gibileri Android 11 ister; daha eski tabletlerde kutu (□) görünür. `art/fonts/emoji.ttf` olarak Noto Color Emoji (OFL, ~10 MB) konursa kod otomatik kullanır ve her cihazda aynı görünür. Alternatif: en düşük Android sürümünü yükseltmek ya da bu öğelere öncelikli çizim yapmak.
-6. ~~**Dinozor yayına alınmadan önce:** yukarıdaki 6 tarif Ev Laboratuvarı'ndaki doğal denemeleri satış kapısına çeviriyor (#41 ile kart artık oturumda bir kez açılıyor ama balon yine çıkar). Bu tariflerden bazılarına bir dinozor öğesi eklemek (ör. Fosil + Kum → Kertenkele) hem bunu azaltır hem Dinozor içindeki odaklı oyunu kolaylaştırır (`tools/Balance.tscn -- --unreleased --pack=dino --focus`: şu an 17. keşifte tıkanıyor).~~ → aşağıdaki öneri ile çözüldü.
+Kullanıcı "kendi kararlarınla devam et" dedi; sorular şöyle kapandı:
+
+1. **Soğuk** öğesi ve Duvar'ın kaldırılması: kalıyor.
+2. Raftaki **dokununca kazana atma**: kalıyor (sürükleme de çalışıyor; küçük eller için kolaylık).
+3. **Otomatik sipariş teslimi**: kalıyor (raftan müşteriye sürükleyerek teslim de var).
+4. Spec 16: yaş bandı ve fiyatlar #49, ilk ücretli paket #48 (ikisi birlikte), seslendirme #47, yatay yön (zaten). Alan adı/marka araştırması kullanıcıda.
+5. **Emoji yazı tipi**: gömüldü (#50).
+6. Dinozor tarifleri: öneri dalıyla çözüldü (aşağıda), Dinozor yayında (#48).
 
 ### Öneri dalı `proposal/dino-tarifleri` (soru 6) — onaylandı, 2026-12-15'te main'e alındı
 
