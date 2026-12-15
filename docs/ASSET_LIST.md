@@ -268,7 +268,7 @@
 | `order.o_hedgehog_feathered` | Kuşlar nereden geldi? | Where did birds come from? |
 | `order.o_hedgehog_dodo` | Artık hiç görmediğimiz bir kuş var mı? | Is there a bird we can never see anymore? |
 | `order.o_hamster_map` | Kazı yerini bulmak için neye bakarız? | What do we look at to find the dig site? |
-| `order.o_hamster_rooster` | T-Rex'in bugün yaşayan akrabası kim, sabahları öter? | Which living relative of T-Rex crows in the morning? |
+| `order.o_hamster_rooster` | T-Rex'in bugün yaşayan akrabası kim, sabahları öter? | Which living relative of T. rex crows in the morning? |
 | `order.o_hedgehog_whale` | Denizde yaşayan en büyük memeliyi görmek istiyorum! | I want to see the biggest mammal in the sea! |
 | `order.o_hedgehog_sabertooth` | Mamutların zamanında kocaman dişli bir kedi var mıydı? | Was there a cat with huge teeth back in mammoth times? |
 

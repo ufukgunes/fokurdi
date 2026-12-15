@@ -192,7 +192,7 @@ en/fact.space_station.ogg	Astronauts live and do experiments on a space station 
 en/moon_rock.ogg	Moon Rock
 en/fact.moon_rock.ogg	Astronauts brought rocks back from the Moon to study them.
 en/crater.ogg	Crater
-en/fact.crater.ogg	When meteors crash into the Moon, they make big holes called craters.
+en/fact.crater.ogg	When space rocks crash into the Moon, they make big holes called craters.
 en/rover.ogg	Rover
 en/fact.rover.ogg	Robots on wheels drive around Mars and take pictures.
 en/sunrise.ogg	Sunrise
@@ -254,7 +254,7 @@ en/fact.dig.ogg	Fossils are carefully dug out from deep in the rocks.
 en/museum.ogg	Natural History Museum
 en/fact.museum.ogg	In museums we can see dinosaur skeletons up close.
 en/tooth.ogg	Dinosaur Tooth
-en/fact.tooth.ogg	Meat-eating dinosaurs had sharp teeth; plant-eaters had flat ones.
+en/fact.tooth.ogg	Meat-eating dinosaurs had sharp teeth; plant-eaters had teeth for nipping and grinding leaves.
 en/crocodile.ogg	Crocodile
 en/fact.crocodile.ogg	Crocodiles have lived since the time of the dinosaurs.
 en/turtle.ogg	Turtle
@@ -310,11 +310,11 @@ en/fact.coal.ogg	Coal formed from swampy forests buried in the ground millions o
 en/shark.ogg	Shark
 en/fact.shark.ogg	Sharks lived even before dinosaurs, and their teeth keep growing back.
 en/squid.ogg	Squid
-en/fact.squid.ogg	Squids are living relatives of the ammonites.
+en/fact.squid.ogg	Squid are living relatives of the ammonites.
 en/crab.ogg	Crab
 en/fact.crab.ogg	Crabs are protected by a hard shell, just like trilobites were.
 en/rooster.ogg	Rooster
-en/fact.rooster.ogg	Chickens are distant living relatives of T-Rex!
+en/fact.rooster.ogg	Chickens are distant living relatives of T. rex!
 en/whale.ogg	Whale
 en/fact.whale.ogg	Whales aren't fish; they are mammals that breathe air like us.
 en/sloth.ogg	Sloth
@@ -410,6 +410,6 @@ en/order.o_hedgehog_mammoth.ogg	Who lived in the Ice Age?
 en/order.o_hedgehog_feathered.ogg	Where did birds come from?
 en/order.o_hedgehog_dodo.ogg	Is there a bird we can never see anymore?
 en/order.o_hamster_map.ogg	What do we look at to find the dig site?
-en/order.o_hamster_rooster.ogg	Which living relative of T-Rex crows in the morning?
+en/order.o_hamster_rooster.ogg	Which living relative of T. rex crows in the morning?
 en/order.o_hedgehog_whale.ogg	I want to see the biggest mammal in the sea!
 en/order.o_hedgehog_sabertooth.ogg	Was there a cat with huge teeth back in mammoth times?
