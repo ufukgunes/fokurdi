@@ -872,6 +872,14 @@ func test_version_in_sync() -> void:
 		if cfg.has_section_key(s, "include_filter"):
 			var f := str(cfg.get_value(s, "include_filter"))
 			check(not f.contains(", ") and f.contains("data/*.csv") and f.contains("art/fonts/OFL.txt"), "%s include_filter: %s" % [s, f])
+	# iOS: Godot Info.plist'e kamera/mikrofon/fotoğraf açıklama anahtarlarını hep koyar; boş dize App Review riski
+	var ios := ""
+	for s in cfg.get_sections():
+		if cfg.has_section_key(s, "application/bundle_identifier") and s.ends_with(".options"):
+			ios = s
+	check(ios != "", "iOS ön ayarı bulundu")
+	for key in ["privacy/camera_usage_description", "privacy/microphone_usage_description", "privacy/photolibrary_usage_description"]:
+		check(ios != "" and str(cfg.get_value(ios, key, "")).length() > 10, "iOS %s dolu" % key)
 
 
 func test_record_discovery() -> void:

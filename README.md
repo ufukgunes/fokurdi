@@ -82,6 +82,12 @@ Hata ayıklama AAB'si bu makinede derlendi (2026-12-15): ~39 MB; Play Billing ek
 etkinlikleri içinde. Release için dışa aktarma penceresinde yükleme anahtarı (keystore) yolu ve parolası girilmeli; Godot bunları
 `.godot/export_credentials.cfg`'ye yazar (depoya girmez). Anahtar dosyasının kendisi de depoya konmaz, yedeği ayrıca saklanır.
 
+iOS: Xcode projesi Windows'ta da dışa aktarılabilir, `.ipa` yalnız Mac'te derlenir; dışa aktarma için **App Store Team ID** girilmeli
+(ön ayarda boş). Geçici bir kimlikle denendi (2026-12-15): `PrivacyInfo.xcprivacy` izleme yok / veri toplanmaz, yön yalnız yatay,
+görünen ad "Fokurdi". Godot Info.plist'e kamera/mikrofon/fotoğraf açıklama anahtarlarını hep koyar; boş kalmasın diye ön ayarda
+"kullanılmaz" cümleleri var (`test_version_in_sync` denetler). `inappstore` eklentisi kurulunca dışa aktarma penceresinde
+*Plugins > In App Store* işaretlenmeli.
+
 Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
 `export_presets.cfg` içindeki `version/name` ve `application/short_version` da aynı yapılmalı; `test_version_in_sync`
 farkı yakalar. `version/code` (Android) ve `application/version` (iOS) her yüklemede artırılır.
