@@ -356,6 +356,23 @@ func test_play_billing_logic() -> void:
 	check(lists.size() == 1 and lists[0][0] == ["pack_space"] and lists[0][1], "sorgu yetkili sahiplik listesi vermeli")
 	be._on_query_purchases({"response_code": 6, "purchases": []})
 	check(lists[1][1] == false, "hatalı sorgu yetkili sayılmamalı (önbellek silinmesin)")
+	# Uygulamaya dönüşte (bağlıyken) satın almalar yeniden sorgulanır
+	var q0: int = fake.purchase_queries
+	be._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	check(fake.purchase_queries == q0 + 1, "dönüşte satın almalar sorgulanır")
+	# Bağlantı koparsa: satın alma reddedilir ama hemen yeniden bağlanmayı dener; zamanlayıcı da kurulur
+	be._on_disconnected()
+	check(be._reconnect_pending, "kopunca yeniden bağlanma zamanlandı")
+	be._reconnect_pending = false   # zamanlayıcıyı beklemeden purchase yolunu dene
+	var c0: int = fake.connects
+	be.purchase("pack_space")
+	check(failed.has("not_connected") and fake.connects == c0 + 1, "bağlı değilken satın alma yeniden bağlanmayı tetikler")
+	be._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	check(fake.connects == c0 + 2, "bağlı değilken dönüşte yeniden bağlanılır")
+	be._on_connected()
+	check(be._ready_flag and be._retries == 0, "bağlanınca deneme sayacı sıfırlanır")
+	check(PlayBillingBackend.reconnect_delay(0) == 2.0 and PlayBillingBackend.reconnect_delay(3) == 16.0 \
+		and PlayBillingBackend.reconnect_delay(20) == 60.0, "yeniden bağlanma aralığı artar, 60 sn'de durur")
 	be.queue_free()
 
 
@@ -391,6 +408,16 @@ func test_store_owned_sync() -> void:
 	check(c.has("pack_all") and not c.has("hile_urun") and not c.has("pack_ocean"), "bilinmeyen ve henüz satışta olmayan ürünler yok sayılmalı")
 	Store._grant("bilinmeyen")
 	check(not SaveManager.device.owned_packs_cache.has("bilinmeyen"), "bilinmeyen ürün verilmemeli")
+	# Liste her açılışta/dönüşte gelir: yalnız yeni açılan ürün için "tamamlandı" yayılır (ekranlar boşuna yenilenmesin)
+	var done: Array = []
+	var on_done := func(id): done.append(id)
+	Store.purchase_completed.connect(on_done)
+	SaveManager.device.owned_packs_cache = ["pack_space"]
+	Store._on_owned_list(["pack_space"], true)
+	check(done.is_empty(), "zaten sahip olunan ürün için tamamlandı yayılmaz")
+	Store._on_owned_list(["pack_space", "pack_dino", "pack_dino"], true)
+	check(done == ["pack_dino"], "yeni ürün için bir kez yayılır (%s)" % [done])
+	Store.purchase_completed.disconnect(on_done)
 	SaveManager.device.owned_packs_cache = saved
 
 func test_profiles() -> void:

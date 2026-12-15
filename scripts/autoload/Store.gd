@@ -132,8 +132,11 @@ func restore() -> void:
 
 ## Mağazanın bildirdiği sahip olunanlar. authoritative=true ise (Play'in tam listesi)
 ## önbellek bununla değiştirilir (iade edilenler kapanır); değilse yalnızca eklenir.
+## purchase_completed yalnız yeni açılan ürünler için yayılır: liste her açılışta ve uygulamaya her dönüşte
+## gelir, zaten sahip olunanlar için ekranlar (raf, harita) boşuna yeniden kurulmasın.
 func _on_owned_list(ids: Array, authoritative: bool) -> void:
 	var cache: Array = SaveManager.device.owned_packs_cache
+	var before := cache.duplicate()
 	var valid := all_product_ids()
 	if authoritative:
 		var fresh: Array = []
@@ -146,8 +149,10 @@ func _on_owned_list(ids: Array, authoritative: bool) -> void:
 			if valid.has(id) and not cache.has(id):
 				cache.append(id)
 	SaveManager.save_device()
+	var emitted: Array = []
 	for id in ids:
-		if valid.has(id):
+		if valid.has(id) and not before.has(id) and not emitted.has(id):
+			emitted.append(id)
 			purchase_completed.emit(id)
 
 

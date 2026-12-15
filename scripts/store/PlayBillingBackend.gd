@@ -68,21 +68,67 @@ func start(ids: PackedStringArray) -> void:
 
 func _on_connected() -> void:
 	_ready_flag = true
+	_retries = 0
 	ready_changed.emit(true)
 	client.call("query_product_details", product_ids, PT_INAPP)
 	# Açılışta sahip olunanları mağazadan doğrula (kayıttaki önbellek sadece çevrimdışı içindir).
 	client.call("query_purchases", PT_INAPP)
 
 
+## Bağlantı koparsa (uygulama arka plandayken sık olur) ya da kurulamazsa artan aralıklarla yeniden denenir;
+## yoksa uygulama yeniden başlatılana kadar satın alma "bağlı değil" kalırdı.
 func _on_disconnected() -> void:
 	_ready_flag = false
 	ready_changed.emit(false)
+	_schedule_reconnect()
 
 
 func _on_connect_error(code: int, msg: String) -> void:
 	_ready_flag = false
 	push_warning("Play Billing bağlantı hatası %d: %s" % [code, msg])
 	ready_changed.emit(false)
+	_schedule_reconnect()
+
+
+var _retries := 0
+var _reconnect_pending := false
+
+
+## 2, 4, 8 ... en çok 60 sn.
+static func reconnect_delay(retries: int) -> float:
+	return minf(pow(2.0, retries + 1), 60.0)
+
+
+## Zamanlayıcı bu düğümün çocuğu: arka uç silinirse onunla gider (askıda bekleyen işlev kalmaz).
+func _schedule_reconnect() -> void:
+	if _reconnect_pending or client == null or not is_inside_tree():
+		return
+	_reconnect_pending = true
+	var t := Timer.new()
+	t.one_shot = true
+	t.wait_time = reconnect_delay(_retries)
+	_retries += 1
+	t.timeout.connect(func():
+		t.queue_free()
+		_reconnect_pending = false
+		_reconnect_now())
+	add_child(t)
+	t.start()
+
+
+func _reconnect_now() -> void:
+	if client != null and not _ready_flag:
+		client.call("start_connection")
+
+
+## Uygulamaya dönüşte: arka plandayken tamamlanan (ör. nakit ödemeyle bekleyen) satın almalar alınır.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_APPLICATION_RESUMED or client == null:
+		return
+	if _ready_flag:
+		client.call("query_purchases", PT_INAPP)
+	elif not _reconnect_pending:
+		_reconnect_now()
 
 
 func _on_product_details(r: Dictionary) -> void:
@@ -111,6 +157,8 @@ static func price_of(d: Dictionary) -> String:
 func purchase(product_id: String) -> void:
 	if not _ready_flag:
 		purchase_failed.emit(product_id, "not_connected")
+		if not _reconnect_pending:
+			_reconnect_now()
 		return
 	var res = client.call("purchase", product_id)
 	if res is Dictionary and int(res.get("response_code", RC_OK)) != RC_OK:

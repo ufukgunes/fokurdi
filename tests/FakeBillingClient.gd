@@ -12,10 +12,12 @@ signal acknowledge_purchase_response(r: Dictionary)
 var acknowledged: Array = []
 var purchase_result := {"response_code": 0, "debug_message": ""}
 var purchased_ids: Array = []
+var connects := 0
+var purchase_queries := 0
 
 
 func start_connection() -> void:
-	pass
+	connects += 1
 
 
 func query_product_details(_ids: PackedStringArray, _type: int) -> void:
@@ -23,7 +25,7 @@ func query_product_details(_ids: PackedStringArray, _type: int) -> void:
 
 
 func query_purchases(_type: int) -> void:
-	pass
+	purchase_queries += 1
 
 
 func purchase(product_id: String) -> Dictionary:

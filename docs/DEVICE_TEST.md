@@ -17,7 +17,9 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] Ebeveyn Alanı > Laboratuvarlar: fiyatlar mağazadan geliyor (yerel para birimiyle). (Play: `one_time_purchase_offer_details_list[0].formatted_price`, eklenti kaynağıyla doğrulandı)
 - [ ] Uzay satın al → ödeme sayfası → onay → Uzay hemen açılır, 🛸 şapka verilir.
 - [ ] Ödeme sayfasında **vazgeç** → hata mesajı yok/nazik, kilit açılmaz.
-- [ ] "Bekleyen" ödeme (Play test kartı: *yavaş onaylanan*) → içerik açılmaz, mesaj "bekliyor"; onaylanınca uygulama yeniden açıldığında açılır.
+- [ ] "Bekleyen" ödeme (Play test kartı: *yavaş onaylanan*) → içerik açılmaz, mesaj "bekliyor"; onaylanınca uygulamaya **arka plandan dönüşte** (yeniden başlatmadan) açılır.
+- [ ] Uygulamayı 10+ dakika arka planda bırak, dön → satın al düğmesi hâlâ çalışıyor (Play bağlantısı koptuysa kendiliğinden yeniden kurulur).
+- [ ] Zaten sahip olunan paketle uygulamaya dönüşte harita/raf yeniden kurulmuyor (titreme, kaydırma sıfırlanması yok).
 - [ ] Uygulamayı silip yeniden kur → **Satın alımları geri yükle** → Uzay geri gelir.
 - [ ] Play: satın almadan 3 gün sonra iade edilmediğini kontrol et (onaylama/acknowledge çalışıyor demektir).
 - [ ] İnternet kapalıyken Ebeveyn Alanı açılır, çökmez; satın al düğmesi anlaşılır bir hata verir.
