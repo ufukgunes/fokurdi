@@ -27,6 +27,8 @@ func _ready() -> void:
 	_voice.finished.connect(_on_voice_finished)
 	if tts_available():
 		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_ENDED, _on_tts_done)
+		# İşletim sistemi okumayı keserse (ör. başka uygulama konuştu) sıra devam etsin
+		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_CANCELED, _on_tts_done)
 	_build_sfx()
 	Settings.settings_changed.connect(_apply_volumes)
 	_apply_volumes()
@@ -112,6 +114,8 @@ func _on_voice_finished() -> void:
 				_tts_busy = true
 				_tts_id += 1
 				DisplayServer.tts_speak(text, vid, int(Settings.sfx_vol() * 100.0), TTS_PITCH, TTS_RATE, _tts_id, false)
+				# Bitiş geri çağrısı hiç gelmezse (motor hatası) sıra takılı kalmasın
+				get_tree().create_timer(tts_timeout(text)).timeout.connect(_tts_finished.bind(_tts_id))
 				return
 
 
@@ -130,11 +134,27 @@ func tts_available() -> bool:
 		and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH)
 
 
+## Boş sonuç önbelleğe alınmaz: Android'de metin okuma motoru açılışta geç hazırlanır, ilk sorgu boş dönebilir.
 func _tts_voice(l: String) -> String:
 	if not _tts_voices.has(l):
-		var vs := DisplayServer.tts_get_voices_for_language(l)
-		_tts_voices[l] = vs[0] if vs.size() > 0 else ""
+		var vid := pick_voice(DisplayServer.tts_get_voices_for_language(l))
+		if vid == "":
+			return ""
+		_tts_voices[l] = vid
 	return _tts_voices[l]
+
+
+## Ağ gerektirmeyen (cihazda kurulu) sesi yeğler; Android'de ses kimlikleri "...-local" / "...-network" diye biter.
+static func pick_voice(ids: PackedStringArray) -> String:
+	for id in ids:
+		if not id.to_lower().contains("network"):
+			return id
+	return ids[0] if ids.size() > 0 else ""
+
+
+## Geri çağrı gelmezse sıranın ilerleyeceği süre: yavaş bir sese bile yetecek kadar cömert.
+static func tts_timeout(text: String) -> float:
+	return 3.0 + text.length() * 0.2 / TTS_RATE
 
 
 ## İşletim sistemi geri çağrısı başka bir iş parçacığından gelebilir: iş ana döngüye ertelenir.

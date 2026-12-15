@@ -759,6 +759,15 @@ func test_voice_text() -> void:
 	check(Audio.voice_text("ui.thanks", "en") == "Thank you!", "replik okunur")
 	check(Audio.voice_text("ui.locked_recipe", "tr") == "", "doldurulacak yeri olan metin okunmaz")
 	check(Audio.voice_text("yok_boyle_bir_sey", "tr") == "", "bilinmeyen anahtar okunmaz")
+	# Ses seçimi: cihazda kurulu ses ağ sesine yeğlenir; yalnız ağ sesi varsa o; hiç yoksa boş
+	check(Audio.pick_voice(PackedStringArray(["tr-tr-x-mfm-network", "tr-tr-x-mfm-local"])) == "tr-tr-x-mfm-local", "kurulu ses yeğlenir")
+	check(Audio.pick_voice(PackedStringArray(["tr-tr-x-mfm-network"])) == "tr-tr-x-mfm-network", "yalnız ağ sesi varsa o")
+	check(Audio.pick_voice(PackedStringArray()) == "", "ses yoksa boş")
+	# Geri çağrı gelmezse bekleme: kısa metinde birkaç saniye, uzun metinde de okuma süresini aşar ama sonsuz değil
+	check(Audio.tts_timeout("Su") >= 3.0 and Audio.tts_timeout("Su") < 4.0, "kısa metin zaman aşımı")
+	var long_text := Audio.voice_text("ui.lab_intro", "tr")
+	check(long_text.length() > 20 and Audio.tts_timeout(long_text) > long_text.length() / 15.0 / Audio.TTS_RATE \
+		and Audio.tts_timeout(long_text) < 120.0, "uzun metin zaman aşımı okuma süresinden uzun")
 	# Kodda seslendirilen her sabit replik iki dilde de boş olmayan, emojisiz bir metne dönüşür
 	var re := RegEx.create_from_string(r'Audio\.say(?:_after)?\("([a-z_]+\.[a-z_0-9.]*[a-z0-9])"')
 	var keys := {}
