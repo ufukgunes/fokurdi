@@ -137,11 +137,16 @@ func _tts_voice(l: String) -> String:
 	return _tts_voices[l]
 
 
+## İşletim sistemi geri çağrısı başka bir iş parçacığından gelebilir: iş ana döngüye ertelenir.
 func _on_tts_done(id: int) -> void:
+	_tts_finished.call_deferred(id)
+
+
+func _tts_finished(id: int) -> void:
 	if id != _tts_id or not _tts_busy:
 		return
 	_tts_busy = false
-	_on_voice_finished.call_deferred()
+	_on_voice_finished()
 
 
 ## Seslendirme anahtarının okunacak metni: replik (ui.*, fact.*, order.*, drop.*) ya da öğe adı.
