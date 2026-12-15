@@ -1,0 +1,107 @@
+# Mağaza Sayfası Metinleri (taslak)
+
+Google Play ve App Store için. Sınırlar: Play kısa açıklama 80, uzun 4000 karakter; App Store alt başlık 30,
+anahtar kelimeler 100 karakter. Sayılar oyunun şu anki içeriğinden (`data/*.csv`); içerik değişirse güncelle.
+Kategori: **Eğitim** (Play: Aileler programı, yaş "5 ve altı" + "6–8"; App Store: Çocuklar, "6–8" — karar #49).
+
+---
+
+## Türkçe
+
+**Uygulama adı:** Fokurdi: Karıştır ve Keşfet
+
+**Alt başlık (App Store, ≤30):** Karıştır, keşfet, öğren!
+
+**Kısa açıklama (Play, ≤80):** Konuşan kazan Fokurdi'ye malzeme at, karıştır, 68 yeni şey keşfet. Reklamsız!
+
+**Uzun açıklama:**
+
+Fokurdi meraklı, biraz sakar ve fokur fokur kaynayan konuşan bir kazan! Ona malzeme at, ne olacağını gör:
+su ile ateş buhar olur, buhar ile hava bulut, bulut ile su yağmur… Doğru karışımda Fokurdi sevinçle zıplar,
+yanlışında komik komik hapşırır.
+
+🔍 KEŞFET
+• Ev Laboratuvarı'nda 68 keşif: hava olaylarından bitkilere, hayvanlardan evdeki eşyalara
+• Her keşif sesli okunur ve kısa, gerçek bir bilgiyle gelir ("Su ısınınca buhara dönüşür.")
+• Keşif Kitabı'nda bulunanlar toplanır, gölgedekiler merak uyandırır
+
+🐰 SİPARİŞLER
+• Sevimli müşteriler kapıya gelip bir şey ister; çocuk tarifini bulup hazırlar
+• Yıldız ve ipucu kazanır, yıldızlarla Fokurdi'ye şapka ve kostüm alır
+
+🎨 RENK KAZANI
+• Kırmızı, sarı, mavi, beyaz ve siyah damlalarla renk karıştırma
+• Turuncu, mor, yeşil, pembe… renkleri deneyerek öğrenir
+
+👶 KÜÇÜKLER İÇİN TASARLANDI
+• Okuma gerektirmez: büyük ikonlar, sesli yönlendirme, sürükle ya da dokun
+• Takılan çocuğa Fokurdi nazikçe yardım eder
+• Türkçe ve İngilizce; iki dil birlikte modu (önce İngilizce, sonra Türkçe söyler)
+
+👨‍👩‍👧 EBEVEYNLER İÇİN
+• Reklam yok, hesap yok, internet gerekmez, veri toplanmaz
+• Günlük süre sınırı: süre dolunca Fokurdi uyur
+• Haftalık rapor: keşifler ve oyun süresi
+• "Evde Deneyin": oyundaki keşfi gerçek hayata taşıyan güvenli mini deneyler
+• En çok 3 çocuk profili (isim yok, hayvan simgesi)
+• Satın almalar ebeveyn kilidinin arkasında
+
+🚀 EK LABORATUVARLAR (tek seferlik satın alma)
+• Uzay Laboratuvarı: gezegenler, roketler, astronotlar — 45 keşif
+• Dinozor Laboratuvarı: fosiller, T-Rex, mamutlar — 45 keşif
+• Sonsuz Kazan: tüm laboratuvarlar ve gelecekte gelecek olanlar
+
+Ev Laboratuvarı ve Renk Kazanı tamamen ücretsizdir. Abonelik yoktur.
+
+**Anahtar kelimeler (App Store, ≤100):** çocuk,eğitici,bilim,deney,karıştırma,keşif,renk,okul öncesi,simya,dinozor,uzay
+
+---
+
+## English
+
+**App name:** Fokurdi: Mix & Discover
+
+**Subtitle (App Store, ≤30):** Mix, discover, learn!
+
+**Short description (Play, ≤80):** Feed Fokurdi the talking cauldron, mix and discover 68 new things. No ads!
+
+**Full description:**
+
+Fokurdi is a curious, slightly clumsy, bubbling talking cauldron! Drop ingredients in and see what happens:
+water and fire make steam, steam and air make a cloud, a cloud and water make rain… When the mix is right,
+Fokurdi jumps for joy; when it's wrong, it sneezes in the funniest way.
+
+🔍 DISCOVER
+• 68 discoveries in the Home Lab: weather, plants, animals and things around the house
+• Every discovery is read aloud and comes with a short, real fact ("When water gets hot, it turns into steam.")
+• Collect them in the Discovery Book; the shadowy ones spark curiosity
+
+🐰 ORDERS
+• Cute customers come to the door asking for something; your child finds the recipe and makes it
+• Earn stars and hints, and spend stars on hats and costumes for Fokurdi
+
+🎨 COLOR CAULDRON
+• Mix colors with red, yellow, blue, white and black drops
+• Learn orange, purple, green, pink and more by trying
+
+👶 MADE FOR LITTLE ONES
+• No reading needed: big icons, spoken guidance, drag or tap
+• Fokurdi gently helps when a child gets stuck
+• English and Turkish, plus a bilingual mode (says each word in both languages)
+
+👨‍👩‍👧 FOR PARENTS
+• No ads, no accounts, no internet needed, no data collected
+• Daily time limit: when time is up, Fokurdi goes to sleep
+• Weekly report: discoveries and play time
+• "Try It at Home": safe mini experiments that bring discoveries into real life
+• Up to 3 child profiles (no names, just an animal picture)
+• Purchases are behind a parental gate
+
+🚀 EXTRA LABS (one-time purchase)
+• Space Lab: planets, rockets, astronauts — 45 discoveries
+• Dino Lab: fossils, T-Rex, mammoths — 45 discoveries
+• Endless Pot: every lab, including future ones
+
+The Home Lab and the Color Cauldron are completely free. No subscriptions.
+
+**Keywords (App Store, ≤100):** kids,educational,science,experiment,mixing,discovery,colors,preschool,alchemy,dinosaur,space
