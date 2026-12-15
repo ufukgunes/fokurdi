@@ -67,4 +67,21 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 3. **Otomatik sipariş teslimi** kalsın mı?
 4. Spec 16'daki açık kararlar hâlâ açık: yaş bandı, ilk ücretli paket (Uzay/Dinozor), seslendirme yöntemi, fiyat kademeleri, alan adı.
 5. **Emoji yazı tipi gömülsün mü?** Son çizimler gelene kadar ikonlar sistem emojisi. 🪺 Yuva ve 🫙 Şişe Android 13, 🦣 🛖 🫕 🪥 gibileri Android 11 ister; daha eski tabletlerde kutu (□) görünür. `art/fonts/emoji.ttf` olarak Noto Color Emoji (OFL, ~10 MB) konursa kod otomatik kullanır ve her cihazda aynı görünür. Alternatif: en düşük Android sürümünü yükseltmek ya da bu öğelere öncelikli çizim yapmak.
-6. **Dinozor yayına alınmadan önce:** yukarıdaki 6 tarif Ev Laboratuvarı'ndaki doğal denemeleri satış kapısına çeviriyor (#41 ile kart artık oturumda bir kez açılıyor ama balon yine çıkar). Bu tariflerden bazılarına bir dinozor öğesi eklemek (ör. Fosil + Kum → Kertenkele) hem bunu azaltır hem Dinozor içindeki odaklı oyunu kolaylaştırır (`tools/Balance.tscn -- --unreleased --pack=dino --focus`: şu an 17. keşifte tıkanıyor). **Hazır öneri:** `proposal/dino-tarifleri` dalı (7 Dinozor tarifi + yayındaki Uzay'da Güneş Pili = Güneş + Metal da yalnız Ev öğesi; tablo ve ölçüm dalın DECISIONS.md'sinde). Uygunsa `git merge proposal/dino-tarifleri`.
+6. ~~**Dinozor yayına alınmadan önce:** yukarıdaki 6 tarif Ev Laboratuvarı'ndaki doğal denemeleri satış kapısına çeviriyor (#41 ile kart artık oturumda bir kez açılıyor ama balon yine çıkar). Bu tariflerden bazılarına bir dinozor öğesi eklemek (ör. Fosil + Kum → Kertenkele) hem bunu azaltır hem Dinozor içindeki odaklı oyunu kolaylaştırır (`tools/Balance.tscn -- --unreleased --pack=dino --focus`: şu an 17. keşifte tıkanıyor).~~ → aşağıdaki öneri ile çözüldü.
+
+### Öneri dalı `proposal/dino-tarifleri` (soru 6)
+
+Kural: deneme öğesi olmayan bir paket öğesi yalnız Ev öğeleriyle yapılamaz (`test_pack_recipes_use_pack_item`).
+
+| Öğe | Şimdi | Öneri | Neden |
+|---|---|---|---|
+| Eğrelti Otu | Filiz + Bataklık | **Fosil + Filiz** | "dinozorlardan bile eski bitki" |
+| Bataklık | Çamur + Göl | **Eğrelti Otu + Göl** | eğreltiler bataklıkta yetişir |
+| Timsah | Canlılık + Çamur | **Canlılık + Bataklık** | bataklık hayvanı |
+| Kaplumbağa | Canlılık + Taş | **Kertenkele + Taş** | taş kabuklu sürüngen |
+| Kertenkele | Canlılık + Kum | **Fosil + Kum** | |
+| Mamut | Canlılık + Kar | **Fosil + Buz** | gerçek mamutlar buzda donmuş bulunur |
+| Yapraklar | Ağaç + Rüzgâr | **Uzun Boyunlu Dinozor + Ağaç** | ağaç tepesinden yaprak yerdi |
+| Güneş Pili (Uzay, **yayında**) | Güneş + Metal | **Uydu + Güneş** | uydular güneş piliyle çalışır; şu an Uzay'ı almamış çocuk Ev'de buna çarpıyor |
+
+Ölçüm (`--pack=dino --unreleased --focus`, deneme/keşif): önce 35 / 118 / 591, 30. keşifte tıkanma → öneriyle 26 / 70 / 202 / 883, 45'in hepsine ulaşılıyor.

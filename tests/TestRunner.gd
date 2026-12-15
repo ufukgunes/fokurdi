@@ -49,6 +49,7 @@ func _ready() -> void:
 		"test_emoji_warmer",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
+		"test_pack_recipes_use_pack_item",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -685,6 +686,23 @@ func test_pack_ingredients() -> void:
 	check(u.has("earth") and u.has("stone") and u.has("metal"), "Uzay tariflerinin Ev malzemeleri bulunur")
 	check(not u.has("snowman") and not u.has("honey"), "Uzay'da kullanılmayan Ev öğeleri yardımcı sayılmaz")
 	check(u.size() < GameData.discoverable_in_pack("home").size() / 2, "yardımcılar Ev öğelerinin azınlığı (%d)" % u.size())
+
+
+func test_pack_recipes_use_pack_item() -> void:
+	# Paket öğesi (deneme öğeleri hariç) yalnız Ev öğeleriyle yapılamamalı: yoksa paketi almamış çocuk
+	# Ev Laboratuvarı'nda doğal denemelerde sürekli kilitli tarife (satış kapısına) çarpar.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var bad: Array = []
+	for r in full.recipes.values():
+		var res: Dictionary = full.items[r.result]
+		if full.is_free_pack(res.pack) or res.trial:
+			continue
+		if full.is_free_pack(full.items[r.a].pack) and full.is_free_pack(full.items[r.b].pack):
+			bad.append("%s+%s->%s" % [r.a, r.b, r.result])
+	check(bad.is_empty(), "paket tarifleri en az bir paket öğesi ister (deneme öğeleri hariç) %s" % [bad])
+	full.free()
 
 
 func test_bubble_icons_replaced() -> void:
