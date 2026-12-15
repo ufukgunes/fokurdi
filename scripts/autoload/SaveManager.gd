@@ -204,6 +204,7 @@ func unused_avatar() -> String:
 ## Profil özeti (Ebeveyn Alanı için): {discovered, stars}
 func profile_summary(id: String) -> Dictionary:
 	var d := data if id == active_profile() else migrate(_read_json(profile_path(id)))
+	set_aside_unknown(d, GameData.items)
 	return {"discovered": d.discovered.size(), "stars": int(d.stars)}
 
 
@@ -233,6 +234,7 @@ static func default_data() -> Dictionary:
 		"bonus_time": {},          # "YYYY-MM-DD" -> ek dakika
 		"badges": [],
 		"book_seen": [],         # kitapta bilgi kartı açılmış keşifler ("yeni" işareti için)
+		"unknown_discovered": [], # bu sürümde olmayan keşifler (silinmez; içerik geri gelirse geri alınır)
 		"settings": {
 			"lang": "",
 			"bilingual": false,
@@ -279,11 +281,38 @@ func load_game() -> void:
 	var parsed := read_json_with_backup(path)
 	if not parsed.is_empty():
 		data = migrate(parsed)
+	if set_aside_unknown(data, GameData.items):
+		_dirty = true
 	# Avatarın kopyası çocuğun kaydında da tutulur (eski kayıtlarda boştur).
 	if String(data.get("avatar", "")) != avatar():
 		data.avatar = avatar()
 		_dirty = true
 	changed.emit()
+
+
+## Başka bir içerik sürümünden kalan keşifleri (öğe kaldırıldı/adı değişti) sayaçlardan çıkarır ama silmez:
+## kenara konanlar, öğe yeniden tanınınca (ör. yedekten dönüş) listeye geri döner. Değişiklik olduysa true.
+static func set_aside_unknown(d: Dictionary, items: Dictionary) -> bool:
+	var stash: Array = d.get("unknown_discovered", [])
+	var keep: Array = []
+	var changed := false
+	for id in d.discovered:
+		if items.has(id):
+			if not keep.has(id):
+				keep.append(id)
+		else:
+			changed = true
+			if not stash.has(id):
+				stash.append(id)
+	for id in stash.duplicate():
+		if items.has(id):
+			changed = true
+			stash.erase(id)
+			if not keep.has(id):
+				keep.append(id)
+	d.discovered = keep
+	d.unknown_discovered = stash
+	return changed
 
 
 static func _read_json(p: String) -> Dictionary:

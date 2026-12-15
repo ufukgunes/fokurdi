@@ -61,6 +61,12 @@ func _ready() -> void:
 		SaveManager.add_hints(3)
 		Store._grant("pack_space")
 		Store._grant("pack_dino")
+		# Başka içerik sürümünden kalan kimlikler: kayda yazılır, yeniden yüklenince kenara konmalı
+		add_ghost_ids(SaveManager.data)
+		SaveManager.save_now()
+		SaveManager.load_game()
+		if SaveManager.data.discovered.has("ghost_item") or not SaveManager.data.unknown_discovered.has("ghost_item"):
+			_fails.append("bilinmeyen keşif yüklemede kenara konmadı")
 		# İkinci çocuk: avatar düğmesi ve "Kim oynuyor?" seçicisi de denenir
 		SaveManager.add_profile()
 	# --fresh: ilk kez açan çocuk (öğretici başında, keşif yok)
@@ -84,6 +90,22 @@ func _ready() -> void:
 	print("==== maymun testi (tohum %d, %d sn%s, %s, öğretici adımı %d, %d keşif): %s ====" % [seed_v, int(seconds), ", yeni çocuk" if fresh else "", lang, final_step, final_found,
 		"BAŞARILI" if ok else "%d hata, %d tutarsızlık" % [_log.errors.size(), _fails.size()]])
 	get_tree().quit(0 if ok else 1)
+
+
+## Başka bir içerik sürümünden kalmış kayıt: artık var olmayan öğe/sipariş/şapka kimlikleri (çökmemeli).
+static func add_ghost_ids(d: Dictionary) -> void:
+	d.discovered.append("ghost_item")
+	d.discovery_log["ghost_item"] = int(Time.get_unix_time_from_system())
+	d.made_counts["ghost_item"] = 999
+	d.hint_levels["ghost_item"] = 2
+	d.book_seen.append("ghost_item")
+	d.orders_done.append("o_ghost")
+	d.active_order = "o_ghost"
+	d.color_done.append("c_ghost")
+	d.active_color_order = "c_ghost"
+	d.wardrobe.owned.append("ghost_hat")
+	d.wardrobe.equipped = "ghost_hat"
+	d.badges.append("ghost_badge")
 
 
 func _run(seconds: float) -> void:

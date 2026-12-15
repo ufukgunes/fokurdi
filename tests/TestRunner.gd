@@ -25,6 +25,7 @@ func _ready() -> void:
 		"test_color_mixer_basics",
 		"test_color_orders_self_match",
 		"test_save_migrate",
+		"test_unknown_ids_set_aside",
 		"test_save_roundtrip",
 		"test_number_words",
 		"test_home_lab_size",
@@ -204,6 +205,18 @@ func test_color_orders_self_match() -> void:
 			var cb := ColorMixer.mix(b.drops)
 			var d := ColorMixer.distance(ca, cb)
 			check(d > maxf(a.tolerance, b.tolerance), "%s ile %s çok yakın (%.3f)" % [a.id, b.id, d])
+
+
+func test_unknown_ids_set_aside() -> void:
+	var d := SaveManager.default_data()
+	d.discovered = ["steam", "ghost_item", "cloud", "steam"]
+	check(SaveManager.set_aside_unknown(d, GameData.items), "bilinmeyen keşif değişiklik sayılır")
+	check(d.discovered == ["steam", "cloud"] and d.unknown_discovered == ["ghost_item"], "bilinmeyen keşif kenara kondu, tekrar ayıklandı: %s" % [d.discovered])
+	check(not SaveManager.set_aside_unknown(d, GameData.items), "ikinci yüklemede değişiklik yok")
+	var later := GameData.items.duplicate()
+	later["ghost_item"] = {"pack": "home"}
+	check(SaveManager.set_aside_unknown(d, later) and d.discovered.has("ghost_item") and d.unknown_discovered.is_empty(),
+		"öğe yeniden tanınınca keşif geri döner")
 
 
 func test_save_migrate() -> void:
