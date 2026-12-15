@@ -578,6 +578,15 @@ func test_experiments() -> void:
 			for part in ["title", "need", "do", "why"]:
 				var k := "exp.%s.%s" % [e.id, part]
 				check(full.strings[lang].has(k) and full.strings[lang][k] != "", "çeviri var: [%s] %s" % [lang, k])
+		# experiments.csv kuralı: ateş, sıcak su, kesici alet yok (gerekenler ve yapılışta)
+		var risky := RegEx.create_from_string("(?i)ateş|kibrit|mum\\b|çakmak|sıcak su|kaynar|ocak|fırın|bıçak|makas|cam bardak|fire|match|candle|lighter|hot water|boiling|stove|oven|knife|scissors|glass cup")
+		if e.id == "colors":   # desen gerçekten yakalıyor mu
+			check(risky.search("Bir mum yakın, makasla kesin") != null and risky.search("Add HOT WATER") != null, "deney güvenlik deseni çalışıyor")
+		for lang in ["tr", "en"]:
+			for part in ["need", "do"]:
+				var txt: String = full.strings[lang].get("exp.%s.%s" % [e.id, part], "")
+				var m := risky.search(txt)
+				check(m == null, "deney güvenli: [%s] %s.%s içinde '%s'" % [lang, e.id, part, m.get_string() if m else ""])
 	full.free()
 	# Yüklenen her deneyin kilidi oyunda var olan bir öğe
 	for e in GameData.experiments:
