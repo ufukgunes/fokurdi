@@ -16,7 +16,8 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 
 - [ ] Ebeveyn Alanı > Laboratuvarlar: fiyatlar mağazadan geliyor (yerel para birimiyle). (Play: `one_time_purchase_offer_details_list[0].formatted_price`, eklenti kaynağıyla doğrulandı)
 - [ ] Uzay satın al → ödeme sayfası → onay → Uzay hemen açılır, 🛸 şapka verilir.
-- [ ] Ödeme sayfasında **vazgeç** → hata mesajı yok/nazik, kilit açılmaz.
+- [ ] Ödeme sayfasında **vazgeç** → Android'de hata yazısı yok, kilit açılmaz. (iOS eklentisi vazgeçmeyi hatadan ayırmaz: orada genel
+      "tamamlanamadı" yazısı çıkar.) iOS "Satın Alma İsteği" (Ask to Buy): onay beklerken yazı yok; ebeveyn onaylayınca paket açılır.
 - [ ] "Bekleyen" ödeme (Play test kartı: *yavaş onaylanan*) → içerik açılmaz, mesaj "bekliyor"; onaylanınca uygulamaya **arka plandan dönüşte** (yeniden başlatmadan) açılır.
 - [ ] Uygulamayı 10+ dakika arka planda bırak, dön → satın al düğmesi hâlâ çalışıyor (Play bağlantısı koptuysa kendiliğinden yeniden kurulur).
 - [ ] Zaten sahip olunan paketle uygulamaya dönüşte harita/raf yeniden kurulmuyor (titreme, kaydırma sıfırlanması yok).

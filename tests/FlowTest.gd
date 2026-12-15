@@ -420,6 +420,29 @@ func run() -> void:
 			check(body.visible, "deney kartına dokununca ayrıntı açıldı")
 		check(pz0.find_child("exp_moon_diary", true, false) == null, "keşfedilmemiş öğenin deneyi kilitli")
 
+	# Satın alma mesajları (sahte mağaza): vazgeçince sessiz, mağazaya ulaşılamazsa yol gösterici;
+	# başarıda ekran yeniden kurulur ve teşekkür yeni ekranda görünür (eskiden eski ekranla birlikte kayboluyordu)
+	Store.debug_clear_purchases()
+	main.goto("parent")
+	await wait(0.6)
+	var pzs := main.current as ParentZoneScreen
+	var mock := Store.impl as MockBackend
+	mock.fail_next = "cancelled"
+	pzs._buy("pack_dino", "dino")
+	await wait(0.9)
+	check(pzs._status.text == "", "vazgeçilen satın almada hata yazısı yok")
+	mock.fail_next = "not_connected"
+	pzs._buy("pack_dino", "dino")
+	await wait(0.9)
+	check(pzs._status.text == Loc.t("ui.store_offline"), "mağazaya ulaşılamayınca yol gösterici mesaj")
+	check(pzs._status.get_global_rect().end.x <= pzs.get_viewport_rect().size.x + 1, \
+		"uzun durum mesajı ekrana sığar (%d px)" % pzs._status.get_global_rect().end.x)
+	pzs._buy("pack_dino", "dino")
+	await wait(1.2)
+	var pz1 := main.current as ParentZoneScreen
+	check(pz1 != null and pz1 != pzs and Store.is_pack_owned("dino") and pz1._status.text.contains(Loc.t("pack.dino")), \
+		"başarılı satın almada teşekkür yeni ekranda görünür")
+
 	# Ev Laboratuvarı'nı bitirme -> taç + yeni yer önerisi (büyüğünü çağır kartı)
 	Store.debug_clear_purchases()
 	for id in GameData.discoverable_in_pack("home"):

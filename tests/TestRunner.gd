@@ -419,6 +419,11 @@ func test_store_owned_sync() -> void:
 	check(done == ["pack_dino"], "yeni ürün için bir kez yayılır (%s)" % [done])
 	Store.purchase_completed.disconnect(on_done)
 	SaveManager.device.owned_packs_cache = saved
+	# Başarısız satın alma mesajı: vazgeçmede sessiz, bağlantı yokken yol gösterici, diğerlerinde genel
+	check(ParentZoneScreen.purchase_fail_key("cancelled") == "", "vazgeçince hata gösterilmez")
+	check(ParentZoneScreen.purchase_fail_key("not_connected") == "ui.store_offline" \
+		and ParentZoneScreen.purchase_fail_key("unavailable") == "ui.store_offline", "bağlantı yok mesajı")
+	check(ParentZoneScreen.purchase_fail_key("6") == "ui.purchase_fail" and Loc.has_key("ui.store_offline", "en"), "genel hata mesajı")
 
 func test_profiles() -> void:
 	SaveManager.use_test_storage("profile_test")

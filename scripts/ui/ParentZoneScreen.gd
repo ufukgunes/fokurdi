@@ -50,9 +50,12 @@ func _ready() -> void:
 	_build_reset()
 	_build_privacy()
 
-	Store.purchase_failed.connect(func(_id, _r): _flash(Loc.t("ui.purchase_fail"), Color("c62828")))
+	Store.purchase_failed.connect(_on_purchase_failed)
+	Store.purchase_completed.connect(_on_purchase_completed)
 	Store.restore_finished.connect(func(): _flash(Loc.t("ui.restore_done")))
 	Store.purchase_pending.connect(func(_id): _flash(Loc.t("ui.purchase_pending"), UI.COPPER_DARK))
+	if params.has("flash"):
+		_flash(String(params.flash))
 	if params.has("focus_pack"):
 		await get_tree().process_frame
 		await get_tree().process_frame
@@ -77,13 +80,20 @@ func _text(parent: Control, s: String, sz: int = 24) -> Label:
 	return l
 
 
+var _flash_tween: Tween
+
+
+## Ara bellek ekrana bağlı: ekran kapanırsa onunla durur (askıda bekleyen işlev kalmaz).
 func _flash(msg: String, col: Color = Color("2e7d32")) -> void:
 	_status.text = msg
 	_status.add_theme_color_override("font_color", col)
-	var t := get_tree().create_timer(3.0)
-	await t.timeout
-	if is_instance_valid(_status) and _status.text == msg:
-		_status.text = ""
+	if _flash_tween:
+		_flash_tween.kill()
+	_flash_tween = create_tween()
+	_flash_tween.tween_callback(func(): _status.text = "").set_delay(FLASH_SEC)
+
+
+const FLASH_SEC := 4.0
 
 
 # --------------------------------------------------------------- rapor
@@ -274,12 +284,38 @@ func _pack_row(v: VBoxContainer, p: String, product_id: String) -> void:
 		row.add_child(b)
 
 
+var _buying := {}   # beklenen satın alma: ürün id -> paket
+
+
+## Sinyal bu ekrana bağlı (await değil): ekran kapanınca bağlantı da gider, askıda işlev kalmaz.
 func _buy(product_id: String, p: String) -> void:
+	_buying[product_id] = p
 	Store.purchase(product_id)
-	var got: String = await Store.purchase_completed
-	if got == product_id and is_inside_tree():
-		_flash(Loc.f("ui.purchase_ok", {"pack": Loc.t("pack." + p)}))
-		main.goto("parent")
+
+
+func _on_purchase_completed(product_id: String) -> void:
+	if not _buying.has(product_id) or not is_inside_tree():
+		return
+	var p: String = _buying[product_id]
+	_buying.clear()
+	# Ekran yeniden kurulur (paket satırları "sahip" olur); teşekkür yeni ekranda görünür, paketler bölümü açık kalır
+	main.goto("parent", {"flash": Loc.f("ui.purchase_ok", {"pack": Loc.t("pack." + p)}), "focus_pack": true})
+
+
+## Ebeveyn bilerek vazgeçtiyse kırmızı hata gösterilmez; mağazaya ulaşılamıyorsa ne yapılacağı söylenir.
+static func purchase_fail_key(reason: String) -> String:
+	if reason == "cancelled":
+		return ""
+	if reason in ["not_connected", "unavailable"]:
+		return "ui.store_offline"
+	return "ui.purchase_fail"
+
+
+func _on_purchase_failed(product_id: String, reason: String) -> void:
+	_buying.erase(product_id)
+	var key := purchase_fail_key(reason)
+	if key != "":
+		_flash(Loc.t(key), Color("c62828"))
 
 
 # --------------------------------------------------------------- sıfırlama
