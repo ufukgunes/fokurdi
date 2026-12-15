@@ -107,6 +107,18 @@ func _random_action() -> float:
 	var p := Vector2(_rng.randf() * vp.x, _rng.randf() * vp.y)
 	var r := _rng.randf()
 	var start := Time.get_ticks_msec()
+	if _rng.randf() < 0.6 and main.current is ColorScreen and not main.has_overlay():
+		# Çocuk gibi: şişelere (bazen çok hızlı art arda) ve boşaltma düğmesine dokun.
+		var cs := main.current as ColorScreen
+		var n := cs._bottles.get_child_count()
+		if n > 0:
+			var b := cs._bottles.get_child(_rng.randi_range(0, n - 1)) as Control
+			_count("şişeye dokun")
+			for i in (1 if _rng.randf() < 0.7 else _rng.randi_range(2, 6)):
+				await _tap(b.get_global_rect().get_center())
+			await _frames(_rng.randi_range(1, 25))
+			_screens[main.current_name] = int(_screens.get(main.current_name, 0)) + 1
+			return maxf((Time.get_ticks_msec() - start) / 1000.0, 0.016)
 	if _rng.randf() < 0.45 and main.current is LabScreen and not main.has_overlay():
 		# Çocuk gibi: raftaki bir öğeye dokun ya da kazana/müşteriye sürükle.
 		var l := main.current as LabScreen
@@ -199,6 +211,19 @@ func _check_invariants() -> void:
 	_max_step[prof] = maxi(best, SaveManager.tutorial_step())
 	if SaveManager.tutorial_step() == 0 and SaveManager.discovered_count() > 0 and not (main.current is LabScreen and (main.current as LabScreen).busy) and not main.has_overlay():
 		_fails.append("keşif var ama öğretici adım 0'da kaldı (%d keşif)" % SaveManager.discovered_count())
+	for key in ["discovered", "orders_done", "color_done", "badges"]:
+		var arr: Array = SaveManager.data[key]
+		var uniq := {}
+		for x in arr:
+			uniq[x] = true
+		if uniq.size() != arr.size():
+			_fails.append("kayıtta tekrarlanan %s: %s" % [key, arr])
+	var hats: Array = SaveManager.data.wardrobe.owned
+	var hat_set := {}
+	for h in hats:
+		hat_set[h] = true
+	if hat_set.size() != hats.size():
+		_fails.append("kayıtta tekrarlanan kostüm: %s" % [hats])
 	for id in SaveManager.data.discovered:
 		if not GameData.items.has(id):
 			_fails.append("kayıtta bilinmeyen keşif: %s" % id)
