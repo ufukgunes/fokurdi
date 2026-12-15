@@ -72,6 +72,16 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 `export_presets.cfg` üç ön ayar içerir: **Android** (hızlı cihaz denemesi için APK, Gradle'sız; Play eklentisinin yerel kütüphanesi girmez, hata ayıklama derlemesi sahte mağazayı kullanır), **Android (Play)** (mağazaya yüklenecek AAB, Gradle derlemesi, Play Billing dahil; bir kez *Proje > Android Derleme Şablonunu Yükle* gerekir) ve **iOS**. `data/*.csv` dosyaları "keep" içe aktarıcısıyla
 pakete ham olarak girer (`include_filter`), `tests/` ve `tools/` dışarıda kalır.
 
+Komut satırından AAB (şablon yoksa ilk seferde kurar; JDK 17 ve Android SDK yolları Editör Ayarları'nda olmalı):
+
+```
+godot --headless --path . --install-android-build-template --export-release "Android (Play)" build/android/fokurdi.aab
+```
+
+Hata ayıklama AAB'si bu makinede derlendi (2026-12-15): ~39 MB; Play Billing eklentisi, `BILLING` izni ve faturalandırma
+etkinlikleri içinde. Release için dışa aktarma penceresinde yükleme anahtarı (keystore) yolu ve parolası girilmeli; Godot bunları
+`.godot/export_credentials.cfg`'ye yazar (depoya girmez). Anahtar dosyasının kendisi de depoya konmaz, yedeği ayrıca saklanır.
+
 Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
 `export_presets.cfg` içindeki `version/name` ve `application/short_version` da aynı yapılmalı; `test_version_in_sync`
 farkı yakalar. `version/code` (Android) ve `application/version` (iOS) her yüklemede artırılır.

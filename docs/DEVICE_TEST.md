@@ -62,13 +62,15 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 ## Ses ve görüntü
 
 - [ ] Müzik ilk açılışta takılma yapmıyor (kodla üretilen müzik arka planda hazırlanır); düşük segment telefonda da.
-- [ ] Emoji ikonları gömülü Noto yazı tipiyle her cihazda aynı görünüyor (kutu □ yok). Eski bir tablette (Android 8–10) kitapta şunlara bak:
-      🪺 Yuva ve 🫙 Şişe **Android 13**, 🦣 🦤 🛖 🫕 🪥 🪨 🪵 🪶 **Android 11** ister — daha eski bir tablette kitapta bunlara bak.
+- [ ] Emoji ikonları gömülü Noto yazı tipiyle her cihazda aynı görünüyor (kutu □ yok). Eski bir tablette (Android 8–10) kitapta özellikle şunlara bak:
+      🪺 Yuva ve 🫙 Şişe (sistem yazı tipinde Android 13 ister), 🦣 🦤 🛖 🫕 🪥 🪨 🪵 🪶 (Android 11 ister).
 - [ ] Tablet (4:3) ve uzun telefon (20:9) düzeni: raf, kazan ve müşteri kapısı üst üste binmiyor.
 - [ ] Ses seviyeleri: müzik, efektlerin ve seslendirmenin altında kalıyor.
 
 ## Mağaza uyumu (yayından önce)
 
-- [ ] Ağ isteği yok: `permissions/internet=false` (yalnız `vibrate` açık). Faturalandırma eklentisinin eklediği izinler dışında izin yok.
+- [ ] Ağ isteği yok: `permissions/internet=false` (yalnız `vibrate` açık). AAB'deki diğer izinler yalnız Play Billing kütüphanesinden gelir:
+      `com.android.vending.BILLING` ve `android.permission.INTERNET` (ödeme Play ile konuşur; oyun kodu ağa çıkmaz). Play Console
+      "Veri güvenliği" formunda: veri toplanmıyor, paylaşılmıyor; satın alma Google Play tarafından işlenir.
 - [ ] Gizlilik politikası bağlantısı Ebeveyn Alanı'nda (ebeveyn kilidi arkasında) — **adres henüz yok**.
 - [ ] Apple Kids kategorisi ve Google Play Aileler politikası güncel hâlleriyle tekrar okundu.
