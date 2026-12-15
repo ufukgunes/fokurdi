@@ -53,6 +53,7 @@ func _ready() -> void:
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
+		"test_voice_text",
 		"test_record_discovery",
 	]
 	for t in tests:
@@ -730,6 +731,37 @@ func test_used_keys_translated() -> void:
 			for l in ["tr", "en"]:
 				check(Loc.has_key(k, l), "metin anahtarı %s dilinde var: %s (%s)" % [l, k, path.get_file()])
 	check(found >= 50, "metin anahtarı kullanımları bulundu (%d)" % found)
+
+
+func test_voice_text() -> void:
+	# Kayıt yokken cihaz sesinin okuyacağı metin
+	check(Audio.voice_text("water", "tr") == "Su" and Audio.voice_text("water", "en") == "Water", "öğe adı okunur")
+	check(Audio.voice_text("ui.thanks", "en") == "Thank you!", "replik okunur")
+	check(Audio.voice_text("ui.locked_recipe", "tr") == "", "doldurulacak yeri olan metin okunmaz")
+	check(Audio.voice_text("yok_boyle_bir_sey", "tr") == "", "bilinmeyen anahtar okunmaz")
+	# Kodda seslendirilen her sabit replik iki dilde de boş olmayan, emojisiz bir metne dönüşür
+	var re := RegEx.create_from_string(r'Audio\.say(?:_after)?\("([a-z_]+\.[a-z_0-9.]*[a-z0-9])"')
+	var keys := {}
+	for path in _script_files("res://scripts"):
+		for m in re.search_all(FileAccess.get_file_as_string(path)):
+			keys[m.get_string(1)] = true
+	for id in GameData.items:
+		keys[id] = true
+	for o in GameData.orders:
+		keys["order." + String(o.id)] = true
+	for d in ["R", "Y", "B", "W", "K"]:
+		keys["drop." + d] = true
+	var bad := []
+	for k in keys:
+		for l in ["tr", "en"]:
+			var s := Audio.voice_text(k, l)
+			var ok := s != ""
+			for ch in s:
+				if ch.unicode_at(0) >= 0x2190:
+					ok = false
+			if not ok:
+				bad.append("%s/%s" % [l, k])
+	check(bad.is_empty() and keys.size() > 100, "seslendirilen %d anahtarın hepsi okunabilir %s" % [keys.size(), bad])
 
 
 func test_version_in_sync() -> void:

@@ -419,6 +419,7 @@ fact.meteor_shower,"Bazı gecelerde onlarca kayan yıldız görülür: buna mete
 ui.nudge,"Hmm… şunu denesek mi?","Hmm… shall we try this?"
 ui.lab_intro,"Yeni bir malzeme! Bunu neyle karıştıralım?","A new ingredient! What shall we mix it with?"
 ui.vibration,"Titreşim","Vibration"
+ui.device_voice,"Seslendirmesi olmayan sözleri cihazın sesiyle oku","Read lines without a recording in the device's voice"
 ui.purchase_pending,"Ödeme onay bekliyor; onaylanınca paket otomatik açılacak.","Payment is pending; the pack will open automatically once approved."
 ui.store_unavailable,"Mağaza şu an kullanılamıyor. İnternet bağlantınızı kontrol edip tekrar deneyin.","The store is not available right now. Check your connection and try again."
 ui.who_plays,"Kim oynuyor?","Who's playing?"

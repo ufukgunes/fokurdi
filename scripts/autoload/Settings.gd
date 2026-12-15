@@ -141,6 +141,15 @@ func set_sfx_vol(v: float) -> void:
 	settings_changed.emit()
 
 
+func device_voice() -> bool:
+	return bool(SaveManager.setting("device_voice"))
+
+
+func set_device_voice(on: bool) -> void:
+	SaveManager.set_setting("device_voice", on)
+	settings_changed.emit()
+
+
 func vibration() -> bool:
 	return bool(SaveManager.setting("vibration"))
 

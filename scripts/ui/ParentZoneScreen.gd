@@ -220,6 +220,12 @@ func _build_audio() -> void:
 	vib.button_pressed = Settings.vibration()
 	vib.toggled.connect(func(on): Settings.set_vibration(on))
 	v.add_child(vib)
+	var dv := CheckBox.new()
+	dv.text = Loc.t("ui.device_voice")
+	dv.add_theme_font_size_override("font_size", 24)
+	dv.button_pressed = Settings.device_voice()
+	dv.toggled.connect(func(on): Settings.set_device_voice(on))
+	v.add_child(dv)
 
 
 # --------------------------------------------------------------- satın alma

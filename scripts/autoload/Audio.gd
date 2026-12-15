@@ -25,6 +25,8 @@ func _ready() -> void:
 	_voice = AudioStreamPlayer.new()
 	add_child(_voice)
 	_voice.finished.connect(_on_voice_finished)
+	if tts_available():
+		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_ENDED, _on_tts_done)
 	_build_sfx()
 	Settings.settings_changed.connect(_apply_volumes)
 	_apply_volumes()
@@ -65,13 +67,16 @@ func say_seq(keys: Array) -> void:
 	for k in keys:
 		_enqueue(String(k))
 	_voice.stop()
+	if _tts_busy:
+		_tts_busy = false
+		DisplayServer.tts_stop()
 	_on_voice_finished()
 
 
 ## Çalan sesi kesmeden sıraya ekler (ör. günün ipucu bitince sipariş repliği).
 func say_after(key: String) -> void:
 	_enqueue(key)
-	if not _voice.playing:
+	if not _voice.playing and not _tts_busy:
 		_on_voice_finished()
 
 
@@ -92,11 +97,68 @@ func _enqueue(key: String) -> void:
 
 func _on_voice_finished() -> void:
 	while not _voice_queue.is_empty():
-		var file := "res://audio/voice/%s.ogg" % _voice_queue.pop_front()
+		var entry: String = _voice_queue.pop_front()
+		var file := "res://audio/voice/%s.ogg" % entry
 		if ResourceLoader.exists(file):
 			_voice.stream = load(file)
 			_voice.play()
 			return
+		# Kayıt yoksa (son seslendirme gelene kadar) cihazın metin okuma sesi
+		if Settings.device_voice() and tts_available():
+			var parts := entry.split("/", true, 1)
+			var text := voice_text(parts[1], parts[0])
+			var vid := _tts_voice(parts[0])
+			if text != "" and vid != "":
+				_tts_busy = true
+				_tts_id += 1
+				DisplayServer.tts_speak(text, vid, int(Settings.sfx_vol() * 100.0), TTS_PITCH, TTS_RATE, _tts_id, false)
+				return
+
+
+# ------------------------------------------------------------ cihaz sesi (TTS)
+
+const TTS_PITCH := 1.15   # Fokurdi biraz ince sesli
+const TTS_RATE := 0.9     # küçük çocuk için biraz yavaş
+var _tts_busy := false
+var _tts_id := 0
+var _tts_voices: Dictionary = {}   # dil -> ses kimliği ("" = o dilde ses yok)
+
+
+func tts_available() -> bool:
+	return DisplayServer.get_name() != "headless" \
+		and bool(ProjectSettings.get_setting("audio/general/text_to_speech", false)) \
+		and DisplayServer.has_feature(DisplayServer.FEATURE_TEXT_TO_SPEECH)
+
+
+func _tts_voice(l: String) -> String:
+	if not _tts_voices.has(l):
+		var vs := DisplayServer.tts_get_voices_for_language(l)
+		_tts_voices[l] = vs[0] if vs.size() > 0 else ""
+	return _tts_voices[l]
+
+
+func _on_tts_done(id: int) -> void:
+	if id != _tts_id or not _tts_busy:
+		return
+	_tts_busy = false
+	_on_voice_finished.call_deferred()
+
+
+## Seslendirme anahtarının okunacak metni: replik (ui.*, fact.*, order.*, drop.*) ya da öğe adı.
+## Emoji ve sembol atılır; doldurulacak yeri ({pack} gibi) olan metin okunmaz.
+static func voice_text(key: String, l: String) -> String:
+	var s := ""
+	if Loc.has_key(key, l):
+		s = Loc.t(key, l)
+	elif Loc.has_key("item." + key, l):
+		s = Loc.item_name(key, l)
+	if s.contains("{"):
+		return ""
+	var out := ""
+	for ch in s:
+		if ch.unicode_at(0) < 0x2190:
+			out += ch
+	return out.strip_edges()
 
 
 func play_music(track: String) -> void:

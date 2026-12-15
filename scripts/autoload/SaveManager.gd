@@ -240,6 +240,7 @@ static func default_data() -> Dictionary:
 			"music_vol": 0.7,
 			"sfx_vol": 1.0,
 			"vibration": true,
+			"device_voice": true,   # kayıt yoksa cihazın metin okuma sesi
 		},
 	}
 
