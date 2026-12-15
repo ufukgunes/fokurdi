@@ -446,6 +446,8 @@ func test_store_owned_sync() -> void:
 	check(ParentZoneScreen.purchase_fail_key("not_connected") == "ui.store_offline" \
 		and ParentZoneScreen.purchase_fail_key("unavailable") == "ui.store_offline", "bağlantı yok mesajı")
 	check(ParentZoneScreen.purchase_fail_key("6") == "ui.purchase_fail" and Loc.has_key("ui.store_offline", "en"), "genel hata mesajı")
+	check(ParentZoneScreen.pack_blurb("all") == Loc.t("learn.all") \
+		and ParentZoneScreen.pack_blurb("space").begins_with(Loc.t("ui.learn_outcomes")), "Sonsuz Kazan açıklaması soru kalıbı olmadan")
 
 func test_profiles() -> void:
 	SaveManager.use_test_storage("profile_test")

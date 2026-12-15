@@ -268,7 +268,7 @@ func _pack_row(v: VBoxContainer, p: String, product_id: String) -> void:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
 	col.add_child(UI.label(Loc.t("pack." + p), 28))
-	var learn := UI.label(Loc.t("ui.learn_outcomes") + " " + Loc.t("learn." + p), 20, UI.INK.lightened(0.25))
+	var learn := UI.label(pack_blurb(p), 20, UI.INK.lightened(0.25))
 	learn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(learn)
 	var soon: bool = p != "all" and GameData.packs[p].status == "soon"
@@ -303,6 +303,13 @@ func _on_purchase_completed(product_id: String) -> void:
 
 
 ## Ebeveyn bilerek vazgeçtiyse kırmızı hata gösterilmez; mağazaya ulaşılamıyorsa ne yapılacağı söylenir.
+# "Çocuğunuz neler öğrenir?" yalnız tek bir laboratuvara uyar; Sonsuz Kazan satırı düz açıklamadır.
+static func pack_blurb(p: String) -> String:
+	if p == "all":
+		return Loc.t("learn.all")
+	return Loc.t("ui.learn_outcomes") + " " + Loc.t("learn." + p)
+
+
 static func purchase_fail_key(reason: String) -> String:
 	if reason == "cancelled":
 		return ""
