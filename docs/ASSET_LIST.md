@@ -124,7 +124,7 @@
 | 🪴 | `space_plant` | Uzay Bitkisi | Space Plant | — | — | — |
 | ✴️ | `star_dust` | Yıldız Tozu | Star Dust | — | — | — |
 | ⭕ | `planet_ring` | Gezegen Halkası | Planet Ring | — | — | — |
-| 🎆 | `aurora` | Kutup Işıkları | Northern Lights | — | — | — |
+| 🎆 | `aurora` | Kutup Işıkları | Aurora | — | — | — |
 | 📸 | `space_photo` | Uzaydan Fotoğraf | Photo from Space | — | — | — |
 | 🔋 | `solar_battery` | Güneş Pili | Solar Panel | — | — | — |
 | 🪢 | `spacewalk` | Uzay Yürüyüşü | Spacewalk | — | — | — |
