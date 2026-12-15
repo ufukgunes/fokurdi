@@ -391,9 +391,30 @@ func test_app_store_logic() -> void:
 	check(prices.get("pack_all", "") == "$6.99", "iOS fiyatları eşlenmeli")
 	be._handle({"type": "purchase", "result": "ok", "product_id": "pack_space"})
 	check(granted == ["pack_space"], "iOS satın alma içerik açmalı")
+	# Olay biçimleri eklenti kaynağından (in_app_store.mm): bitiş {restore, completed}
 	be._handle({"type": "restore", "result": "ok", "product_id": "pack_all"})
-	be._handle({"type": "completed", "result": "ok"})
-	check(restored == ["pack_all"] and done[0], "iOS geri yükleme")
+	check(restored == ["pack_all"] and not done[0], "iOS geri yüklenen ürün")
+	be._handle({"type": "restore", "result": "completed"})
+	check(done[0], "iOS geri yükleme bitişi bildirilir")
+	done[0] = false
+	be._handle({"type": "restore", "result": "error", "error": "ağ yok"})
+	check(done[0], "iOS geri yükleme hatasında da bekleme biter")
+	# Satın alma kapalı (Ekran Süresi): eklenti olay göndermez, ERR_UNAVAILABLE döner -> bildirilir
+	var failed: Array = []
+	be.purchase_failed.connect(func(id, r): failed.append([id, r]))
+	var fake = load("res://tests/FakeInAppStore.gd").new()
+	be.store = fake
+	be.purchase("pack_dino")
+	check(fake.purchased == ["pack_dino"] and failed.is_empty(), "iOS satın alma eklentiye gider")
+	fake.purchase_error = ERR_UNAVAILABLE
+	be.purchase("pack_dino")
+	check(failed == [["pack_dino", "restricted"]], "satın alma kapalıysa sessiz kalınmaz (%s)" % [failed])
+	check(ParentZoneScreen.purchase_fail_key("restricted") == "ui.purchases_restricted", "kısıtlı cihaz mesajı")
+	# Olay kuyruğu her karede boşaltılır
+	fake.events = [{"type": "purchase", "result": "ok", "product_id": "pack_dino"}]
+	be._process(0.0)
+	check(granted.has("pack_dino") and fake.events.is_empty(), "iOS olay kuyruğu işlenir")
+	be.store = null
 	be.queue_free()
 
 

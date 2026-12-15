@@ -26,8 +26,12 @@ func start(ids: PackedStringArray) -> void:
 	ready_changed.emit(true)
 
 
+## Eklenti, cihazda uygulama içi satın alma kapalıysa (Ekran Süresi kısıtlaması — çocuk cihazlarında yaygın)
+## olay göndermeden ERR_UNAVAILABLE döndürür; sessiz kalmasın diye bildirilir.
 func purchase(product_id: String) -> void:
-	store.call("purchase", {"product_id": product_id})
+	var err = store.call("purchase", {"product_id": product_id})
+	if err is int and err != OK:
+		purchase_failed.emit(product_id, "restricted" if err == ERR_UNAVAILABLE else "error")
 
 
 func restore() -> void:
@@ -60,8 +64,12 @@ func _handle(ev: Dictionary) -> void:
 				purchased.emit(pid)
 			elif result != "progress":
 				purchase_failed.emit(pid, result)
+		# in_app_store.mm: her geri yüklenen ürün {restore, ok, product_id}; bitiş {restore, completed}; hata {restore, error}
 		"restore":
 			if result == "ok":
 				owned_list.emit([String(ev.get("product_id", ""))], false)
-		"completed":
-			restore_done.emit()
+			elif result == "completed":
+				restore_done.emit()
+			elif result == "error":
+				push_warning("Geri yükleme hatası: %s" % ev.get("error", ""))
+				restore_done.emit()

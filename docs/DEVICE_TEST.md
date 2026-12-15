@@ -25,6 +25,9 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] Play: satın almadan 3 gün sonra iade edilmediğini kontrol et (onaylama/acknowledge çalışıyor demektir).
 - [ ] İnternet kapalıyken Ebeveyn Alanı açılır, çökmez; satın al düğmesi anlaşılır bir hata verir.
 - [ ] Paket satın alındıktan sonra **ikinci çocuk profilinde** de açık.
+- [ ] iOS: *Ayarlar > Ekran Süresi > İçerik ve Gizlilik Sınırlamaları*'nda uygulama içi satın almayı kapat → Satın al →
+      "Bu cihazda uygulama içi satın alma kapalı" yazısı çıkar (sessiz kalmaz).
+- [ ] iOS: **Satın alımları geri yükle** → bitince "Satın alımlar kontrol edildi" yazısı çıkar.
 
 ## Android'e özgü
 

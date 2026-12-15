@@ -308,6 +308,8 @@ static func purchase_fail_key(reason: String) -> String:
 		return ""
 	if reason in ["not_connected", "unavailable"]:
 		return "ui.store_offline"
+	if reason == "restricted":
+		return "ui.purchases_restricted"
 	return "ui.purchase_fail"
 
 
