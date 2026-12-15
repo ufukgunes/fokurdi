@@ -240,6 +240,9 @@ func run() -> void:
 		main.goto(s)
 		await wait(0.6)
 		check(main.current_name == s and is_instance_valid(main.current), "ekran açıldı: " + s)
+		if s == "map" or s == "book":
+			# oda dekoru (raflar/pencere) kartların ve sekmelerin arasından görünmesin
+			check(main.background.theme_name == ("map" if s == "map" else "plain"), "dekorsuz arka plan: " + s)
 
 	# Renk kazanı: turuncu siparişi
 	main.goto("color")

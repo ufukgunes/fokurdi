@@ -88,6 +88,8 @@ func goto(screen: String, params: Dictionary = {}) -> void:
 			_last_lab_profile = SaveManager.active_profile()
 		"parent": bg = "night"
 		"color": bg = "color"
+		"map": bg = "map"
+		"book": bg = "plain"
 	background.set_theme_name(bg)
 	match screen:
 		"lab": Audio.play_music("lab_" + lab_pack)

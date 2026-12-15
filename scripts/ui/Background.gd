@@ -62,6 +62,19 @@ func _draw() -> void:
 			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("c9b48a"))
 		"night":
 			_gradient(Color("f4efe9"), Color("e8e0d6"))
+		"map":
+			# gökyüzü, bulutlar ve tepeler: oda dekoru (raf/pencere) kartların arasından görünmesin
+			_gradient(Color("d6eeff"), Color("fff1dc"))
+			for c in [Vector2(0.25, 0.14), Vector2(0.68, 0.08), Vector2(0.9, 0.21)]:
+				var p := Vector2(c.x * w, c.y * h)
+				for k in 3:
+					draw_circle(p + Vector2((k - 1) * 46, -14 if k == 1 else 0), 40 if k == 1 else 30, Color(1, 1, 1, 0.85))
+			draw_circle(Vector2(w * 0.18, h * 1.25), h * 0.55, Color("bfe3a8"))
+			draw_circle(Vector2(w * 0.85, h * 1.3), h * 0.6, Color("a9d892"))
+			draw_circle(Vector2(w * 0.5, h * 1.45), h * 0.62, Color("b6dd9c"))
+		"plain":
+			_gradient(UI.BG_TOP, UI.BG_BOTTOM)
+			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("e9b98a"))
 		"color":
 			_gradient(Color("fff6e5"), Color("ffe3ef"))
 			for i in 7:
