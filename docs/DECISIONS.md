@@ -60,7 +60,7 @@ Bu prototip spec v0.1 temel alınarak, onay beklemeden yapıldı. Aşağıdaki k
 
 ## Henüz yapılmayanlar
 
-- IAP arka uçları yazıldı (`scripts/store/`) ama eklentiler projeye kurulmadı ve gerçek cihazda test hesabıyla denenmedi. Play `product_details` içindeki fiyat alanının adı belgelerde yok; fiyat boş gelirse buton fiyatsız görünür.
+- IAP: Play Billing eklentisi (3.3.0) kuruldu, "Android (Play)" AAB ön ayarı eklendi; fiyat alanı eklenti kaynağına göre düzeltildi (önceki kod fiyatı hep boş gösterecekti). iOS `inappstore` eklentisi kurulmadı (Xcode/Mac gerekir). İkisi de gerçek cihazda test hesabıyla denenmedi.
 - Son sanat (öğe ikonları, Fokurdi iskelet animasyonu, arka planlar), müzik, seslendirme.
 - Gizlilik politikası: metin taslağı `docs/PRIVACY.md` (TR+EN); iletişim e-postası, adres ve barındırma adresi (alan adı) kullanıcıda.
 

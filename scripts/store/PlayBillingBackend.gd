@@ -23,8 +23,10 @@ var _ready_flag := false
 var _restoring := false
 
 
+## Betik sınıfı (addons/) her zaman projede; yerel kütüphane (.aar) yalnız gradle ile dışa aktarımda gelir.
+## Singleton yoksa Play seçilmez (hata ayıklama derlemesinde sahte mağaza, yayında mağaza yok).
 static func is_available() -> bool:
-	return _find_class() != ""
+	return _find_class() != "" and (_find_class() == "native" or Engine.has_singleton("GodotGooglePlayBilling"))
 
 
 ## BillingClient yerel (ClassDB) ya da betik (class_name) sınıfı olabilir.
@@ -89,12 +91,21 @@ func _on_product_details(r: Dictionary) -> void:
 	var prices := {}
 	for d in r.get("product_details", []):
 		var pid := String(d.get("product_id", ""))
-		# ⚠️ product_details anahtarları belgede listelenmiyor; iki olası yer denenir, yoksa fiyat boş kalır.
-		var offer: Dictionary = d.get("one_time_purchase_offer_details", {})
-		var price := String(offer.get("formatted_price", d.get("formatted_price", "")))
 		if pid != "":
-			prices[pid] = price
+			prices[pid] = price_of(d)
 	prices_updated.emit(prices)
+
+
+## Eklenti 3.x (Utils.kt): fiyat "one_time_purchase_offer_details_list" dizisinin ilk teklifinde
+## ("formatted_price"). Dizi null olabilir. Eski sürümlerin tekil alanı da denenir.
+static func price_of(d: Dictionary) -> String:
+	var offers = d.get("one_time_purchase_offer_details_list")
+	if offers is Array and not offers.is_empty() and offers[0] is Dictionary:
+		return String(offers[0].get("formatted_price", ""))
+	var offer = d.get("one_time_purchase_offer_details")
+	if offer is Dictionary:
+		return String(offer.get("formatted_price", ""))
+	return String(d.get("formatted_price", ""))
 
 
 func purchase(product_id: String) -> void:

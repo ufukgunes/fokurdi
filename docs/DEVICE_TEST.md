@@ -5,9 +5,8 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 
 ## Hazırlık
 
-- [ ] Android: [godot-google-play-billing](https://github.com/godot-sdk-integrations/godot-google-play-billing) `addons/` altında ve etkin;
-      Android ön ayarında `gradle_build/use_gradle_build=true` (eklenti Gradle derlemesi ister; şu an `false`).
-      *Proje > Android Derleme Şablonunu Yükle* bir kez çalıştırılmalı.
+- [ ] Android: Play Billing eklentisi (`addons/GodotGooglePlayBilling`, 3.3.0) kurulu ve etkin. Mağaza denemesi **Android (Play)** ön ayarıyla
+      (Gradle, AAB); bunun için bir kez *Proje > Android Derleme Şablonunu Yükle*. Hızlı "Android" APK ön ayarında eklenti yoktur.
 - [ ] `package/unique_name` (`com.guneslabs.fokurdi`) son hâline getirildi — mağazaya yüklendikten sonra değişmez.
 - [ ] Play Console'da `pack_space`, `pack_dino` ve `pack_all` **tek seferlik (non-consumable)** ürün olarak tanımlı; test hesabı "lisans testçisi".
 - [ ] iOS: `inappstore` eklentisi kurulu; App Store Connect'te aynı ürün kimlikleri.
@@ -15,7 +14,7 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 
 ## Satın alma (en riskli bölüm)
 
-- [ ] Ebeveyn Alanı > Laboratuvarlar: fiyatlar mağazadan geliyor (yerel para birimiyle). *Play'de fiyat alanının adı cihazda doğrulanmadı.*
+- [ ] Ebeveyn Alanı > Laboratuvarlar: fiyatlar mağazadan geliyor (yerel para birimiyle). (Play: `one_time_purchase_offer_details_list[0].formatted_price`, eklenti kaynağıyla doğrulandı)
 - [ ] Uzay satın al → ödeme sayfası → onay → Uzay hemen açılır, 🛸 şapka verilir.
 - [ ] Ödeme sayfasında **vazgeç** → hata mesajı yok/nazik, kilit açılmaz.
 - [ ] "Bekleyen" ödeme (Play test kartı: *yavaş onaylanan*) → içerik açılmaz, mesaj "bekliyor"; onaylanınca uygulama yeniden açıldığında açılır.

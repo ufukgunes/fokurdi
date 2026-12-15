@@ -336,6 +336,14 @@ func test_play_billing_logic() -> void:
 	# Kullanıcı iptali
 	be._on_purchase_updated({"response_code": 1, "purchases": []})
 	check(failed.has("cancelled"), "iptal bildirilmeli")
+	# Fiyatlar: eklenti 3.3 yanıt biçimi (Utils.kt productDetailsToDictionary)
+	var prices_got := {}
+	be.prices_updated.connect(func(p): prices_got.merge(p, true))
+	be._on_product_details({"response_code": 0, "debug_message": "", "unfetched_products": [], "product_details": [
+		{"product_id": "pack_space", "one_time_purchase_offer_details_list": [{"formatted_price": "₺49,99", "price_amount_micros": 49990000}], "subscription_offer_details": null},
+		{"product_id": "pack_all", "one_time_purchase_offer_details_list": null}]})
+	check(prices_got.get("pack_space", "") == "₺49,99", "Play fiyatı teklif listesinden okunur (%s)" % prices_got)
+	check(prices_got.get("pack_all", "x") == "", "teklif listesi boşsa fiyat boş (çökme yok)")
 	# purchase() zaten sahip -> açılır
 	fake.purchase_result = {"response_code": 7, "debug_message": ""}
 	be.purchase("pack_ocean")
@@ -791,6 +799,17 @@ func test_version_in_sync() -> void:
 				n += 1
 				check(str(cfg.get_value(s, key)) == v, "%s %s = %s (project.godot: %s)" % [s, key, cfg.get_value(s, key), v])
 	check(n >= 2, "Android ve iOS sürüm adları bulundu (%d)" % n)
+	# Android'in iki dışa aktarımı (hızlı APK, Play AAB) aynı sürüm koduyla
+	var codes := {}
+	for s in cfg.get_sections():
+		if s.ends_with(".options") and cfg.has_section_key(s, "version/code"):
+			codes[str(cfg.get_value(s, "version/code"))] = true
+	check(codes.size() == 1, "Android sürüm kodları aynı: %s" % codes.keys())
+	# include_filter virgülden sonra boşluk kabul etmiyor (", x" deseni hiçbir dosyayla eşleşmez)
+	for s in cfg.get_sections():
+		if cfg.has_section_key(s, "include_filter"):
+			var f := str(cfg.get_value(s, "include_filter"))
+			check(not f.contains(", ") and f.contains("data/*.csv") and f.contains("art/fonts/OFL.txt"), "%s include_filter: %s" % [s, f])
 
 
 func test_record_discovery() -> void:

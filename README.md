@@ -69,7 +69,7 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 
 ## Dışa aktarma ve satın alma
 
-`export_presets.cfg` Android ve iOS ön ayarlarını içerir. `data/*.csv` dosyaları "keep" içe aktarıcısıyla
+`export_presets.cfg` üç ön ayar içerir: **Android** (hızlı cihaz denemesi için APK, Gradle'sız; Play eklentisinin yerel kütüphanesi girmez, hata ayıklama derlemesi sahte mağazayı kullanır), **Android (Play)** (mağazaya yüklenecek AAB, Gradle derlemesi, Play Billing dahil; bir kez *Proje > Android Derleme Şablonunu Yükle* gerekir) ve **iOS**. `data/*.csv` dosyaları "keep" içe aktarıcısıyla
 pakete ham olarak girer (`include_filter`), `tests/` ve `tools/` dışarıda kalır.
 
 Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
@@ -80,7 +80,7 @@ Satın alma `Store.gd` üzerinden, platforma göre seçilen arka uçla çalış�
 
 | Ortam | Arka uç | Gereken |
 |---|---|---|
-| Android | `PlayBillingBackend` | [godot-google-play-billing](https://github.com/godot-sdk-integrations/godot-google-play-billing) eklentisi `addons/GodotGooglePlayBilling/` altına kurulup etkinleştirilmeli; Android ön ayarında `gradle_build/use_gradle_build = true` |
+| Android | `PlayBillingBackend` | [godot-google-play-billing](https://github.com/godot-sdk-integrations/godot-google-play-billing) 3.3.0 (MIT) `addons/GodotGooglePlayBilling/` altında kurulu ve etkin; yalnız **Android (Play)** ön ayarıyla (Gradle) pakete girer |
 | iOS | `AppStoreBackend` | [godot-ios-plugins](https://github.com/godot-sdk-integrations/godot-ios-plugins) içindeki `inappstore` eklentisi |
 | Editör / debug | `MockBackend` | — (gerçek ödeme yok) |
 | Eklentisiz release | yok | Satın alma butonları kapalı, "mağaza kullanılamıyor" yazar |
@@ -88,5 +88,5 @@ Satın alma `Store.gd` üzerinden, platforma göre seçilen arka uçla çalış�
 Ürün kimlikleri `data/packs.csv` içindeki `product_id` + `pack_all`. Mağaza konsollarında aynı kimliklerle
 **tek seferlik (non-consumable)** ürün olarak tanımlanmalı. Play'de açılışta satın alımlar sorgulanır ve
 iade edilen ürünler kapanır; onaylanmamış satın alımlar otomatik onaylanır (3 gün kuralı).
-⚠️ İki gerçek arka uç da belgelere göre yazıldı ve sahte istemciyle test edildi, ancak gerçek cihazda
-test hesabıyla henüz denenmedi.
+Play arka ucunun yanıt anahtarları eklentinin kaynağıyla (3.3.0 `Utils.kt`) karşılaştırıldı ve testte bu biçim kullanılıyor.
+⚠️ İki gerçek arka uç da sahte istemciyle test edildi, ancak gerçek cihazda test hesabıyla henüz denenmedi.
