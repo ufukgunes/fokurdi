@@ -26,7 +26,7 @@ var _log := ErrorCounter.new()
 var _fails: Array[String] = []
 var _actions := {}
 var _screens := {}
-var _max_step := 0
+var _max_step := {}  # profil -> görülen en yüksek öğretici adımı
 var _fresh := false
 
 
@@ -60,6 +60,8 @@ func _ready() -> void:
 		SaveManager.add_stars(20)
 		SaveManager.add_hints(3)
 		Store._grant("pack_space")
+		# İkinci çocuk: avatar düğmesi ve "Kim oynuyor?" seçicisi de denenir
+		SaveManager.add_profile()
 	# --fresh: ilk kez açan çocuk (öğretici başında, keşif yok)
 	main = load("res://scenes/Main.tscn").instantiate()
 	main.set_meta("skip_splash", true)
@@ -68,6 +70,7 @@ func _ready() -> void:
 	await _run(seconds)
 	var final_step := SaveManager.tutorial_step()
 	var final_found := SaveManager.discovered_count()
+	print("profiller: %d, etkin: %s" % [SaveManager.profiles().size(), SaveManager.active_profile()])
 	OS.remove_logger(_log)
 	SaveManager.cleanup_test_storage()
 	print("eylemler: ", _actions)
@@ -116,7 +119,12 @@ func _random_action() -> float:
 			var item: String = on_screen[_rng.randi_range(0, on_screen.size() - 1)]
 			var from := l.shelf.slot_global_center(item)
 			var k := _rng.randf()
-			if k < 0.5:
+			var avatar := l.find_child("AvatarButton", true, false) as Control
+			if k < 0.04 and avatar and avatar.is_visible_in_tree():
+				_count("avatara dokun")
+				await _tap(avatar.get_global_rect().get_center())
+				await get_tree().create_timer(0.5).timeout
+			elif k < 0.5:
 				_count("öğeye dokun")
 				await _tap(from)
 			elif k < 0.85:
@@ -150,8 +158,8 @@ func _random_action() -> float:
 		main._go_back()
 		await _frames(3)
 	elif r < 0.96 and not main.has_overlay() and not _fresh:
-		# Rastgele dokunuşların az bulduğu ekranlara doğrudan gidilir (çocuk düğmeyle de gidebilir).
-		var s: String = ["lab", "book", "map", "color", "wardrobe", "lab"][_rng.randi_range(0, 5)]
+		# Rastgele dokunuşların az bulduğu ekranlara doğrudan gidilir (Ebeveyn Alanı: kilidi geçmiş ebeveyn gibi).
+		var s: String = ["lab", "book", "map", "color", "wardrobe", "lab", "parent"][_rng.randi_range(0, 6)]
 		_count("ekrana git")
 		if s == "lab":
 			main.goto("lab", {"pack": ["home", "space"][_rng.randi_range(0, 1)]})
@@ -184,9 +192,11 @@ func _check_invariants() -> void:
 		var l := main.current as LabScreen
 		if l.pending != "" and not SaveManager.is_known(l.pending) and not GameData.base_items(Store.owned_pack_ids()).has(l.pending):
 			_fails.append("kazanda bilinmeyen öğe: %s — %s" % [l.pending, where])
-	if SaveManager.tutorial_step() < _max_step:
-		_fails.append("öğretici geri gitti: %d -> %d — %s" % [_max_step, SaveManager.tutorial_step(), where])
-	_max_step = maxi(_max_step, SaveManager.tutorial_step())
+	var prof := SaveManager.active_profile()
+	var best: int = _max_step.get(prof, 0)
+	if SaveManager.tutorial_step() < best:
+		_fails.append("öğretici geri gitti (%s): %d -> %d — %s" % [prof, best, SaveManager.tutorial_step(), where])
+	_max_step[prof] = maxi(best, SaveManager.tutorial_step())
 	if SaveManager.tutorial_step() == 0 and SaveManager.discovered_count() > 0 and not (main.current is LabScreen and (main.current as LabScreen).busy) and not main.has_overlay():
 		_fails.append("keşif var ama öğretici adım 0'da kaldı (%d keşif)" % SaveManager.discovered_count())
 	for id in SaveManager.data.discovered:

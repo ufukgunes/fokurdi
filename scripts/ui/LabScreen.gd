@@ -483,6 +483,9 @@ func _add_to_pot(id: String) -> void:
 
 func _on_result(rid: String) -> void:
 	var is_new := SaveManager.discover(rid)
+	# Kayıt işleri (öğretici adımı, rozet, taç) hemen yapılır: keşif kartından önce çocuk başka ekrana
+	# geçerse ya da profil değiştirirse de kaybolmasınlar. Görsel/sesli kutlama sonra gelir.
+	var rec := record_discovery(rid) if is_new else {}
 	var cat: String = GameData.item(rid).get("category", "element")
 	fokurdi.set_liquid(LIQUID_BY_CATEGORY.get(cat, Fokurdi.DEFAULT_LIQUID))
 	if is_new:
@@ -499,7 +502,7 @@ func _on_result(rid: String) -> void:
 		_refresh_tabs()
 		customer.refresh_known()
 		_refresh_counters()
-		await _after_discovery(rid)
+		await _after_discovery(rid, rec)
 	else:
 		fokurdi.play(Fokurdi.State.KNOWN)
 		Audio.play("known")
@@ -511,27 +514,40 @@ func _on_result(rid: String) -> void:
 		await _try_deliver(rid, fokurdi.mouth_global())
 
 
-func _after_discovery(rid: String) -> void:
+## Yeni keşfin kalıcı sonuçları: öğretici adımı ve paket bitirme rozeti + taç.
+## {step_before, completed} döner; kutlamayı _after_discovery yapar.
+func record_discovery(rid: String) -> Dictionary:
 	var step := SaveManager.tutorial_step()
 	# Öğretici su + ateşi gösterir; eli izlemeden başka bir şey keşfeden çocuk da karıştırmayı öğrenmiştir.
 	# (Yalnız buharda ilerlerse öğretici adım 0'da kalıyor, siparişler hiç başlamıyordu.)
 	if step == 0:
 		SaveManager.set_tutorial_step(1)
+	elif step == 1 and SaveManager.discovered_count() >= 2:
+		SaveManager.set_tutorial_step(2)
+	# Keşfin kendi paketi tamamlandı mı? (Uzay laboratuvarında son Ev öğesi bulunursa Ev tamamlanır.)
+	var pack := GameData.pack_of(rid)
+	var badge := "complete_" + pack
+	var completed := false
+	if pack != "" and not SaveManager.data.badges.has(badge) and SaveManager.discovered_count(pack) >= GameData.discoverable_in_pack(pack).size():
+		SaveManager.data.badges.append(badge)
+		SaveManager.give_hat("hat_crown")
+		SaveManager.mark_dirty()
+		completed = true
+	return {"step_before": step, "completed": completed}
+
+
+func _after_discovery(rid: String, rec: Dictionary) -> void:
+	var step: int = rec.get("step_before", SaveManager.tutorial_step())
+	if step == 0:
 		_hide_hand()
 		fokurdi.play(Fokurdi.State.HAPPY)
 		bubble.say(Loc.t("ui.try_yourself"), 3.0)
 		Audio.say("ui.try_yourself")
-	elif step == 1 and SaveManager.discovered_count() >= 2:
-		SaveManager.set_tutorial_step(2)
+	elif step == 1 and SaveManager.tutorial_step() >= 2:
 		_resume_or_next_order(1.5)
 	elif step >= 2 and not customer.has_order():
 		_resume_or_next_order(2.0)
-	# Laboratuvar tamamlandı mı?
-	var badge := "complete_" + lab_pack
-	if not SaveManager.data.badges.has(badge) and SaveManager.discovered_count(lab_pack) >= GameData.discoverable_in_pack(lab_pack).size():
-		SaveManager.data.badges.append(badge)
-		SaveManager.give_hat("hat_crown")
-		SaveManager.mark_dirty()
+	if rec.get("completed", false):
 		fokurdi.play(Fokurdi.State.HAPPY)
 		bubble.say(Loc.t("ui.lab_complete"), 4.0)
 		Audio.say("ui.lab_complete")

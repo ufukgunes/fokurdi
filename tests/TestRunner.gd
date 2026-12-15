@@ -52,6 +52,7 @@ func _ready() -> void:
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
+		"test_record_discovery",
 	]
 	for t in tests:
 		_current = t
@@ -728,3 +729,31 @@ func test_version_in_sync() -> void:
 				n += 1
 				check(str(cfg.get_value(s, key)) == v, "%s %s = %s (project.godot: %s)" % [s, key, cfg.get_value(s, key), v])
 	check(n >= 2, "Android ve iOS sürüm adları bulundu (%d)" % n)
+
+
+func test_record_discovery() -> void:
+	# Keşfin kalıcı sonuçları kutlamayı beklemeden kaydedilir (çocuk araya başka ekrana geçse de kaybolmaz).
+	var saved: Dictionary = SaveManager.data.duplicate(true)
+	SaveManager.data = SaveManager.default_data()
+	var lab := LabScreen.new()
+	lab.lab_pack = "home"
+	SaveManager.discover("mud")
+	var rec := lab.record_discovery("mud")
+	check(rec.step_before == 0 and SaveManager.tutorial_step() == 1, "ilk keşif (çamur) öğreticiyi hemen ilerletir")
+	SaveManager.discover("steam")
+	lab.record_discovery("steam")
+	check(SaveManager.tutorial_step() == 2, "ikinci keşifte siparişler açılır (adım %d)" % SaveManager.tutorial_step())
+	# Son Ev öğesi Uzay laboratuvarında bulunursa Ev tamamlanır (önceden yalnız bulunulan laboratuvara bakılıyordu)
+	for id in GameData.discoverable_in_pack("home"):
+		if id != "bread":
+			SaveManager.discover(id)
+	lab.lab_pack = "space"
+	SaveManager.discover("bread")
+	rec = lab.record_discovery("bread")
+	check(rec.completed and SaveManager.data.badges.has("complete_home") and SaveManager.owns_hat("hat_crown"),
+		"son Ev öğesi Uzay'da bulununca Ev tamamlandı, taç verildi")
+	check(not SaveManager.data.badges.has("complete_space"), "Uzay tamamlanmış sayılmadı")
+	rec = lab.record_discovery("bread")
+	check(not rec.completed, "tamamlama bir kez kutlanır")
+	lab.free()
+	SaveManager.data = saved
