@@ -81,6 +81,9 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] Eski bir tablette (OpenGL ES 3, Android 8–10) görüntü bozulması yok, açılış makul sürede.
 - [ ] iOS: açılış ve görüntü normal (OpenGL ES ile çalışır, karar #55). Sorun olursa `project.godot` içinde `renderer/rendering_method.mobile="mobile"` yapıp Metal’e dönün.
 - [ ] Ses seviyeleri: müzik, efektlerin ve seslendirmenin altında kalıyor.
+- [ ] **Gerçek varlıklar geldikten sonra:** gerçek müzik dosyasıyla laboratuvarda 2–3 dakika bekleyin: parça bitince baştan
+      çalıyor, araya uzun sessizlik girmiyor (karar #63). Seslendirme kayıtları (.ogg ya da .wav) okunuyor; kaydı olmayan söz
+      cihaz sesiyle okunuyor. Çizimi olan ve olmayan öğeler kitapta ve rafta yan yana düzgün.
 
 ## Mağaza uyumu (yayından önce)
 
