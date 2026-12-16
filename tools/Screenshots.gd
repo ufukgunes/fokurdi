@@ -21,6 +21,8 @@ func _ready() -> void:
 	SaveManager.use_test_storage("screenshots")
 	Settings.tracking_enabled = false
 	SaveManager.data.settings.lang = lang
+	# Windows metin okuma sesi (yalnız İngilizce sesler kurulu) büyük pencerede oyunu kilitleyebiliyor; görüntüye sesi gerekmez
+	SaveManager.data.settings.device_voice = false
 	Loc.lang = lang
 	# Örnek ilerleme
 	for id in ["steam", "mud", "lava", "smoke", "lake", "sea", "sun", "wind", "cloud", "rain", "rainbow",
