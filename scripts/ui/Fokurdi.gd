@@ -20,11 +20,12 @@ var state: State = State.IDLE
 var liquid_color := DEFAULT_LIQUID
 var mouth_open := 0.0        # 0..1 (malzeme yaklaşınca ağzını açar)
 var look := Vector2.ZERO     # göz bebeği yönü (-1..1)
-var hat_icon := "":
+## Giyilen şapka (wardrobe.csv id'si, "" = şapkasız): art/hats/<id>.png varsa o, yoksa emoji.
+var hat_id := "":
 	set(v):
-		hat_icon = v
+		hat_id = v
 		if _hat:
-			_hat.text = v
+			UI.set_art(_hat, "hats", v, GameData.hat(v).get("icon", ""))
 var floating_item := ""      # kazanda yüzen ilk malzeme (çizim Lab'da)
 var body_scale := 1.0
 
@@ -53,11 +54,12 @@ func _ready() -> void:
 	custom_minimum_size = Vector2(380, 360)
 	size = custom_minimum_size
 	pivot_offset = Vector2(size.x / 2.0, size.y - 30)
-	_hat = UI.emoji_label(hat_icon, 96)
+	_hat = UI.emoji_label("", 96)
 	_hat.size = Vector2(160, 120)
 	_hat.position = Vector2(size.x / 2.0 - 80 + 78, -62)
 	_hat.rotation = 0.25
 	add_child(_hat)
+	UI.set_art(_hat, "hats", hat_id, GameData.hat(hat_id).get("icon", ""))
 	_zzz = UI.label("Z z z", 44, Color("5b6bb5"))
 	_zzz.position = Vector2(size.x - 70, 10)
 	_zzz.visible = false

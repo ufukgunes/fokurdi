@@ -76,7 +76,7 @@ func wants() -> String:
 func arrive(o: Dictionary) -> void:
 	order = o
 	var cust: Dictionary = GameData.customers.get(o.customer, {})
-	_body.text = cust.get("icon", "🙂")
+	UI.set_art(_body, "customers", String(o.customer), cust.get("icon", "🙂"))
 	for c in _want_holder.get_children():
 		c.queue_free()
 	_want_icon = ItemIcon.make(o.wants, 104, not SaveManager.is_known(o.wants))

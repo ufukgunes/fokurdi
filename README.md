@@ -1,7 +1,8 @@
 # Fokurdi
 
-Konuşan kazan Fokurdi ile keşif oyunu (4–9 yaş). Godot 4.7, 2D, tamamen çevrimdışı, reklamsız.
+Konuşan kazan Fokurdi ile keşif oyunu (5–8 yaş, karar #49). Godot 4.7, 2D, tamamen çevrimdışı, reklamsız.
 Ürün tasarımı: [Fokurdi_Spec_v0.1.md](Fokurdi_Spec_v0.1.md) · Spec'ten sapmalar ve açık sorular: [docs/DECISIONS.md](docs/DECISIONS.md)
+Yayına kadar senin yapacakların, sırasıyla: [docs/LAUNCH.md](docs/LAUNCH.md) · Çizim: [docs/ART_GUIDE.md](docs/ART_GUIDE.md) (stil ve ölçüler)
 Mağaza: [docs/STORE_LISTING.md](docs/STORE_LISTING.md) (metinler, görseller) · [docs/CONSOLE_FORMS.md](docs/CONSOLE_FORMS.md) (konsol formlarına hazır yanıtlar) · [docs/DEVICE_TEST.md](docs/DEVICE_TEST.md) (cihaz testi)
 
 ## Çalıştırma
@@ -60,6 +61,8 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 | Dosya | Ne olur |
 |---|---|
 | `art/items/<id>.png` (256×256) | Öğe ikonu olarak emoji yerine kullanılır |
+| `art/customers/<id>.png` (512×512), `art/hats/<id>.png` (256×256) | Müşteri ve şapka emojisinin yerine geçer (id'ler `customers.csv`, `wardrobe.csv`) |
+| `art/backgrounds/<tema>.png` (2560×1440) | Kodla çizilen arka planın yerine geçer, ekranı doldurur (kenarlar kırpılır). Temalar ve stil: `docs/ART_GUIDE.md` |
 | `audio/sfx/<ad>.ogg` | Sentez efektin yerine geçer (`blup, mix, ding, discover, big_discover, sneeze, known, star, wrong, drop, pop, whoosh, snore, tap`) |
 | `audio/music/<parça>.ogg` (.wav da olur) | `lab_home`, `lab_space`, `lab_ocean`, `lab_dino`, `color` |
 | `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi: Noto Color Emoji’nin oyunda geçen emojilere indirilmiş alt kümesi (~715 KB; kaynak `art/fonts/source/`, pakete girmez; `python tools/subset_emoji.py`) (SIL OFL 1.1, lisans `art/fonts/OFL.txt`). Silinirse cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` #50, #56 |

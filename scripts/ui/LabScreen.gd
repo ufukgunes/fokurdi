@@ -72,7 +72,7 @@ func _build() -> void:
 
 	fokurdi = Fokurdi.new()
 	add_child(fokurdi)
-	fokurdi.hat_icon = GameData.hat(SaveManager.equipped_hat()).get("icon", "")
+	fokurdi.hat_id = SaveManager.equipped_hat()
 
 	drop_zone = DropZone.new()
 	drop_zone.accepts = func(d): return d.get("type", "") == "item" and not busy

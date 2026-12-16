@@ -2,8 +2,10 @@ class_name Background
 extends Control
 ## Laboratuvar arka planı (placeholder): sıcak pastel duvar, raflar, pencere; uzay temasında yıldızlar, okyanusta yosun ve kabarcıklar,
 ## Tatlı Mutfağı'nda fırın, buhar ve parti flaması.
+## Son çizim art/backgrounds/<tema>.png varsa kodla çizim yerine o, ekranı dolduracak biçimde (kenarlar kırpılarak) çizilir.
 
 var theme_name := "home"
+var _art: Texture2D
 var _stars: Array[Vector3] = []
 var _t := 0.0
 
@@ -23,16 +25,27 @@ static func is_dark(n: String) -> bool:
 
 func set_theme_name(n: String) -> void:
 	theme_name = n
+	_art = UI.art("backgrounds", n)
 	queue_redraw()
 
 
+## Çizimi ekranı tam dolduracak kadar büyütür (en-boy oranı korunur), taşan kenarlar eşit kırpılır.
+static func cover_rect(tex_size: Vector2, area: Vector2) -> Rect2:
+	var s := maxf(area.x / tex_size.x, area.y / tex_size.y)
+	var d := tex_size * s
+	return Rect2((area - d) / 2.0, d)
+
+
 func _process(delta: float) -> void:
-	if theme_name in ["space", "ocean", "bakery"]:
+	if _art == null and theme_name in ["space", "ocean", "bakery"]:
 		_t += delta
 		queue_redraw()
 
 
 func _draw() -> void:
+	if _art:
+		draw_texture_rect(_art, cover_rect(_art.get_size(), size), false)
+		return
 	var w := size.x
 	var h := size.y
 	match theme_name:

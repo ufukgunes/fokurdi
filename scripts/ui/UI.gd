@@ -153,6 +153,40 @@ static func text_lines(text: String, font: Font, font_size: int, width: float) -
 	return lines
 
 
+## Son çizim: res://art/<tür>/<id>.png içe aktarılmışsa doku, yoksa null (yer tutucu emoji ya da kodla çizim kalır).
+## Çizimler parça parça gelebilir; her yer kendi dosyasına bakar. Türler ve ölçüler: docs/ART_GUIDE.md
+static func art(kind: String, id: String) -> Texture2D:
+	if id == "":
+		return null
+	var p := "res://art/%s/%s.png" % [kind, id]
+	return load(p) if ResourceLoader.exists(p) else null
+
+
+## Emoji etiketine son çizimi giydirir: çizim varsa metin boşalır ve etiketin alanını dolduran resim görünür,
+## yoksa emoji. Etiketin boyutu ve yerleşimi değişmez (kapsayıcıdaki etiket emojili en küçük boyutunu korur).
+static func set_art(l: Label, kind: String, id: String, icon: String) -> void:
+	var tex := art(kind, id)
+	var pic: TextureRect = l.get_node_or_null("Art")
+	if tex == null:
+		l.text = icon
+		if pic:
+			pic.visible = false
+		return
+	if l.text != "":
+		l.custom_minimum_size = l.custom_minimum_size.max(l.get_minimum_size())
+	l.text = ""
+	if pic == null:
+		pic = TextureRect.new()
+		pic.name = "Art"
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.add_child(pic)
+	pic.texture = tex
+	pic.visible = true
+
+
 static func emoji_label(icon: String, font_size: int) -> Label:
 	var l := Label.new()
 	l.text = icon

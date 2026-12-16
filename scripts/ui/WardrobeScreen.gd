@@ -43,7 +43,7 @@ func _layout() -> void:
 
 func _refresh() -> void:
 	_stars.text = "🌟 %d" % SaveManager.stars()
-	_fok.hat_icon = GameData.hat(SaveManager.equipped_hat()).get("icon", "")
+	_fok.hat_id = SaveManager.equipped_hat()
 	for c in _grid.get_children():
 		c.queue_free()
 	for h in GameData.wardrobe:
@@ -68,6 +68,7 @@ func _card(h: Dictionary) -> Control:
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(v)
 	var ic := UI.emoji_label(h.icon, 70)
+	UI.set_art(ic, "hats", String(h.id), h.icon)
 	if not owned:
 		ic.modulate = Color(1, 1, 1, 0.55)
 	v.add_child(ic)

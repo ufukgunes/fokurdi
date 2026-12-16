@@ -283,6 +283,48 @@
 | 🧺 | `basket` | Piknik Sepeti | Picnic Basket | — | — | — |
 | 🥐 | `croissant` | Kruvasan | Croissant | — | — | — |
 
+## Müşteriler, şapkalar ve arka planlar
+
+Ölçüler ve stil: `docs/ART_GUIDE.md`. Fokurdi (maskot) kodla çiziliyor; son çizimi için rehberdeki bölüme bakın.
+
+| İkon | Dosya | TR | Durum |
+|---|---|---|---|
+| 🐰 | `art/customers/rabbit.png` | Bahçıvan Tavşan | — |
+| 🐧 | `art/customers/penguin.png` | Üşüyen Penguen | — |
+| 🐱 | `art/customers/cat.png` | Ressam Kedi | — |
+| 🐻 | `art/customers/bear.png` | Acıkmış Ayı | — |
+| 🦉 | `art/customers/owl.png` | Meraklı Baykuş | — |
+| 🐶 | `art/customers/dog.png` | Kâşif Köpek | — |
+| 🐇 | `art/customers/moonrabbit.png` | Ay Tavşanı | — |
+| 🐹 | `art/customers/hamster.png` | Kazıcı Hamster | — |
+| 🦔 | `art/customers/hedgehog.png` | Meraklı Kirpi | — |
+| 🦦 | `art/customers/otter.png` | Dalgıç Su Samuru | — |
+| 🦆 | `art/customers/duck.png` | Denizci Ördek | — |
+| 🐭 | `art/customers/mouse.png` | Aşçı Fare | — |
+| 🦒 | `art/customers/giraffe.png` | Susamış Zürafa | — |
+| 🌸 | `art/hats/hat_flower.png` | Çiçek | — |
+| 🎀 | `art/hats/bow.png` | Fiyonk | — |
+| 🧢 | `art/hats/hat_cap.png` | Kep | — |
+| 🎩 | `art/hats/hat_top.png` | Silindir Şapka | — |
+| ⛑️ | `art/hats/hat_helmet.png` | Kask | — |
+| 🎓 | `art/hats/hat_grad.png` | Mezuniyet Kepi | — |
+| 👑 | `art/hats/hat_crown.png` | Taç | — |
+| 🛸 | `art/hats/hat_ufo.png` | Uzay Şapkası | — |
+| 🤠 | `art/hats/hat_explorer.png` | Kâşif Şapkası | — |
+| 🐙 | `art/hats/hat_octopus.png` | Ahtapot Şapka | — |
+| 🧁 | `art/hats/hat_cupcake.png` | Kek Şapka | — (taslak paket) |
+| 🖼️ | `art/backgrounds/home.png` | Ev Laboratuvarı | — |
+| 🖼️ | `art/backgrounds/color.png` | Renk Kazanı | — |
+| 🖼️ | `art/backgrounds/space.png` | Uzay Laboratuvarı | — |
+| 🖼️ | `art/backgrounds/ocean.png` | Okyanus Laboratuvarı | — |
+| 🖼️ | `art/backgrounds/dino.png` | Dinozor Laboratuvarı | — |
+| 🖼️ | `art/backgrounds/bakery.png` | Tatlı Mutfağı | — (taslak paket) |
+| 🖼️ | `art/backgrounds/winter.png` | Kış Laboratuvarı | — (taslak paket) |
+| 🖼️ | `art/backgrounds/forest.png` | Sihirli Orman | — (taslak paket) |
+| 🖼️ | `art/backgrounds/map.png` | Harita | — |
+| 🖼️ | `art/backgrounds/night.png` | Ebeveyn Alanı | — |
+| 🖼️ | `art/backgrounds/plain.png` | Tarif Kitabı ve Gardırop | — |
+
 ## Fokurdi replikleri ve siparişler
 
 | Anahtar | TR | EN |
@@ -429,4 +471,4 @@
 | `audio/music/lab_winter.ogg` | — (taslak paket) |
 | `audio/music/lab_forest.ogg` | — (taslak paket) |
 
-**Toplam:** 256 öğe ikonu, 1252 seslendirme kaydı (2 dil).
+**Toplam:** 256 öğe ikonu, 13 müşteri, 11 şapka, 11 arka plan, 1252 seslendirme kaydı (2 dil).

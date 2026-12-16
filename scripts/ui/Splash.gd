@@ -30,7 +30,7 @@ func _ready() -> void:
 	v.add_child(c)
 	_fok = Fokurdi.new()
 	c.add_child(_fok)
-	_fok.hat_icon = GameData.hat(SaveManager.equipped_hat()).get("icon", "")
+	_fok.hat_id = SaveManager.equipped_hat()
 	var tap := UI.emoji_label("👆", 70)
 	v.add_child(tap)
 	UI.pulse(tap, 1.2, 0)
