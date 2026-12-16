@@ -116,6 +116,17 @@ func _ready() -> void:
 	pz._scroll.ensure_control_visible(pz._packs_section)
 	await get_tree().create_timer(0.4).timeout
 	await _shot("11b_parent_packs")
+	# Geliştirici görüntüsü (mağazaya değil): Ebeveyn Alanı'nın en altındaki deneme ölçümleri (karar #59)
+	var first_t := now
+	for id in SaveManager.data.discovery_log:
+		first_t = mini(first_t, int(SaveManager.data.discovery_log[id]))
+	SaveManager.data.stats = {"first_open": first_t - 14, "mixes": 41, "sneezes": 15, "hints_used": 2}
+	main.goto("parent")
+	await get_tree().create_timer(0.6).timeout
+	var pz2: ParentZoneScreen = main.current
+	pz2._scroll.scroll_vertical = 100000
+	await get_tree().create_timer(0.4).timeout
+	await _shot("x_dev_test_metrics")
 	# Uzay paketi satın alınmış gibi: rafta 🌌 Uzay temel öğesi de olsun
 	SaveManager.device.owned_packs_cache = ["pack_space"]
 	main.goto("lab", {"pack": "space"})

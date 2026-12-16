@@ -110,7 +110,7 @@ The Home Lab and the Color Cauldron are completely free. No subscriptions.
 
 ## Mağaza görselleri
 
-Ekran görüntüleri oyunun kendisinden `tools/Screenshots.tscn` ile üretilir. Çıktı alfasızdır (RGB PNG), yani iki mağaza da kabul eder.
+Ekran görüntüleri oyunun kendisinden `tools/Screenshots.tscn` ile üretilir. Çıktı alfasızdır (RGB PNG), yani iki mağaza da kabul eder. `x_` ile başlayan dosyalar (ör. deneme ölçümleri) geliştirici içindir, mağazaya yüklenmez.
 Her dil için ayrı set çekin; TR varsayılan, EN için `--lang=en` ekleyin.
 
 | Mağaza / cihaz | Boyut (yatay) | Komut eki |
