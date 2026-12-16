@@ -16,7 +16,8 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
   Okyanus'taki gibi yayına alırım 🔁.
   - Tatlı Mutfağı: `proposal/tatli-mutfagi`, belge `docs/proposals/tatli-mutfagi.md`.
   - Kış Laboratuvarı: `proposal/kis-laboratuvari`, belge `docs/proposals/kis-laboratuvari.md`.
-  - Fiyat sorusu belgelerde: Sonsuz Kazan dört paketle 5,99 USD, beş paketle 6,99 USD önerisi.
+  - Sihirli Orman: `proposal/sihirli-orman`, belge `docs/proposals/sihirli-orman.md`.
+  - Fiyat sorusu belgelerde: Sonsuz Kazan dört paketle 5,99, beş paketle 6,99, altı paketle 7,99 USD önerisi.
 - [ ] ⏳ **Seslendirme:** kendi kayıt mı, profesyonel mi? Spec §16 açık kararı. Rehber: `docs/RECORDING.md`.
   - Dil başına 520 kayıt.
   - Öncelik sırası belgede; ilk 100 kayıt bile büyük fark yaratır.
@@ -118,7 +119,7 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
   - Öğretmen ve kreş gruplarına basılabilir deney kâğıtları: `docs/printables/`, TR + EN, 12 deney ✅.
   - Kısa videolar: her keşif bir video.
   - Ebeveyn toplulukları.
-- [ ] ⏳ **Yeni paketler:** Tatlı Mutfağı ve Kış (öneriler hazır, 1. adım), Sihirli Orman (haritada "yakında").
+- [ ] ⏳ **Yeni paketler:** Tatlı Mutfağı, Kış ve Sihirli Orman (öneriler hazır, 1. adım).
   - Her biri önce bir `proposal/*` dalında gelir, onayınla yayına girer.
 
 ## Komutlar (hatırlatma)
