@@ -90,3 +90,4 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
       "Veri güvenliği" formunda: veri toplanmıyor, paylaşılmıyor; satın alma Google Play tarafından işlenir.
 - [ ] Gizlilik politikası bağlantısı Ebeveyn Alanı'nda (ebeveyn kilidi arkasında) — **adres henüz yok**.
 - [ ] Apple Kids kategorisi ve Google Play Aileler politikası güncel hâlleriyle tekrar okundu.
+- [ ] Konsol formları (Veri güvenliği, Hedef kitle, IARC, App Privacy, yaş derecelendirmesi, inceleme notu): `docs/CONSOLE_FORMS.md`.

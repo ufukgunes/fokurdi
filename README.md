@@ -2,6 +2,7 @@
 
 Konuşan kazan Fokurdi ile keşif oyunu (4–9 yaş). Godot 4.7, 2D, tamamen çevrimdışı, reklamsız.
 Ürün tasarımı: [Fokurdi_Spec_v0.1.md](Fokurdi_Spec_v0.1.md) · Spec'ten sapmalar ve açık sorular: [docs/DECISIONS.md](docs/DECISIONS.md)
+Mağaza: [docs/STORE_LISTING.md](docs/STORE_LISTING.md) (metinler, görseller) · [docs/CONSOLE_FORMS.md](docs/CONSOLE_FORMS.md) (konsol formlarına hazır yanıtlar) · [docs/DEVICE_TEST.md](docs/DEVICE_TEST.md) (cihaz testi)
 
 ## Çalıştırma
 

@@ -983,6 +983,10 @@ func test_app_icons() -> void:
 				check(p != "" and FileAccess.file_exists(p), "%s Android simge katmanı %s: %s" % [s, layer, p])
 			check(cfg.get_value(s, "user_data_backup/allow", false) == true, "%s kayıt Android yedeğine girer" % s)
 			check(not str(cfg.get_value(s, "exclude_filter", "")).contains(", "), "%s exclude_filter virgülden sonra boşluksuz" % s)
+			if cfg.get_value(s, "gradle_build/use_gradle_build", false):
+				# Play AAB'si: 32-bit Android'li ucuz tabletler de görebilsin (Play her cihaza yalnız kendi mimarisini indirir)
+				check(cfg.get_value(s, "architectures/armeabi-v7a", false) == true and cfg.get_value(s, "architectures/arm64-v8a", false) == true,
+					"%s Play paketinde 32 ve 64-bit ARM" % s)
 		if cfg.has_section_key(s, "application/bundle_identifier"):
 			ios_icon = str(cfg.get_value(s, "icons/icon_1024x1024", ""))
 			# Başlatma ekranı: ayarlanmazsa iOS açılışta Godot motoru logosunu gösterir
