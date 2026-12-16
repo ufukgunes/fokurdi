@@ -9,6 +9,8 @@ ilk ücretli paket Uzay mı, Dinozor mu?
 - **Sürüm:** web deneme sürümü (`Web (deneme)`, README) ya da tablete kurulan hata ayıklama derlemesi.
   İkisinde de bütün paketler açıktır ve Ebeveyn Alanı'nın en altında **Deneme ölçümleri** görünür.
   Mağaza sürümünde bu bölüm yoktur.
+  Paketler açık olsa da yeni çocuğun Ev rafı dört elementle (💧🔥🟫💨) başlar; 🌌 ve 🦴 ilk sipariş
+  teslim edilince rafa gelir (öğretici sade kalsın diye). Bu beklenen davranıştır.
 - **Cihaz:** şarjlı, ses açık (seslendirme kaydı yoksa sözler cihazın sesiyle okunur), bildirimler kapalı.
   Tablet tercih edin; çocukların çoğu evde tablet kullanır.
 - **Her çocuk sıfırdan başlar.** Bir cihazda en çok 3 profil olur. Her çocuktan sonra ölçümleri kaydedin
