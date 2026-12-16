@@ -36,6 +36,7 @@ func _ready() -> void:
 		"test_store_owned_sync",
 		"test_playtest_build",
 		"test_playtest_metrics",
+		"test_color_bottle_icons",
 		"test_profiles",
 		"test_week_series",
 		"test_music_synth",
@@ -495,6 +496,15 @@ func test_playtest_metrics() -> void:
 	check(int(SaveManager.data.stats.first_open) == -1, "keşfi olan eski kayıt: başlangıç bilinmiyor")
 	SaveManager.data = prev
 	check(ParentZoneScreen.show_test_metrics(), "hata ayıklama derlemesinde ölçümler görünür")
+
+
+## Renk körü çocuk şişeleri renkten değil nesneden ayırabilsin: her şişede ayrı bir nesne.
+func test_color_bottle_icons() -> void:
+	var seen := {}
+	for k in ColorMixer.DROPS:
+		var icon: String = ColorMixer.DROP_ICONS.get(k, "")
+		check(icon != "" and not seen.has(icon), "renk şişesi %s nesnesi var ve tekrar etmiyor (%s)" % [k, icon])
+		seen[icon] = true
 
 
 func test_store_owned_sync() -> void:

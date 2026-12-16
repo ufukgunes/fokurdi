@@ -11,6 +11,9 @@ const DROP_COLORS := {
 	"W": Color(1, 1, 1),
 	"K": Color(0.1, 0.1, 0.12),
 }
+## Şişelerin üstündeki nesne: renk körü çocuk şişeleri biçimden ayırsın, okuma bilmeyen adlandırabilsin
+## ("çilekli şişe"). Rengi zaten o olan, çocuğun tanıdığı şeyler.
+const DROP_ICONS := {"R": "🍓", "Y": "🍋", "B": "🫐", "W": "🥛", "K": "🐈‍⬛"}
 const MAX_DROPS := 9
 
 # RYB küpünün köşeleri -> RGB

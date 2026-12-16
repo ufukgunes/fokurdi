@@ -121,6 +121,15 @@ func _bottle(k: String) -> Button:
 	b.add_theme_stylebox_override("hover", UI.box(col.lightened(0.08), 55, 6, col.darkened(0.3)))
 	b.add_theme_stylebox_override("pressed", UI.box(col.darkened(0.1), 55, 8, col.darkened(0.45)))
 	b.pressed.connect(_add_drop.bind(k, b))
+	# Nesne açık bir diskin üstünde: kendi renginde (🐈‍⬛ siyahta) kaybolmasın; renk dış halkada kalır.
+	var disc := Control.new()
+	disc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	disc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	disc.draw.connect(func(): disc.draw_circle(disc.size / 2.0, 37.0, Color(1, 0.98, 0.95, 0.95)))
+	b.add_child(disc)
+	var icon := UI.emoji_label(ColorMixer.DROP_ICONS[k], 50)
+	icon.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	b.add_child(icon)
 	return b
 
 
