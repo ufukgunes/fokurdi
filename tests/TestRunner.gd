@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -981,6 +981,28 @@ func test_used_keys_translated() -> void:
 			for l in ["tr", "en"]:
 				check(Loc.has_key(k, l), "metin anahtarı %s dilinde var: %s (%s)" % [l, k, path.get_file()])
 	check(found >= 50, "metin anahtarı kullanımları bulundu (%d)" % found)
+
+
+func test_placeholders_match() -> void:
+	# Her metinde iki dilin {yer tutucuları} aynı: eksikse ekranda "{item}" görünür ya da bilgi kaybolur.
+	var re := RegEx.create_from_string(r"\{([a-z_]+)\}")
+	var bad: Array = []
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	for k in full.strings["tr"]:
+		var sets := []
+		for l in ["tr", "en"]:
+			var names := {}
+			for m in re.search_all(String(full.strings[l].get(k, ""))):
+				names[m.get_string(1)] = true
+			var arr := names.keys()
+			arr.sort()
+			sets.append(arr)
+		if sets[0] != sets[1]:
+			bad.append("%s %s/%s" % [k, sets[0], sets[1]])
+	check(bad.is_empty(), "yer tutucular iki dilde aynı %s" % [bad])
+	full.free()
 
 
 func test_voice_text() -> void:
