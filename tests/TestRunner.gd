@@ -437,6 +437,14 @@ func test_app_store_logic() -> void:
 
 
 ## Web deneme sürümünde satıştaki paketler açık; "playtest" etiketi yalnız Web ön ayarında olabilir.
+## Örnek "yakında" paketi: belirli bir paket adı yazılmaz, o paket yayına alınınca test bozulmasın.
+func _a_soon_pack() -> String:
+	for p in GameData.pack_ids:
+		if GameData.packs[p].status == "soon" and GameData.packs[p].product_id != "":
+			return p
+	return ""
+
+
 func test_playtest_build() -> void:
 	check(not Store.playtest, "test çalıştırmasında deneme kipi kapalı")
 	var saved: Array = SaveManager.device.owned_packs_cache.duplicate()
@@ -444,7 +452,7 @@ func test_playtest_build() -> void:
 	check(not Store.is_pack_owned("space"), "satın almadan uzay kapalı")
 	Store.playtest = true
 	check(Store.is_pack_owned("space") and Store.is_pack_owned("dino"), "deneme sürümünde satıştaki paketler açık")
-	check(not Store.is_pack_owned("ocean"), "deneme sürümünde de 'yakında' paketi kapalı")
+	check(not Store.is_pack_owned(_a_soon_pack()), "deneme sürümünde de 'yakında' paketi kapalı (%s)" % _a_soon_pack())
 	Store.playtest = false
 	SaveManager.device.owned_packs_cache = saved
 	var cfg := ConfigFile.new()
@@ -513,9 +521,10 @@ func test_store_owned_sync() -> void:
 	# Mağaza yetkili listede pack_all yok (iade edildi) -> kapanmalı
 	Store._on_owned_list(["pack_space"], true)
 	check(SaveManager.device.owned_packs_cache == ["pack_space"], "iade edilen ürün önbellekten düşmeli")
-	Store._on_owned_list(["pack_all", "pack_ocean", "hile_urun"], false)
+	var soon_product: String = GameData.packs[_a_soon_pack()].product_id if _a_soon_pack() != "" else "pack_yakinda_yok"
+	Store._on_owned_list(["pack_all", soon_product, "hile_urun"], false)
 	var c: Array = SaveManager.device.owned_packs_cache
-	check(c.has("pack_all") and not c.has("hile_urun") and not c.has("pack_ocean"), "bilinmeyen ve henüz satışta olmayan ürünler yok sayılmalı")
+	check(c.has("pack_all") and not c.has("hile_urun") and not c.has(soon_product), "bilinmeyen ve henüz satışta olmayan ürünler yok sayılmalı")
 	Store._grant("bilinmeyen")
 	check(not SaveManager.device.owned_packs_cache.has("bilinmeyen"), "bilinmeyen ürün verilmemeli")
 	# Liste her açılışta/dönüşte gelir: yalnız yeni açılan ürün için "tamamlandı" yayılır (ekranlar boşuna yenilenmesin)
