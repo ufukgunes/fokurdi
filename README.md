@@ -63,7 +63,7 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 | `audio/sfx/<ad>.ogg` | Sentez efektin yerine geçer (`blup, mix, ding, discover, big_discover, sneeze, known, star, wrong, drop, pop, whoosh, snore, tap`) |
 | `audio/music/<parça>.ogg` | `lab_home`, `lab_space`, `lab_dino`, `color` |
 | `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi: Noto Color Emoji’nin oyunda geçen emojilere indirilmiş alt kümesi (~560 KB; kaynak `art/fonts/source/`, pakete girmez; `python tools/subset_emoji.py`) (SIL OFL 1.1, lisans `art/fonts/OFL.txt`). Silinirse cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` #50, #56 |
-| `audio/voice/<tr\|en>/<anahtar>.ogg` | Seslendirme. Anahtar = öğe id'si (`rainbow`), bilgi kartı (`fact.rainbow`), replik (`ui.hungry`) veya sipariş (`order.o_rabbit_rain`) |
+| `audio/voice/<tr\|en>/<anahtar>.ogg` | Seslendirme (.wav da olur). Anahtar = öğe id'si (`rainbow`), bilgi kartı (`fact.rainbow`), replik (`ui.hungry`) veya sipariş (`order.o_rabbit_rain`). Kayıt rehberi ve öncelik sırası: `docs/RECORDING.md` |
 
 ## Yeni içerik ekleme
 
@@ -110,7 +110,7 @@ Metin okuma (TTS) tarayıcının seslerini kullanır (Edge'de tr ve en sesleri b
 
 Kapalı test gözlemi: web deneme sürümünde (ve hata ayıklama APK'sında) Ebeveyn Alanı'nın en altında **Deneme ölçümleri** vardır
 (ilk keşfe kadar süre, ilk 10 dakikadaki keşif, hapşırık, ipucu; karar #59). Her çocuk için ayrı profil açılırsa sonuçlar karışmaz;
-oturum sonunda ekranın fotoğrafını çekmek yeterli.
+oturum sonunda ekranın fotoğrafını çekmek yeterli. Oturum akışı, gözlem formu ve veli soruları: `docs/PLAYTEST.md`.
 
 Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
 `export_presets.cfg` içindeki `version/name` ve `application/short_version` da aynı yapılmalı; `test_version_in_sync`

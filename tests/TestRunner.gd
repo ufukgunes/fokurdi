@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_ocean_draft",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_ocean_draft",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -502,6 +502,15 @@ func test_playtest_metrics() -> void:
 	SaveManager.data.discovered = ["steam"]
 	SaveManager.mark_first_open()
 	check(int(SaveManager.data.stats.first_open) == -1, "keşfi olan eski kayıt: başlangıç bilinmiyor")
+	# Kapalı testte her çocuktan sonra "İlerlemeyi sıfırla" (docs/PLAYTEST.md): ölçümler de sıfırlanır,
+	# laboratuvar yeniden açılınca sayım baştan başlar.
+	SaveManager.data.stats.mixes = 7
+	SaveManager.data.settings.time_limit_min = 30
+	SaveManager.reset_progress()
+	check(int(SaveManager.data.stats.mixes) == 0 and int(SaveManager.data.stats.first_open) == 0, "sıfırlama ölçümleri de sıfırlar")
+	check(int(SaveManager.data.settings.time_limit_min) == 30, "sıfırlama ayarları korur")
+	SaveManager.mark_first_open()
+	check(int(SaveManager.data.stats.first_open) > 0, "sıfırlamadan sonra yeni çocuk gibi ölçülür")
 	SaveManager.data = prev
 	check(ParentZoneScreen.show_test_metrics(), "hata ayıklama derlemesinde ölçümler görünür")
 
@@ -936,7 +945,7 @@ func test_music_tracks() -> void:
 	check(tracks.has("lab_dino") and tracks.has("lab_space") and tracks.has("color"), "varlık listesi paket müziklerini sayar %s" % [tracks])
 	var released := GameData.pack_ids.filter(func(p): return GameData.packs[p].status != "soon")
 	for t in preload("res://tools/AssetList.gd").music_tracks(released):
-		check(MusicSynth.has_track(t) or ResourceLoader.exists("res://audio/music/%s.ogg" % t), "yayındaki paketin müziği var: %s" % t)
+		check(MusicSynth.has_track(t) or Audio.find_audio("res://audio/music/" + t) != "", "yayındaki paketin müziği var: %s" % t)
 
 
 func test_ocean_draft() -> void:
@@ -1009,6 +1018,109 @@ func test_used_keys_translated() -> void:
 			for l in ["tr", "en"]:
 				check(Loc.has_key(k, l), "metin anahtarı %s dilinde var: %s (%s)" % [l, k, path.get_file()])
 	check(found >= 50, "metin anahtarı kullanımları bulundu (%d)" % found)
+
+
+func test_music_loops_and_wav() -> void:
+	# Dosyadan gelen müzik döngüsüz içe aktarılmış olsa da bitince baştan çalar (laboratuvar sessiz kalmaz).
+	var short := AudioStreamWAV.new()
+	short.format = AudioStreamWAV.FORMAT_8_BITS
+	short.mix_rate = 8000
+	short.data = PackedByteArray([128, 128, 128, 128])
+	var saved_track: String = Audio._music_track
+	var saved_stream: AudioStream = Audio._music.stream
+	Audio._music_track = "deneme_parca"
+	Audio._music.stream = short
+	Audio._music.stop()
+	Audio._on_music_finished()
+	check(Audio._music.playing, "biten müzik baştan çalar")
+	Audio._music.stop()
+	Audio._music_track = ""
+	Audio._on_music_finished()
+	check(not Audio._music.playing, "müzik kapatılmışsa yeniden başlamaz")
+	Audio._music_track = saved_track
+	Audio._music.stream = saved_stream
+	# Ses dosyası arama: yoksa boş; .ogg ve .wav ikisi de aranır
+	check(Audio.find_audio("res://audio/voice/tr/yok_boyle_bir_kayit") == "", "olmayan kayıt bulunmaz")
+	check(Audio.AUDIO_EXTS == ["ogg", "wav"], "önce .ogg, sonra .wav")
+
+
+func test_asset_filenames_known() -> void:
+	# Gelen çizim/ses dosyalarının adı bilinen bir şeye karşılık gelmeli: yazım hatalı dosya (ör. rainbw.png)
+	# sessizce yok sayılır ve emoji/cihaz sesi kalır. Klasörler henüz yoksa test boş geçer.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var bad: Array = []
+	for f in _asset_names("res://art/items"):
+		if not full.items.has(f):
+			bad.append("art/items/" + f)
+	for lang in ["tr", "en"]:
+		for f in _asset_names("res://audio/voice/" + lang):
+			if not (full.items.has(f) or full.strings[lang].has(f)):
+				bad.append("audio/voice/%s/%s" % [lang, f])
+	for f in _asset_names("res://audio/sfx"):
+		if not Audio._sfx.has(f):
+			bad.append("audio/sfx/" + f)
+	var tracks := preload("res://tools/AssetList.gd").music_tracks(full.pack_ids)
+	for f in _asset_names("res://audio/music"):
+		if not tracks.has(f):
+			bad.append("audio/music/" + f)
+	check(bad.is_empty(), "varlık dosya adları bilinen öğe/metin/efekt/parça %s" % [bad])
+	full.free()
+	# Öğe değişince ikon yeniden kurulur (çizimi olan ve olmayan öğe yan yana olabilir)
+	var ic := ItemIcon.make("water", 64)
+	add_child(ic)
+	ic.set_item("fire")
+	check(ic.item_id == "fire" and ic._glyph != null and ic._glyph.text == GameData.icon("fire"), "set_item ikonu değiştirir")
+	ic.queue_free()
+
+
+## Klasördeki varlık adları (uzantısız; .import ve .uid atlanır). Klasör yoksa boş.
+func _asset_names(dir_path: String) -> Array:
+	var out: Array = []
+	var d := DirAccess.open(dir_path)
+	if d == null:
+		return out
+	for f in d.get_files():
+		if f.ends_with(".import") or f.ends_with(".uid"):
+			continue
+		out.append(f.get_basename())
+	return out
+
+
+func test_build_dir_not_exported() -> void:
+	# build/ (web derlemesi, PDF ve mağaza görseli HTML'leri) projeye girmez: Godot taramaz (.gdignore) ve
+	# hiçbir ön ayar paketlemez. Yoksa önceki derlemenin PNG'leri sonraki paketin içine giriyordu.
+	check(FileAccess.file_exists("res://build/.gdignore"), "build/.gdignore var")
+	var cfg := ConfigFile.new()
+	check(cfg.load("res://export_presets.cfg") == OK, "export_presets.cfg okunur")
+	for s in cfg.get_sections():
+		if s.ends_with(".options"):
+			continue
+		var ex := str(cfg.get_value(s, "exclude_filter", "")).split(",", false)
+		check(ex.has("build/*") and ex.has("tests/*") and ex.has("tools/*"), "%s ön ayarı build/, tests/, tools/ dışarıda (%s)" % [s, ex])
+
+
+func test_placeholders_match() -> void:
+	# Her metinde iki dilin {yer tutucuları} aynı: eksikse ekranda "{item}" görünür ya da bilgi kaybolur.
+	var re := RegEx.create_from_string(r"\{([a-z_]+)\}")
+	var bad: Array = []
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	for k in full.strings["tr"]:
+		var sets := []
+		for l in ["tr", "en"]:
+			var names := {}
+			for m in re.search_all(String(full.strings[l].get(k, ""))):
+				names[m.get_string(1)] = true
+			var arr := names.keys()
+			arr.sort()
+			sets.append(arr)
+		if sets[0] != sets[1]:
+			bad.append("%s %s/%s" % [k, sets[0], sets[1]])
+	check(bad.is_empty(), "yer tutucular iki dilde aynı %s" % [bad])
+	full.free()
 
 
 func test_voice_text() -> void:

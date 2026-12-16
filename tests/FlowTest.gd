@@ -542,6 +542,26 @@ func run() -> void:
 	await wait(0.6)
 	check(lab().lab_pack == "dino", "gardıroptan geri: aynı laboratuvar")
 	check(lab()._nudged.is_empty() and lab().pack_intro_pair().is_empty(), "tanıtım ikinci girişte tekrarlanmaz")
+	# Karar #65: paketleri olan yeni çocuk Ev'de öğreticiye yalnız dört elementle başlar;
+	# paket temelleri ilk sipariş teslim edilince rafa gelir. Paket laboratuvarında hep vardır.
+	var kid := SaveManager.add_profile()
+	SaveManager.switch_profile(kid)
+	main.goto("lab", {"pack": "home"})
+	await wait(0.6)
+	check(lab().lab_pack == "home" and lab().available_items().size() == 4 and not lab().shelf.has_item("fossil"),
+		"paketleri olan yeni çocuğun Ev rafında yalnız dört element %s" % [lab().available_items()])
+	SaveManager.set_tutorial_step(3)
+	lab()._reveal_pack_bases()
+	check(lab().shelf.has_item("fossil") and lab().shelf.has_item("space"), "ilk siparişten sonra paket temelleri Ev rafına geldi")
+	check(lab().shelf._order == lab().available_items(), "eklenen temeller raf sırasına uyuyor")
+	SaveManager.set_tutorial_step(0)
+	main.goto("lab", {"pack": "dino"})
+	await wait(0.6)
+	check(lab().available_items().has("fossil"), "Dinozor laboratuvarında yeni çocuk da fosili görür")
+	SaveManager.switch_profile("p1")
+	SaveManager.delete_profile(kid)
+	main.goto("lab", {"pack": "dino"})
+	await wait(0.6)
 	GameData.include_unreleased = false
 	GameData.load_all(GameData.DATA_DIR)
 	SaveManager.device.owned_packs_cache = []

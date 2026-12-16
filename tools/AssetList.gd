@@ -89,7 +89,12 @@ func _ready() -> void:
 
 
 func _has(path: String) -> String:
-	return "✅" if ResourceLoader.exists(path) or FileAccess.file_exists(path) else "—"
+	# Ses için .ogg yerine aynı adlı .wav da sayılır (Audio.find_audio)
+	var wav := path.trim_suffix(".ogg") + ".wav" if path.ends_with(".ogg") else ""
+	for f in [path, wav]:
+		if f != "" and (ResourceLoader.exists(f) or FileAccess.file_exists(f)):
+			return "✅"
+	return "—"
 
 
 func _write(path: String, text: String) -> void:

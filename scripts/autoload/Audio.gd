@@ -1,7 +1,19 @@
 extends Node
 ## Ses yöneticisi. Gerçek ses dosyaları gelene kadar efektler kod ile sentezlenir.
 ## Dosya varsa onu kullanır:  res://audio/sfx/<ad>.ogg, res://audio/music/<parça>.ogg,
-## res://audio/voice/<lang>/<id>.ogg  (seslendirme dosya adı = öğe id'si)
+## res://audio/voice/<lang>/<id>.ogg  (seslendirme dosya adı = öğe id'si). .ogg yoksa aynı adlı .wav da olur
+## (kayıtlar dönüştürülmeden konabilsin; pakette küçük kalsın diye .ogg yeğlenir).
+
+const AUDIO_EXTS := ["ogg", "wav"]
+
+
+## "res://audio/voice/tr/water" -> var olan ilk dosya (.ogg, sonra .wav); yoksa "".
+static func find_audio(base: String) -> String:
+	for ext in AUDIO_EXTS:
+		var f := "%s.%s" % [base, ext]
+		if ResourceLoader.exists(f):
+			return f
+	return ""
 
 const MIX_RATE := 22050
 const POOL := 6
@@ -25,6 +37,8 @@ func _ready() -> void:
 	_voice = AudioStreamPlayer.new()
 	add_child(_voice)
 	_voice.finished.connect(_on_voice_finished)
+	# Dosyadan gelen müzik (içe aktarmada döngü kapalı olabilir) bitince baştan: laboratuvar sessiz kalmasın
+	_music.finished.connect(_on_music_finished)
 	if tts_available():
 		DisplayServer.tts_set_utterance_callback(DisplayServer.TTS_UTTERANCE_ENDED, _on_tts_done)
 		# İşletim sistemi okumayı keserse (ör. başka uygulama konuştu) sıra devam etsin
@@ -44,8 +58,8 @@ func _apply_volumes() -> void:
 
 func play(sfx_name: String, pitch: float = 1.0) -> void:
 	var stream: AudioStream = null
-	var file := "res://audio/sfx/%s.ogg" % sfx_name
-	if ResourceLoader.exists(file):
+	var file := find_audio("res://audio/sfx/" + sfx_name)
+	if file != "":
 		stream = load(file)
 	else:
 		stream = _sfx.get(sfx_name)
@@ -100,8 +114,8 @@ func _enqueue(key: String) -> void:
 func _on_voice_finished() -> void:
 	while not _voice_queue.is_empty():
 		var entry: String = _voice_queue.pop_front()
-		var file := "res://audio/voice/%s.ogg" % entry
-		if ResourceLoader.exists(file):
+		var file := find_audio("res://audio/voice/" + entry)
+		if file != "":
 			_voice.stream = load(file)
 			_voice.play()
 			return
@@ -190,8 +204,8 @@ func play_music(track: String) -> void:
 	if track == _music_track:
 		return
 	_music_track = track
-	var file := "res://audio/music/%s.ogg" % track
-	if ResourceLoader.exists(file):
+	var file := find_audio("res://audio/music/" + track)
+	if file != "":
 		_music.stream = load(file)
 		_music.play()
 	elif MusicSynth.has_track(track) and DisplayServer.get_name() != "headless":
@@ -211,6 +225,11 @@ var _music_cache: Dictionary = {}
 func _synth_music(track: String) -> void:
 	var s := MusicSynth.generate(track)
 	_start_music.call_deferred(track, s)
+
+
+func _on_music_finished() -> void:
+	if _music_track != "" and _music.stream != null:
+		_music.play()
 
 
 func _start_music(track: String, s: AudioStream) -> void:
