@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack", "test_bakery_draft",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -980,6 +980,35 @@ func test_ocean_pack() -> void:
 		if GameData.items[o.wants].pack == "ocean":
 			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
 	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Okyanus siparişleri iki müşteride (%s)" % [by_customer])
+
+
+func test_bakery_draft() -> void:
+	# Öneri: Tatlı Mutfağı (docs/proposals/tatli-mutfagi.md). Durumu "soon": oyunda yok, taslak olarak doğrulanır.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var n: int = full.discoverable_in_pack("bakery").size()
+	check(n == 45, "Tatlı Mutfağı 45 keşif (%d)" % n)
+	print("  Tatlı Mutfağı: %d keşif" % n)
+	check(not GameData.packs.has("bakery") or GameData.packs.bakery.status == "soon", "taslak: oyunda satışta değil")
+	# Deneme tarifleri Ev malzemeleriyle, paket alınmadan da yapılır (merak kapısı)
+	for pair in [["snow", "honey", "ice_cream"], ["egg", "wheat", "pancakes"], ["flower", "garden", "strawberry"]]:
+		var r := RecipeResolver.resolve(pair[0], pair[1], full.recipes, full.items, [])
+		check(r.status == RecipeResolver.Status.OK and r.result == pair[2], "deneme tarifi açık: %s + %s = %s" % pair)
+	var locked := RecipeResolver.resolve("sugar", "fire", full.recipes, full.items, [])
+	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == "bakery", "Tatlı Mutfağı alınmadan şeker + ateş kilitli")
+	var ok := RecipeResolver.resolve("sugar", "fire", full.recipes, full.items, ["bakery"])
+	check(ok.status == RecipeResolver.Status.OK and ok.result == "caramel", "Tatlı Mutfağı ile şeker + ateş = karamel")
+	# Yayına alınınca eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri
+	check(MusicSynth.has_track("lab_bakery"), "Tatlı Mutfağı yer tutucu müziği var")
+	check(full.experiments.any(func(e): return e.unlock == "chocolate"), "çikolataya bağlı deney kartı")
+	check(full.wardrobe.any(func(h): return h.pack == "bakery"), "Tatlı Mutfağı şapkası")
+	var by_customer := {}
+	for o in full.orders:
+		if full.items[o.wants].pack == "bakery":
+			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
+	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Tatlı Mutfağı siparişleri iki müşteride (%s)" % [by_customer])
+	full.free()
 
 
 func test_voice_docs_current() -> void:

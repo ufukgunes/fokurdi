@@ -70,3 +70,17 @@ o_duck_lifebuoy,duck,lifebuoy,24,1
 o_duck_ferry,duck,ferry,26,2
 o_duck_captain,duck,captain,26,2
 o_duck_pirate,duck,pirate_ship,30,3
+o_mouse_cookie,mouse,cookie,20,1
+o_mouse_cupcake,mouse,cupcake,20,1
+o_mouse_simit,mouse,simit,22,2
+o_mouse_creme,mouse,creme_caramel,24,2
+o_mouse_pie,mouse,pie,26,2
+o_mouse_croissant,mouse,croissant,26,2
+o_mouse_birthday,mouse,birthday_cake,30,3
+o_giraffe_lemonade,giraffe,lemonade,20,1
+o_giraffe_juice,giraffe,juice,20,1
+o_giraffe_snow_cone,giraffe,snow_cone,22,2
+o_giraffe_cone,giraffe,ice_cream_cone,24,2
+o_giraffe_punch,giraffe,fruit_punch,24,2
+o_giraffe_cocoa,giraffe,hot_chocolate,26,2
+o_giraffe_watermelon,giraffe,watermelon,28,3

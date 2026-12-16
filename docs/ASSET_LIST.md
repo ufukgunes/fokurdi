@@ -232,6 +232,57 @@
 | 🗺️ | `map` | Harita | Map | — | — | — |
 | 🧭 | `compass` | Pusula | Compass | — | — | — |
 
+## Tatlı Mutfağı — 46 öğe (taslak — henüz satışta değil)
+
+| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
+|---|---|---|---|---|---|---|
+| ⬜ | `sugar` | Şeker | Sugar | — | — | — |
+| 🍨 | `ice_cream` | Dondurma | Ice Cream | — | — | — |
+| 🥞 | `pancakes` | Pankek | Pancakes | — | — | — |
+| 🍓 | `strawberry` | Çilek | Strawberry | — | — | — |
+| 🍬 | `caramel` | Karamel | Caramel | — | — | — |
+| 🫗 | `syrup` | Şurup | Syrup | — | — | — |
+| 🍭 | `lollipop` | Lolipop | Lollipop | — | — | — |
+| 🍧 | `snow_cone` | Karsambaç | Snow Cone | — | — | — |
+| 🫘 | `cocoa` | Kakao Çekirdeği | Cocoa Beans | — | — | — |
+| 🍫 | `chocolate` | Çikolata | Chocolate | — | — | — |
+| ☕ | `hot_chocolate` | Sıcak Çikolata | Hot Chocolate | — | — | — |
+| 🌡️ | `thermometer` | Termometre | Thermometer | — | — | — |
+| 🍒 | `cherry` | Kiraz | Cherry | — | — | — |
+| 🍌 | `banana` | Muz | Banana | — | — | — |
+| 🍋 | `lemon` | Limon | Lemon | — | — | — |
+| 🍉 | `watermelon` | Karpuz | Watermelon | — | — | — |
+| 🫐 | `blueberry` | Yaban Mersini | Blueberries | — | — | — |
+| 🍇 | `grapes` | Üzüm | Grapes | — | — | — |
+| 🍍 | `pineapple` | Ananas | Pineapple | — | — | — |
+| 🍏 | `apple` | Elma | Apple | — | — | — |
+| 🥭 | `mango` | Mango | Mango | — | — | — |
+| 🥤 | `lemonade` | Limonata | Lemonade | — | — | — |
+| 🧃 | `juice` | Meyve Suyu | Fruit Juice | — | — | — |
+| 🍹 | `fruit_punch` | Meyve Kokteyli | Fruit Punch | — | — | — |
+| 🍪 | `cookie` | Kurabiye | Cookie | — | — | — |
+| 🧁 | `cupcake` | Kek | Cupcake | — | — | — |
+| 🍰 | `cake` | Çilekli Pasta | Strawberry Cake | — | — | — |
+| 🎂 | `birthday_cake` | Doğum Günü Pastası | Birthday Cake | — | — | — |
+| 🎉 | `party` | Parti | Party | — | — | — |
+| 🎁 | `gift` | Hediye | Gift | — | — | — |
+| 🎊 | `confetti` | Konfeti | Confetti | — | — | — |
+| 🥯 | `simit` | Simit | Sesame Bagel | — | — | — |
+| 🍩 | `donut` | Donut | Donut | — | — | — |
+| 🍮 | `creme_caramel` | Krem Karamel | Caramel Custard | — | — | — |
+| 🧇 | `waffle` | Waffle | Waffle | — | — | — |
+| 🥧 | `pie` | Turta | Pie | — | — | — |
+| 🍦 | `ice_cream_cone` | Külah Dondurma | Ice Cream Cone | — | — | — |
+| 🌽 | `corn` | Mısır | Corn | — | — | — |
+| 🍿 | `popcorn` | Patlamış Mısır | Popcorn | — | — | — |
+| 🧑‍🍳 | `baker` | Pastacı | Baker | — | — | — |
+| 🏪 | `bakery_shop` | Pastane | Bakery | — | — | — |
+| ⚖️ | `scale` | Terazi | Scale | — | — | — |
+| 🥄 | `spoon` | Kaşık | Spoon | — | — | — |
+| ⏲️ | `timer` | Mutfak Saati | Kitchen Timer | — | — | — |
+| 🧺 | `basket` | Piknik Sepeti | Picnic Basket | — | — | — |
+| 🥐 | `croissant` | Kruvasan | Croissant | — | — | — |
+
 ## Fokurdi replikleri ve siparişler
 
 | Anahtar | TR | EN |
@@ -336,6 +387,20 @@
 | `order.o_duck_ferry` | Karşı kıyıya geçmem lazım! | I need to get to the other shore! |
 | `order.o_duck_captain` | Gemiyi kim yönetecek? | Who's going to steer the ship? |
 | `order.o_duck_pirate` | Korsan olmak istiyorum! Gemim nerede? | I want to be a pirate! Where's my ship? |
+| `order.o_mouse_cookie` | Fırından mis gibi kokan, çıtır bir şey istiyorum! | I'd like something crunchy that smells lovely from the oven! |
+| `order.o_mouse_cupcake` | Fırında kabaran küçük bir tatlı yapar mısın? | Can you make a little treat that rises in the oven? |
+| `order.o_mouse_simit` | Kahvaltıda susamlı, halka gibi bir şey yemek istiyorum! | For breakfast I want something ring-shaped with sesame seeds! |
+| `order.o_mouse_creme` | Tabakta titreyen, karamelli bir tatlı var mı? | Is there a wobbly dessert with caramel on top? |
+| `order.o_mouse_pie` | İçi meyveli, kenarı çıtır bir tatlı istiyorum. | I want a dessert with fruit inside and a crunchy crust. |
+| `order.o_mouse_croissant` | Kat kat, hilal şeklinde bir hamur işi istiyorum! | I'd like a flaky pastry shaped like a crescent moon! |
+| `order.o_mouse_birthday` | Bugün benim doğum günüm! Mumlu bir pasta olur mu? | It's my birthday today! Can I have a cake with candles? |
+| `order.o_giraffe_lemonade` | Çok susadım! Hem ekşi hem tatlı bir içecek istiyorum. | I'm so thirsty! I want a drink that's sour and sweet. |
+| `order.o_giraffe_juice` | Meyveden yapılmış bir içecek lütfen! | A drink made from fruit, please! |
+| `order.o_giraffe_snow_cone` | Hava çok sıcak! Kardan yapılmış bir tatlı var mı? | It's so hot! Is there a dessert made of snow? |
+| `order.o_giraffe_cone` | Külahta dondurma istiyorum, erimeden yiyeceğim! | I want ice cream in a cone, and I'll eat it before it melts! |
+| `order.o_giraffe_punch` | Buzlu, meyveli bir içecek yapar mısın? | Can you make an icy fruit drink? |
+| `order.o_giraffe_cocoa` | Üşüdüm! Sıcacık, tatlı bir içecek istiyorum. | I'm cold! I'd like a warm, sweet drink. |
+| `order.o_giraffe_watermelon` | Yaz geldi! Dışı yeşil, içi kırmızı kocaman bir meyve istiyorum! | Summer is here! I want a huge fruit that's green outside and red inside! |
 
 ## Efektler ve müzik
 
@@ -364,4 +429,4 @@
 | `audio/music/lab_winter.ogg` | — (taslak paket) |
 | `audio/music/lab_forest.ogg` | — (taslak paket) |
 
-**Toplam:** 210 öğe ikonu, 1040 seslendirme kaydı (2 dil).
+**Toplam:** 256 öğe ikonu, 1252 seslendirme kaydı (2 dil).

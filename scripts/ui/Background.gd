@@ -1,6 +1,7 @@
 class_name Background
 extends Control
-## Laboratuvar arka planı (placeholder): sıcak pastel duvar, raflar, pencere; uzay temasında yıldızlar, okyanusta yosun ve kabarcıklar.
+## Laboratuvar arka planı (placeholder): sıcak pastel duvar, raflar, pencere; uzay temasında yıldızlar, okyanusta yosun ve kabarcıklar,
+## Tatlı Mutfağı'nda fırın, buhar ve parti flaması.
 
 var theme_name := "home"
 var _stars: Array[Vector3] = []
@@ -26,7 +27,7 @@ func set_theme_name(n: String) -> void:
 
 
 func _process(delta: float) -> void:
-	if theme_name == "space" or theme_name == "ocean":
+	if theme_name in ["space", "ocean", "bakery"]:
 		_t += delta
 		queue_redraw()
 
@@ -85,6 +86,53 @@ func _draw() -> void:
 			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("f0dcae"))
 			for c in [Vector3(0.24, 0.74, 26), Vector3(0.28, 0.74, 18), Vector3(0.72, 0.74, 24), Vector3(0.76, 0.74, 16)]:
 				draw_circle(Vector2(c.x * w, c.y * h), c.z, Color("f59a8b"))
+		"bakery":
+			_gradient(Color("fff4ea"), Color("ffdbe3"))
+			# fayans şeridi: tezgâhın üstünde pastel kareler
+			var tile := 36.0
+			var ty := h * 0.52
+			for row in int((h * 0.74 - ty) / tile) + 1:
+				for col in int(w / tile) + 1:
+					if (row + col) % 2 == 0:
+						draw_rect(Rect2(col * tile, ty + row * tile, tile - 2, tile - 2), Color(1, 1, 1, 0.5))
+			# üstte parti flaması (sol ve sağ düğme gruplarının arasında)
+			var fx0 := w * 0.27
+			var fx1 := w * 0.64
+			draw_line(Vector2(fx0, h * 0.045), Vector2(fx1, h * 0.045), Color("c98c5a"), 3.0)
+			var nf := 9
+			for k in nf:
+				var x := fx0 + (fx1 - fx0) * (k + 0.1) / nf
+				var tri := PackedVector2Array([Vector2(x, h * 0.045), Vector2(x + 34, h * 0.045), Vector2(x + 17, h * 0.045 + 40)])
+				draw_colored_polygon(tri, Color.from_hsv(fmod(0.95 + k * 0.13, 1.0), 0.35, 1.0))
+			# Fokurdi ile müşteri kapısı arasında, rafın altında fırın: kapak camında turuncu ışık, üstünden süzülen buhar
+			# (solda kategori düğmeleri ve tanıtım balonu örterdi)
+			var ov := Rect2(w * 0.595, h * 0.47, w * 0.15, h * 0.27)
+			draw_style_box(UI.box(Color("fbf6f1"), 20, 6, Color("d9c2b2")), ov)
+			for k in 3:
+				draw_circle(ov.position + Vector2(ov.size.x * (0.25 + k * 0.25), ov.size.y * 0.13), 8, Color("d9c2b2"))
+			var glass := Rect2(ov.position + Vector2(ov.size.x * 0.12, ov.size.y * 0.3), Vector2(ov.size.x * 0.76, ov.size.y * 0.55))
+			draw_style_box(UI.box(Color("ffc27a"), 14, 4, Color("c98c5a")), glass)
+			draw_rect(Rect2(glass.position + Vector2(8, glass.size.y * 0.62), Vector2(glass.size.x - 16, 5)), Color("e89b52"))
+			for i in 3:
+				var p := fmod(_t * 0.22 + i / 3.0, 1.0)
+				var c := Vector2(ov.position.x + ov.size.x * (0.3 + i * 0.2) + sin(_t * 1.4 + i * 2.0) * 7.0, ov.position.y - 6 - p * h * 0.09)
+				draw_circle(c, 8 + p * 12, Color(1, 1, 1, 0.6 * (1.0 - p)))
+			# fırının üstündeki rafta kek standı ve kavanozlar
+			var sy := h * 0.34
+			draw_rect(Rect2(w * 0.6, sy, w * 0.13, 10), Color("c98c5a"))
+			var st := Vector2(w * 0.625, sy)
+			draw_rect(Rect2(st + Vector2(-4, -12), Vector2(8, 12)), Color("e7d3c4"))
+			draw_rect(Rect2(st + Vector2(-34, -16), Vector2(68, 6)), Color("e7d3c4"))
+			draw_circle(st + Vector2(0, -34), 22, Color("f7a8b8"))
+			draw_circle(st + Vector2(0, -58), 7, Color("e0475e"))
+			for k in 2:
+				var jx := w * (0.67 + k * 0.035)
+				var jc := Color("ffe08a") if k == 0 else Color("b9e3ff")
+				draw_rect(Rect2(jx, sy - 40, 28, 40), jc)
+				draw_rect(Rect2(jx - 2, sy - 48, 32, 9), Color("e89b52"))
+			# tezgâh
+			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("f3c9ae"))
+			draw_rect(Rect2(0, h * 0.74, w, 12), Color("e7ab8c"))
 		"night":
 			_gradient(Color("f4efe9"), Color("e8e0d6"))
 		"map":
