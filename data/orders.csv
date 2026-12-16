@@ -56,3 +56,17 @@ o_hamster_map,hamster,map,30,2
 o_hamster_rooster,hamster,rooster,32,3
 o_hedgehog_whale,hedgehog,whale,30,2
 o_hedgehog_sabertooth,hedgehog,sabertooth,34,3
+o_otter_coral,otter,coral,20,1
+o_otter_mask,otter,diving_mask,20,1
+o_otter_tropical,otter,tropical_fish,22,2
+o_otter_kelp,otter,kelp,22,1
+o_otter_anglerfish,otter,anglerfish,24,2
+o_otter_jellyfish,otter,jellyfish,24,2
+o_otter_pearl,otter,pearl,26,3
+o_otter_mermaid,otter,mermaid,30,3
+o_duck_ship,duck,ship,20,2
+o_duck_sailboat,duck,sailboat,24,2
+o_duck_lifebuoy,duck,lifebuoy,24,1
+o_duck_ferry,duck,ferry,26,2
+o_duck_captain,duck,captain,26,2
+o_duck_pirate,duck,pirate_ship,30,3

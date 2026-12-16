@@ -1,6 +1,6 @@
 class_name Background
 extends Control
-## Laboratuvar arka planı (placeholder): sıcak pastel duvar, raflar, pencere; uzay temasında yıldızlar.
+## Laboratuvar arka planı (placeholder): sıcak pastel duvar, raflar, pencere; uzay temasında yıldızlar, okyanusta yosun ve kabarcıklar.
 
 var theme_name := "home"
 var _stars: Array[Vector3] = []
@@ -26,7 +26,7 @@ func set_theme_name(n: String) -> void:
 
 
 func _process(delta: float) -> void:
-	if theme_name == "space":
+	if theme_name == "space" or theme_name == "ocean":
 		_t += delta
 		queue_redraw()
 
@@ -60,6 +60,31 @@ func _draw() -> void:
 					var ang := -PI * 0.9 + a * PI * 0.2
 					draw_line(Vector2(px + 10, h * 0.42), Vector2(px + 10, h * 0.42) + Vector2(cos(ang), sin(ang) * 0.6) * 60.0, Color("5f9e4f"), 9.0)
 			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("c9b48a"))
+		"ocean":
+			_gradient(Color("d4f1fb"), Color("6fbfdc"))
+			# yukarıdan süzülen ışık huzmeleri
+			for k in 4:
+				var x0 := w * (0.14 + k * 0.24)
+				draw_colored_polygon(PackedVector2Array([Vector2(x0 - 30, 0), Vector2(x0 + 40, 0), Vector2(x0 + 150, h * 0.74), Vector2(x0 + 30, h * 0.74)]), Color(1, 1, 1, 0.13))
+			# iki kenarda sallanan dev yosunlar (ortada Fokurdi ve müşteri kapısı serbest kalır)
+			for base_x in [w * 0.03, w * 0.08, w * 0.16, w * 0.9, w * 0.96]:
+				var pts := PackedVector2Array()
+				for j in 9:
+					var y := h * 0.74 - j * h * 0.075
+					pts.append(Vector2(base_x + sin(_t * 1.2 + j * 0.7 + base_x) * (6 + j * 2.0), y))
+				draw_polyline(pts, Color("3f9a6b"), 12.0, true)
+				for j in range(2, 9, 2):
+					draw_circle(pts[j] + Vector2(9, 0), 9, Color("58b37f"))
+			# yükselen kabarcıklar
+			for i in 24:
+				var s := _stars[i]
+				var y := h * 0.74 - fmod(s.y * h + _t * (18.0 + s.z * 10.0), h * 0.74)
+				var x := s.x * w + sin(_t * 2.0 + s.x * 20.0) * 6.0
+				draw_arc(Vector2(x, y), 3.0 + s.z * 2.0, 0, TAU, 16, Color(1, 1, 1, 0.55), 2.0, true)
+			# kumlu dip ve mercanlar
+			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("f0dcae"))
+			for c in [Vector3(0.24, 0.74, 26), Vector3(0.28, 0.74, 18), Vector3(0.72, 0.74, 24), Vector3(0.76, 0.74, 16)]:
+				draw_circle(Vector2(c.x * w, c.y * h), c.z, Color("f59a8b"))
 		"night":
 			_gradient(Color("f4efe9"), Color("e8e0d6"))
 		"map":

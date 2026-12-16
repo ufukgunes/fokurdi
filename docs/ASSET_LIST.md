@@ -130,6 +130,57 @@
 | 🪢 | `spacewalk` | Uzay Yürüyüşü | Spacewalk | — | — | — |
 | 🎇 | `meteor_shower` | Meteor Yağmuru | Meteor Shower | — | — | — |
 
+## Okyanus Laboratuvarı — 46 öğe (taslak — henüz satışta değil)
+
+| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
+|---|---|---|---|---|---|---|
+| 🫧 | `underwater` | Deniz Altı | Under the Sea | — | — | — |
+| 🐙 | `octopus` | Ahtapot | Octopus | — | — | — |
+| 🐬 | `dolphin` | Yunus | Dolphin | — | — | — |
+| 🧂 | `salt` | Tuz | Salt | — | — | — |
+| 🪸 | `coral` | Mercan | Coral | — | — | — |
+| 🐠 | `tropical_fish` | Tropik Balık | Tropical Fish | — | — | — |
+| 🐡 | `pufferfish` | Balon Balığı | Pufferfish | — | — | — |
+| 🎏 | `rainbow_fish` | Gökkuşağı Balığı | Rainbow Fish | — | — | — |
+| 🦠 | `plankton` | Plankton | Plankton | — | — | — |
+| 🦐 | `shrimp` | Karides | Shrimp | — | — | — |
+| 🦞 | `lobster` | Istakoz | Lobster | — | — | — |
+| 🦪 | `oyster` | İstiridye | Oyster | — | — | — |
+| ⚪ | `pearl` | İnci | Pearl | — | — | — |
+| 🧽 | `sponge` | Deniz Süngeri | Sea Sponge | — | — | — |
+| 🪼 | `jellyfish` | Denizanası | Jellyfish | — | — | — |
+| 🖋️ | `ink` | Mürekkep | Ink | — | — | — |
+| 🏮 | `anglerfish` | Fener Balığı | Anglerfish | — | — | — |
+| 🎋 | `kelp` | Dev Yosun | Giant Kelp | — | — | — |
+| 🤿 | `diving_mask` | Dalış Maskesi | Diving Mask | — | — | — |
+| ⚓ | `anchor` | Çapa | Anchor | — | — | — |
+| 🚢 | `ship` | Gemi | Ship | — | — | — |
+| ⛵ | `sailboat` | Yelkenli | Sailboat | — | — | — |
+| 🚤 | `speedboat` | Sürat Teknesi | Speedboat | — | — | — |
+| ⛴️ | `ferry` | Vapur | Ferry | — | — | — |
+| 🛳️ | `cruise_ship` | Yolcu Gemisi | Cruise Ship | — | — | — |
+| 🛟 | `lifebuoy` | Can Simidi | Life Ring | — | — | — |
+| 🧑‍✈️ | `captain` | Kaptan | Captain | — | — | — |
+| 🕊️ | `seagull` | Martı | Seagull | — | — | — |
+| 🎣 | `fishing_rod` | Olta | Fishing Rod | — | — | — |
+| 🪙 | `treasure` | Hazine | Treasure | — | — | — |
+| 🏴‍☠️ | `pirate_ship` | Korsan Gemisi | Pirate Ship | — | — | — |
+| 🦜 | `parrot` | Papağan | Parrot | — | — | — |
+| 🧜‍♀️ | `mermaid` | Deniz Kızı | Mermaid | — | — | — |
+| 🔱 | `trident` | Üç Dişli Mızrak | Trident | — | — | — |
+| 🏄 | `surfer` | Sörfçü | Surfer | — | — | — |
+| 🏊 | `swimmer` | Yüzücü | Swimmer | — | — | — |
+| 🦭 | `seal` | Fok | Seal | — | — | — |
+| ✈️ | `seaplane` | Deniz Uçağı | Seaplane | — | — | — |
+| ⛱️ | `beach_umbrella` | Plaj Şemsiyesi | Beach Umbrella | — | — | — |
+| 🔦 | `dive_light` | Dalış Feneri | Dive Light | — | — | — |
+| 🛶 | `canoe` | Kano | Canoe | — | — | — |
+| 🩱 | `swimsuit` | Mayo | Swimsuit | — | — | — |
+| 🥽 | `goggles` | Yüzücü Gözlüğü | Swim Goggles | — | — | — |
+| 🥥 | `coconut` | Hindistan Cevizi | Coconut | — | — | — |
+| 🪣 | `bucket` | Kova | Bucket | — | — | — |
+| 💦 | `splash` | Su Sıçraması | Splash | — | — | — |
+
 ## Dinozor Laboratuvarı — 46 öğe
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
@@ -271,6 +322,20 @@
 | `order.o_hamster_rooster` | T-Rex'in bugün yaşayan akrabası kim, sabahları öter? | Which living relative of T. rex crows in the morning? |
 | `order.o_hedgehog_whale` | Denizde yaşayan en büyük memeliyi görmek istiyorum! | I want to see the biggest mammal in the sea! |
 | `order.o_hedgehog_sabertooth` | Mamutların zamanında kocaman dişli bir kedi var mıydı? | Was there a cat with huge teeth back in mammoth times? |
+| `order.o_otter_coral` | Denizin altında taşa benzeyen bir hayvan varmış, görebilir miyim? | They say there's an animal under the sea that looks like a rock. Can I see it? |
+| `order.o_otter_mask` | Su altında gözlerimi açıp etrafı görmek istiyorum! | I want to open my eyes underwater and look around! |
+| `order.o_otter_tropical` | Rengârenk bir balık arkadaş arıyorum! | I'm looking for a colorful fish friend! |
+| `order.o_otter_kelp` | Su altında saklanacak bir orman lazım! | I need an underwater forest to hide in! |
+| `order.o_otter_anglerfish` | Karanlık denizde ışık taşıyan balığı arıyorum. | I'm looking for the fish that carries a light in the dark sea. |
+| `order.o_otter_jellyfish` | Camdan yapılmış gibi görünen, yüzen bir hayvan var mı? | Is there a floating animal that looks like it's made of glass? |
+| `order.o_otter_pearl` | İstiridyenin sakladığı hazineyi bulabilir misin? | Can you find the treasure an oyster hides? |
+| `order.o_otter_mermaid` | Deniz altındaki şatoda kim yaşıyor acaba? | I wonder who lives in the castle under the sea? |
+| `order.o_duck_ship` | Denizde yüzen kocaman bir şey yapar mısın? | Can you make something huge that floats on the sea? |
+| `order.o_duck_sailboat` | Rüzgârla giden bir tekne istiyorum! | I want a boat that goes with the wind! |
+| `order.o_duck_lifebuoy` | Yüzmeyi öğrenirken neye tutunayım? | What can I hold on to while I learn to swim? |
+| `order.o_duck_ferry` | Karşı kıyıya geçmem lazım! | I need to get to the other shore! |
+| `order.o_duck_captain` | Gemiyi kim yönetecek? | Who's going to steer the ship? |
+| `order.o_duck_pirate` | Korsan olmak istiyorum! Gemim nerede? | I want to be a pirate! Where's my ship? |
 
 ## Efektler ve müzik
 
@@ -299,4 +364,4 @@
 | `audio/music/lab_winter.ogg` | — (taslak paket) |
 | `audio/music/lab_forest.ogg` | — (taslak paket) |
 
-**Toplam:** 164 öğe ikonu, 828 seslendirme kaydı (2 dil).
+**Toplam:** 210 öğe ikonu, 1040 seslendirme kaydı (2 dil).
