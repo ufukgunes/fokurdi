@@ -70,3 +70,17 @@ o_duck_lifebuoy,duck,lifebuoy,24,1
 o_duck_ferry,duck,ferry,26,2
 o_duck_captain,duck,captain,26,2
 o_duck_pirate,duck,pirate_ship,30,3
+o_badger_socks,badger,socks,20,1
+o_badger_scarf,badger,scarf,20,1
+o_badger_soup,badger,soup,22,2
+o_badger_teapot,badger,teapot,24,2
+o_badger_candle,badger,candle,24,2
+o_badger_teddy,badger,teddy,26,2
+o_badger_coat,badger,coat,28,3
+o_beaver_skis,beaver,skis,20,1
+o_beaver_hockey,beaver,hockey,22,2
+o_beaver_curling,beaver,curling,24,2
+o_beaver_snowboard,beaver,snowboarder,26,2
+o_beaver_cable_car,beaver,cable_car,26,2
+o_beaver_sled_dog,beaver,sled_dog,28,2
+o_beaver_medal,beaver,medal,30,3

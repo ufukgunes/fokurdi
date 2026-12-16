@@ -232,6 +232,57 @@
 | 🗺️ | `map` | Harita | Map | — | — | — |
 | 🧭 | `compass` | Pusula | Compass | — | — | — |
 
+## Kış Laboratuvarı — 46 öğe (taslak — henüz satışta değil)
+
+| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
+|---|---|---|---|---|---|---|
+| 🌨️ | `winter` | Kış | Winter | — | — | — |
+| 🐧 | `penguin` | Penguen | Penguin | — | — | — |
+| 🛷 | `sled` | Kızak | Sled | — | — | — |
+| ⛸️ | `ice_skate` | Buz Pateni | Ice Skates | — | — | — |
+| 🐻‍❄️ | `polar_bear` | Kutup Ayısı | Polar Bear | — | — | — |
+| 🦌 | `reindeer` | Ren Geyiği | Reindeer | — | — | — |
+| 🐺 | `wolf` | Kurt | Wolf | — | — | — |
+| 🐕 | `sled_dog` | Kızak Köpeği | Sled Dog | — | — | — |
+| 🦊 | `arctic_fox` | Kutup Tilkisi | Arctic Fox | — | — | — |
+| 🐒 | `snow_monkey` | Kar Maymunu | Snow Monkey | — | — | — |
+| 🦢 | `swan` | Kuğu | Swan | — | — | — |
+| 🐳 | `beluga` | Beluga | Beluga Whale | — | — | — |
+| 💤 | `hibernation` | Kış Uykusu | Hibernation | — | — | — |
+| 🦇 | `bat` | Yarasa | Bat | — | — | — |
+| 🌐 | `poles` | Kutuplar | The Poles | — | — | — |
+| 🐑 | `sheep` | Koyun | Sheep | — | — | — |
+| 🐂 | `musk_ox` | Misk Öküzü | Musk Ox | — | — | — |
+| 🧶 | `wool` | Yün | Yarn | — | — | — |
+| 🧣 | `scarf` | Atkı | Scarf | — | — | — |
+| 🧤 | `gloves` | Eldiven | Gloves | — | — | — |
+| 🧦 | `socks` | Yün Çorap | Wool Socks | — | — | — |
+| 🧥 | `coat` | Mont | Puffy Coat | — | — | — |
+| 🥾 | `boots` | Bot | Boots | — | — | — |
+| 🐐 | `mountain_goat` | Dağ Keçisi | Mountain Goat | — | — | — |
+| 👵 | `knitter` | Örgücü Nine | Knitting Grandma | — | — | — |
+| 🧸 | `teddy` | Oyuncak Ayı | Teddy Bear | — | — | — |
+| 🎿 | `skis` | Kayak | Skis | — | — | — |
+| ⛷️ | `skier` | Kayakçı | Skier | — | — | — |
+| 🏂 | `snowboarder` | Snowboardcu | Snowboarder | — | — | — |
+| 🏒 | `hockey` | Buz Hokeyi | Ice Hockey | — | — | — |
+| 🥌 | `curling` | Curling Taşı | Curling Stone | — | — | — |
+| 🚠 | `cable_car` | Teleferik | Cable Car | — | — | — |
+| 🥇 | `medal` | Madalya | Medal | — | — | — |
+| 🔔 | `sleigh_bell` | Kızak Çanı | Sleigh Bell | — | — | — |
+| 🌰 | `chestnut` | Kestane | Chestnut | — | — | — |
+| 🍲 | `soup` | Çorba | Soup | — | — | — |
+| 🫖 | `teapot` | Demlik | Teapot | — | — | — |
+| 🥔 | `potato` | Patates | Potato | — | — | — |
+| 🍠 | `roasted_potato` | Közde Patates | Roasted Potato | — | — | — |
+| 🍊 | `mandarin` | Mandalina | Mandarin | — | — | — |
+| 🥕 | `carrot` | Havuç | Carrot | — | — | — |
+| 🕯️ | `candle` | Mum | Candle | — | — | — |
+| 🔍 | `magnifier` | Büyüteç | Magnifying Glass | — | — | — |
+| 🚜 | `snowplow` | Kar Küreme Aracı | Snowplow | — | — | — |
+| 🏯 | `ice_palace` | Buz Sarayı | Ice Palace | — | — | — |
+| 😮‍💨 | `breath_cloud` | Nefes Buharı | Frosty Breath | — | — | — |
+
 ## Müşteriler, şapkalar ve arka planlar
 
 Ölçüler ve stil: `docs/ART_GUIDE.md`. Fokurdi (maskot) kodla çiziliyor; son çizimi için rehberdeki bölüme bakın.
@@ -249,6 +300,8 @@
 | 🦔 | `art/customers/hedgehog.png` | Meraklı Kirpi | — |
 | 🦦 | `art/customers/otter.png` | Dalgıç Su Samuru | — |
 | 🦆 | `art/customers/duck.png` | Denizci Ördek | — |
+| 🦡 | `art/customers/badger.png` | Uykucu Porsuk | — |
+| 🦫 | `art/customers/beaver.png` | Sporcu Kunduz | — |
 | 🌸 | `art/hats/hat_flower.png` | Çiçek | — |
 | 🎀 | `art/hats/bow.png` | Fiyonk | — |
 | 🧢 | `art/hats/hat_cap.png` | Kep | — |
@@ -259,6 +312,7 @@
 | 🛸 | `art/hats/hat_ufo.png` | Uzay Şapkası | — |
 | 🤠 | `art/hats/hat_explorer.png` | Kâşif Şapkası | — |
 | 🐙 | `art/hats/hat_octopus.png` | Ahtapot Şapka | — |
+| 🐧 | `art/hats/hat_penguin.png` | Penguen Şapka | — (taslak paket) |
 | 🖼️ | `art/backgrounds/home.png` | Ev Laboratuvarı | — |
 | 🖼️ | `art/backgrounds/color.png` | Renk Kazanı | — |
 | 🖼️ | `art/backgrounds/space.png` | Uzay Laboratuvarı | — |
@@ -375,6 +429,20 @@
 | `order.o_duck_ferry` | Karşı kıyıya geçmem lazım! | I need to get to the other shore! |
 | `order.o_duck_captain` | Gemiyi kim yönetecek? | Who's going to steer the ship? |
 | `order.o_duck_pirate` | Korsan olmak istiyorum! Gemim nerede? | I want to be a pirate! Where's my ship? |
+| `order.o_badger_socks` | Ayaklarım buz gibi! Yumuşacık bir şey giyebilir miyim? | My feet are freezing! Can I put on something soft? |
+| `order.o_badger_scarf` | Rüzgâr boynumu üşütüyor. Ne sarabilirim? | The wind is chilling my neck. What can I wrap around it? |
+| `order.o_badger_soup` | Kaşıkla içilen sıcacık bir yemek istiyorum. | I'd like a warm meal you eat with a spoon. |
+| `order.o_badger_teapot` | Misafirlerime sıcak çay demlemek istiyorum! | I want to brew hot tea for my guests! |
+| `order.o_badger_candle` | Kış geceleri çok uzun. Küçük bir ışık lazım. | Winter nights are so long. I need a little light. |
+| `order.o_badger_teddy` | Kış uykusunda sarılacak yumuşak bir arkadaş istiyorum. | I want a soft friend to cuddle while I hibernate. |
+| `order.o_badger_coat` | Dışarısı çok soğuk! İçi havayla dolu, kabarık bir şey giymek istiyorum. | It's so cold outside! I want to wear something puffy that's full of air. |
+| `order.o_beaver_skis` | Karlı tepeden kayarak inmek istiyorum! | I want to slide down the snowy hill! |
+| `order.o_beaver_hockey` | Donmuş gölde sopayla oynanan bir oyun var mı? | Is there a game you play with a stick on a frozen lake? |
+| `order.o_beaver_curling` | Buzun üstünde kayan ağır bir taş lazım! | I need a heavy stone that slides across the ice! |
+| `order.o_beaver_snowboard` | Karda sörf yapmak istiyorum! | I want to surf on the snow! |
+| `order.o_beaver_cable_car` | Dağın tepesine yürümeden nasıl çıkarım? | How can I get to the top of the mountain without walking? |
+| `order.o_beaver_sled_dog` | Kızağımı çekecek güçlü bir arkadaş arıyorum. | I'm looking for a strong friend to pull my sled. |
+| `order.o_beaver_medal` | Yarışı kazandım! Boynuma ne takacaksın? | I won the race! What will you hang around my neck? |
 
 ## Efektler ve müzik
 
@@ -403,4 +471,4 @@
 | `audio/music/lab_winter.ogg` | — (taslak paket) |
 | `audio/music/lab_forest.ogg` | — (taslak paket) |
 
-**Toplam:** 210 öğe ikonu, 11 müşteri, 10 şapka, 11 arka plan, 1040 seslendirme kaydı (2 dil).
+**Toplam:** 256 öğe ikonu, 13 müşteri, 11 şapka, 11 arka plan, 1252 seslendirme kaydı (2 dil).
