@@ -26,7 +26,7 @@ func _ready() -> void:
 	v.add_child(c)
 	_fok = Fokurdi.new()
 	c.add_child(_fok)
-	_fok.hat_icon = GameData.hat(SaveManager.equipped_hat()).get("icon", "")
+	_fok.hat_id = SaveManager.equipped_hat()
 	var lbl := UI.label(Loc.t("ui.sleep"), 38, Color("f2e9c9"))
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(lbl)

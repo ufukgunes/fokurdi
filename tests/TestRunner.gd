@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack", "test_art_hooks",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -1085,6 +1085,16 @@ func test_asset_filenames_known() -> void:
 	for f in _asset_names("res://art/items"):
 		if not full.items.has(f):
 			bad.append("art/items/" + f)
+	for f in _asset_names("res://art/customers"):
+		if not full.customers.has(f):
+			bad.append("art/customers/" + f)
+	for f in _asset_names("res://art/hats"):
+		if full.hat(f).is_empty():
+			bad.append("art/hats/" + f)
+	var themes := preload("res://tools/AssetList.gd").background_themes(full.pack_ids)
+	for f in _asset_names("res://art/backgrounds"):
+		if not themes.has(f):
+			bad.append("art/backgrounds/" + f)
 	for lang in ["tr", "en"]:
 		for f in _asset_names("res://audio/voice/" + lang):
 			if not (full.items.has(f) or full.strings[lang].has(f)):
@@ -1104,6 +1114,41 @@ func test_asset_filenames_known() -> void:
 	ic.set_item("fire")
 	check(ic.item_id == "fire" and ic._glyph != null and ic._glyph.text == GameData.icon("fire"), "set_item ikonu değiştirir")
 	ic.queue_free()
+
+
+func test_art_hooks() -> void:
+	# Müşteri, şapka ve arka plan çizimleri: dosya varsa emoji etiketi resme döner, yoksa emoji kalır.
+	# Var olan içe aktarılmış bir PNG (uygulama simgesi) gerçek bir çizim yerine kullanılır.
+	check(UI.art("icon", "icon_square_ios") != null and UI.art("hats", "yok_boyle_sapka") == null and UI.art("hats", "") == null,
+		"UI.art yalnız içe aktarılmış dosyayı bulur")
+	var box := VBoxContainer.new()
+	add_child(box)
+	var l := UI.emoji_label("🎩", 70)
+	box.add_child(l)
+	var h_emoji := l.get_combined_minimum_size().y
+	UI.set_art(l, "icon", "icon_square_ios", "🎩")
+	var pic: TextureRect = l.get_node_or_null("Art")
+	check(l.text == "" and pic != null and pic.visible and pic.texture != null, "çizim varsa emoji yerine resim")
+	check(l.get_combined_minimum_size().y >= h_emoji, "kapsayıcıdaki etiket resimle küçülmez")
+	UI.set_art(l, "hats", "yok_boyle_sapka", "👑")
+	check(l.text == "👑" and not pic.visible, "çizim yoksa emoji geri gelir")
+	box.queue_free()
+	# Fokurdi şapkası id ile: emoji wardrobe.csv'den
+	var f := Fokurdi.new()
+	add_child(f)
+	var hat: Dictionary = GameData.wardrobe[0]
+	f.hat_id = hat.id
+	check(f._hat.text == hat.icon, "Fokurdi.hat_id şapkanın emojisini giydirir")
+	f.hat_id = ""
+	check(f._hat.text == "", "şapkasız Fokurdi")
+	f.queue_free()
+	# Arka plan: çizim ekranı doldurur, oran korunur, kenarlar eşit kırpılır
+	var r := Background.cover_rect(Vector2(2560, 1440), Vector2(1280, 960))
+	check(r.size.y == 960.0 and is_equal_approx(r.size.x, 1706.6667) and is_equal_approx(r.position.x, -213.3333) and r.position.y == 0.0,
+		"4:3 ekranda yanlar kırpılır %s" % [r])
+	r = Background.cover_rect(Vector2(2560, 1440), Vector2(1560, 720))
+	check(r.size.x == 1560.0 and r.position.x == 0.0 and r.position.y < 0.0 and is_equal_approx(r.position.y * 2.0 + r.size.y, 720.0),
+		"geniş telefonda üst ve alt eşit kırpılır %s" % [r])
 
 
 ## Klasördeki varlık adları (uzantısız; .import ve .uid atlanır). Klasör yoksa boş.

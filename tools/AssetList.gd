@@ -10,6 +10,16 @@ const SFX := ["blup", "tap", "mix", "ding", "known", "discover", "big_discover",
 	"drop", "pop", "whoosh", "snore"]
 
 
+## Arka plan temaları (Main.gd): her paketin laboratuvarı (paket id'si; "color" Renk Kazanı), harita,
+## Ebeveyn Alanı ("night"), Tarif Kitabı ve Gardırop ("plain"). Son çizim: art/backgrounds/<tema>.png
+static func background_themes(pack_ids: Array) -> Array[String]:
+	var out: Array[String] = []
+	for p in pack_ids:
+		out.append(String(p))
+	out.append_array(["map", "night", "plain"])
+	return out
+
+
 ## Müzik parçaları paketlerden türetilir (Main.gd: laboratuvar "lab_<paket>", Renk Kazanı "color").
 ## Elle yazılmış liste Dinozor yayına girince lab_dino'yu kaçırmıştı.
 static func music_tracks(pack_ids: Array) -> Array[String]:
@@ -52,6 +62,22 @@ func _ready() -> void:
 					voice[lang].append("%s/fact.%s.ogg\t%s" % [lang, id, fact])
 		md.append("")
 
+	md.append("## Müşteriler, şapkalar ve arka planlar")
+	md.append("")
+	md.append("Ölçüler ve stil: `docs/ART_GUIDE.md`. Fokurdi (maskot) kodla çiziliyor; son çizimi için rehberdeki bölüme bakın.")
+	md.append("")
+	md.append("| İkon | Dosya | TR | Durum |")
+	md.append("|---|---|---|---|")
+	for c in GameData.customers:
+		md.append("| %s | `art/customers/%s.png` | %s | %s |" % [GameData.customers[c].icon, c, Loc.t("customer." + c, "tr"), _has("res://art/customers/%s.png" % c)])
+	for h in GameData.wardrobe:
+		var hd := " (taslak paket)" if h.pack != "" and GameData.packs.get(h.pack, {}).get("status", "") == "soon" else ""
+		md.append("| %s | `art/hats/%s.png` | %s | %s%s |" % [h.icon, h.id, Loc.t("hat." + String(h.id), "tr"), _has("res://art/hats/%s.png" % h.id), hd])
+	for t in background_themes(GameData.pack_ids):
+		var td := " (taslak paket)" if GameData.packs.has(t) and GameData.packs[t].status == "soon" else ""
+		md.append("| %s | `art/backgrounds/%s.png` | %s | %s%s |" % ["🖼️", t, _theme_name(t), _has("res://art/backgrounds/%s.png" % t), td])
+	md.append("")
+
 	md.append("## Fokurdi replikleri ve siparişler")
 	md.append("")
 	var keys: Array = VOICE_LINES.duplicate()
@@ -79,13 +105,24 @@ func _ready() -> void:
 	var total_voice := 0
 	for lang in voice:
 		total_voice += voice[lang].size() - 1
-	md.append("**Toplam:** %d öğe ikonu, %d seslendirme kaydı (%d dil)." % [GameData.item_ids.size(), total_voice, voice.size()])
+	md.append("**Toplam:** %d öğe ikonu, %d müşteri, %d şapka, %d arka plan, %d seslendirme kaydı (%d dil)." % [
+		GameData.item_ids.size(), GameData.customers.size(), GameData.wardrobe.size(),
+		background_themes(GameData.pack_ids).size(), total_voice, voice.size()])
 
 	_write("res://docs/ASSET_LIST.md", "\n".join(md) + "\n")
 	for lang in voice:
 		_write("res://docs/voice_%s.tsv" % lang, "\n".join(voice[lang]) + "\n")
 	print("Yazıldı: docs/ASSET_LIST.md, docs/voice_*.tsv (%d kayıt)" % total_voice)
 	get_tree().quit()
+
+
+func _theme_name(t: String) -> String:
+	match t:
+		"map": return "Harita"
+		"night": return "Ebeveyn Alanı"
+		"plain": return "Tarif Kitabı ve Gardırop"
+		"color": return "Renk Kazanı"
+	return Loc.t("pack." + t, "tr")
 
 
 func _has(path: String) -> String:

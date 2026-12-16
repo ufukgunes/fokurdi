@@ -67,11 +67,12 @@ func _ready() -> void:
 	rv.add_child(_target_stars)
 	_cat = UI.emoji_label(GameData.customers.get("cat", {}).get("icon", "🐱"), 150)
 	_cat.custom_minimum_size = Vector2(200, 180)
+	UI.set_art(_cat, "customers", "cat", _cat.text)
 	cat_box.add_child(_cat)
 
 	_fok = Fokurdi.new()
 	add_child(_fok)
-	_fok.hat_icon = GameData.hat(SaveManager.equipped_hat()).get("icon", "")
+	_fok.hat_id = SaveManager.equipped_hat()
 
 	_dots = HBoxContainer.new()
 	_dots.alignment = BoxContainer.ALIGNMENT_CENTER
