@@ -16,6 +16,11 @@ import tempfile
 
 from PIL import Image
 
+# Konsol UTF-8 değilse (Windows'ta çıktı bir dosyaya/boruya gidince cp1252) Türkçe iletiler betiği düşürmesin.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_printables import ROOT, find_browser, mascot_svg  # noqa: E402
 
@@ -57,6 +62,8 @@ def render(html_text, name, w, h, out_png):
         f.write(html_text)
     tmp_png = os.path.join(BUILD, name + "_rgba.png")
     for attempt in range(3):  # başsız Edge ara sıra takılır: süreç ağacını kapatıp yeniden dene
+        if os.path.exists(tmp_png):
+            os.remove(tmp_png)
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
             proc = subprocess.Popen([find_browser(), "--headless", "--disable-gpu", "--hide-scrollbars",
                                      "--force-device-scale-factor=1", "--allow-file-access-from-files",
@@ -72,6 +79,8 @@ def render(html_text, name, w, h, out_png):
                     subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
                 else:
                     proc.kill()
+                if _png_ok(tmp_png, w, h):  # görüntüyü yazıp kapanmayı unutmuş: sonuç geçerli
+                    break
                 print("tarayıcı takıldı, yeniden deneniyor:", name)
     else:
         sys.exit("tarayıcı yanıt vermedi: " + name)
@@ -80,7 +89,17 @@ def render(html_text, name, w, h, out_png):
     os.makedirs(os.path.dirname(out_png), exist_ok=True)
     im.save(out_png, optimize=True)
     os.remove(tmp_png)
+    os.remove(page)
     print("%s (%dx%d, %d KB)" % (out_png, w, h, os.path.getsize(out_png) // 1024))
+
+
+def _png_ok(path, w, h):
+    try:
+        with Image.open(path) as im:
+            im.load()
+            return im.size == (w, h)
+    except Exception:
+        return False
 
 
 def feature_graphic(lang):
