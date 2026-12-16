@@ -18,6 +18,7 @@ godot --headless --path . res://tools/AssetList.tscn     # docs/ASSET_LIST.md + 
 godot --path . res://tools/Perf.tscn                     # ekran kurulum süreleri (değişiklik öncesi/sonrası karşılaştırma)
 godot --headless --path . res://tools/Balance.tscn [-- --pack=space --focus --shelf=10]  # tempo eğrisi: keşif başına deneme sayısı (--shelf: yalnız rafın ilk N öğesi)
 godot --headless --path . -s res://tools/MakeIcons.gd   # art/icon/icon_square.svg -> alfasız iOS simgesi PNG (simge değişince)
+python tools/make_printables.py   # docs/printables/: öğretmen/kreş için basılabilir etkinlik kâğıtları (TR+EN PDF, deney kartları + renk sayfası; Edge/Chrome ile)
 python tools/subset_emoji.py   # yeni emoji eklenince: art/fonts/emoji.ttf yalnız oyunda geçen emojilerle yeniden üretilir (fontTools gerekir)
 ./run_tests.ps1                                           # üç testi birden çalıştırır (maymun 30 sn, rastgele tohum; $env:MONKEY_SEED ile sabitlenir)
 ```
