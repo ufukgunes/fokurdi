@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item",
+		"test_pack_recipes_use_pack_item", "test_music_tracks",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -919,6 +919,15 @@ func test_pack_ingredients() -> void:
 	check(order.slice(1, 3) == ["stone", "sand"], "sonra Fosil'le tarif verenler, kendi sıralarıyla (%s)" % [order])
 	check(order.find("volcano") < order.find("honey") and order.find("water") < order.find("honey"), "sonra diğer yardımcılar, en sonda işe yaramayanlar (%s)" % [order])
 	check(order.size() == 7, "hiçbir öğe gizlenmez")
+
+
+func test_music_tracks() -> void:
+	# Yayındaki her laboratuvarın ve Renk Kazanı'nın müziği var (gerçek ya da yer tutucu); varlık listesi taslaklar dahil hepsini sayar.
+	var tracks := preload("res://tools/AssetList.gd").music_tracks(GameData.pack_ids)
+	check(tracks.has("lab_dino") and tracks.has("lab_space") and tracks.has("color"), "varlık listesi paket müziklerini sayar %s" % [tracks])
+	var released := GameData.pack_ids.filter(func(p): return GameData.packs[p].status != "soon")
+	for t in preload("res://tools/AssetList.gd").music_tracks(released):
+		check(MusicSynth.has_track(t) or ResourceLoader.exists("res://audio/music/%s.ogg" % t), "yayındaki paketin müziği var: %s" % t)
 
 
 func test_pack_recipes_use_pack_item() -> void:

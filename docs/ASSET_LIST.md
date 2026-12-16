@@ -291,7 +291,12 @@
 | `audio/sfx/whoosh.ogg` | — |
 | `audio/sfx/snore.ogg` | — |
 | `audio/music/lab_home.ogg` | — |
-| `audio/music/lab_space.ogg` | — |
 | `audio/music/color.ogg` | — |
+| `audio/music/lab_space.ogg` | — |
+| `audio/music/lab_ocean.ogg` | — (taslak paket) |
+| `audio/music/lab_dino.ogg` | — |
+| `audio/music/lab_bakery.ogg` | — (taslak paket) |
+| `audio/music/lab_winter.ogg` | — (taslak paket) |
+| `audio/music/lab_forest.ogg` | — (taslak paket) |
 
 **Toplam:** 164 öğe ikonu, 828 seslendirme kaydı (2 dil).

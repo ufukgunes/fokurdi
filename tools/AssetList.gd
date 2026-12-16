@@ -8,7 +8,15 @@ const VOICE_LINES := ["ui.hungry", "ui.what_now", "ui.try_yourself", "ui.lets_mi
 	"ui.new_place", "ui.color_ok", "ui.daily_hint", "ui.thanks", "ui.not_this", "ui.lab_complete", "ui.nudge", "ui.who_plays", "ui.color_close", "ui.color_all_done", "ui.locked_elsewhere", "ui.lab_intro", "drop.R", "drop.Y", "drop.B", "drop.W", "drop.K"]
 const SFX := ["blup", "tap", "mix", "ding", "known", "discover", "big_discover", "sneeze", "star", "wrong",
 	"drop", "pop", "whoosh", "snore"]
-const MUSIC := ["lab_home", "lab_space", "color"]
+
+
+## Müzik parçaları paketlerden türetilir (Main.gd: laboratuvar "lab_<paket>", Renk Kazanı "color").
+## Elle yazılmış liste Dinozor yayına girince lab_dino'yu kaçırmıştı.
+static func music_tracks(pack_ids: Array) -> Array[String]:
+	var out: Array[String] = []
+	for p in pack_ids:
+		out.append("color" if p == "color" else "lab_" + p)
+	return out
 
 
 func _ready() -> void:
@@ -63,8 +71,10 @@ func _ready() -> void:
 	md.append("|---|---|")
 	for s in SFX:
 		md.append("| `audio/sfx/%s.ogg` | %s |" % [s, _has("res://audio/sfx/%s.ogg" % s)])
-	for m in MUSIC:
-		md.append("| `audio/music/%s.ogg` | %s |" % [m, _has("res://audio/music/%s.ogg" % m)])
+	for p in GameData.pack_ids:
+		var m: String = music_tracks([p])[0]
+		var draft := " (taslak paket)" if GameData.packs[p].status == "soon" else ""
+		md.append("| `audio/music/%s.ogg` | %s%s |" % [m, _has("res://audio/music/%s.ogg" % m), draft])
 	md.append("")
 	var total_voice := 0
 	for lang in voice:
