@@ -1,6 +1,6 @@
 class_name DiscoveryPopup
 extends Overlay
-## KEŞİF kartı: büyük ikon, sesli isim, ⓘ bilgi kartı. Bilgi modu (kitaptan) tarifi de gösterir.
+## KEŞİF kartı: büyük ikon, sesli isim, ℹ️ bilgi kartı. Bilgi modu (kitaptan) tarifi de gösterir.
 
 var item_id := ""
 var info_mode := false

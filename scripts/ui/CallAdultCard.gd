@@ -34,7 +34,7 @@ func build() -> void:
 	var learn := UI.label(GameData.packs.get(pack, {}).get("learn_icons", ""), 46)
 	learn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	body.add_child(learn)
-	var call_btn := UI.text_button("👨‍👩‍👧  →  🔒", 40)
+	var call_btn := UI.text_button("👨‍👩‍👧  ➡️  🔒", 40)
 	call_btn.custom_minimum_size = Vector2(320, 96)
 	call_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	call_btn.pressed.connect(_call_parent)

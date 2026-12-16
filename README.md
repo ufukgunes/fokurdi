@@ -72,7 +72,7 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 
 ## Dışa aktarma ve satın alma
 
-`export_presets.cfg` üç ön ayar içerir: **Android** (hızlı cihaz denemesi için APK, Gradle'sız; Play eklentisinin yerel kütüphanesi girmez, hata ayıklama derlemesi sahte mağazayı kullanır), **Android (Play)** (mağazaya yüklenecek AAB, Gradle derlemesi, Play Billing dahil; bir kez *Proje > Android Derleme Şablonunu Yükle* gerekir) ve **iOS**. `data/*.csv` dosyaları "keep" içe aktarıcısıyla
+`export_presets.cfg` dört ön ayar içerir: **Android** (hızlı cihaz denemesi için APK, Gradle'sız; Play eklentisinin yerel kütüphanesi girmez, hata ayıklama derlemesi sahte mağazayı kullanır), **Android (Play)** (mağazaya yüklenecek AAB, Gradle derlemesi, Play Billing dahil; bir kez *Proje > Android Derleme Şablonunu Yükle* gerekir), **iOS** ve **Web (deneme)** (aşağıda). `data/*.csv` dosyaları "keep" içe aktarıcısıyla
 pakete ham olarak girer (`include_filter`), `tests/` ve `tools/` dışarıda kalır.
 
 Komut satırından AAB (şablon yoksa ilk seferde kurar; JDK 17 ve Android SDK yolları Editör Ayarları'nda olmalı):
@@ -90,6 +90,21 @@ iOS: Xcode projesi Windows'ta da dışa aktarılabilir, `.ipa` yalnız Mac'te de
 görünen ad "Fokurdi". Godot Info.plist'e kamera/mikrofon/fotoğraf açıklama anahtarlarını hep koyar; boş kalmasın diye ön ayarda
 "kullanılmaz" cümleleri var (`test_version_in_sync` denetler). `inappstore` eklentisi kurulunca dışa aktarma penceresinde
 *Plugins > In App Store* işaretlenmeli.
+
+**Web (deneme)**: mağaza kurulmadan önce oyunu tanıdık ailelere bir bağlantıyla denetmek için (karar #58). Tarayıcıda, tablette de
+çalışır; ana ekrana eklenince tam ekran ve yatay açılır (PWA). Satın alma yoktur, satıştaki paketler açıktır (`playtest` özellik
+etiketi; mobil ön ayarlarda olmadığını `test_playtest_build` denetler). Kayıt tarayıcıda (IndexedDB) kalır. İş parçacıksız
+derleme olduğu için özel sunucu başlığı gerekmez; dosyalar her statik barındırmaya (itch.io, GitHub Pages, Netlify) olduğu gibi
+yüklenebilir. Yerelde denemek için (`file://` çalışmaz):
+
+```
+godot --headless --path . --export-release "Web (deneme)" build/web/index.html
+cd build/web && python -m http.server 8000      # http://localhost:8000
+```
+
+`index.wasm` 39 MB'tır, sunucu sıkıştırınca (gzip) ~10 MB iner. Dil, tarayıcının diline göre seçilir (Ebeveyn Alanı'ndan değişir).
+Metin okuma (TTS) tarayıcının seslerini kullanır (Edge'de tr ve en sesleri bulundu; sesin çıktığı bir cihazda dinlenmedi). Oyun kodu ağa istek atmaz; ama barındırma sitesi ziyaretçi kaydı (IP) tutabilir,
+`docs/PRIVACY.md` mağaza sürümü için yazıldı — bağlantı yalnız tanıdık ailelerle paylaşılmalı.
 
 Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
 `export_presets.cfg` içindeki `version/name` ve `application/short_version` da aynı yapılmalı; `test_version_in_sync`

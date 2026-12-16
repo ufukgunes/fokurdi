@@ -242,7 +242,9 @@ func _build_audio() -> void:
 
 func _build_packs() -> Control:
 	var v := _section("🧪 " + Loc.t("ui.packs"))
-	if Store.is_mock():
+	if Store.playtest:
+		_text(v, "🧪 " + Loc.t("ui.store_playtest"), 20)
+	elif Store.is_mock():
 		_text(v, "🧪 " + Loc.t("ui.store_mock"), 20)
 	elif not Store.is_available():
 		_text(v, "⚠️ " + Loc.t("ui.store_unavailable"), 20)
@@ -252,9 +254,10 @@ func _build_packs() -> Control:
 		if info.status == "free":
 			continue
 		_pack_row(v, p, info.product_id)
-	var restore := UI.text_button("🔄 " + Loc.t("ui.restore"), 24)
-	restore.pressed.connect(func(): Store.restore())
-	v.add_child(restore)
+	if not Store.playtest:
+		var restore := UI.text_button("🔄 " + Loc.t("ui.restore"), 24)
+		restore.pressed.connect(func(): Store.restore())
+		v.add_child(restore)
 	return v.get_parent()
 
 
@@ -272,7 +275,7 @@ func _pack_row(v: VBoxContainer, p: String, product_id: String) -> void:
 	learn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(learn)
 	var soon: bool = p != "all" and GameData.packs[p].status == "soon"
-	var owned: bool = Store.owned_products().has(Store.PACK_ALL) if p == "all" else Store.is_pack_owned(p)
+	var owned: bool = (Store.playtest or Store.owned_products().has(Store.PACK_ALL)) if p == "all" else Store.is_pack_owned(p)
 	if owned:
 		row.add_child(UI.label(Loc.t("ui.owned"), 26, Color("2e7d32")))
 	elif soon:
@@ -342,7 +345,7 @@ func _build_experiments() -> void:
 		else:
 			locked.append(e)
 	for e in open:
-		var b := UI.text_button("%s  %s  ▸" % [e.icon, Loc.t("exp.%s.title" % e.id)], 24)
+		var b := UI.text_button("%s  %s  +" % [e.icon, Loc.t("exp.%s.title" % e.id)], 24)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.name = "exp_" + String(e.id)
 		v.add_child(b)
@@ -368,7 +371,7 @@ static func experiment_unlocked(e: Dictionary) -> bool:
 
 func _toggle_experiment(b: Button, body: Control, e: Dictionary) -> void:
 	body.visible = not body.visible
-	b.text = "%s  %s  %s" % [e.icon, Loc.t("exp.%s.title" % e.id), "▾" if body.visible else "▸"]
+	b.text = "%s  %s  %s" % [e.icon, Loc.t("exp.%s.title" % e.id), "–" if body.visible else "+"]
 	if body.visible:
 		await get_tree().process_frame
 		_scroll.ensure_control_visible(body)

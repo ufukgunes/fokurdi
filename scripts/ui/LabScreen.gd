@@ -265,7 +265,7 @@ func _refresh_tabs() -> void:
 	var keys: Array[String] = [""]
 	keys.append_array(cats)
 	for c in keys:
-		var b := UI.icon_button("★" if c == "" else BookScreen.CATEGORY_ICONS.get(c, "•"), 64, 30)
+		var b := UI.icon_button("⭐" if c == "" else BookScreen.CATEGORY_ICONS.get(c, "•"), 64, 30)
 		b.custom_minimum_size = Vector2(70, 64)
 		var col := Color("fffaf2") if c == "" else UI.category_color(c)
 		var sel := shelf.filter == c

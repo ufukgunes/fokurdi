@@ -34,6 +34,7 @@ func _ready() -> void:
 		"test_play_billing_logic",
 		"test_app_store_logic",
 		"test_store_owned_sync",
+		"test_playtest_build",
 		"test_profiles",
 		"test_week_series",
 		"test_music_synth",
@@ -433,6 +434,35 @@ func test_app_store_logic() -> void:
 	be.queue_free()
 
 
+## Web deneme sürümünde satıştaki paketler açık; "playtest" etiketi yalnız Web ön ayarında olabilir.
+func test_playtest_build() -> void:
+	check(not Store.playtest, "test çalıştırmasında deneme kipi kapalı")
+	var saved: Array = SaveManager.device.owned_packs_cache.duplicate()
+	SaveManager.device.owned_packs_cache = []
+	check(not Store.is_pack_owned("space"), "satın almadan uzay kapalı")
+	Store.playtest = true
+	check(Store.is_pack_owned("space") and Store.is_pack_owned("dino"), "deneme sürümünde satıştaki paketler açık")
+	check(not Store.is_pack_owned("ocean"), "deneme sürümünde de 'yakında' paketi kapalı")
+	Store.playtest = false
+	SaveManager.device.owned_packs_cache = saved
+	var cfg := ConfigFile.new()
+	check(cfg.load("res://export_presets.cfg") == OK, "export_presets.cfg okunur")
+	var web := 0
+	for s in cfg.get_sections():
+		if s.ends_with(".options"):
+			continue
+		var platform := str(cfg.get_value(s, "platform", ""))
+		var tagged := str(cfg.get_value(s, "custom_features", "")).split(",", false).has("playtest")
+		if platform == "Web":
+			web += 1
+			check(tagged, "%s Web ön ayarı deneme etiketli" % s)
+			check(cfg.get_value(s + ".options", "variant/thread_support", true) == false,
+				"%s Web iş parçacıksız (her statik sunucuda çalışır, özel başlık gerekmez)" % s)
+		else:
+			check(not tagged, "%s (%s) deneme etiketi taşımaz: paketler bedava açılırdı" % [s, platform])
+	check(web == 1, "bir Web deneme ön ayarı (%d)" % web)
+
+
 func test_store_owned_sync() -> void:
 	var saved: Array = SaveManager.device.owned_packs_cache.duplicate()
 	SaveManager.device.owned_packs_cache = ["pack_space", "pack_all"]
@@ -765,8 +795,9 @@ func test_emoji_font_covers_content() -> void:
 	var full := FontFile.new()
 	var full_ok := full.load_dynamic_font("res://art/fonts/source/NotoColorEmoji.ttf") == OK
 	check(full_ok, "tam emoji yazı tipi (kaynak) okunabildi")
-	# Hiçbir gömülü yazı tipinde olmayan, cihazın sistem yazı tipinden gelen basit semboller (tam Noto'da da yok).
-	const SYSTEM_SYMBOLS := "✓₺★→ⓘ⌫▸▾"
+	# Gömülü yazı tiplerinde olmayan semboller cihazın sistem yazı tipinden gelir; web'de sistem yazı tipi yok,
+	# kutu görünür (Web deneme sürümünde ⌫ böyle bulundu). Yalnız sahte mağazanın ₺ fiyatı (gerçek fiyatı mağaza verir).
+	const SYSTEM_SYMBOLS := "₺"
 	var missing := {}
 	var unknown := {}
 	var n := 0

@@ -53,7 +53,7 @@ func build() -> void:
 		b.custom_minimum_size = Vector2(84, 76)
 		b.pressed.connect(_on_digit.bind(n))
 		_pad.add_child(b)
-	var del := UI.text_button("⌫", 36)
+	var del := UI.text_button(Loc.t("ui.backspace"), 26)
 	del.custom_minimum_size = Vector2(84, 76)
 	del.pressed.connect(_backspace)
 	_pad.add_child(del)

@@ -106,7 +106,7 @@ func _categories() -> Array[String]:
 
 
 func _build_categories() -> void:
-	var all := UI.text_button("★", 30)
+	var all := UI.text_button("⭐", 30)
 	all.pressed.connect(_set_category.bind(""))
 	_cat_bar.add_child(all)
 	for c in _categories():

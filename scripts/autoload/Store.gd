@@ -22,6 +22,9 @@ var impl: StoreBackend
 ## Ürün id -> yerel fiyat metni (mağazadan gelir).
 var prices: Dictionary = {}
 var store_ready := false
+## Web deneme sürümü (dışa aktarma ön ayarı "Web (deneme)", özellik etiketi "playtest"):
+## mağaza yok, satışta olan paketler herkese açık. Mobil ön ayarlarda bu etiket yok (testle korunur).
+var playtest := OS.has_feature("playtest")
 ## Sadece mock: testlerin hızlandırması için.
 var mock_delay := 0.6:
 	set(v):
@@ -94,6 +97,8 @@ func owned_pack_ids() -> Array:
 
 func is_pack_owned(pack: String) -> bool:
 	if GameData.is_free_pack(pack):
+		return true
+	if playtest and GameData.packs.get(pack, {}).get("status", "") == "paid":
 		return true
 	var owned := owned_products()
 	if owned.has(PACK_ALL):
