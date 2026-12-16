@@ -80,7 +80,7 @@ Fokurdi jumps for joy; when it's wrong, it sneezes in the funniest way.
 • Cute customers come to the door asking for something; your child finds the recipe and makes it
 • Earn stars and hints, and spend stars on hats and costumes for Fokurdi
 
-🎨 COLOR CAULDRON
+🎨 COLOR POT
 • Mix colors with red, yellow, blue, white and black drops
 • Learn orange, purple, green, pink and more by trying
 
@@ -102,7 +102,7 @@ Fokurdi jumps for joy; when it's wrong, it sneezes in the funniest way.
 • Dino Lab: fossils, T-Rex, mammoths — 45 discoveries
 • Endless Pot: every lab, including future ones
 
-The Home Lab and the Color Cauldron are completely free. No subscriptions.
+The Home Lab and the Color Pot are completely free. No subscriptions.
 
 **Keywords (App Store, ≤100):** kids,educational,science,experiment,mixing,discovery,colors,preschool,alchemy,dinosaur,space
 
@@ -139,10 +139,20 @@ godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor_en --size=286
 7. `11d_experiments`: "Evde Deneyin" (ebeveyn tarafı).
 8. `09_wardrobe` veya `06_map`.
 
-Görüntülerin üstüne yazı veya rozet ("Reklamsız · İnternetsiz · Güvenli") eklemek tasarım işidir; ham çekimler bunun tabanıdır.
+**Yazılı görüntüler:** Ham çekimlerden, yukarıdaki sırayla, üstte kısa bir cümle ve ilkinde "Reklamsız · İnternetsiz · Güvenli"
+rozeti olan aynı boyutta görüntüler üretilir (cümleler `tools/make_store_art.py` içindeki `SHOTS` listesindedir):
+
+```
+python tools/make_store_art.py --raw=C:/yol/klasor --out=C:/yol/magaza_tr
+python tools/make_store_art.py --raw=C:/yol/klasor_en --out=C:/yol/magaza_en --lang=en   # --lang verilmezse yazılar Türkçe olur
+```
+
+Görsellerde fiyat, sıralama, "ücretsiz" ya da "en iyi" gibi ifadeler yok (Play meta veri kuralı).
 `10_parent_gate`, `13_sleep` ve `07_call_adult` mağaza için uygun değildir; bunlar iç doğrulama içindir.
 
-**Hâlâ çizilmesi gereken:** Play öne çıkan görseli 1024×500 (JPEG veya alfasız 24-bit PNG; düz beyaz/siyah arka plandan kaçının).
+**Play öne çıkan görseli (1024×500):** `docs/store/feature_graphic_tr.png` ve `_en.png`, alfasız PNG.
+Maskot, ad, kısa cümle ve birkaç öğe; önemli içerik ortada. `python tools/make_store_art.py` ile yeniden üretilir.
+Son çizimler gelince maskot görseli değişir, araç aynı kalır.
 Önizleme videosu isteğe bağlıdır.
 
 Kaynaklar:
