@@ -35,6 +35,7 @@ func _ready() -> void:
 	var seed_v := 1
 	var fresh := false
 	var lang := "tr"
+	var owned := false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--seconds="):
 			seconds = float(a.get_slice("=", 1))
@@ -45,6 +46,8 @@ func _ready() -> void:
 			_fresh = true
 		elif a.begins_with("--lang="):
 			lang = a.get_slice("=", 1)
+		elif a == "--owned":
+			owned = true
 	_rng.seed = seed_v
 	OS.add_logger(_log)
 	SaveManager.use_test_storage("monkey_test")
@@ -70,6 +73,10 @@ func _ready() -> void:
 		# İkinci çocuk: avatar düğmesi ve "Kim oynuyor?" seçicisi de denenir
 		SaveManager.add_profile()
 	# --fresh: ilk kez açan çocuk (öğretici başında, keşif yok)
+	# --owned: paketleri alınmış (ya da deneme sürümündeki) çocuk; temeller Ev rafına ilk siparişten sonra gelir (karar #65)
+	if owned:
+		Store._grant("pack_space")
+		Store._grant("pack_dino")
 	main = load("res://scenes/Main.tscn").instantiate()
 	main.set_meta("skip_splash", true)
 	get_tree().root.add_child.call_deferred(main)
@@ -87,7 +94,7 @@ func _ready() -> void:
 	for f in _fails.slice(0, 20):
 		printerr("TUTARSIZLIK: ", f)
 	var ok := _log.errors.is_empty() and _fails.is_empty()
-	print("==== maymun testi (tohum %d, %d sn%s, %s, öğretici adımı %d, %d keşif): %s ====" % [seed_v, int(seconds), ", yeni çocuk" if fresh else "", lang, final_step, final_found,
+	print("==== maymun testi (tohum %d, %d sn%s, %s, öğretici adımı %d, %d keşif): %s ====" % [seed_v, int(seconds), (", yeni çocuk" if fresh else "") + (", paketli" if owned else ""), lang, final_step, final_found,
 		"BAŞARILI" if ok else "%d hata, %d tutarsızlık" % [_log.errors.size(), _fails.size()]])
 	get_tree().quit(0 if ok else 1)
 
@@ -227,6 +234,13 @@ func _check_invariants() -> void:
 		var l := main.current as LabScreen
 		if l.pending != "" and not SaveManager.is_known(l.pending) and not GameData.base_items(Store.owned_pack_ids()).has(l.pending):
 			_fails.append("kazanda bilinmeyen öğe: %s — %s" % [l.pending, where])
+		if not l.busy and not main.has_overlay():
+			var want := l.available_items()
+			var have: Array = l.shelf._all.duplicate()
+			want.sort()
+			have.sort()
+			if want != have:
+				_fails.append("raf laboratuvarla uyuşmuyor: rafta %s, olmalı %s — %s" % [have, want, where])
 	var prof := SaveManager.active_profile()
 	var best: int = _max_step.get(prof, 0)
 	if SaveManager.tutorial_step() < best:
