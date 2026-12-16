@@ -42,6 +42,7 @@ func _ready() -> void:
 		"test_music_synth",
 		"test_unreleased_content",
 		"test_no_stray_whitespace",
+		"test_english_us_spelling",
 		"test_item_names_fit_book",
 		"test_experiments",
 		"test_safe_insets",
@@ -643,6 +644,19 @@ func test_no_stray_whitespace() -> void:
 				bad += 1
 				printerr("  boşluk/satır sonu artığı: [%s] %s" % [lang, k])
 	check(bad == 0, "çeviri metinlerinde baş/son boşluk veya \\r yok")
+
+func test_english_us_spelling() -> void:
+	# İngilizce metinler baştan beri Amerikan yazımıyla (color, favorite, gray); karışık yazım mağazada özensiz görünür
+	var uk := RegEx.create_from_string("(?i)\\b\\w*(colour|flavour|favourite|neighbour|honour|fibre|metre|centre|theatre|travell|mould|jewellery|aluminium)\\w*\\b|\\bgrey\\b")
+	var bad := 0
+	var en: Dictionary = GameData.strings.get("en", {})
+	for k in en:
+		var m := uk.search(String(en[k]))
+		if m:
+			bad += 1
+			printerr("  İngiliz yazımı: %s (%s)" % [k, m.get_string()])
+	check(bad == 0, "İngilizce metinler Amerikan yazımıyla (color, meter, fiber...)")
+	check(uk.search("A colourful kilometre") != null and uk.search("A colorful kilometer") == null, "yazım denetimi İngiliz yazımını yakalar")
 
 func test_item_names_fit_book() -> void:
 	# Kitap hücresi: 122 px genişlik, en çok 2 satır, en küçük 15 punto (BookScreen._make_cell)
