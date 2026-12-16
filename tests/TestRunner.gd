@@ -48,6 +48,7 @@ func _ready() -> void:
 		"test_orders_prefer_lab",
 		"test_icon_silhouette",
 		"test_emoji_warmer",
+		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
 		"test_pack_recipes_use_pack_item",
@@ -738,6 +739,56 @@ func test_emoji_warmer() -> void:
 	check(src.contains("ItemIcon.make(id, 104"), "kitap simge boyutu 104 (ısıtıcıyla eşleşmeli)")
 	var jobs := EmojiWarmer.build_jobs(["water", "water", "fire"])
 	check(jobs.size() == 2 * EmojiWarmer.sizes().size(), "aynı emoji iki kez ısıtılmaz")
+
+
+func _files_with_ext(dir: String, ext: String) -> Array[String]:
+	var out: Array[String] = []
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(ext):
+			out.append(dir.path_join(f))
+	for d in DirAccess.get_directories_at(dir):
+		out.append_array(_files_with_ext(dir.path_join(d), ext))
+	return out
+
+
+func test_emoji_font_covers_content() -> void:
+	# Gömülü emoji yazı tipi tools/subset_emoji.py ile oyunda geçen karakterlere indirildi.
+	# Yeni içerik yeni bir emoji getirdiyse araç yeniden çalıştırılmalı; yoksa cihazda kutu (□) görünür.
+	var emoji := UI.emoji_font()
+	var text_font := ThemeDB.fallback_font
+	check(emoji != null, "emoji yazı tipi yüklendi")
+	if emoji == null:
+		return
+	var files: Array[String] = []
+	for pair in [["res://data", ".csv"], ["res://scripts", ".gd"], ["res://scenes", ".tscn"]]:
+		files.append_array(_files_with_ext(pair[0], pair[1]))
+	var full := FontFile.new()
+	var full_ok := full.load_dynamic_font("res://art/fonts/source/NotoColorEmoji.ttf") == OK
+	check(full_ok, "tam emoji yazı tipi (kaynak) okunabildi")
+	# Hiçbir gömülü yazı tipinde olmayan, cihazın sistem yazı tipinden gelen basit semboller (tam Noto'da da yok).
+	const SYSTEM_SYMBOLS := "✓₺★→ⓘ⌫▸▾"
+	var missing := {}
+	var unknown := {}
+	var n := 0
+	for path in files:
+		var s := FileAccess.get_file_as_string(path)
+		for i in s.length():
+			var c := s.unicode_at(i)
+			if c <= 0x7F or c == 0x200D or c == 0xFE0F:
+				continue
+			n += 1
+			if emoji.has_char(c) or text_font.has_char(c):
+				continue
+			if full_ok and full.has_char(c):
+				missing[String.chr(c)] = path.get_file()
+			elif not SYSTEM_SYMBOLS.contains(String.chr(c)):
+				unknown[String.chr(c)] = path.get_file()
+	check(n > 500, "taranan özel karakter sayısı makul (%d)" % n)
+	check(missing.is_empty(), "oyundaki her emoji alt kümede var (eksik: %s) — python tools/subset_emoji.py" % [missing])
+	check(unknown.is_empty(), "yazı tiplerinde olmayan yeni sembol yok (%s); emoji kullanın ya da listeye ekleyin" % [unknown])
+	var size := FileAccess.get_file_as_bytes(UI.EMOJI_FONT_PATH).size()
+	check(size < 2 * 1024 * 1024, "emoji yazı tipi alt kümesi küçük (%d KB)" % (size / 1024))
+	check(not ResourceLoader.exists("res://art/fonts/source/NotoColorEmoji.ttf"), "tam yazı tipi içe aktarılmaz (pakete girmez)")
 
 
 func test_device_file_recovery() -> void:

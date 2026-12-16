@@ -17,6 +17,7 @@ godot --headless --path . res://tools/AssetList.tscn     # docs/ASSET_LIST.md + 
 godot --path . res://tools/Perf.tscn                     # ekran kurulum süreleri (değişiklik öncesi/sonrası karşılaştırma)
 godot --headless --path . res://tools/Balance.tscn [-- --pack=space --focus --shelf=10]  # tempo eğrisi: keşif başına deneme sayısı (--shelf: yalnız rafın ilk N öğesi)
 godot --headless --path . -s res://tools/MakeIcons.gd   # art/icon/icon_square.svg -> alfasız iOS simgesi PNG (simge değişince)
+python tools/subset_emoji.py   # yeni emoji eklenince: art/fonts/emoji.ttf yalnız oyunda geçen emojilerle yeniden üretilir (fontTools gerekir)
 ./run_tests.ps1                                           # üç testi birden çalıştırır (maymun 30 sn, rastgele tohum; $env:MONKEY_SEED ile sabitlenir)
 ```
 
@@ -58,7 +59,7 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 | `art/items/<id>.png` (256×256) | Öğe ikonu olarak emoji yerine kullanılır |
 | `audio/sfx/<ad>.ogg` | Sentez efektin yerine geçer (`blup, mix, ding, discover, big_discover, sneeze, known, star, wrong, drop, pop, whoosh, snore, tap`) |
 | `audio/music/<parça>.ogg` | `lab_home`, `lab_space`, `lab_dino`, `color` |
-| `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi: Noto Color Emoji, bayraksız sürüm (SIL OFL 1.1, lisans `art/fonts/OFL.txt`). Silinirse cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` #50 |
+| `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi: Noto Color Emoji’nin oyunda geçen emojilere indirilmiş alt kümesi (~560 KB; kaynak `art/fonts/source/`, pakete girmez; `python tools/subset_emoji.py`) (SIL OFL 1.1, lisans `art/fonts/OFL.txt`). Silinirse cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` #50, #56 |
 | `audio/voice/<tr\|en>/<anahtar>.ogg` | Seslendirme. Anahtar = öğe id'si (`rainbow`), bilgi kartı (`fact.rainbow`), replik (`ui.hungry`) veya sipariş (`order.o_rabbit_rain`) |
 
 ## Yeni içerik ekleme
