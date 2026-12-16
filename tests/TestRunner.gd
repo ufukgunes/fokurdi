@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_ocean_draft",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -937,6 +937,34 @@ func test_music_tracks() -> void:
 	var released := GameData.pack_ids.filter(func(p): return GameData.packs[p].status != "soon")
 	for t in preload("res://tools/AssetList.gd").music_tracks(released):
 		check(MusicSynth.has_track(t) or ResourceLoader.exists("res://audio/music/%s.ogg" % t), "yayındaki paketin müziği var: %s" % t)
+
+
+func test_ocean_draft() -> void:
+	# Öneri: Okyanus Laboratuvarı (docs/proposals/okyanus-laboratuvari.md). Durumu "soon": oyunda yok, taslak olarak doğrulanır.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var n: int = full.discoverable_in_pack("ocean").size()
+	check(n >= 35, "Okyanus en az 35 keşif (%d)" % n)
+	print("  Okyanus: %d keşif" % n)
+	# Deneme tarifleri Ev malzemeleriyle, paket alınmadan da yapılır (merak kapısı)
+	for pair in [["sea", "spider", "octopus"], ["fish", "air", "dolphin"], ["sea", "sun", "salt"]]:
+		var r := RecipeResolver.resolve(pair[0], pair[1], full.recipes, full.items, [])
+		check(r.status == RecipeResolver.Status.OK and r.result == pair[2], "deneme tarifi açık: %s + %s = %s" % pair)
+	var locked := RecipeResolver.resolve("underwater", "stone", full.recipes, full.items, [])
+	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == "ocean", "Okyanus alınmadan deniz altı + taş kilitli")
+	var ok := RecipeResolver.resolve("underwater", "stone", full.recipes, full.items, ["ocean"])
+	check(ok.status == RecipeResolver.Status.OK and ok.result == "coral", "Okyanus ile deniz altı + taş = mercan")
+	# Yayına alınınca eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri
+	check(MusicSynth.has_track("lab_ocean"), "Okyanus yer tutucu müziği var")
+	check(full.experiments.any(func(e): return e.unlock == "salt"), "tuza bağlı deney kartı (Yüzen Yumurta)")
+	check(full.wardrobe.any(func(h): return h.pack == "ocean"), "Okyanus şapkası")
+	var by_customer := {}
+	for o in full.orders:
+		if full.items[o.wants].pack == "ocean":
+			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
+	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Okyanus siparişleri iki müşteride (%s)" % [by_customer])
+	full.free()
 
 
 func test_pack_recipes_use_pack_item() -> void:

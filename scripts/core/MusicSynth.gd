@@ -10,6 +10,7 @@ const TRACKS := {
 	"lab_home": {"root": 60, "scale": [0, 2, 4, 7, 9], "bpm": 96, "bars": 8, "seed": 11, "bright": 1.0},
 	"lab_space": {"root": 57, "scale": [0, 3, 5, 7, 10], "bpm": 72, "bars": 8, "seed": 23, "bright": 0.6},
 	"lab_dino": {"root": 55, "scale": [0, 2, 5, 7, 9], "bpm": 88, "bars": 8, "seed": 51, "bright": 0.9},
+	"lab_ocean": {"root": 62, "scale": [0, 2, 4, 7, 9], "bpm": 76, "bars": 8, "seed": 67, "bright": 0.7},
 	"color": {"root": 65, "scale": [0, 2, 4, 7, 9], "bpm": 108, "bars": 8, "seed": 37, "bright": 1.2},
 }
 # I - vi - IV - V benzeri akor kökleri (ölçek derecesi, yarım ses)
@@ -58,7 +59,7 @@ static func generate(track: String) -> AudioStreamWAV:
 			_note(buf, bar_start + int(e * beat * 0.5 * RATE), dur, midi_hz(m2), 0.11 * bright, 0.0, true)
 	# Yumuşak eko (uzay temasında daha belirgin)
 	var delay := int(beat * 0.75 * RATE)
-	var fb := 0.35 if track == "lab_space" else 0.2
+	var fb := 0.35 if track in ["lab_space", "lab_ocean"] else 0.2  # uzayda ve su altında daha uzun yankı
 	for i in range(delay, total):
 		buf[i] += buf[i - delay] * fb
 	return _to_wav(buf)

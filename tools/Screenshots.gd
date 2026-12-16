@@ -164,6 +164,23 @@ func _ready() -> void:
 	book._scroll.scroll_vertical = 100000
 	await get_tree().create_timer(0.3).timeout
 	await _shot("12d_dino_book_end")
+	# Okyanus taslağı (öneri dalı): laboratuvar ve kitap. pack_all sahibi taslak paketi de açık görür.
+	if GameData.packs.has("ocean"):
+		for id in ["octopus", "dolphin", "coral", "anchor", "ship"]:
+			SaveManager.discover(id)
+		main.goto("lab", {"pack": "ocean"})
+		await get_tree().create_timer(1.0).timeout
+		await _shot("12e_ocean_lab")
+		for id in GameData.discoverable_in_pack("ocean"):
+			SaveManager.discover(id)
+		main.goto("book", {"pack": "ocean"})
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12f_ocean_book")
+		main.show_info("salt")
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12g_ocean_info")
+		for c in main.overlay_layer.get_children():
+			c.queue_free()
 	Settings.set_time_limit(15)
 	SaveManager.data.playtime[Settings.today()] = 16 * 60.0
 	main._on_time_up()
