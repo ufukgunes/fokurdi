@@ -179,8 +179,18 @@ func _refresh_counters() -> void:
 	_book_count.text = ("🌟 " if unseen > 0 else "") + "%d / %d" % [SaveManager.discovered_count(lab_pack), total]
 
 
-func available_items() -> Array[String]:
+## Bu laboratuvarın rafında kullanılabilen paketler. Ev laboratuvarında ilk sipariş teslim edilene kadar
+## yalnız ücretsiz paketler: paketleri olan (ya da deneme sürümündeki) yeni çocuk öğreticiye
+## 🌌/🦴 olmadan, dört elementle başlar (karar #65). Paket laboratuvarları hep bütün paketleri görür.
+func shelf_packs() -> Array:
 	var owned := Store.owned_pack_ids()
+	if lab_pack == "home" and SaveManager.tutorial_step() < 3:
+		return owned.filter(func(p): return GameData.is_free_pack(p))
+	return owned
+
+
+func available_items() -> Array[String]:
+	var owned := shelf_packs()
 	var out: Array[String] = GameData.base_items(owned)
 	for id in SaveManager.data.discovered:
 		if GameData.has_item(id) and RecipeResolver.is_available(GameData.item(id), owned):
@@ -241,6 +251,15 @@ static func pack_ingredients(pack: String) -> Dictionary:
 			out[r.a] = true
 			out[r.b] = true
 	return out
+
+
+## İlk sipariş teslim edildi: Ev rafında bekletilen paket temelleri (karar #65) rafa eklenir.
+func _reveal_pack_bases() -> void:
+	var items := available_items()
+	for i in items.size():
+		if not shelf.has_item(items[i]):
+			shelf.add_item(items[i], false, i)
+	_refresh_tabs()
 
 
 func _refresh_shelf() -> void:
@@ -383,7 +402,7 @@ func _process(delta: float) -> void:
 ## Takılan çocuğa yardım: yapılabilecek yeni bir tarifin malzemelerini rafta parlatır.
 ## İlk yardımda yalnızca bir malzeme, sonrakilerde ikisi birden gösterilir.
 func _nudge() -> void:
-	var owned := Store.owned_pack_ids()
+	var owned := shelf_packs()
 	var known: Array = GameData.base_items(owned)
 	known.append_array(SaveManager.data.discovered)
 	var r := HintManager.suggest_pair(known, GameData.recipes, GameData.items, owned, customer.wants(), lab_pack)
@@ -629,7 +648,7 @@ func _resume_or_next_order(delay: float) -> void:
 
 
 func _pick_order(exclude: String = "") -> Dictionary:
-	var owned := Store.owned_pack_ids()
+	var owned := shelf_packs()
 	return OrderManager.pick(GameData.orders, SaveManager.data.orders_done, SaveManager.data.discovered,
 		GameData.base_items(owned), GameData.recipes, GameData.items, owned, _rng, exclude, lab_pack)
 
@@ -677,6 +696,7 @@ func _try_deliver(id: String, from_g: Vector2) -> void:
 	Audio.say("ui.thanks")
 	if SaveManager.tutorial_step() < 3:
 		SaveManager.set_tutorial_step(3)
+		_reveal_pack_bases()
 	_schedule_order(_pick_order(o.id), 4.0)
 
 
