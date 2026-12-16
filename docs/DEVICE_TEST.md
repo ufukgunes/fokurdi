@@ -77,6 +77,9 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] Emoji ikonları gömülü Noto yazı tipiyle her cihazda aynı görünüyor (kutu □ yok). Eski bir tablette (Android 8–10) kitapta özellikle şunlara bak:
       🪺 Yuva ve 🫙 Şişe (sistem yazı tipinde Android 13 ister), 🦣 🦤 🛖 🫕 🪥 🪨 🪵 🪶 (Android 11 ister).
 - [ ] Tablet (4:3) ve uzun telefon (20:9) düzeni: raf, kazan ve müşteri kapısı üst üste binmiyor.
+- [ ] Kaydırma ve sürükleme 60 karede akıcı (karar #55); 90/120 Hz ekranlı bir cihazda da bakın. Uzun oyunda cihaz ısınmıyor; 30 dakikada pil düşüşünü not edin.
+- [ ] Eski bir tablette (OpenGL ES 3, Android 8–10) görüntü bozulması yok, açılış makul sürede.
+- [ ] iOS: açılış ve görüntü normal (OpenGL ES ile çalışır, karar #55). Sorun olursa `project.godot` içinde `renderer/rendering_method.mobile="mobile"` yapıp Metal’e dönün.
 - [ ] Ses seviyeleri: müzik, efektlerin ve seslendirmenin altında kalıyor.
 
 ## Mağaza uyumu (yayından önce)
