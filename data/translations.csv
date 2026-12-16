@@ -663,7 +663,7 @@ fact.ferry,"Vapurlar insanları ve arabaları denizin bir kıyısından öbürü
 item.cruise_ship,"Yolcu Gemisi","Cruise Ship"
 fact.cruise_ship,"Büyük yolcu gemilerinde yüzme havuzu bile vardır; yüzen bir kasaba gibidir.","Big cruise ships even have swimming pools; they are like floating towns."
 item.lifebuoy,"Can Simidi","Life Ring"
-fact.lifebuoy,"Can simidi çok hafif bir malzemeden yapılır; batmaz ve insanı su üstünde tutar.","A life ring is made of very light material; it floats and keeps a person above water."
+fact.lifebuoy,"Can simidinin içi hava ya da çok hafif bir malzemeyle doludur; bu yüzden batmaz ve insanı su üstünde tutar.","A life ring is filled with air or very light material, so it floats and keeps a person above water."
 item.captain,"Kaptan","Captain"
 fact.captain,"Kaptan gemiyi yönetir; haritaya, pusulaya ve havaya bakar.","The captain steers the ship, checking the map, the compass and the weather."
 item.seagull,"Martı","Seagull"

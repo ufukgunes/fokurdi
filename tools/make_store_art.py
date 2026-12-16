@@ -34,6 +34,7 @@ SHOTS = [
     ("08_color", "Renk Kazanı: renkleri karıştırmayı öğren", "Color Pot: learn how colors mix"),
     ("04_book", "Her keşif kitabına girer", "Every discovery goes into your book"),
     ("12_space_lab", "Uzay Laboratuvarı: gezegenler ve roketler", "Space Lab: planets and rockets"),
+    ("12e_ocean_lab", "Okyanus Laboratuvarı: mercandan gemiye", "Ocean Lab: from coral reefs to ships"),
     ("12b_dino_lab", "Dinozor Laboratuvarı: fosilden T-Rex'e", "Dino Lab: from fossils to T-Rex"),
     ("11d_experiments", "Ebeveynlere: evde yapılacak deneyler", "For parents: experiments to try at home"),
     ("09_wardrobe", "Yıldız topla, Fokurdi'yi giydir", "Collect stars, dress up Fokurdi"),
@@ -85,7 +86,7 @@ def render(html_text, name, w, h, out_png):
 def feature_graphic(lang):
     """Play öne çıkan görseli: 1024×500. Önemli içerik ortada; kenarlardan uzak (Play bazı yerlerde kırpar)."""
     t = TEXT[lang]
-    items = "💧 🔥 ☁️ 🌈 🦖 🚀"
+    items = "💧 🔥 🌈 🐙 🦖 🚀"
     css = BASE_CSS + """
 .wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 46px; }
 .mascot { width: 300px; height: 300px; border-radius: 64px; box-shadow: 0 14px 34px rgba(120,60,20,.28); }

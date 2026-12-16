@@ -186,7 +186,7 @@ ship,wind,sailboat
 ship,metal,speedboat
 ship,city,ferry
 ship,holiday,cruise_ship
-ship,bread,lifebuoy
+ship,air,lifebuoy
 ship,life,captain
 ship,bird,seagull
 ship,worm,fishing_rod
@@ -208,7 +208,6 @@ underwater,ice,seal
 underwater,air,pufferfish
 underwater,bird,seagull
 anchor,tree,ship
-ship,air,sailboat
 underwater,mud,oyster
 surfer,wood,canoe
 swimmer,beach,swimsuit

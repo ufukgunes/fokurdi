@@ -61,8 +61,8 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 |---|---|
 | `art/items/<id>.png` (256×256) | Öğe ikonu olarak emoji yerine kullanılır |
 | `audio/sfx/<ad>.ogg` | Sentez efektin yerine geçer (`blup, mix, ding, discover, big_discover, sneeze, known, star, wrong, drop, pop, whoosh, snore, tap`) |
-| `audio/music/<parça>.ogg` | `lab_home`, `lab_space`, `lab_dino`, `color` |
-| `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi: Noto Color Emoji’nin oyunda geçen emojilere indirilmiş alt kümesi (~560 KB; kaynak `art/fonts/source/`, pakete girmez; `python tools/subset_emoji.py`) (SIL OFL 1.1, lisans `art/fonts/OFL.txt`). Silinirse cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` #50, #56 |
+| `audio/music/<parça>.ogg` (.wav da olur) | `lab_home`, `lab_space`, `lab_ocean`, `lab_dino`, `color` |
+| `art/fonts/emoji.ttf` | Gömülü emoji yazı tipi: Noto Color Emoji’nin oyunda geçen emojilere indirilmiş alt kümesi (~715 KB; kaynak `art/fonts/source/`, pakete girmez; `python tools/subset_emoji.py`) (SIL OFL 1.1, lisans `art/fonts/OFL.txt`). Silinirse cihazın sistem emojisi kullanılır. Bkz. `docs/DECISIONS.md` #50, #56 |
 | `audio/voice/<tr\|en>/<anahtar>.ogg` | Seslendirme (.wav da olur). Anahtar = öğe id'si (`rainbow`), bilgi kartı (`fact.rainbow`), replik (`ui.hungry`) veya sipariş (`order.o_rabbit_rain`). Kayıt rehberi ve öncelik sırası: `docs/RECORDING.md` |
 
 ## Yeni içerik ekleme

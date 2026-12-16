@@ -542,6 +542,16 @@ func run() -> void:
 	await wait(0.6)
 	check(lab().lab_pack == "dino", "gardıroptan geri: aynı laboratuvar")
 	check(lab()._nudged.is_empty() and lab().pack_intro_pair().is_empty(), "tanıtım ikinci girişte tekrarlanmaz")
+	# Okyanus Laboratuvarı (karar #66): kendi arka planı, rafta önce Deniz Altı, paket tarifi çalışır
+	check(GameData.lab_packs().has("ocean"), "okyanus laboratuvar listesinde")
+	main.goto("lab", {"pack": "ocean"})
+	await wait(0.8)
+	check(main.background.theme_name == "ocean", "okyanus arka planı")
+	check(lab().available_items()[0] == "underwater", "rafta önce deniz altı")
+	await mix("underwater", "stone")
+	check(SaveManager.is_known("coral"), "okyanus laboratuvarında mercan keşfedildi")
+	main.goto("lab", {"pack": "dino"})
+	await wait(0.6)
 	# Karar #65: paketleri olan yeni çocuk Ev'de öğreticiye yalnız dört elementle başlar;
 	# paket temelleri ilk sipariş teslim edilince rafa gelir. Paket laboratuvarında hep vardır.
 	var kid := SaveManager.add_profile()

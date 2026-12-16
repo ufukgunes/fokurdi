@@ -33,7 +33,8 @@ def used_codepoints() -> set[int]:
 
 
 def main() -> int:
-    font = TTFont(SRC)
+    # Zaman damgası kaynaktan kalır: aynı içerik her çalıştırmada aynı dosyayı verir (gereksiz ikili değişiklik olmaz)
+    font = TTFont(SRC, recalcTimestamp=False)
     cmap = font.getBestCmap()
     wanted = sorted((used_codepoints() | ALWAYS) & set(cmap))
     opts = subset.Options()

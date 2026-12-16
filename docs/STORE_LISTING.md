@@ -48,12 +48,13 @@ yanlışında komik komik hapşırır.
 
 🚀 EK LABORATUVARLAR (tek seferlik satın alma)
 • Uzay Laboratuvarı: gezegenler, roketler, astronotlar — 45 keşif
+• Okyanus Laboratuvarı: deniz canlıları, mercanlar, gemiler — 45 keşif
 • Dinozor Laboratuvarı: fosiller, T-Rex, mamutlar — 45 keşif
 • Sonsuz Kazan: tüm laboratuvarlar ve gelecekte gelecek olanlar
 
 Ev Laboratuvarı ve Renk Kazanı tamamen ücretsizdir. Abonelik yoktur.
 
-**Anahtar kelimeler (App Store, ≤100):** çocuk,eğitici,bilim,deney,karıştırma,keşif,renk,okul öncesi,simya,dinozor,uzay
+**Anahtar kelimeler (App Store, ≤100):** çocuk,eğitici,bilim,deney,karıştırma,keşif,renk,okul öncesi,simya,dinozor,uzay,okyanus
 
 ---
 
@@ -99,12 +100,13 @@ Fokurdi jumps for joy; when it's wrong, it sneezes in the funniest way.
 
 🚀 EXTRA LABS (one-time purchase)
 • Space Lab: planets, rockets, astronauts — 45 discoveries
+• Ocean Lab: sea creatures, coral reefs, ships — 45 discoveries
 • Dino Lab: fossils, T-Rex, mammoths — 45 discoveries
 • Endless Pot: every lab, including future ones
 
 The Home Lab and the Color Pot are completely free. No subscriptions.
 
-**Keywords (App Store, ≤100):** kids,educational,science,experiment,mixing,discovery,colors,preschool,alchemy,dinosaur,space
+**Keywords (App Store, ≤100):** kids,educational,science,experiment,mixing,discovery,colors,preschool,alchemy,dinosaur,space,ocean
 
 ---
 
@@ -135,9 +137,10 @@ godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor_en --size=286
 3. `08_color`: Renk Kazanı.
 4. `04_book`: Keşif kitabı.
 5. `12_space_lab`: Uzay laboratuvarı.
-6. `12b_dino_lab`: Dinozor laboratuvarı.
-7. `11d_experiments`: "Evde Deneyin" (ebeveyn tarafı).
-8. `09_wardrobe` veya `06_map`.
+6. `12e_ocean_lab`: Okyanus laboratuvarı.
+7. `12b_dino_lab`: Dinozor laboratuvarı.
+8. `11d_experiments`: "Evde Deneyin" (ebeveyn tarafı).
+9. `09_wardrobe` (yalnız App Store; Play cihaz türü başına en fazla 8 görüntü alır).
 
 **Yazılı görüntüler:** Ham çekimlerden, yukarıdaki sırayla, üstte kısa bir cümle ve ilkinde "Reklamsız · İnternetsiz · Güvenli"
 rozeti olan aynı boyutta görüntüler üretilir (cümleler `tools/make_store_art.py` içindeki `SHOTS` listesindedir):

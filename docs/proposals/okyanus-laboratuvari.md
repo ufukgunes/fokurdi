@@ -1,10 +1,11 @@
-# Öneri: Okyanus Laboratuvarı (dal `proposal/okyanus-laboratuvari`)
+# Okyanus Laboratuvarı (öneri dalı `proposal/okyanus-laboratuvari`)
 
-Haritada "yakında" görünen 🐙 Okyanus paketinin tam içeriği. **Durumu hâlâ `soon`**: oyunda görünmez,
-yalnız testler ve araçlar taslak olarak doğrular. Onaylanırsa yayına almak tek satır: `data/packs.csv`'de
-`ocean` satırında `soon` → `paid` (ürün kimliği `pack_ocean` zaten tanımlı; mağazada ürünü açmak gerekir).
-Yayına alma bu dalda geçici olarak denendi: akış ve maymun testleri geçti, kod değişikliği gerekmedi
-(iki birim testi Okyanus'u örnek "yakında" paketi diye anıyordu; main'de düzeltildi, 0936ca7).
+> **Onaylandı (2026-12-17), main'e alındı ve yayında:** `data/packs.csv`'de `ocean` = `paid`, ürün `pack_ocean`
+> (mağaza konsolunda ürünü açmak gerekir, docs/CONSOLE_FORMS.md). Aşağıdaki açık soruların sonucu karar #66'da;
+> tek içerik değişikliği: Can Simidi = Gemi + Hava (Yelkenli yalnız Gemi + Rüzgâr).
+
+Haritada "yakında" görünen 🐙 Okyanus paketinin tam içeriği. Öneri yazılırken durumu `soon` idi
+(oyunda görünmez, yalnız testler ve araçlar taslak olarak doğrular).
 
 ## Özet
 
@@ -58,11 +59,11 @@ başka bir tarifle çakışmıyor; her paket tarifinde en az bir paket öğesi v
 | 🤿 Dalış Maskesi | 🫧 Deniz Altı + 🪟 Cam |
 | ⚓ Çapa | 🫧 Deniz Altı + ⚙️ Metal |
 | 🚢 Gemi | ⚓ Çapa + 🪵 Odun · ⚓ Çapa + 🌳 Ağaç |
-| ⛵ Yelkenli | 🚢 Gemi + 🌬️ Rüzgâr · 🚢 Gemi + 💨 Hava |
+| ⛵ Yelkenli | 🚢 Gemi + 🌬️ Rüzgâr |
 | 🚤 Sürat Teknesi | 🚢 Gemi + ⚙️ Metal |
 | ⛴️ Vapur | 🚢 Gemi + 🏙️ Şehir |
 | 🛳️ Yolcu Gemisi | 🚢 Gemi + 🕶️ Tatil |
-| 🛟 Can Simidi | 🚢 Gemi + 🍞 Ekmek |
+| 🛟 Can Simidi | 🚢 Gemi + 💨 Hava (içi hava dolu, batmaz) |
 | 🧑‍✈️ Kaptan | 🚢 Gemi + ✨ Hayat Kıvılcımı |
 | 🕊️ Martı | 🚢 Gemi + 🐦 Kuş · 🫧 Deniz Altı + 🐦 Kuş |
 | 🎣 Olta | 🚢 Gemi + 🪱 Solucan |
@@ -84,7 +85,7 @@ başka bir tarifle çakışmıyor; her paket tarifinde en az bir paket öğesi v
 | 🪣 Kova | ⛱️ Plaj Şemsiyesi + 🟨 Kum |
 | 💦 Su Sıçraması | 🐬 Yunus + 💧 Su |
 
-## Kararını beklediğim noktalar
+## Kararını beklediğim noktalar (sonuç: karar #66)
 
 1. **Keşif sayısı:** önce 39'du; diğer paketlerle aynı fiyatta olacağı için 45'e tamamladım (Kano, Mayo, Yüzücü Gözlüğü,
    Hindistan Cevizi, Kova, Su Sıçraması). İstenirse bu altısı çıkarılabilir.

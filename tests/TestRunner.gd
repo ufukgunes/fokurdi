@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_ocean_draft",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -948,32 +948,55 @@ func test_music_tracks() -> void:
 		check(MusicSynth.has_track(t) or Audio.find_audio("res://audio/music/" + t) != "", "yayındaki paketin müziği var: %s" % t)
 
 
-func test_ocean_draft() -> void:
-	# Öneri: Okyanus Laboratuvarı (docs/proposals/okyanus-laboratuvari.md). Durumu "soon": oyunda yok, taslak olarak doğrulanır.
-	var full: Node = load("res://scripts/autoload/GameData.gd").new()
-	full.include_unreleased = true
-	full.load_all(GameData.DATA_DIR)
-	var n: int = full.discoverable_in_pack("ocean").size()
-	check(n >= 35, "Okyanus en az 35 keşif (%d)" % n)
+func test_ocean_pack() -> void:
+	# Okyanus Laboratuvarı yayında (karar #66; içerik docs/proposals/okyanus-laboratuvari.md).
+	check(GameData.packs.has("ocean") and GameData.packs.ocean.status == "paid" and Store.product_for_pack("ocean") == "pack_ocean",
+		"Okyanus ücretli paket olarak yüklü (pack_ocean)")
+	check(GameData.lab_packs().has("ocean") and not GameData.is_free_pack("ocean"), "Okyanus laboratuvar listesinde, ücretsiz değil")
+	var n: int = GameData.discoverable_in_pack("ocean").size()
+	check(n == 45, "Okyanus 45 keşif (%d)" % n)
 	print("  Okyanus: %d keşif" % n)
 	# Deneme tarifleri Ev malzemeleriyle, paket alınmadan da yapılır (merak kapısı)
 	for pair in [["sea", "spider", "octopus"], ["fish", "air", "dolphin"], ["sea", "sun", "salt"]]:
-		var r := RecipeResolver.resolve(pair[0], pair[1], full.recipes, full.items, [])
+		var r := RecipeResolver.resolve(pair[0], pair[1], GameData.recipes, GameData.items, [])
 		check(r.status == RecipeResolver.Status.OK and r.result == pair[2], "deneme tarifi açık: %s + %s = %s" % pair)
-	var locked := RecipeResolver.resolve("underwater", "stone", full.recipes, full.items, [])
+	var locked := RecipeResolver.resolve("underwater", "stone", GameData.recipes, GameData.items, [])
 	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == "ocean", "Okyanus alınmadan deniz altı + taş kilitli")
-	var ok := RecipeResolver.resolve("underwater", "stone", full.recipes, full.items, ["ocean"])
+	var ok := RecipeResolver.resolve("underwater", "stone", GameData.recipes, GameData.items, ["ocean"])
 	check(ok.status == RecipeResolver.Status.OK and ok.result == "coral", "Okyanus ile deniz altı + taş = mercan")
-	# Yayına alınınca eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri
-	check(MusicSynth.has_track("lab_ocean"), "Okyanus yer tutucu müziği var")
-	check(full.experiments.any(func(e): return e.unlock == "salt"), "tuza bağlı deney kartı (Yüzen Yumurta)")
-	check(full.wardrobe.any(func(h): return h.pack == "ocean"), "Okyanus şapkası")
+	# Can Simidi iki dilde de anlaşılır tarifle (Türkçe "simit" kelime oyunu İngilizcede anlamsızdı)
+	var ring := RecipeResolver.resolve("ship", "air", GameData.recipes, GameData.items, ["ocean"])
+	check(ring.status == RecipeResolver.Status.OK and ring.result == "lifebuoy", "gemi + hava = can simidi")
+	check(RecipeResolver.resolve("ship", "bread", GameData.recipes, GameData.items, ["ocean"]).status != RecipeResolver.Status.OK,
+		"gemi + ekmek artık tarif değil")
+	# Yayında eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri, tanıtım metni
+	check(MusicSynth.has_track("lab_ocean"), "Okyanus müziği var")
+	check(GameData.experiments.any(func(e): return e.unlock == "salt"), "tuza bağlı deney kartı (Yüzen Yumurta)")
+	check(GameData.wardrobe.any(func(h): return h.pack == "ocean"), "Okyanus şapkası")
+	for l in ["tr", "en"]:
+		check(Loc.has_key("learn.ocean", l) and Loc.has_key("pack.ocean", l), "Okyanus paket adı ve öğrenme metni (%s)" % l)
 	var by_customer := {}
-	for o in full.orders:
-		if full.items[o.wants].pack == "ocean":
+	for o in GameData.orders:
+		if GameData.items[o.wants].pack == "ocean":
 			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
 	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Okyanus siparişleri iki müşteride (%s)" % [by_customer])
+
+
+func test_voice_docs_current() -> void:
+	# docs/voice_*.tsv (AssetList üretir) ve docs/RECORDING.md'deki kayıt sayısı içerikle aynı olmalı.
+	# İçerik değişince: godot --headless --path . res://tools/AssetList.tscn, sonra RECORDING.md'deki sayılar.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var n: int = load("res://tools/AssetList.gd").VOICE_LINES.size() + full.orders.size()
+	for id in full.item_ids:
+		n += 2 if Loc.fact(id, "tr") != "" else 1
 	full.free()
+	for l in ["tr", "en"]:
+		var rows := FileAccess.get_file_as_string("res://docs/voice_%s.tsv" % l).strip_edges().split("\n").size() - 1
+		check(rows == n, "docs/voice_%s.tsv güncel (%d kayıt, içerik %d)" % [l, rows, n])
+	var rec := FileAccess.get_file_as_string("res://docs/RECORDING.md")
+	check(rec.contains("**%d kayıt**" % n), "RECORDING.md dil başına %d kayıt diyor" % n)
 
 
 func test_pack_recipes_use_pack_item() -> void:

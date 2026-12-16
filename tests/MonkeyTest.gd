@@ -62,8 +62,7 @@ func _ready() -> void:
 			SaveManager.discover(id)
 		SaveManager.add_stars(20)
 		SaveManager.add_hints(3)
-		Store._grant("pack_space")
-		Store._grant("pack_dino")
+		_grant_paid_packs()
 		# Başka içerik sürümünden kalan kimlikler: kayda yazılır, yeniden yüklenince kenara konmalı
 		add_ghost_ids(SaveManager.data)
 		SaveManager.save_now()
@@ -75,8 +74,7 @@ func _ready() -> void:
 	# --fresh: ilk kez açan çocuk (öğretici başında, keşif yok)
 	# --owned: paketleri alınmış (ya da deneme sürümündeki) çocuk; temeller Ev rafına ilk siparişten sonra gelir (karar #65)
 	if owned:
-		Store._grant("pack_space")
-		Store._grant("pack_dino")
+		_grant_paid_packs()
 	main = load("res://scenes/Main.tscn").instantiate()
 	main.set_meta("skip_splash", true)
 	get_tree().root.add_child.call_deferred(main)
@@ -312,3 +310,10 @@ func _mouse_move(pos: Vector2, rel: Vector2, held: bool) -> void:
 	ev.relative = rel
 	ev.button_mask = MOUSE_BUTTON_MASK_LEFT if held else 0
 	get_viewport().push_input(ev, true)
+
+
+## Yayındaki bütün ücretli paketler (yeni paket gelince test kendiliğinden kapsar).
+func _grant_paid_packs() -> void:
+	for p in GameData.pack_ids:
+		if GameData.packs[p].status == "paid":
+			Store._grant(Store.product_for_pack(p))

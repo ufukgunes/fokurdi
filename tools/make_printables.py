@@ -30,7 +30,7 @@ COLOR_ROWS = ["c_orange", "c_purple", "c_green", "c_pink", "c_lightblue", "c_gra
 TEXT = {
     "tr": {
         "title": "Fokurdi ile Evde Deneyler",
-        "subtitle": "5–8 yaş için 11 kısa, güvenli deney ve bir renk karıştırma sayfası",
+        "subtitle": "5–8 yaş için {n} kısa, güvenli deney ve bir renk karıştırma sayfası",
         "how_title": "Nasıl kullanılır?",
         "how": [
             "<b>Önce tahmin:</b> Çocuk ne olacağını tahmin etsin, kutuya çizsin.",
@@ -56,7 +56,7 @@ TEXT = {
     },
     "en": {
         "title": "Home Experiments with Fokurdi",
-        "subtitle": "11 short, safe experiments and a color mixing page for ages 5–8",
+        "subtitle": "{n} short, safe experiments and a color mixing page for ages 5–8",
         "how_title": "How to use",
         "how": [
             "<b>Guess first:</b> Your child guesses what will happen and draws it in the box.",
@@ -197,7 +197,7 @@ def build_html(lang, tr, experiments, drops):
                   for e in experiments)
     toc += '<li><span class="emoji">🎨</span> %s</li>' % esc(T["color_title"])
     out.append('<div class="page"><div class="cover">%s<div><h1>%s</h1><div class="sub">%s</div></div></div>'
-               % (mascot_svg(), esc(T["title"]), esc(T["subtitle"])))
+               % (mascot_svg(), esc(T["title"]), esc(T["subtitle"].replace("{n}", str(len(experiments))))))
     out.append('<div class="note">%s</div>' % esc(tr["ui.experiments_note"][lang]))
     out.append('<div class="cols"><div><h2>%s</h2><ul>%s</ul></div><div><h2>%s</h2><ul>%s</ul></div></div>'
                % (esc(T["how_title"]), "".join("<li>%s</li>" % h for h in T["how"]),

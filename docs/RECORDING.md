@@ -7,7 +7,7 @@ gelebilir, her yeni dosya o sözün yerine hemen geçer.
 ## Ne kaydedilecek
 
 Metinler otomatik üretilir: `docs/voice_tr.tsv` ve `docs/voice_en.tsv`. Her satırda dosya adı ve okunacak metin
-vardır, araya sekme girer. Dil başına **414 kayıt** var (yayındaki Ev, Uzay ve Dinozor). İçerik değişince liste
+vardır, araya sekme girer. Dil başına **520 kayıt** var (yayındaki Ev, Uzay, Okyanus ve Dinozor). İçerik değişince liste
 yeniden üretilir:
 
 ```
@@ -26,8 +26,8 @@ Doldurulacak yeri olan metinler (`{item}` gibi) listede yoktur; onları oyun oku
 | 1 | Ev Laboratuvarı öğe adları | 72 | `water`, `steam`… |
 | 2 | Ev siparişleri (müşteri cümleleri) | 27 | `order.o_*` |
 | 2 | Ev bilgi kartları | 72 | `fact.*` |
-| 3 | Uzay ve Dinozor öğe adları ve siparişleri | 122 | |
-| 4 | Uzay ve Dinozor bilgi kartları | 92 | |
+| 3 | Uzay, Okyanus ve Dinozor öğe adları ve siparişleri | 182 | |
+| 4 | Uzay, Okyanus ve Dinozor bilgi kartları | 138 | |
 
 ## Kayıt
 

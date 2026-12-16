@@ -130,7 +130,7 @@
 | 🪢 | `spacewalk` | Uzay Yürüyüşü | Spacewalk | — | — | — |
 | 🎇 | `meteor_shower` | Meteor Yağmuru | Meteor Shower | — | — | — |
 
-## Okyanus Laboratuvarı — 46 öğe (taslak — henüz satışta değil)
+## Okyanus Laboratuvarı — 46 öğe
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
 |---|---|---|---|---|---|---|
@@ -358,7 +358,7 @@
 | `audio/music/lab_home.ogg` | — |
 | `audio/music/color.ogg` | — |
 | `audio/music/lab_space.ogg` | — |
-| `audio/music/lab_ocean.ogg` | — (taslak paket) |
+| `audio/music/lab_ocean.ogg` | — |
 | `audio/music/lab_dino.ogg` | — |
 | `audio/music/lab_bakery.ogg` | — (taslak paket) |
 | `audio/music/lab_winter.ogg` | — (taslak paket) |
