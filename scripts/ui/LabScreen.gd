@@ -41,6 +41,7 @@ var _nudged: Array = []
 
 func _ready() -> void:
 	lab_pack = params.get("pack", "home")
+	SaveManager.mark_first_open()
 	_rng.randomize()
 	_build()
 	_refresh_shelf()
@@ -469,6 +470,7 @@ func _add_to_pot(id: String) -> void:
 			_tutorial_point("fire" if id == "water" else "water")
 		return
 	busy = true
+	SaveManager.count_stat("mixes")
 	var a := pending
 	pending = ""
 	_hide_pending()
@@ -478,6 +480,7 @@ func _add_to_pot(id: String) -> void:
 	var res := RecipeResolver.resolve(a, id, GameData.recipes, GameData.items, Store.owned_pack_ids())
 	match res.status:
 		RecipeResolver.Status.NONE:
+			SaveManager.count_stat("sneezes")
 			fokurdi.play(Fokurdi.State.SNEEZE)
 			bubble.say(Loc.t("ui.sneeze"), 1.4)
 			Audio.say("ui.sneeze")

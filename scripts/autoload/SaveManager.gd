@@ -235,6 +235,9 @@ static func default_data() -> Dictionary:
 		"badges": [],
 		"book_seen": [],         # kitapta bilgi kartı açılmış keşifler ("yeni" işareti için)
 		"unknown_discovered": [], # bu sürümde olmayan keşifler (silinmez; içerik geri gelirse geri alınır)
+		# Kapalı test gözlemi (spec 12), yalnız bu cihazda: laboratuvarın ilk açılışı (unix sn; -1 = ölçüm
+		# eklenmeden önce oynanmış, bilinmiyor), karışım ve tarifsiz karışım (hapşırık) sayısı, kullanılan ipucu.
+		"stats": {"first_open": 0, "mixes": 0, "sneezes": 0, "hints_used": 0},
 		"settings": {
 			"lang": "",
 			"bilingual": false,
@@ -265,7 +268,7 @@ static func migrate(raw: Dictionary) -> Dictionary:
 static func _merge_into(target: Dictionary, src: Dictionary) -> void:
 	for k in src.keys():
 		if target.has(k) and target[k] is Dictionary and src[k] is Dictionary:
-			if k in ["settings", "wardrobe"]:
+			if k in ["settings", "wardrobe", "stats"]:
 				_merge_into(target[k], src[k])
 			else:
 				target[k] = src[k]
@@ -462,9 +465,56 @@ func use_hint() -> bool:
 	if hints() <= 0:
 		return false
 	data.hints = hints() - 1
-	mark_dirty()
+	count_stat("hints_used")
 	hints_changed.emit(hints())
 	return true
+
+
+func count_stat(key: String, n: int = 1) -> void:
+	data.stats[key] = int(data.stats.get(key, 0)) + n
+	mark_dirty()
+
+
+## Laboratuvar bu çocuk için ilk kez açıldı. Önceden keşfi olan eski kayıtta başlangıç bilinemez (-1).
+func mark_first_open() -> void:
+	if int(data.stats.get("first_open", 0)) != 0:
+		return
+	data.stats.first_open = int(Time.get_unix_time_from_system()) if data.discovered.is_empty() else -1
+	mark_dirty()
+
+
+const FIRST_MINUTES := 10
+
+## Kapalı test ölçümleri (spec 12 hedefleri: ilk keşfe < 20 sn, ilk oturumda ≥ 8 keşif).
+## first_discovery_sec: -1 = henüz keşif yok; known=false: başlangıç bilinmiyor.
+static func test_metrics(d: Dictionary) -> Dictionary:
+	var st: Dictionary = d.get("stats", {})
+	var start := int(st.get("first_open", 0))
+	var times: Array = []
+	for id in d.get("discovery_log", {}):
+		times.append(int(d.discovery_log[id]))
+	times.sort()
+	var first := -1
+	var early := 0
+	if start > 0:
+		if not times.is_empty():
+			first = maxi(0, times[0] - start)
+		for t in times:
+			if t - start <= FIRST_MINUTES * 60:
+				early += 1
+	var total_sec := 0
+	for day in d.get("playtime", {}):
+		total_sec += int(d.playtime[day])
+	return {
+		"known": start > 0,
+		"first_discovery_sec": first,
+		"first_minutes_count": early,
+		"discoveries": times.size(),
+		"mixes": int(st.get("mixes", 0)),
+		"sneezes": int(st.get("sneezes", 0)),
+		"hints_used": int(st.get("hints_used", 0)),
+		"minutes": int(total_sec / 60.0),
+	}
 
 
 func hint_level(id: String) -> int:

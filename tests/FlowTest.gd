@@ -128,6 +128,9 @@ func run() -> void:
 
 	await mix("water", "air")
 	check(not SaveManager.is_known("air|water"), "tarifsiz karışım: hapşırık (çökme yok)")
+	var m := SaveManager.test_metrics(SaveManager.data)
+	check(m.known and m.first_discovery_sec >= 0 and m.mixes >= 2 and m.sneezes >= 1,
+		"deneme ölçümleri sayıldı: ilk keşif %d sn, karışım %d, hapşırık %d" % [m.first_discovery_sec, m.mixes, m.sneezes])
 	check(not lab().busy and lab().pending == "", "hapşırıktan sonra kazan boş")
 	# Takılma yardımı: iki kez acıkınca bir malzeme parlatılır
 	lab()._hungry_count = 1

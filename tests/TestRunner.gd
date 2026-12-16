@@ -35,6 +35,7 @@ func _ready() -> void:
 		"test_app_store_logic",
 		"test_store_owned_sync",
 		"test_playtest_build",
+		"test_playtest_metrics",
 		"test_profiles",
 		"test_week_series",
 		"test_music_synth",
@@ -461,6 +462,39 @@ func test_playtest_build() -> void:
 		else:
 			check(not tagged, "%s (%s) deneme etiketi taşımaz: paketler bedava açılırdı" % [s, platform])
 	check(web == 1, "bir Web deneme ön ayarı (%d)" % web)
+
+
+func test_playtest_metrics() -> void:
+	var d := {"stats": {"first_open": 1000, "mixes": 5, "sneezes": 2, "hints_used": 1},
+		"discovery_log": {"steam": 1700.0, "mud": 1012, "lava": 1300}, "playtime": {"2026-12-16": 125}}
+	var m := SaveManager.test_metrics(d)
+	check(m.known and m.first_discovery_sec == 12, "ilk keşfe kadar 12 sn (%d)" % m.first_discovery_sec)
+	check(m.first_minutes_count == 2 and m.discoveries == 3, "ilk 10 dakikada 2 keşif, toplam 3")
+	check(m.mixes == 5 and m.sneezes == 2 and m.hints_used == 1 and m.minutes == 2, "sayaçlar ve süre")
+	d.stats.first_open = -1
+	m = SaveManager.test_metrics(d)
+	check(not m.known and m.first_discovery_sec == -1 and m.first_minutes_count == 0, "başlangıcı bilinmeyen eski kayıt")
+	check(ParentZoneScreen.test_metric_lines(m)[0] == Loc.t("test.unknown_start"), "bilinmeyen başlangıç yazısı")
+	m = SaveManager.test_metrics({"stats": {"first_open": 1000}, "discovery_log": {}, "playtime": {}})
+	check(m.first_discovery_sec == -1 and ParentZoneScreen.test_metric_lines(m)[0].contains("—"), "henüz keşif yok: —")
+	# Eski kayıt (stats alanı yok ya da eksik) yeni alanları varsayılanla alır
+	var old := SaveManager.migrate({"stats": {"mixes": 3}})
+	check(int(old.stats.mixes) == 3 and int(old.stats.first_open) == 0 and old.stats.has("sneezes"), "stats eksik alanları tamamlanır")
+	# İlk açılış: boş kayıtta zaman, keşfi olan eski kayıtta -1; bir kez yazılır
+	var prev: Dictionary = SaveManager.data
+	SaveManager.data = SaveManager.default_data()
+	SaveManager.mark_first_open()
+	var t := int(SaveManager.data.stats.first_open)
+	check(t > 0, "yeni çocuk: ilk açılış zamanı yazıldı")
+	SaveManager.data.stats.first_open = 5
+	SaveManager.mark_first_open()
+	check(int(SaveManager.data.stats.first_open) == 5, "ilk açılış bir kez yazılır")
+	SaveManager.data = SaveManager.default_data()
+	SaveManager.data.discovered = ["steam"]
+	SaveManager.mark_first_open()
+	check(int(SaveManager.data.stats.first_open) == -1, "keşfi olan eski kayıt: başlangıç bilinmiyor")
+	SaveManager.data = prev
+	check(ParentZoneScreen.show_test_metrics(), "hata ayıklama derlemesinde ölçümler görünür")
 
 
 func test_store_owned_sync() -> void:

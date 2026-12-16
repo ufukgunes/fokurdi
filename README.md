@@ -106,6 +106,10 @@ cd build/web && python -m http.server 8000      # http://localhost:8000
 Metin okuma (TTS) tarayıcının seslerini kullanır (Edge'de tr ve en sesleri bulundu; sesin çıktığı bir cihazda dinlenmedi). Oyun kodu ağa istek atmaz; ama barındırma sitesi ziyaretçi kaydı (IP) tutabilir,
 `docs/PRIVACY.md` mağaza sürümü için yazıldı — bağlantı yalnız tanıdık ailelerle paylaşılmalı.
 
+Kapalı test gözlemi: web deneme sürümünde (ve hata ayıklama APK'sında) Ebeveyn Alanı'nın en altında **Deneme ölçümleri** vardır
+(ilk keşfe kadar süre, ilk 10 dakikadaki keşif, hapşırık, ipucu; karar #59). Her çocuk için ayrı profil açılırsa sonuçlar karışmaz;
+oturum sonunda ekranın fotoğrafını çekmek yeterli.
+
 Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
 `export_presets.cfg` içindeki `version/name` ve `application/short_version` da aynı yapılmalı; `test_version_in_sync`
 farkı yakalar. `version/code` (Android) ve `application/version` (iOS) her yüklemede artırılır.

@@ -49,6 +49,8 @@ func _ready() -> void:
 	_packs_section = _build_packs()
 	_build_reset()
 	_build_privacy()
+	if show_test_metrics():
+		_build_test_metrics()
 
 	Store.purchase_failed.connect(_on_purchase_failed)
 	Store.purchase_completed.connect(_on_purchase_completed)
@@ -236,6 +238,36 @@ func _build_audio() -> void:
 	dv.button_pressed = Settings.device_voice()
 	dv.toggled.connect(func(on): Settings.set_device_voice(on))
 	v.add_child(dv)
+
+
+# --------------------------------------------------------------- kapalı test ölçümleri
+
+## Web deneme sürümünde ve hata ayıklama derlemesinde (cihaz denemesi); mağaza sürümünde görünmez.
+static func show_test_metrics() -> bool:
+	return Store.playtest or OS.is_debug_build()
+
+
+static func test_metric_lines(m: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	if not m.known:
+		out.append(Loc.t("test.unknown_start"))
+	else:
+		var s: String = "—" if m.first_discovery_sec < 0 else str(m.first_discovery_sec)
+		out.append(Loc.f("test.first_discovery", {"s": s}))
+		out.append(Loc.f("test.first_minutes", {"n": m.first_minutes_count, "min": SaveManager.FIRST_MINUTES}))
+	out.append(Loc.f("test.mixes", {"n": m.mixes, "k": m.sneezes}))
+	out.append(Loc.f("test.hints", {"n": m.hints_used, "d": m.discoveries, "min": m.minutes}))
+	return out
+
+
+func _build_test_metrics() -> void:
+	var title := "🔬 " + Loc.t("test.title")
+	if SaveManager.profiles().size() > 1:
+		title += "  —  " + SaveManager.avatar()
+	var v := _section(title)
+	_text(v, Loc.t("test.note"), 18)
+	for line in test_metric_lines(SaveManager.test_metrics(SaveManager.data)):
+		_text(v, line)
 
 
 # --------------------------------------------------------------- satın alma
