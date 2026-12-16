@@ -164,7 +164,7 @@ func _ready() -> void:
 	book._scroll.scroll_vertical = 100000
 	await get_tree().create_timer(0.3).timeout
 	await _shot("12d_dino_book_end")
-	# Okyanus taslağı (öneri dalı): laboratuvar ve kitap. pack_all sahibi taslak paketi de açık görür.
+	# Okyanus (karar #66): laboratuvar, kitap ve bilgi kartı. 12e_ocean_lab mağaza görüntülerinde 6. sırada.
 	if GameData.packs.has("ocean"):
 		for id in ["octopus", "dolphin", "coral", "anchor", "ship"]:
 			SaveManager.discover(id)

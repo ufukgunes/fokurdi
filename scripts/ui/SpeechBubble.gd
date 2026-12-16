@@ -10,6 +10,12 @@ var tail_left := true
 var right_edge := -1.0
 ## Konuşan karakter (talk(sn) metodu varsa ağzı oynar).
 var speaker: Node = null
+## Balonun örtmemesi gereken alan (ebeveyn koordinatında; laboratuvarda kategori düğmeleri). Çakışırsa
+## balon daralır ve sağa yaslı kalır (yüzü kapatmama kuralı önce gelir). Boş dikdörtgen = yok.
+var avoid := Rect2()
+
+const LABEL_W := 260.0
+const LABEL_MIN_W := 170.0
 
 
 func _ready() -> void:
@@ -25,7 +31,7 @@ func _ready() -> void:
 	_label = UI.label("", 30)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_label.custom_minimum_size.x = 260
+	_label.custom_minimum_size.x = LABEL_W
 	v.add_child(_label)
 	visible = false
 
@@ -49,9 +55,7 @@ func say(text: String, seconds: float = 2.8, icons: Array = [], by_speaker: bool
 			_icons.add_child(ItemIcon.make(id, 76))
 	_icons.visible = not icons.is_empty()
 	visible = true
-	reset_size()
-	if right_edge >= 0.0:
-		position.x = maxf(8.0, right_edge - size.x)
+	_fit()
 	await get_tree().process_frame
 	UI.pop_in(self, 0.25)
 	if seconds > 0.0:
@@ -60,6 +64,21 @@ func say(text: String, seconds: float = 2.8, icons: Array = [], by_speaker: bool
 		await t.timeout
 		if _timer == t:
 			hide_bubble()
+
+
+## Boyut ve yatay konum: sağ kenar right_edge'de; avoid ile çakışıyorsa metin alanı daralır.
+func _fit() -> void:
+	_label.custom_minimum_size.x = LABEL_W
+	reset_size()
+	if right_edge < 0.0:
+		return
+	position.x = maxf(8.0, right_edge - size.x)
+	if avoid.has_area() and Rect2(position, size).intersects(avoid):
+		var room := right_edge - (avoid.end.x + 8.0)
+		if size.x > room:
+			_label.custom_minimum_size.x = maxf(LABEL_MIN_W, LABEL_W - (size.x - room))
+			reset_size()
+			position.x = maxf(8.0, right_edge - size.x)
 
 
 func hide_bubble() -> void:

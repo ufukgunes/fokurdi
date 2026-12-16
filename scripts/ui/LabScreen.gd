@@ -160,8 +160,9 @@ func _layout() -> void:
 	var tabs: Control = get_node("ShelfTabs")
 	tabs.reset_size()
 	tabs.position = Vector2(18, h - 180 - tabs.size.y)
-	# Balon kazanın soluna yaslanır (yüzü kapatmasın); fareyi yok saydığı için alttaki kategori düğmeleri çalışır.
+	# Balon kazanın soluna yaslanır (yüzü kapatmasın); kategori düğmeleri görünürken onları da örtmesin diye daralır.
 	bubble.right_edge = fokurdi.face_left_x()
+	bubble.avoid = Rect2(tabs.position, tabs.size) if tabs.visible else Rect2()
 	bubble.position = Vector2(maxf(8.0, bubble.right_edge - bubble.size.x), fokurdi.position.y - 40)
 	_place_pending()
 

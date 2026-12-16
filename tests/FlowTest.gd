@@ -519,6 +519,9 @@ func run() -> void:
 	var bub: SpeechBubble = lab().bubble
 	check(bub.visible and bub.position.x + bub.size.x <= lab().fokurdi.face_left_x() + 0.5,
 		"tanıtım balonu Fokurdi'nin yüzünü kapatmaz (sağ kenar %d, yüz %d)" % [bub.position.x + bub.size.x, lab().fokurdi.face_left_x()])
+	var tabs_c: Control = lab().get_node("ShelfTabs")
+	check(tabs_c.visible and bub.position.x >= tabs_c.position.x + tabs_c.size.x,
+		"tanıtım balonu kategori düğmelerini örtmez (balon %d, düğmeler %d)" % [bub.position.x, tabs_c.position.x + tabs_c.size.x])
 	check(SaveManager.data.badges.has("lab_intro_dino"), "tanıtım bir kez gösterildi olarak kaydedildi")
 	await mix("life", "volcano")
 	check(SaveManager.is_known("trex"), "dinozor laboratuvarında T-Rex keşfedildi")
