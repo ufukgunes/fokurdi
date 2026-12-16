@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -1058,6 +1058,19 @@ func _asset_names(dir_path: String) -> Array:
 			continue
 		out.append(f.get_basename())
 	return out
+
+
+func test_build_dir_not_exported() -> void:
+	# build/ (web derlemesi, PDF ve mağaza görseli HTML'leri) projeye girmez: Godot taramaz (.gdignore) ve
+	# hiçbir ön ayar paketlemez. Yoksa önceki derlemenin PNG'leri sonraki paketin içine giriyordu.
+	check(FileAccess.file_exists("res://build/.gdignore"), "build/.gdignore var")
+	var cfg := ConfigFile.new()
+	check(cfg.load("res://export_presets.cfg") == OK, "export_presets.cfg okunur")
+	for s in cfg.get_sections():
+		if s.ends_with(".options"):
+			continue
+		var ex := str(cfg.get_value(s, "exclude_filter", "")).split(",", false)
+		check(ex.has("build/*") and ex.has("tests/*") and ex.has("tools/*"), "%s ön ayarı build/, tests/, tools/ dışarıda (%s)" % [s, ex])
 
 
 func test_placeholders_match() -> void:

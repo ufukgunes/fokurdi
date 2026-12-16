@@ -1,7 +1,8 @@
 # Godot 4
 .godot/
 /android/
-/build/
+/build/*
+!/build/.gdignore
 *.tmp
 export_credentials.cfg
 
