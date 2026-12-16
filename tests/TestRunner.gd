@@ -502,6 +502,15 @@ func test_playtest_metrics() -> void:
 	SaveManager.data.discovered = ["steam"]
 	SaveManager.mark_first_open()
 	check(int(SaveManager.data.stats.first_open) == -1, "keşfi olan eski kayıt: başlangıç bilinmiyor")
+	# Kapalı testte her çocuktan sonra "İlerlemeyi sıfırla" (docs/PLAYTEST.md): ölçümler de sıfırlanır,
+	# laboratuvar yeniden açılınca sayım baştan başlar.
+	SaveManager.data.stats.mixes = 7
+	SaveManager.data.settings.time_limit_min = 30
+	SaveManager.reset_progress()
+	check(int(SaveManager.data.stats.mixes) == 0 and int(SaveManager.data.stats.first_open) == 0, "sıfırlama ölçümleri de sıfırlar")
+	check(int(SaveManager.data.settings.time_limit_min) == 30, "sıfırlama ayarları korur")
+	SaveManager.mark_first_open()
+	check(int(SaveManager.data.stats.first_open) > 0, "sıfırlamadan sonra yeni çocuk gibi ölçülür")
 	SaveManager.data = prev
 	check(ParentZoneScreen.show_test_metrics(), "hata ayıklama derlemesinde ölçümler görünür")
 
