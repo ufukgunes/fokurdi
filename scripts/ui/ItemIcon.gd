@@ -31,7 +31,23 @@ static func make(id: String, px: float, shadow: bool = false) -> ItemIcon:
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var art := "res://art/items/%s.png" % item_id
+	_build()
+	resized.connect(queue_redraw)
+
+
+static func art_path(id: String) -> String:
+	return "res://art/items/%s.png" % id
+
+
+## Çizim varsa resim, yoksa emoji alt düğümü. Öğe değişince yeniden kurulur: çizimler parça parça gelirken
+## bir öğenin resmi, ötekinin emojisi olabilir.
+func _build() -> void:
+	for n in [_tex, _glyph]:
+		if n:
+			n.queue_free()
+	_tex = null
+	_glyph = null
+	var art := art_path(item_id)
 	if ResourceLoader.exists(art):
 		_tex = TextureRect.new()
 		_tex.texture = load(art)
@@ -48,12 +64,14 @@ func _ready() -> void:
 		_glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(_glyph)
 	_refresh()
-	resized.connect(queue_redraw)
 
 
 func set_item(id: String) -> void:
 	item_id = id
-	_refresh()
+	if is_inside_tree():
+		_build()
+	else:
+		_refresh()
 
 
 func _refresh() -> void:

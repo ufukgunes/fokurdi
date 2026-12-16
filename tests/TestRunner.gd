@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -1005,6 +1005,50 @@ func test_music_loops_and_wav() -> void:
 	# Ses dosyası arama: yoksa boş; .ogg ve .wav ikisi de aranır
 	check(Audio.find_audio("res://audio/voice/tr/yok_boyle_bir_kayit") == "", "olmayan kayıt bulunmaz")
 	check(Audio.AUDIO_EXTS == ["ogg", "wav"], "önce .ogg, sonra .wav")
+
+
+func test_asset_filenames_known() -> void:
+	# Gelen çizim/ses dosyalarının adı bilinen bir şeye karşılık gelmeli: yazım hatalı dosya (ör. rainbw.png)
+	# sessizce yok sayılır ve emoji/cihaz sesi kalır. Klasörler henüz yoksa test boş geçer.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var bad: Array = []
+	for f in _asset_names("res://art/items"):
+		if not full.items.has(f):
+			bad.append("art/items/" + f)
+	for lang in ["tr", "en"]:
+		for f in _asset_names("res://audio/voice/" + lang):
+			if not (full.items.has(f) or full.strings[lang].has(f)):
+				bad.append("audio/voice/%s/%s" % [lang, f])
+	for f in _asset_names("res://audio/sfx"):
+		if not Audio._sfx.has(f):
+			bad.append("audio/sfx/" + f)
+	var tracks := preload("res://tools/AssetList.gd").music_tracks(full.pack_ids)
+	for f in _asset_names("res://audio/music"):
+		if not tracks.has(f):
+			bad.append("audio/music/" + f)
+	check(bad.is_empty(), "varlık dosya adları bilinen öğe/metin/efekt/parça %s" % [bad])
+	full.free()
+	# Öğe değişince ikon yeniden kurulur (çizimi olan ve olmayan öğe yan yana olabilir)
+	var ic := ItemIcon.make("water", 64)
+	add_child(ic)
+	ic.set_item("fire")
+	check(ic.item_id == "fire" and ic._glyph != null and ic._glyph.text == GameData.icon("fire"), "set_item ikonu değiştirir")
+	ic.queue_free()
+
+
+## Klasördeki varlık adları (uzantısız; .import ve .uid atlanır). Klasör yoksa boş.
+func _asset_names(dir_path: String) -> Array:
+	var out: Array = []
+	var d := DirAccess.open(dir_path)
+	if d == null:
+		return out
+	for f in d.get_files():
+		if f.ends_with(".import") or f.ends_with(".uid"):
+			continue
+		out.append(f.get_basename())
+	return out
 
 
 func test_placeholders_match() -> void:
