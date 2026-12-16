@@ -54,7 +54,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -936,7 +936,7 @@ func test_music_tracks() -> void:
 	check(tracks.has("lab_dino") and tracks.has("lab_space") and tracks.has("color"), "varlık listesi paket müziklerini sayar %s" % [tracks])
 	var released := GameData.pack_ids.filter(func(p): return GameData.packs[p].status != "soon")
 	for t in preload("res://tools/AssetList.gd").music_tracks(released):
-		check(MusicSynth.has_track(t) or ResourceLoader.exists("res://audio/music/%s.ogg" % t), "yayındaki paketin müziği var: %s" % t)
+		check(MusicSynth.has_track(t) or Audio.find_audio("res://audio/music/" + t) != "", "yayındaki paketin müziği var: %s" % t)
 
 
 func test_pack_recipes_use_pack_item() -> void:
@@ -981,6 +981,30 @@ func test_used_keys_translated() -> void:
 			for l in ["tr", "en"]:
 				check(Loc.has_key(k, l), "metin anahtarı %s dilinde var: %s (%s)" % [l, k, path.get_file()])
 	check(found >= 50, "metin anahtarı kullanımları bulundu (%d)" % found)
+
+
+func test_music_loops_and_wav() -> void:
+	# Dosyadan gelen müzik döngüsüz içe aktarılmış olsa da bitince baştan çalar (laboratuvar sessiz kalmaz).
+	var short := AudioStreamWAV.new()
+	short.format = AudioStreamWAV.FORMAT_8_BITS
+	short.mix_rate = 8000
+	short.data = PackedByteArray([128, 128, 128, 128])
+	var saved_track: String = Audio._music_track
+	var saved_stream: AudioStream = Audio._music.stream
+	Audio._music_track = "deneme_parca"
+	Audio._music.stream = short
+	Audio._music.stop()
+	Audio._on_music_finished()
+	check(Audio._music.playing, "biten müzik baştan çalar")
+	Audio._music.stop()
+	Audio._music_track = ""
+	Audio._on_music_finished()
+	check(not Audio._music.playing, "müzik kapatılmışsa yeniden başlamaz")
+	Audio._music_track = saved_track
+	Audio._music.stream = saved_stream
+	# Ses dosyası arama: yoksa boş; .ogg ve .wav ikisi de aranır
+	check(Audio.find_audio("res://audio/voice/tr/yok_boyle_bir_kayit") == "", "olmayan kayıt bulunmaz")
+	check(Audio.AUDIO_EXTS == ["ogg", "wav"], "önce .ogg, sonra .wav")
 
 
 func test_placeholders_match() -> void:
