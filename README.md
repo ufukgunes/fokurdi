@@ -110,7 +110,7 @@ Metin okuma (TTS) tarayıcının seslerini kullanır (Edge'de tr ve en sesleri b
 
 Kapalı test gözlemi: web deneme sürümünde (ve hata ayıklama APK'sında) Ebeveyn Alanı'nın en altında **Deneme ölçümleri** vardır
 (ilk keşfe kadar süre, ilk 10 dakikadaki keşif, hapşırık, ipucu; karar #59). Her çocuk için ayrı profil açılırsa sonuçlar karışmaz;
-oturum sonunda ekranın fotoğrafını çekmek yeterli.
+oturum sonunda ekranın fotoğrafını çekmek yeterli. Oturum akışı, gözlem formu ve veli soruları: `docs/PLAYTEST.md`.
 
 Sürüm numarası `project.godot` içindeki `config/version` alanındadır (Ebeveyn Alanı bunu gösterir). Yeni sürümde
 `export_presets.cfg` içindeki `version/name` ve `application/short_version` da aynı yapılmalı; `test_version_in_sync`
