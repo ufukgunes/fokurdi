@@ -983,20 +983,28 @@ func test_ocean_pack() -> void:
 
 
 func test_voice_docs_current() -> void:
-	# docs/voice_*.tsv (AssetList üretir) ve docs/RECORDING.md'deki kayıt sayısı içerikle aynı olmalı.
-	# İçerik değişince: godot --headless --path . res://tools/AssetList.tscn, sonra RECORDING.md'deki sayılar.
+	# docs/voice_*.tsv (AssetList üretir; taslak paketler dahil) ve docs/RECORDING.md'deki kayıt sayısı
+	# (yalnız yayındaki içerik) güncel olmalı. İçerik değişince: godot --headless --path . res://tools/AssetList.tscn,
+	# sonra RECORDING.md'deki sayılar.
 	var full: Node = load("res://scripts/autoload/GameData.gd").new()
 	full.include_unreleased = true
 	full.load_all(GameData.DATA_DIR)
-	var n: int = load("res://tools/AssetList.gd").VOICE_LINES.size() + full.orders.size()
-	for id in full.item_ids:
-		n += 2 if Loc.fact(id, "tr") != "" else 1
+	var n_all := _voice_line_count(full)
 	full.free()
+	var n_released := _voice_line_count(GameData)
 	for l in ["tr", "en"]:
 		var rows := FileAccess.get_file_as_string("res://docs/voice_%s.tsv" % l).strip_edges().split("\n").size() - 1
-		check(rows == n, "docs/voice_%s.tsv güncel (%d kayıt, içerik %d)" % [l, rows, n])
+		check(rows == n_all, "docs/voice_%s.tsv güncel (%d kayıt, içerik %d)" % [l, rows, n_all])
 	var rec := FileAccess.get_file_as_string("res://docs/RECORDING.md")
-	check(rec.contains("**%d kayıt**" % n), "RECORDING.md dil başına %d kayıt diyor" % n)
+	check(rec.contains("**%d kayıt**" % n_released), "RECORDING.md dil başına %d kayıt diyor (yayındaki içerik)" % n_released)
+
+
+## AssetList'in seslendirme listesine yazdığı satır sayısı (dil başına): öğe adı + bilgi kartı + replikler + siparişler.
+func _voice_line_count(gd: Node) -> int:
+	var n: int = load("res://tools/AssetList.gd").VOICE_LINES.size() + gd.orders.size()
+	for id in gd.item_ids:
+		n += 2 if Loc.fact(id, "tr") != "" else 1
+	return n
 
 
 func test_pack_recipes_use_pack_item() -> void:
