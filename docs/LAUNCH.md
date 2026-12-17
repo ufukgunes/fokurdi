@@ -18,8 +18,13 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
   - Kış Laboratuvarı: `proposal/kis-laboratuvari`, belge `docs/proposals/kis-laboratuvari.md`.
   - Sihirli Orman: `proposal/sihirli-orman`, belge `docs/proposals/sihirli-orman.md`.
   - Fiyat sorusu belgelerde: Sonsuz Kazan dört paketle 5,99, beş paketle 6,99, altı paketle 7,99 USD önerisi.
+  - Üçü birlikte de denendi: 3723 test, akış ve maymun testi geçti.
+    - Kitap başlığı (yedi laboratuvar) ve dolap (13 şapka) taşıyordu; ana dalda düzeltildi.
+    - Harita da dokuzuncu pakete hazır: kapılar sığmazsa küçülür.
+    - Emoji yazı tipi üçüyle yaklaşık 1 MB olur (bugün 714 KB).
+  - Her öneri dil başına 106 yeni seslendirme kaydı getirir (üçüyle 520'den 838'e).
 - [ ] ⏳ **Seslendirme:** kendi kayıt mı, profesyonel mi? Spec §16 açık kararı. Rehber: `docs/RECORDING.md`.
-  - Dil başına 520 kayıt.
+  - Dil başına 520 kayıt; onaylanan her yeni paket 106 kayıt ekler.
   - Öncelik sırası belgede; ilk 100 kayıt bile büyük fark yaratır.
 - [ ] ⏳ **Çizim:** kim çizecek (kendin, sipariş, üretken araç + temizlik)?
   - Ölçüler ve stil: `docs/ART_GUIDE.md` ✅
