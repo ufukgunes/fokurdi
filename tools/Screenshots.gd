@@ -135,6 +135,12 @@ func _ready() -> void:
 	pz2._scroll.scroll_vertical = 100000
 	await get_tree().create_timer(0.4).timeout
 	await _shot("x_dev_test_metrics")
+	# Geliştirici görüntüsü: açık kaynak lisansları (Godot, emoji yazı tipi, Play Billing)
+	var lic_btn := pz2.find_child("licenses_btn", true, false) as Button
+	if lic_btn:
+		lic_btn.pressed.emit()
+		await get_tree().create_timer(0.5).timeout
+		await _shot("x_licenses")
 	# Uzay paketi satın alınmış gibi: rafta 🌌 Uzay temel öğesi de olsun
 	SaveManager.device.owned_packs_cache = ["pack_space"]
 	main.goto("lab", {"pack": "space"})

@@ -11,6 +11,7 @@ var _packs_section: Control
 var _reset_btn: Button
 var _reset_hold := 0.0
 var _reset_holding := false
+var _licenses: TextEdit
 
 
 func _ready() -> void:
@@ -436,6 +437,36 @@ func _build_privacy() -> void:
 	_text(v, "Fokurdi v%s — Güneş Labs / idilplay" % ProjectSettings.get_setting("application/config/version", "?"), 18)
 	if UI.emoji_font():
 		_text(v, "Emoji: Noto Color Emoji — SIL Open Font License 1.1", 16)
+	var lb := UI.text_button("📜  %s  +" % Loc.t("ui.licenses"), 22)
+	lb.name = "licenses_btn"
+	lb.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	v.add_child(lb)
+	lb.pressed.connect(_toggle_licenses.bind(v, lb))
+
+
+## Lisans metni (~80 KB) ilk açılışta kurulur; salt okunur, kendi içinde kayar.
+func _toggle_licenses(v: VBoxContainer, b: Button) -> void:
+	if _licenses == null:
+		_licenses = TextEdit.new()
+		_licenses.name = "licenses_text"
+		_licenses.editable = false
+		_licenses.virtual_keyboard_enabled = false
+		_licenses.context_menu_enabled = false
+		_licenses.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+		_licenses.custom_minimum_size = Vector2(0, 520)
+		var box := UI.box(Color("fffaf2"), 14, 2, Color("e7d8c8"))
+		_licenses.add_theme_stylebox_override("normal", box)
+		_licenses.add_theme_stylebox_override("read_only", box)
+		_licenses.add_theme_color_override("font_readonly_color", UI.INK)
+		_licenses.add_theme_font_size_override("font_size", 16)
+		_licenses.text = Licenses.text()
+		v.add_child(_licenses)
+	else:
+		_licenses.visible = not _licenses.visible
+	b.text = "📜  %s  %s" % [Loc.t("ui.licenses"), "–" if _licenses.visible else "+"]
+	if _licenses.visible:
+		await get_tree().process_frame
+		_scroll.ensure_control_visible(_licenses)
 
 
 func _extend() -> void:

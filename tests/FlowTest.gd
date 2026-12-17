@@ -499,6 +499,22 @@ func run() -> void:
 	main.goto("parent")
 	await wait(0.6)
 	var pz := main.current as ParentZoneScreen
+	# Açık kaynak lisansları: düğme metni ilk dokunuşta kurup açar, ikincide kapatır
+	var lic_btn := pz.find_child("licenses_btn", true, false) as Button
+	check(lic_btn != null, "Ebeveyn Alanı'nda lisans düğmesi var")
+	if lic_btn:
+		pz._scroll.ensure_control_visible(lic_btn)
+		await wait(0.3)
+		await tap(lic_btn.get_global_rect().get_center())
+		await wait(0.4)
+		var lic := pz.find_child("licenses_text", true, false) as TextEdit
+		check(lic != null and lic.visible and not lic.editable and lic.text.contains("The FreeType Project"),
+				"lisans metni açıldı, salt okunur")
+		pz._scroll.ensure_control_visible(lic_btn)
+		await wait(0.3)
+		await tap(lic_btn.get_global_rect().get_center())
+		await wait(0.3)
+		check(lic != null and not lic.visible, "lisans metni kapandı")
 	pz._add_profile()
 	await wait(0.6)
 	check(SaveManager.profiles().size() == 2, "Ebeveyn Alanı'ndan profil eklendi")

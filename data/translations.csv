@@ -354,6 +354,7 @@ ui.color_all_done,"Bütün renkleri yaptın, harikasın!","You made every color,
 ui.trial_shadow,"Bu gölge {pack} içinde!","This shadow lives in the {pack}!"
 ui.daily_hint,"Günaydın! Sana bir ipucu hakkı!","Good morning! Here's a free hint!"
 ui.privacy_title,"Gizlilik","Privacy"
+ui.licenses,"Açık kaynak lisansları","Open-source licenses"
 item.gravity,"Yerçekimi","Gravity"
 item.black_hole,"Kara Delik","Black Hole"
 item.venus,"Venüs","Venus"

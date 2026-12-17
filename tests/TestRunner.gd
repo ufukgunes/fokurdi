@@ -59,6 +59,7 @@ func _ready() -> void:
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
+		"test_licenses",
 		"test_app_icons",
 		"test_voice_text",
 		"test_record_discovery",
@@ -1308,6 +1309,20 @@ func test_voice_text() -> void:
 			if not ok:
 				bad.append("%s/%s" % [l, k])
 	check(bad.is_empty() and keys.size() > 100, "seslendirilen %d anahtarın hepsi okunabilir %s" % [keys.size(), bad])
+
+
+func test_licenses() -> void:
+	# Godot (MIT) ve içindeki bileşenler, emoji yazı tipi (OFL) ve Play Billing eklentisi (MIT) uygulamanın içinde
+	var t := Licenses.text()
+	check(t.length() > 50000, "lisans metni tam (%d karakter)" % t.length())
+	for s in ["Copyright (c) 2014-present Godot Engine contributors", "The FreeType Project", "Open Sans font",
+			"Noto Color Emoji", "SIL OPEN FONT LICENSE", "Google Play Billing", "License: Apache-2.0",
+			ProjectSettings.get_setting("application/config/version")]:
+		check(t.contains(s), "lisans metninde: %s" % s)
+	var f := FileAccess.open("res://addons/GodotGooglePlayBilling/LICENSE", FileAccess.READ)
+	check(f != null and f.get_as_text().strip_edges() == Licenses.PLAY_BILLING_LICENSE.strip_edges(),
+			"Play Billing lisansı eklentinin dosyasıyla aynı")
+	check(Loc.has_key("ui.licenses", "tr") and Loc.has_key("ui.licenses", "en"), "lisans düğmesinin adı iki dilde")
 
 
 func test_version_in_sync() -> void:
