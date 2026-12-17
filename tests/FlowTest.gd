@@ -46,6 +46,18 @@ func lab() -> LabScreen:
 	return main.current as LabScreen
 
 
+## Izgaradaki bütün kartlar ekranın içinde ve `avoid` ile çakışmıyor mu (ölçek hesaba katılır)?
+func grid_fits(grid: GridContainer, avoid: Control = null) -> bool:
+	var vp := grid.get_viewport_rect()
+	for c in grid.get_children():
+		if c.is_queued_for_deletion():
+			continue
+		var r := (c as Control).get_global_rect()
+		if not vp.encloses(r) or (avoid != null and r.intersects(avoid.get_global_rect())):
+			return false
+	return true
+
+
 ## Üstteki pencereleri kapatır (keşif kartı vb.).
 func close_overlays() -> void:
 	for c in main.overlay_layer.get_children():
@@ -555,6 +567,39 @@ func run() -> void:
 	await wait(0.6)
 	check(lab().lab_pack == "dino", "gardıroptan geri: aynı laboratuvar")
 	check(lab()._nudged.is_empty() and lab().pack_intro_pair().is_empty(), "tanıtım ikinci girişte tekrarlanmaz")
+	# Paketler geldikçe şapkalar ve kapılar çoğalır: dolap ve harita ızgarası ekrana sığar (gerekirse küçülür).
+	# Başsız pencere kare açılır; en dar yükseklik telefon oranıdır
+	var win_was := get_window().size
+	get_window().size = Vector2i(1280, 720)
+	await wait(0.1)
+	main.goto("wardrobe")
+	await wait(0.6)
+	check(main.get_viewport_rect().size == Vector2(1280, 720), "(ön koşul) telefon oranı 1280×720")
+	var wr := main.current as WardrobeScreen
+	check(grid_fits(wr._grid, wr._stars) and is_equal_approx(wr._grid.scale.x, 1.0), "dolap bugünkü %d şapkayla küçülmeden sığar" % wr._grid.get_child_count())
+	var hats_saved := GameData.wardrobe.duplicate()
+	for i in 6:
+		GameData.wardrobe.append({"id": "test_hat_%d" % i, "icon": "🎩", "cost": 3, "pack": ""})
+	main.goto("wardrobe")
+	await wait(0.6)
+	wr = main.current as WardrobeScreen
+	check(wr._grid.get_child_count() == hats_saved.size() + 6 and grid_fits(wr._grid, wr._stars) and wr._grid.scale.x * WardrobeScreen.CARD.x >= UI.MIN_TOUCH,
+		"%d şapkalı dolap da sığar, yıldız sayacına değmez (%d sütun, ölçek %.2f)" % [wr._grid.get_child_count(), wr._grid.columns, wr._grid.scale.x])
+	GameData.wardrobe = hats_saved
+	main.goto("map")
+	await wait(0.6)
+	var mp := main.current as MapScreen
+	check(grid_fits(mp._grid) and is_equal_approx(mp._grid.scale.x, 1.0), "harita bugünkü %d kapıyla küçülmeden sığar" % mp._grid.get_child_count())
+	var packs_saved := GameData.pack_ids.duplicate()
+	GameData.pack_ids.append_array(["home", "color", "home", "color"])
+	main.goto("map")
+	await wait(0.6)
+	mp = main.current as MapScreen
+	check(mp._grid.get_child_count() == packs_saved.size() + 4 and grid_fits(mp._grid),
+		"%d kapılı harita da sığar (%d sütun, ölçek %.2f)" % [mp._grid.get_child_count(), mp._grid.columns, mp._grid.scale.x])
+	GameData.pack_ids = packs_saved
+	get_window().size = win_was
+	await wait(0.1)
 	# Okyanus Laboratuvarı (karar #66): kendi arka planı, rafta önce Deniz Altı, paket tarifi çalışır
 	check(GameData.lab_packs().has("ocean"), "okyanus laboratuvar listesinde")
 	main.goto("lab", {"pack": "ocean"})
