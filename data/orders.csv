@@ -70,3 +70,17 @@ o_duck_lifebuoy,duck,lifebuoy,24,1
 o_duck_ferry,duck,ferry,26,2
 o_duck_captain,duck,captain,26,2
 o_duck_pirate,duck,pirate_ship,30,3
+o_wizard_broom,wizard,broom,20,1
+o_wizard_crystal_ball,wizard,crystal_ball,20,1
+o_wizard_potion,wizard,potion,22,2
+o_wizard_key,wizard,key,24,2
+o_wizard_magnet,wizard,magnet,24,2
+o_wizard_storybook,wizard,storybook,26,2
+o_wizard_alchemy,wizard,alchemy,30,3
+o_raccoon_hazelnut,raccoon,hazelnut,20,1
+o_raccoon_daisy,raccoon,daisy,20,1
+o_raccoon_ant,raccoon,ant,22,2
+o_raccoon_maple,raccoon,maple,22,2
+o_raccoon_cricket,raccoon,cricket,24,2
+o_raccoon_four_leaf,raccoon,four_leaf,26,2
+o_raccoon_fairy_chimney,raccoon,fairy_chimney,30,3

@@ -232,6 +232,57 @@
 | 🗺️ | `map` | Harita | Map | — | — | — |
 | 🧭 | `compass` | Pusula | Compass | — | — | — |
 
+## Sihirli Orman — 46 öğe (taslak — henüz satışta değil)
+
+| İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
+|---|---|---|---|---|---|---|
+| 🪄 | `magic` | Sihir | Magic | — | — | — |
+| 🍄 | `mushroom` | Mantar | Mushroom | — | — | — |
+| 🐛 | `caterpillar` | Tırtıl | Caterpillar | — | — | — |
+| 🍂 | `autumn_leaves` | Sonbahar Yaprakları | Autumn Leaves | — | — | — |
+| 🧚 | `fairy` | Peri | Fairy | — | — | — |
+| 🦄 | `unicorn` | Tek Boynuzlu At | Unicorn | — | — | — |
+| 🧪 | `potion` | İksir | Potion | — | — | — |
+| 🤴 | `frog_prince` | Kurbağa Prens | Frog Prince | — | — | — |
+| 👸 | `princess` | Prenses | Princess | — | — | — |
+| 🔮 | `crystal_ball` | Kristal Küre | Crystal Ball | — | — | — |
+| 🧌 | `troll` | Trol | Troll | — | — | — |
+| 🪿 | `golden_goose` | Altın Kaz | Golden Goose | — | — | — |
+| 🧲 | `magnet` | Mıknatıs | Magnet | — | — | — |
+| 🍀 | `four_leaf` | Dört Yapraklı Yonca | Four-Leaf Clover | — | — | — |
+| 🌹 | `rose` | Gül | Rose | — | — | — |
+| 🧹 | `broom` | Süpürge | Broom | — | — | — |
+| 🪈 | `flute` | Kaval | Flute | — | — | — |
+| 🗣️ | `echo` | Yankı | Echo | — | — | — |
+| ⛲ | `wishing_well` | Dilek Çeşmesi | Wishing Fountain | — | — | — |
+| 🗝️ | `key` | Sihirli Anahtar | Magic Key | — | — | — |
+| 🌛 | `moonlight` | Ay Işığı | Moonlight | — | — | — |
+| 🐦‍🔥 | `phoenix` | Anka Kuşu | Phoenix | — | — | — |
+| 🪔 | `magic_lamp` | Sihirli Lamba | Magic Lamp | — | — | — |
+| 🌼 | `daisy` | Papatya | Daisy | — | — | — |
+| 🪷 | `lotus` | Lotus Çiçeği | Lotus | — | — | — |
+| 🍄‍🟫 | `fairy_chimney` | Peri Bacası | Fairy Chimney | — | — | — |
+| 🧝 | `elf` | Orman Elfi | Forest Elf | — | — | — |
+| 🪻 | `lavender` | Lavanta | Lavender | — | — | — |
+| 🌷 | `tulip` | Lale | Tulip | — | — | — |
+| 🫛 | `peas` | Bezelye | Peas | — | — | — |
+| 📚 | `storybook` | Masal Kitabı | Storybook | — | — | — |
+| 💐 | `bouquet` | Çiçek Demeti | Bouquet | — | — | — |
+| 🧴 | `rose_water` | Gül Suyu | Rose Water | — | — | — |
+| ⚗️ | `alchemy` | Simya | Alchemy | — | — | — |
+| 💎 | `crystal` | Kristal | Crystal | — | — | — |
+| 🌉 | `bridge` | Köprü | Bridge | — | — | — |
+| 🦗 | `cricket` | Cırcır Böceği | Cricket | — | — | — |
+| 🦨 | `skunk` | Kokarca | Skunk | — | — | — |
+| 🐦‍⬛ | `crow` | Karga | Crow | — | — | — |
+| 🎭 | `shadow_play` | Gölge Oyunu | Shadow Play | — | — | — |
+| 💭 | `dream` | Rüya | Dream | — | — | — |
+| 🧫 | `mold` | Küf | Mold | — | — | — |
+| 🐜 | `ant` | Karınca | Ant | — | — | — |
+| 🍁 | `maple` | Akçaağaç | Maple | — | — | — |
+| 🥜 | `hazelnut` | Fındık | Hazelnut | — | — | — |
+| 🧵 | `silk` | İpek | Silk | — | — | — |
+
 ## Müşteriler, şapkalar ve arka planlar
 
 Ölçüler ve stil: `docs/ART_GUIDE.md`. Fokurdi (maskot) kodla çiziliyor; son çizimi için rehberdeki bölüme bakın.
@@ -249,6 +300,8 @@
 | 🦔 | `art/customers/hedgehog.png` | Meraklı Kirpi | — |
 | 🦦 | `art/customers/otter.png` | Dalgıç Su Samuru | — |
 | 🦆 | `art/customers/duck.png` | Denizci Ördek | — |
+| 🧙 | `art/customers/wizard.png` | Unutkan Büyücü | — |
+| 🦝 | `art/customers/raccoon.png` | Meraklı Rakun | — |
 | 🌸 | `art/hats/hat_flower.png` | Çiçek | — |
 | 🎀 | `art/hats/bow.png` | Fiyonk | — |
 | 🧢 | `art/hats/hat_cap.png` | Kep | — |
@@ -259,6 +312,7 @@
 | 🛸 | `art/hats/hat_ufo.png` | Uzay Şapkası | — |
 | 🤠 | `art/hats/hat_explorer.png` | Kâşif Şapkası | — |
 | 🐙 | `art/hats/hat_octopus.png` | Ahtapot Şapka | — |
+| 🍄 | `art/hats/hat_mushroom.png` | Mantar Şapka | — (taslak paket) |
 | 🖼️ | `art/backgrounds/home.png` | Ev Laboratuvarı | — |
 | 🖼️ | `art/backgrounds/color.png` | Renk Kazanı | — |
 | 🖼️ | `art/backgrounds/space.png` | Uzay Laboratuvarı | — |
@@ -375,6 +429,20 @@
 | `order.o_duck_ferry` | Karşı kıyıya geçmem lazım! | I need to get to the other shore! |
 | `order.o_duck_captain` | Gemiyi kim yönetecek? | Who's going to steer the ship? |
 | `order.o_duck_pirate` | Korsan olmak istiyorum! Gemim nerede? | I want to be a pirate! Where's my ship? |
+| `order.o_wizard_broom` | Süpürgemi kaybettim! Uçmasa da olur, yeri süpürsün yeter. | I've lost my broom! It doesn't have to fly, as long as it sweeps. |
+| `order.o_wizard_crystal_ball` | İçinden bakınca dünyayı baş aşağı gösteren cam bir top arıyorum. | I'm looking for a glass ball that shows the world upside down. |
+| `order.o_wizard_potion` | Renk değiştiren bir şey kaynatmak istiyorum. Bana yardım eder misin? | I want to brew something that changes color. Can you help me? |
+| `order.o_wizard_key` | Büyü kitaplığımın kapısı kilitli kaldı! Neyle açarım? | My spell library is locked! What can I open it with? |
+| `order.o_wizard_magnet` | Demir şeyleri dokunmadan çeken bir şey lazım. | I need something that pulls iron things without touching them. |
+| `order.o_wizard_storybook` | Akşam okuyacak masal kalmadı. Masallarla dolu bir şey bulur musun? | I've run out of bedtime stories. Can you find me something full of fairy tales? |
+| `order.o_wizard_alchemy` | Metali altına çevirmeyi hâlâ deniyorum! Eski usul bir deney kabı lazım. | I'm still trying to turn metal into gold! I need an old-fashioned experiment flask. |
+| `order.o_raccoon_hazelnut` | Karnım acıktı! Sert kabuklu bir orman yemişi var mı? | I'm hungry! Is there a forest nut with a hard shell? |
+| `order.o_raccoon_daisy` | Ortası sarı, yaprakları beyaz bir çiçek arıyorum. | I'm looking for a flower with a yellow middle and white petals. |
+| `order.o_raccoon_ant` | Yaprak taşıyan minik çiftçileri görmek istiyorum! | I want to see the tiny farmers that carry leaves! |
+| `order.o_raccoon_maple` | Sonbaharda kızaran, özsuyu tatlı bir ağacın yaprağı lazım. | I need a leaf from a tree that turns red in autumn and has sweet sap. |
+| `order.o_raccoon_cricket` | Geceleri cır cır diye şarkı söyleyen arkadaşım nerede? | Where's my friend who sings chirp-chirp at night? |
+| `order.o_raccoon_four_leaf` | Çok şanslı bir yonca arıyorum: üç değil, dört yapraklı! | I'm looking for a very lucky clover: four leaves, not three! |
+| `order.o_raccoon_fairy_chimney` | Kapadokya'ya gidip şapkalı kayaları görmek istiyorum! | I want to visit Cappadocia and see the rocks with hats! |
 
 ## Efektler ve müzik
 
@@ -403,4 +471,4 @@
 | `audio/music/lab_winter.ogg` | — (taslak paket) |
 | `audio/music/lab_forest.ogg` | — (taslak paket) |
 
-**Toplam:** 210 öğe ikonu, 11 müşteri, 10 şapka, 11 arka plan, 1040 seslendirme kaydı (2 dil).
+**Toplam:** 256 öğe ikonu, 13 müşteri, 11 şapka, 11 arka plan, 1252 seslendirme kaydı (2 dil).
