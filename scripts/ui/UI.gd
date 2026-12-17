@@ -127,6 +127,25 @@ static func fit_label(l: Label, width: float, max_lines: int = 2, min_size: int 
 	l.add_theme_font_size_override("font_size", fs)
 
 
+## Eş boyutlu kartlardan oluşan ızgarayı `area` içine sığdırır (paketler, şapkalar çoğaldıkça ekrandan taşmasın):
+## min_cols..max_cols arasından en büyük ölçeği veren sütun sayısını seçer; ölçek en çok 1 (bugünkü düzen aynen kalır).
+## Izgara bir kapsayıcıda olmamalı (ölçeği kapsayıcılar yok sayar). Döner: uygulanan ölçek.
+static func fit_grid(grid: GridContainer, n: int, cell: Vector2, sep: float, area: Vector2, min_cols: int = 4, max_cols: int = 6) -> float:
+	var best := 0.0
+	for cols in range(min_cols, max_cols + 1):
+		var c: int = clampi(n, 1, cols)
+		var rows: int = maxi(1, ceili(float(n) / cols))
+		var w: float = c * cell.x + (c - 1) * sep
+		var h: float = rows * cell.y + (rows - 1) * sep
+		var s: float = minf(1.0, minf(area.x / w, area.y / h))
+		if s > best + 0.001:
+			best = s
+			grid.columns = cols
+	grid.scale = Vector2(best, best)
+	grid.reset_size()
+	return best
+
+
 static func widest_word(text: String, font: Font, font_size: int) -> float:
 	var best := 0.0
 	for w in text.replace("\n", " ").split(" ", false):

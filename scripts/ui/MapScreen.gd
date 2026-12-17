@@ -5,6 +5,10 @@ extends Control
 var main: Main
 var params: Dictionary = {}
 var _bubble: SpeechBubble
+var _grid: GridContainer
+
+const TILE := Vector2(250, 220)
+const SEP := 22.0
 
 
 func _ready() -> void:
@@ -24,19 +28,28 @@ func _ready() -> void:
 	top.add_child(title)
 	top.add_child(Control.new())
 
-	var center := CenterContainer.new()
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	root.add_child(center)
-	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", 22)
-	grid.add_theme_constant_override("v_separation", 22)
-	center.add_child(grid)
+	# Kapılar kapsayıcısız bir alanda: paketler çoğalınca (dokuzuncusu üçüncü sıra açardı) ızgara ölçeklenip sığar
+	var area := Control.new()
+	area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(area)
+	_grid = GridContainer.new()
+	_grid.columns = 4
+	_grid.add_theme_constant_override("h_separation", int(SEP))
+	_grid.add_theme_constant_override("v_separation", int(SEP))
+	area.add_child(_grid)
 	for p in GameData.pack_ids:
-		grid.add_child(_tile(p))
+		_grid.add_child(_tile(p))
+	area.resized.connect(_fit_grid.bind(area))
 	_bubble = SpeechBubble.new()
 	add_child(_bubble)
 	_bubble.position = Vector2(420, 120)
+
+
+func _fit_grid(area: Control) -> void:
+	if area.size.x <= 0.0 or area.size.y <= 0.0:
+		return  # henüz yerleşmedi
+	var s := UI.fit_grid(_grid, _grid.get_child_count(), TILE, SEP, area.size)
+	_grid.position = ((area.size - _grid.size * s) / 2.0).floor()
 
 
 func _preview_open() -> bool:
@@ -48,7 +61,7 @@ func _tile(p: String) -> Control:
 	var status: String = info.status
 	var owned := Store.is_pack_owned(p)
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(250, 220)
+	b.custom_minimum_size = TILE
 	b.focus_mode = Control.FOCUS_NONE
 	var bg := Color("fffaf2") if status != "soon" else Color("f1e6da")
 	b.add_theme_stylebox_override("normal", UI.box(bg, 34, 5, UI.COPPER.lightened(0.3)))
