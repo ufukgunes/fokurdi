@@ -4,6 +4,13 @@
 > içerik yalnız testlerde ve araçlarda taslak olarak doğrulanır. Onaylanırsa: durum `paid`, ürün `pack_forest`
 > (mağaza konsolunda ürünü açmak gerekir, docs/CONSOLE_FORMS.md), mağaza metni, kapalı test rehberi, cihaz testi
 > ve seslendirme rehberi Okyanus'taki gibi güncellenir.
+>
+> **Seslendirme yükü:** dil başına 106 yeni kayıt (TR ve EN birlikte 212). Yayındaki dört laboratuvarla bugün 520.
+> Bilgi kartları iki dilde de en çok 100 karakter (yayındaki paketlerin en uzunları 96–107);
+> ortanca 90 (TR) ve 92 (EN), yayındakilerde 55–66.
+>
+> **Üç öneri birlikte de denendi:** 3723 test, akış ve maymun testi geçti. Emoji yazı tipi üçüyle yaklaşık 1 MB
+> (bugün 714 KB). Yedi laboratuvarda taşan kitap başlığı ve 13 şapkada taşan dolap ana dalda düzeltildi.
 
 Haritada "yakında" görünen 🧚 Sihirli Orman paketinin tam içeriği. Kapıdaki öğrenme metni zaten
 "Masal öğeleri, bitkiler ve mantarlar"; içerik buna göre kuruldu.
@@ -162,11 +169,12 @@ Tatlı Mutfağı ve Kış Laboratuvarı önerilerinden bağımsızdır; üçü a
    - 🧫 Küf (emoji petri kabı).
    - 🪔 Sihirli Lamba (emoji kandil).
    - 🧴 Gül Suyu.
-4. **Bilgi metinleri yayındaki paketlerden uzun:**
-   - Bu paket: ortanca 93 karakter, en uzun 108 (TR) ve 115 (EN).
-   - Yayındaki paketler: ortanca 55–66.
-   - Tatlı Mutfağı ve Kış ile aynı düzeyde.
-   - Bilgi kartına sığıyor; 12p görüntüsündeki Peri Bacası metni üç satır. Kayıt süresi biraz uzar.
+4. **Bilgi metinleri yayındakilerden uzun:**
+   - En uzunlar kısaltıldı: her bilgi iki dilde de en çok 100 karakter (yayındaki paketlerin en uzunları 96–107).
+   - Ortanca yine yüksek: 90 (TR) ve 92 (EN); yayındaki paketlerde 55–66.
+   - Sebebi: her bilgi iki parçalı, önce masal sonra gerçek bilim. Tatlı Mutfağı ve Kış'ta da ortanca yüksek.
+   - Bilgi kartına sığıyor; 12p görüntüsündeki Peri Bacası metni üç satır.
+   - İstersen hepsini tek fikre indiririm: kayıt kısalır ama masal ile bilim arasındaki bağ zayıflar.
 5. **Peri Halkası ve Ateş Böceği yok:** uygun emoji olmadığı için konmadı. Son çizimlerle eklenebilir:
    - Mantar + Peri = Peri Halkası (mantar iplikleri her yöne eşit büyür, mantarlar halka olur).
    - Ay Işığı + Tırtıl = Ateş Böceği.
