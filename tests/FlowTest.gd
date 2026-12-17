@@ -633,6 +633,28 @@ func run() -> void:
 			"karışım bitmeden ekran değişince %s kartsız keşfedilmez, raf kayıtla uyumlu" % mix_pair[2])
 	SaveManager.switch_profile("p1")
 	SaveManager.delete_profile(mixer_kid)
+	# Renk kazanında da: siparişi tamamlayan son damla, çocuğun başka ekrana geçtiği karede kazana düşerse sayılmaz
+	# (kapanan ekran kayda yazmaz; yoksa yıldız ve sipariş, çocuğun görmediği bir kutlamayla verilirdi).
+	main.goto("color")
+	await wait(1.0)
+	var old_cs := main.current as ColorScreen
+	var c_stars := SaveManager.stars()
+	var c_done: Array = SaveManager.data.color_done.duplicate()
+	var c_last := ""
+	for k in old_cs.drops:
+		old_cs.drops[k] = int(old_cs.order.get("drops", {}).get(k, 0))
+		if int(old_cs.drops[k]) > 0:
+			c_last = k
+	check(c_last != "" and not old_cs._busy, "(ön koşul) açık bir renk siparişi var")
+	if c_last != "":
+		old_cs.drops[c_last] = int(old_cs.drops[c_last]) - 1
+		old_cs._add_drop(c_last, old_cs._bottles.get_child(0))
+		main.goto("map")
+		for t in get_tree().get_processed_tweens():
+			t.custom_step(1.0)  # damla aynı karede kazana düşer
+		await wait(0.5)
+		check(SaveManager.stars() == c_stars and SaveManager.data.color_done == c_done,
+			"renk ekranı kapanırken düşen son damla siparişi ödüllendirmez (%d -> %d yıldız)" % [c_stars, SaveManager.stars()])
 	# Okyanus Laboratuvarı (karar #66): kendi arka planı, rafta önce Deniz Altı, paket tarifi çalışır
 	check(GameData.lab_packs().has("ocean"), "okyanus laboratuvar listesinde")
 	main.goto("lab", {"pack": "ocean"})
