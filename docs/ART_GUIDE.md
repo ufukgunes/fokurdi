@@ -192,7 +192,7 @@ ile değiştirilecek; bu iş çizimle birlikte yapılır.
    - ücretsiz şapkalar
 3. Renk Kazanı arka planı ve Ressam Kedi.
 4. Haritanın, kitabın ve Ebeveyn Alanı'nın arka planları.
-5. Ücretli paketler yayın sırasıyla: Uzay, Okyanus, Dinozor. Her biri için:
+5. Ücretli paketler yayın sırasıyla: Uzay, Okyanus, Dinozor, Tatlı Mutfağı, Kış, Sihirli Orman. Her biri için:
    - 46 ikon
    - arka plan
    - paketin müşterileri

@@ -55,7 +55,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack", "test_bakery_draft", "test_winter_draft", "test_forest_draft", "test_art_hooks",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack", "test_bakery_pack", "test_winter_pack", "test_forest_pack", "test_art_hooks",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -996,107 +996,61 @@ func test_ocean_pack() -> void:
 	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Okyanus siparişleri iki müşteride (%s)" % [by_customer])
 
 
-func test_bakery_draft() -> void:
-	# Öneri: Tatlı Mutfağı (docs/proposals/tatli-mutfagi.md). Durumu "soon": oyunda yok, taslak olarak doğrulanır.
-	var full: Node = load("res://scripts/autoload/GameData.gd").new()
-	full.include_unreleased = true
-	full.load_all(GameData.DATA_DIR)
-	var n: int = full.discoverable_in_pack("bakery").size()
-	check(n == 45, "Tatlı Mutfağı 45 keşif (%d)" % n)
-	print("  Tatlı Mutfağı: %d keşif" % n)
-	check(not GameData.packs.has("bakery") or GameData.packs.bakery.status == "soon", "taslak: oyunda satışta değil")
-	# Deneme tarifleri Ev malzemeleriyle, paket alınmadan da yapılır (merak kapısı)
-	for pair in [["snow", "honey", "ice_cream"], ["egg", "wheat", "pancakes"], ["flower", "garden", "strawberry"]]:
-		var r := RecipeResolver.resolve(pair[0], pair[1], full.recipes, full.items, [])
-		check(r.status == RecipeResolver.Status.OK and r.result == pair[2], "deneme tarifi açık: %s + %s = %s" % pair)
-	var locked := RecipeResolver.resolve("sugar", "fire", full.recipes, full.items, [])
-	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == "bakery", "Tatlı Mutfağı alınmadan şeker + ateş kilitli")
-	var ok := RecipeResolver.resolve("sugar", "fire", full.recipes, full.items, ["bakery"])
-	check(ok.status == RecipeResolver.Status.OK and ok.result == "caramel", "Tatlı Mutfağı ile şeker + ateş = karamel")
-	# Yayına alınınca eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri
-	check(MusicSynth.has_track("lab_bakery"), "Tatlı Mutfağı yer tutucu müziği var")
-	check(full.experiments.any(func(e): return e.unlock == "chocolate"), "çikolataya bağlı deney kartı")
-	check(full.wardrobe.any(func(h): return h.pack == "bakery"), "Tatlı Mutfağı şapkası")
-	var by_customer := {}
-	for o in full.orders:
-		if full.items[o.wants].pack == "bakery":
-			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
-	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Tatlı Mutfağı siparişleri iki müşteride (%s)" % [by_customer])
-	full.free()
+func test_bakery_pack() -> void:
+	_check_released_pack("bakery", "Tatlı Mutfağı",
+		[["snow", "honey", "ice_cream"], ["egg", "wheat", "pancakes"], ["flower", "garden", "strawberry"]],
+		["sugar", "fire", "caramel"], "chocolate")
 
 
-func test_winter_draft() -> void:
-	# Öneri: Kış Laboratuvarı (docs/proposals/kis-laboratuvari.md). Durumu "soon": oyunda yok, taslak olarak doğrulanır.
-	var full: Node = load("res://scripts/autoload/GameData.gd").new()
-	full.include_unreleased = true
-	full.load_all(GameData.DATA_DIR)
-	var n: int = full.discoverable_in_pack("winter").size()
-	check(n == 45, "Kış Laboratuvarı 45 keşif (%d)" % n)
-	print("  Kış Laboratuvarı: %d keşif" % n)
-	check(not GameData.packs.has("winter") or GameData.packs.winter.status == "soon", "taslak: oyunda satışta değil")
+func test_winter_pack() -> void:
+	_check_released_pack("winter", "Kış Laboratuvarı",
+		[["bird", "ice", "penguin"], ["snow", "wood", "sled"], ["ice", "metal", "ice_skate"]],
+		["winter", "frog", "hibernation"], "wool")
+
+
+func test_forest_pack() -> void:
+	_check_released_pack("forest", "Sihirli Orman",
+		[["forest", "rain", "mushroom"], ["butterfly", "egg", "caterpillar"], ["tree", "cold", "autumn_leaves"]],
+		["magic", "frog", "frog_prince"], "potion")
+
+
+## Yayındaki bir laboratuvar paketi eksiksiz mi (karar #70; içerik docs/proposals/<paket>.md): ücretli ürün, 45 keşif,
+## paket alınmadan da açık deneme tarifleri, paket kilidi, yalnız Ev ve kendi malzemeleri, müzik, deney kartı, şapka,
+## iki müşteriye dağılan siparişler, iki dilde paket adı ve öğrenme metni.
+func _check_released_pack(p: String, label: String, trials: Array, locked_pair: Array, experiment_unlock: String) -> void:
+	check(GameData.packs.has(p) and GameData.packs[p].status == "paid" and Store.product_for_pack(p) == "pack_" + p,
+		"%s ücretli paket olarak yüklü (pack_%s)" % [label, p])
+	check(GameData.lab_packs().has(p) and not GameData.is_free_pack(p), "%s laboratuvar listesinde, ücretsiz değil" % label)
+	var n: int = GameData.discoverable_in_pack(p).size()
+	check(n == 45, "%s 45 keşif (%d)" % [label, n])
+	print("  %s: %d keşif" % [label, n])
 	# Deneme tarifleri Ev malzemeleriyle, paket alınmadan da yapılır (merak kapısı)
-	for pair in [["bird", "ice", "penguin"], ["snow", "wood", "sled"], ["ice", "metal", "ice_skate"]]:
-		var r := RecipeResolver.resolve(pair[0], pair[1], full.recipes, full.items, [])
+	for pair in trials:
+		var r := RecipeResolver.resolve(pair[0], pair[1], GameData.recipes, GameData.items, [])
 		check(r.status == RecipeResolver.Status.OK and r.result == pair[2], "deneme tarifi açık: %s + %s = %s" % pair)
-	var locked := RecipeResolver.resolve("winter", "frog", full.recipes, full.items, [])
-	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == "winter", "Kış alınmadan kış + kurbağa kilitli")
-	var ok := RecipeResolver.resolve("winter", "frog", full.recipes, full.items, ["winter"])
-	check(ok.status == RecipeResolver.Status.OK and ok.result == "hibernation", "Kış ile kış + kurbağa = kış uykusu")
-	# Paketler birbirine bağlı değil: her Kış tarifi yalnız Ev ve Kış malzemesi kullanır
+	var locked := RecipeResolver.resolve(locked_pair[0], locked_pair[1], GameData.recipes, GameData.items, [])
+	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == p,
+		"%s alınmadan %s + %s kilitli" % [label, locked_pair[0], locked_pair[1]])
+	var ok := RecipeResolver.resolve(locked_pair[0], locked_pair[1], GameData.recipes, GameData.items, [p])
+	check(ok.status == RecipeResolver.Status.OK and ok.result == locked_pair[2], "%s ile %s + %s = %s" % ([label] + locked_pair))
+	# Paketler birbirine bağlı değil: her tarif yalnız Ev ve kendi malzemesini kullanır (tek paketi alan çocuk bitirebilir)
 	var foreign: Array = []
-	for r in full.recipes.values():
-		if full.items[r.result].pack == "winter":
+	for r in GameData.recipes.values():
+		if GameData.items[r.result].pack == p:
 			for x in [r.a, r.b]:
-				if not full.items[x].pack in ["home", "winter"]:
+				if not GameData.items[x].pack in ["home", p]:
 					foreign.append("%s+%s" % [r.a, r.b])
-	check(foreign.is_empty(), "Kış tarifleri yalnız Ev ve Kış malzemesiyle %s" % [foreign])
-	# Yayına alınınca eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri
-	check(MusicSynth.has_track("lab_winter"), "Kış yer tutucu müziği var")
-	check(full.experiments.any(func(e): return e.unlock == "wool"), "yüne bağlı deney kartı")
-	check(full.wardrobe.any(func(h): return h.pack == "winter"), "Kış şapkası")
+	check(foreign.is_empty(), "%s tarifleri yalnız Ev ve kendi malzemesiyle %s" % [label, foreign])
+	check(MusicSynth.has_track("lab_" + p), "%s müziği var" % label)
+	check(GameData.experiments.any(func(e): return e.unlock == experiment_unlock), "%s öğesine bağlı deney kartı" % experiment_unlock)
+	check(GameData.wardrobe.any(func(h): return h.pack == p), "%s şapkası" % label)
+	for l in ["tr", "en"]:
+		check(Loc.has_key("learn." + p, l) and Loc.has_key("pack." + p, l), "%s paket adı ve öğrenme metni (%s)" % [label, l])
 	var by_customer := {}
-	for o in full.orders:
-		if full.items[o.wants].pack == "winter":
+	for o in GameData.orders:
+		if GameData.items[o.wants].pack == p:
 			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
-	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Kış siparişleri iki müşteride (%s)" % [by_customer])
-	full.free()
-
-
-func test_forest_draft() -> void:
-	# Öneri: Sihirli Orman (docs/proposals/sihirli-orman.md). Durumu "soon": oyunda yok, taslak olarak doğrulanır.
-	var full: Node = load("res://scripts/autoload/GameData.gd").new()
-	full.include_unreleased = true
-	full.load_all(GameData.DATA_DIR)
-	var n: int = full.discoverable_in_pack("forest").size()
-	check(n == 45, "Sihirli Orman 45 keşif (%d)" % n)
-	print("  Sihirli Orman: %d keşif" % n)
-	check(not GameData.packs.has("forest") or GameData.packs.forest.status == "soon", "taslak: oyunda satışta değil")
-	# Deneme tarifleri Ev malzemeleriyle, paket alınmadan da yapılır (merak kapısı)
-	for pair in [["forest", "rain", "mushroom"], ["butterfly", "egg", "caterpillar"], ["tree", "cold", "autumn_leaves"]]:
-		var r := RecipeResolver.resolve(pair[0], pair[1], full.recipes, full.items, [])
-		check(r.status == RecipeResolver.Status.OK and r.result == pair[2], "deneme tarifi açık: %s + %s = %s" % pair)
-	var locked := RecipeResolver.resolve("magic", "frog", full.recipes, full.items, [])
-	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == "forest", "Sihirli Orman alınmadan sihir + kurbağa kilitli")
-	var ok := RecipeResolver.resolve("magic", "frog", full.recipes, full.items, ["forest"])
-	check(ok.status == RecipeResolver.Status.OK and ok.result == "frog_prince", "Sihirli Orman ile sihir + kurbağa = kurbağa prens")
-	# Paketler birbirine bağlı değil: her Orman tarifi yalnız Ev ve Orman malzemesi kullanır
-	var foreign: Array = []
-	for r in full.recipes.values():
-		if full.items[r.result].pack == "forest":
-			for x in [r.a, r.b]:
-				if not full.items[x].pack in ["home", "forest"]:
-					foreign.append("%s+%s" % [r.a, r.b])
-	check(foreign.is_empty(), "Orman tarifleri yalnız Ev ve Orman malzemesiyle %s" % [foreign])
-	# Yayına alınınca eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri
-	check(MusicSynth.has_track("lab_forest"), "Orman yer tutucu müziği var")
-	check(full.experiments.any(func(e): return e.unlock == "potion"), "iksire bağlı deney kartı")
-	check(full.wardrobe.any(func(h): return h.pack == "forest"), "Orman şapkası")
-	var by_customer := {}
-	for o in full.orders:
-		if full.items[o.wants].pack == "forest":
-			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
-	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Orman siparişleri iki müşteride (%s)" % [by_customer])
-	full.free()
+	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "%s siparişleri iki müşteride (%s)" % [label, by_customer])
 
 
 func test_voice_docs_current() -> void:

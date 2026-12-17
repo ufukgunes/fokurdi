@@ -1,18 +1,14 @@
 # Tatlı Mutfağı (öneri dalı `proposal/tatli-mutfagi`)
 
-> **Durum: onay bekliyor.** `data/packs.csv`'de `bakery` hâlâ `soon`: oyunda "yakında" kapısı olarak görünür,
-> içerik yalnız testlerde ve araçlarda taslak olarak doğrulanır. Onaylanırsa: durum `paid`, ürün `pack_bakery`
-> (mağaza konsolunda ürünü açmak gerekir, docs/CONSOLE_FORMS.md), mağaza metni, kapalı test rehberi, cihaz testi
-> ve seslendirme rehberi Okyanus'taki gibi güncellenir.
+> **Onaylandı (2026-12-17), main'e alındı ve yayında:** `data/packs.csv`'de `bakery` = `paid`, ürün `pack_bakery`
+> (mağaza konsolunda ürünü açmak gerekir, docs/CONSOLE_FORMS.md). Tatlı Mutfağı, Kış Laboratuvarı ve Sihirli Orman
+> birlikte yayına girdi. Aşağıdaki açık soruların sonucu karar #70: hepsi önerildiği gibi kaldı. Tek içerik değişikliği:
+> 🍹 Meyve Kokteyli artık Buzlu Meyve Suyu (İngilizcede Iced Juice); çocuk uygulamasında içki çağrışımı olmasın.
 >
-> **Seslendirme yükü:** dil başına 106 yeni kayıt (TR ve EN birlikte 212). Yayındaki dört laboratuvarla bugün 520.
-> Bilgi kartları iki dilde de en çok 100 karakter (yayındaki paketlerin en uzunları 96–107);
-> ortanca 76 (TR) ve 78 (EN), yayındakilerde 55–66.
->
-> **Üç öneri birlikte de denendi:** 3723 test, akış ve maymun testi geçti. Emoji yazı tipi üçüyle yaklaşık 1 MB
-> (bugün 714 KB). Yedi laboratuvarda taşan kitap başlığı ve 13 şapkada taşan dolap ana dalda düzeltildi.
+> **Seslendirme:** dil başına 106 kayıt; yedi laboratuvarla 838. Bilgi kartları iki dilde de en çok 100 karakter,
+> ortanca 76 (TR) ve 78 (EN).
 
-Haritada "yakında" görünen 🍰 Tatlı Mutfağı paketinin tam içeriği.
+Öneri yazılırken haritada "yakında" görünen 🍰 Tatlı Mutfağı paketinin tam içeriği.
 
 ## Özet
 
@@ -30,7 +26,7 @@ Haritada "yakında" görünen 🍰 Tatlı Mutfağı paketinin tam içeriği.
 - **2 müşteri, 14 sipariş** (en az 20–30 keşif):
   - 🐭 Aşçı Fare: fırından çıkanlar (kurabiye, kek, simit, krem karamel, turta, kruvasan, doğum günü pastası).
   - 🦒 Susamış Zürafa: içecekler ve soğuk tatlılar (limonata, meyve suyu, karsambaç, külah dondurma,
-    meyve kokteyli, sıcak çikolata, karpuz).
+    buzlu meyve suyu, sıcak çikolata, karpuz).
 - **Şapka:** 🧁 Kek Şapka (paketle gelir). **Deney kartı:** 🍫 Avuçta Eriyen Çikolata (çikolata bulununca açılır).
   - Avuçta tutulan parça erir, tabaktaki katı kalır: vücut ısısı.
   - Ateş, ocak ve sıcak su yok.
@@ -83,7 +79,7 @@ Yayındaki paketlerle aynı eğri; ayar gerekmedi.
 | 🥭 Mango | 🍌 Muz + ☀️ Güneş |
 | 🥤 Limonata | 🍋 Limon + ⬜ Şeker · 🍋 Limon + 🫗 Şurup |
 | 🧃 Meyve Suyu | 🍓 Çilek + 💧 Su · 🍒 Kiraz + 💧 Su · 🍏 Elma + 💧 Su |
-| 🍹 Meyve Kokteyli | 🧃 Meyve Suyu + 🧊 Buz |
+| 🍹 Buzlu Meyve Suyu | 🧃 Meyve Suyu + 🧊 Buz |
 | 🍪 Kurabiye | 🌾 Buğday + ⬜ Şeker |
 | 🧁 Kek | 🍞 Ekmek + ⬜ Şeker |
 | 🍰 Çilekli Pasta | 🧁 Kek + 🍓 Çilek |
@@ -126,7 +122,7 @@ Yayındaki paketlerle aynı eğri; ayar gerekmedi.
 | | ☕ "Üşüdüm! Sıcacık, tatlı bir içecek istiyorum." | 26 | 2 |
 | | 🍉 "Yaz geldi! Dışı yeşil, içi kırmızı kocaman bir meyve istiyorum!" | 28 | 3 |
 
-## Kararını beklediğim noktalar
+## Kararını beklediğim noktalar (sonuç: karar #70)
 
 1. **Paket sırası:** Tatlı Mutfağı dördüncü ücretli paket olur.
    - Karar #66'da "Sonsuz Kazan (tüm paketler) 4,99 USD'de kalır, dördüncü paketle gözden geçirilir" demiştim.

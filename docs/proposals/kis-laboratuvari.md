@@ -1,18 +1,13 @@
 # Kış Laboratuvarı (öneri dalı `proposal/kis-laboratuvari`)
 
-> **Durum: onay bekliyor.** `data/packs.csv`'de `winter` hâlâ `soon`: oyunda "yakında" kapısı olarak görünür,
-> içerik yalnız testlerde ve araçlarda taslak olarak doğrulanır. Onaylanırsa: durum `paid`, ürün `pack_winter`
-> (mağaza konsolunda ürünü açmak gerekir, docs/CONSOLE_FORMS.md), mağaza metni, kapalı test rehberi, cihaz testi
-> ve seslendirme rehberi Okyanus'taki gibi güncellenir.
+> **Onaylandı (2026-12-17), main'e alındı ve yayında:** `data/packs.csv`'de `winter` = `paid`, ürün `pack_winter`
+> (mağaza konsolunda ürünü açmak gerekir, docs/CONSOLE_FORMS.md). Tatlı Mutfağı, Kış Laboratuvarı ve Sihirli Orman
+> birlikte yayına girdi. Aşağıdaki açık soruların sonucu karar #70: hepsi önerildiği gibi kaldı, içerik değişmedi.
 >
-> **Seslendirme yükü:** dil başına 106 yeni kayıt (TR ve EN birlikte 212). Yayındaki dört laboratuvarla bugün 520.
-> Bilgi kartları iki dilde de en çok 100 karakter (yayındaki paketlerin en uzunları 96–107);
-> ortanca 86 (TR) ve 90 (EN), yayındakilerde 55–66.
->
-> **Üç öneri birlikte de denendi:** 3723 test, akış ve maymun testi geçti. Emoji yazı tipi üçüyle yaklaşık 1 MB
-> (bugün 714 KB). Yedi laboratuvarda taşan kitap başlığı ve 13 şapkada taşan dolap ana dalda düzeltildi.
+> **Seslendirme:** dil başına 106 kayıt; yedi laboratuvarla 838. Bilgi kartları iki dilde de en çok 100 karakter,
+> ortanca 86 (TR) ve 90 (EN).
 
-Haritada "yakında" görünen 🧊 Kış Laboratuvarı paketinin tam içeriği. Kapıdaki öğrenme metni zaten
+Öneri yazılırken haritada "yakında" görünen 🧊 Kış Laboratuvarı paketinin tam içeriği. Kapıdaki öğrenme metni zaten
 "Buz, kar, kutup hayvanları ve ısı"; içerik buna göre kuruldu.
 Tatlı Mutfağı önerisinden bağımsızdır: iki öneri ayrı ayrı ya da birlikte onaylanabilir. İkon ve tarif çakışması yok
 (öneri yazılırken iki taslak birlikte denetlendi).
@@ -146,7 +141,7 @@ Tatlı Mutfağı önerisinden bağımsızdır: iki öneri ayrı ayrı ya da birl
 | | 🐕 "Kızağımı çekecek güçlü bir arkadaş arıyorum." | 28 | 2 |
 | | 🥇 "Yarışı kazandım! Boynuma ne takacaksın?" | 30 | 3 |
 
-## Kararını beklediğim noktalar
+## Kararını beklediğim noktalar (sonuç: karar #70)
 
 1. **Yayın sırası:** Tatlı Mutfağı ile birlikte onaylanırsa beş ücretli paket olur.
    - Sonsuz Kazan fiyatı Tatlı Mutfağı önerisinde konuşuluyor: dört paketle 5,99 USD öneriliyor. Beş paketle

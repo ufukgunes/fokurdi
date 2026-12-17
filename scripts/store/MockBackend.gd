@@ -14,7 +14,7 @@ func start(ids: PackedStringArray) -> void:
 	super.start(ids)
 	var prices := {}
 	for id in ids:
-		prices[id] = "₺149,99" if id == "pack_all" else "₺49,99"
+		prices[id] = "₺199,99" if id == "pack_all" else "₺49,99"
 	call_deferred("emit_signal", "prices_updated", prices)
 	call_deferred("emit_signal", "ready_changed", true)
 

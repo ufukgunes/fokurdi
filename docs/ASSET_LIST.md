@@ -232,7 +232,7 @@
 | 🗺️ | `map` | Harita | Map | — | — | — |
 | 🧭 | `compass` | Pusula | Compass | — | — | — |
 
-## Tatlı Mutfağı — 46 öğe (taslak — henüz satışta değil)
+## Tatlı Mutfağı — 46 öğe
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
 |---|---|---|---|---|---|---|
@@ -259,7 +259,7 @@
 | 🥭 | `mango` | Mango | Mango | — | — | — |
 | 🥤 | `lemonade` | Limonata | Lemonade | — | — | — |
 | 🧃 | `juice` | Meyve Suyu | Fruit Juice | — | — | — |
-| 🍹 | `fruit_punch` | Meyve Kokteyli | Fruit Punch | — | — | — |
+| 🍹 | `fruit_punch` | Buzlu Meyve Suyu | Iced Juice | — | — | — |
 | 🍪 | `cookie` | Kurabiye | Cookie | — | — | — |
 | 🧁 | `cupcake` | Kek | Cupcake | — | — | — |
 | 🍰 | `cake` | Çilekli Pasta | Strawberry Cake | — | — | — |
@@ -283,7 +283,7 @@
 | 🧺 | `basket` | Piknik Sepeti | Picnic Basket | — | — | — |
 | 🥐 | `croissant` | Kruvasan | Croissant | — | — | — |
 
-## Kış Laboratuvarı — 46 öğe (taslak — henüz satışta değil)
+## Kış Laboratuvarı — 46 öğe
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
 |---|---|---|---|---|---|---|
@@ -334,7 +334,7 @@
 | 🏯 | `ice_palace` | Buz Sarayı | Ice Palace | — | — | — |
 | 😮‍💨 | `breath_cloud` | Nefes Buharı | Frosty Breath | — | — | — |
 
-## Sihirli Orman — 46 öğe (taslak — henüz satışta değil)
+## Sihirli Orman — 46 öğe
 
 | İkon | id | TR | EN | Çizim | Ses TR | Ses EN |
 |---|---|---|---|---|---|---|
@@ -418,17 +418,17 @@
 | 🛸 | `art/hats/hat_ufo.png` | Uzay Şapkası | — |
 | 🤠 | `art/hats/hat_explorer.png` | Kâşif Şapkası | — |
 | 🐙 | `art/hats/hat_octopus.png` | Ahtapot Şapka | — |
-| 🧁 | `art/hats/hat_cupcake.png` | Kek Şapka | — (taslak paket) |
-| 🐧 | `art/hats/hat_penguin.png` | Penguen Şapka | — (taslak paket) |
-| 🍄 | `art/hats/hat_mushroom.png` | Mantar Şapka | — (taslak paket) |
+| 🧁 | `art/hats/hat_cupcake.png` | Kek Şapka | — |
+| 🐧 | `art/hats/hat_penguin.png` | Penguen Şapka | — |
+| 🍄 | `art/hats/hat_mushroom.png` | Mantar Şapka | — |
 | 🖼️ | `art/backgrounds/home.png` | Ev Laboratuvarı | — |
 | 🖼️ | `art/backgrounds/color.png` | Renk Kazanı | — |
 | 🖼️ | `art/backgrounds/space.png` | Uzay Laboratuvarı | — |
 | 🖼️ | `art/backgrounds/ocean.png` | Okyanus Laboratuvarı | — |
 | 🖼️ | `art/backgrounds/dino.png` | Dinozor Laboratuvarı | — |
-| 🖼️ | `art/backgrounds/bakery.png` | Tatlı Mutfağı | — (taslak paket) |
-| 🖼️ | `art/backgrounds/winter.png` | Kış Laboratuvarı | — (taslak paket) |
-| 🖼️ | `art/backgrounds/forest.png` | Sihirli Orman | — (taslak paket) |
+| 🖼️ | `art/backgrounds/bakery.png` | Tatlı Mutfağı | — |
+| 🖼️ | `art/backgrounds/winter.png` | Kış Laboratuvarı | — |
+| 🖼️ | `art/backgrounds/forest.png` | Sihirli Orman | — |
 | 🖼️ | `art/backgrounds/map.png` | Harita | — |
 | 🖼️ | `art/backgrounds/night.png` | Ebeveyn Alanı | — |
 | 🖼️ | `art/backgrounds/plain.png` | Tarif Kitabı ve Gardırop | — |
@@ -603,8 +603,8 @@
 | `audio/music/lab_space.ogg` | — |
 | `audio/music/lab_ocean.ogg` | — |
 | `audio/music/lab_dino.ogg` | — |
-| `audio/music/lab_bakery.ogg` | — (taslak paket) |
-| `audio/music/lab_winter.ogg` | — (taslak paket) |
-| `audio/music/lab_forest.ogg` | — (taslak paket) |
+| `audio/music/lab_bakery.ogg` | — |
+| `audio/music/lab_winter.ogg` | — |
+| `audio/music/lab_forest.ogg` | — |
 
 **Toplam:** 348 öğe ikonu, 17 müşteri, 13 şapka, 11 arka plan, 1676 seslendirme kaydı (2 dil).

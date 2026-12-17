@@ -12,19 +12,11 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
 
 ## 1. Hemen verilebilecek kararlar
 
-- [ ] ⏳ **Yeni paket önerileri**, her biri ayrı bir dalda; ayrı ayrı ya da birlikte onaylanabilir. Onay gelirse
-  Okyanus'taki gibi yayına alırım 🔁.
-  - Yan yana özet, açık sorular, belgelerin okunması ve oyunda deneme: `docs/proposals/README.md`.
-  - Tatlı Mutfağı (`proposal/tatli-mutfagi`), Kış Laboratuvarı (`proposal/kis-laboratuvari`),
-    Sihirli Orman (`proposal/sihirli-orman`). Tam belgeler kendi dallarında.
-  - Fiyat sorusu: Sonsuz Kazan dört paketle 5,99, beş paketle 6,99, altı paketle 7,99 USD önerisi.
-  - Üçü birlikte de denendi: 3723 test, akış ve maymun testi geçti.
-    - Kitap başlığı (yedi laboratuvar) ve dolap (13 şapka) taşıyordu; ana dalda düzeltildi.
-    - Harita da dokuzuncu pakete hazır: kapılar sığmazsa küçülür.
-    - Emoji yazı tipi üçüyle yaklaşık 1 MB olur (bugün 714 KB).
-  - Her öneri dil başına 106 yeni seslendirme kaydı getirir (üçüyle 520'den 838'e).
+- [x] ✅ **Yeni paketler** (karar #70): Tatlı Mutfağı, Kış Laboratuvarı ve Sihirli Orman 2026-12-17'de onaylandı
+  ve yayında. Açık soruları önerildiği gibi kapattım; özet `docs/proposals/README.md`.
+  - Fiyat: her paket 1,99 USD, Sonsuz Kazan altı ücretli paketle 7,99 USD (ayrı ayrı 11,94 USD).
 - [ ] ⏳ **Seslendirme:** kendi kayıt mı, profesyonel mi? Spec §16 açık kararı. Rehber: `docs/RECORDING.md`.
-  - Dil başına 520 kayıt; onaylanan her yeni paket 106 kayıt ekler.
+  - Dil başına 838 kayıt (yedi laboratuvar); her yeni paket yaklaşık 106 kayıt ekler.
   - Öncelik sırası belgede; ilk 100 kayıt bile büyük fark yaratır.
 - [ ] ⏳ **Çizim:** kim çizecek (kendin, sipariş, üretken araç + temizlik)?
   - Ölçüler ve stil: `docs/ART_GUIDE.md` ✅
@@ -41,7 +33,7 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
 - [ ] ⏳ Sonuçları bana ver 🔁. Bunlar değişebilir:
   - tarif zorluğu
   - ilk sipariş zamanı
-  - üç kapıdan (Uzay, Okyanus, Dinozor) hangisinin öne çıkacağı
+  - altı ücretli laboratuvardan hangisinin haritada ve mağaza görsellerinde öne çıkacağı
   - mağaza görsellerinin sırası
 
 ## 3. Hesaplar, hukuk, adres
@@ -82,8 +74,8 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
 ## 5. Mağaza kurulumu
 
 - [ ] ⏳ **Ürünler:** iki mağazada da aynı kimliklerle **tek seferlik (non-consumable)** ürün olarak açılır.
-  - `pack_space`, `pack_ocean`, `pack_dino`, `pack_all` (Sonsuz Kazan).
-  - Fiyatlar karar #49'da: paket 1,99 USD kademesi, Sonsuz Kazan 4,99 USD.
+  - `pack_space`, `pack_ocean`, `pack_dino`, `pack_bakery`, `pack_winter`, `pack_forest`, `pack_all` (Sonsuz Kazan).
+  - Fiyatlar: paket 1,99 USD kademesi (karar #49), Sonsuz Kazan 7,99 USD (karar #70).
   - Türkiye'de mağazanın önerdiği yerel kademe kullanılır.
 - [ ] ⏳ **Mağaza metinleri:** `docs/STORE_LISTING.md` ✅ (TR + EN, karakter sınırları denetlendi).
 - [ ] ⏳ **Görseller:**
@@ -121,11 +113,11 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
 
 - [ ] ⏳ **Ölçüm** (spec §12): mağaza konsolları (indirme, dönüşüm, iade, puan). Oyunda analiz yok, olmayacak.
 - [ ] ⏳ **Pazarlama** (spec §13):
-  - Öğretmen ve kreş gruplarına basılabilir deney kâğıtları: `docs/printables/`, TR + EN, 12 deney ✅.
+  - Öğretmen ve kreş gruplarına basılabilir deney kâğıtları: `docs/printables/`, TR + EN, 15 deney ✅.
   - Kısa videolar: her keşif bir video.
   - Ebeveyn toplulukları.
-- [ ] ⏳ **Yeni paketler:** Tatlı Mutfağı, Kış ve Sihirli Orman (öneriler hazır, 1. adım).
-  - Her biri önce bir `proposal/*` dalında gelir, onayınla yayına girer.
+- [ ] ⏳ **Yeni paketler:** yedi laboratuvar yayında. Yenisi önce bir `proposal/*` dalında gelir, onayınla yayına girer.
+  - Harita dokuzuncu pakete de hazır: kapılar sığmazsa küçülür.
 
 ## Komutlar (hatırlatma)
 

@@ -183,7 +183,7 @@ func _ready() -> void:
 		await _shot("12g_ocean_info")
 		for c in main.overlay_layer.get_children():
 			c.queue_free()
-	# Tatlı Mutfağı taslağı (öneri dalı): laboratuvar, kitap ve bilgi kartı
+	# Tatlı Mutfağı (karar #70): laboratuvar, kitap ve bilgi kartı
 	if GameData.packs.has("bakery"):
 		for id in ["ice_cream", "strawberry", "caramel", "cookie", "cupcake"]:
 			SaveManager.discover(id)
@@ -200,7 +200,7 @@ func _ready() -> void:
 		await _shot("12j_bakery_info")
 		for c in main.overlay_layer.get_children():
 			c.queue_free()
-	# Kış Laboratuvarı taslağı (öneri dalı): laboratuvar, kitap ve bilgi kartı
+	# Kış Laboratuvarı (karar #70): laboratuvar, kitap ve bilgi kartı
 	if GameData.packs.has("winter"):
 		for id in ["penguin", "sled", "polar_bear", "wool", "skis"]:
 			SaveManager.discover(id)
@@ -217,7 +217,7 @@ func _ready() -> void:
 		await _shot("12m_winter_info")
 		for c in main.overlay_layer.get_children():
 			c.queue_free()
-	# Sihirli Orman taslağı (öneri dalı): laboratuvar, kitap ve bilgi kartı
+	# Sihirli Orman (karar #70): laboratuvar, kitap ve bilgi kartı
 	if GameData.packs.has("forest"):
 		for id in ["mushroom", "caterpillar", "fairy", "unicorn", "potion"]:
 			SaveManager.discover(id)

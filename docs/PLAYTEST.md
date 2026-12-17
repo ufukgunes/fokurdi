@@ -2,7 +2,8 @@
 
 Oturumu yürütecek kişi için. Amaç spec 12'deki hedefleri ölçmek ve çocukların nerede takıldığını görmek.
 Hedefler: ilk keşfe kadar 20 sn'den az, ilk oturumda en az 8 keşif. Ayrıca spec 16'daki paket sorusu da sorulur:
-çocuklar en çok hangi ücretli laboratuvarı merak ediyor (Uzay, Okyanus, Dinozor)? Üçü de açılışta var (karar #48, #66);
+çocuklar en çok hangi ücretli laboratuvarı merak ediyor (Uzay, Okyanus, Dinozor, Tatlı Mutfağı, Kış, Sihirli Orman)?
+Altısı da açılışta var (karar #48, #66, #70);
 cevap mağaza görsellerinde ve haritada hangisinin öne çıkacağını belirler.
 
 ## Hazırlık
@@ -26,7 +27,7 @@ cevap mağaza görsellerinde ve haritada hangisinin öne çıkacağını belirle
 2. **Serbest oyun (10 dk).** Yardım etmeyin. Çocuk 60 saniyeden uzun takılırsa önce "Fokurdi ne istiyor sence?" diye
    sorun. Hâlâ takılıyorsa ampul (ipucu) düğmesini gösterin. Her müdahaleyi forma yazın.
 3. **Renk Kazanı (3 dk).** Haritadan Renk Kazanı'na geçmesini bekleyin; 5 dakikada kendisi bulamazsa gösterin.
-4. **Paket sorusu (1 dk).** Haritayı açıp Uzay, Okyanus ve Dinozor kapılarını gösterin: "Hangisine gitmek isterdin?"
+4. **Paket sorusu (1 dk).** Haritayı açıp altı ücretli laboratuvarın kapılarını gösterin: "Hangisine gitmek isterdin?"
    Cevabı ve nedenini yazın.
 5. **Bitiş.** "Teşekkürler, çok yardımcı oldun!" Ölçümleri kaydedin (aşağıda).
 
@@ -45,7 +46,7 @@ cevap mağaza görsellerinde ve haritada hangisinin öne çıkacağını belirle
 | Sürükle-bırakta zorlandı mı (bırakamadı, yanlış yere attı) | |
 | Sesi anladı mı (öğe adları, Fokurdi) | |
 | Müdahaleler (ne söylendi, ne zaman) | |
-| Uzay, Okyanus ya da Dinozor: hangisi, neden | |
+| Hangi laboratuvar (Uzay, Okyanus, Dinozor, Tatlı Mutfağı, Kış, Sihirli Orman), neden | |
 
 **Ölçümleri kaydetmek:** kilit düğmesi → ebeveyn kilidi → Ebeveyn Alanı'nı en alta kaydırın → **Deneme ölçümleri**
 bölümünün fotoğrafını çekin ya da değerleri forma yazın.

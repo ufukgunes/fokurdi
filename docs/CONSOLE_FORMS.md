@@ -50,10 +50,10 @@ Kategori: **Oyun**. Beklenen sonuç: PEGI 3, ESRB Everyone, USK 0, IARC 3+.
 | Konu | Yanıt | Not |
 |---|---|---|
 | Şiddet | Hayır | Dinozorlar sevimli emoji çizimi; kimse zarar görmez |
-| Korku | Hayır | |
+| Korku | Hayır | Masal öğeleri (büyücü, trol, süpürge, anka kuşu) sevimli emoji çizimi; korkutucu sahne yok |
 | Cinsellik, çıplaklık | Hayır | |
 | Küfür, kaba dil | Hayır | |
-| Uyuşturucu, alkol, tütün | Hayır | |
+| Uyuşturucu, alkol, tütün | Hayır | Oyunda içki yok; "iksir" renk değiştiren zerdeçal suyu deneyi |
 | Kumar, şans oyunu | Hayır | Şans kutusu, sanal para yok |
 | Kullanıcılar arası etkileşim, sohbet | Hayır | |
 | Konum paylaşımı | Hayır | |

@@ -50,11 +50,15 @@ yanlışında komik komik hapşırır.
 • Uzay Laboratuvarı: gezegenler, roketler, astronotlar — 45 keşif
 • Okyanus Laboratuvarı: deniz canlıları, mercanlar, gemiler — 45 keşif
 • Dinozor Laboratuvarı: fosiller, T-Rex, mamutlar — 45 keşif
+• Tatlı Mutfağı: pişirme, ölçme, eriyen ve donan tatlılar — 45 keşif
+• Kış Laboratuvarı: buz, kar, kutup hayvanları — 45 keşif
+• Sihirli Orman: masal öğeleri ve arkalarındaki gerçek bilim — 45 keşif
 • Sonsuz Kazan: tüm laboratuvarlar ve gelecekte gelecek olanlar
 
 Ev Laboratuvarı ve Renk Kazanı tamamen ücretsizdir. Abonelik yoktur.
 
-**Anahtar kelimeler (App Store, ≤100):** çocuk,eğitici,bilim,deney,karıştırma,keşif,renk,okul öncesi,simya,dinozor,uzay,okyanus
+**Anahtar kelimeler (App Store, ≤100):** çocuk,eğitici,bilim,deney,renk,okul öncesi,simya,dinozor,uzay,okyanus,mutfak,kış,orman
+(Karıştır ve keşfet zaten adda ve alt başlıkta; Apple onları da arar.)
 
 ---
 
@@ -102,11 +106,15 @@ Fokurdi jumps for joy; when it's wrong, it sneezes in the funniest way.
 • Space Lab: planets, rockets, astronauts — 45 discoveries
 • Ocean Lab: sea creatures, coral reefs, ships — 45 discoveries
 • Dino Lab: fossils, T-Rex, mammoths — 45 discoveries
+• Sweet Kitchen: baking, measuring, melting and freezing treats — 45 discoveries
+• Winter Lab: ice, snow, polar animals — 45 discoveries
+• Magic Forest: fairy-tale things and the real science behind them — 45 discoveries
 • Endless Pot: every lab, including future ones
 
 The Home Lab and the Color Pot are completely free. No subscriptions.
 
-**Keywords (App Store, ≤100):** kids,educational,science,experiment,mixing,discovery,colors,preschool,alchemy,dinosaur,space,ocean
+**Keywords (App Store, ≤100):** kids,educational,science,experiment,colors,preschool,alchemy,dino,space,ocean,baking,winter,forest
+(Mix and discover are already in the name and subtitle, which Apple also searches.)
 
 ---
 
@@ -141,6 +149,9 @@ godot --path . res://tools/Screenshots.tscn -- --out=C:/yol/klasor_en --size=286
 7. `12b_dino_lab`: Dinozor laboratuvarı.
 8. `11d_experiments`: "Evde Deneyin" (ebeveyn tarafı).
 9. `09_wardrobe` (yalnız App Store; Play cihaz türü başına en fazla 8 görüntü alır).
+
+Tatlı Mutfağı, Kış ve Sihirli Orman laboratuvarlarının görüntüleri de çıkar (`12h_bakery_lab`, `12k_winter_lab`,
+`12n_forest_lab`). Kapalı testte çocukların en çok merak ettiği laboratuvar, 5–7. sıradakilerden birinin yerine konabilir.
 
 **Yazılı görüntüler:** Ham çekimlerden, yukarıdaki sırayla, üstte kısa bir cümle ve ilkinde "Reklamsız · İnternetsiz · Güvenli"
 rozeti olan aynı boyutta görüntüler üretilir (cümleler `tools/make_store_art.py` içindeki `SHOTS` listesindedir):

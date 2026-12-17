@@ -8,7 +8,7 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] Android: Play Billing eklentisi (`addons/GodotGooglePlayBilling`, 3.3.0) kurulu ve etkin. Mağaza denemesi **Android (Play)** ön ayarıyla
       (Gradle, AAB); bunun için bir kez *Proje > Android Derleme Şablonunu Yükle*. Hızlı "Android" APK ön ayarında eklenti yoktur.
 - [ ] `package/unique_name` (`com.guneslabs.fokurdi`) son hâline getirildi — mağazaya yüklendikten sonra değişmez.
-- [ ] Play Console'da `pack_space`, `pack_ocean`, `pack_dino` ve `pack_all` **tek seferlik (non-consumable)** ürün olarak tanımlı; test hesabı "lisans testçisi".
+- [ ] Play Console'da `pack_space`, `pack_ocean`, `pack_dino`, `pack_bakery`, `pack_winter`, `pack_forest` ve `pack_all` **tek seferlik (non-consumable)** ürün olarak tanımlı; test hesabı "lisans testçisi".
 - [ ] iOS: `inappstore` eklentisi kurulu; App Store Connect'te aynı ürün kimlikleri.
 - [ ] **Release** derlemesi (hata ayıklama derlemesi sahte mağazayı kullanır, gerçek ödeme akışını test etmez).
 
@@ -78,6 +78,7 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
       🪺 Yuva ve 🫙 Şişe (sistem yazı tipinde Android 13 ister), 🦣 🦤 🛖 🫕 🪥 🪨 🪵 🪶 (Android 11 ister).
 - [ ] Tablet (4:3) ve uzun telefon (20:9) düzeni: raf, kazan ve müşteri kapısı üst üste binmiyor.
 - [ ] Okyanus Laboratuvarı'nın hareketli arka planı (ışık huzmeleri, sallanan yosunlar, kabarcıklar) en zayıf test cihazında da akıcı; sürüklerken takılma yok.
+- [ ] Tatlı Mutfağı (fırın buharı), Kış (yağan kar) ve Sihirli Orman (ateş böcekleri) arka planları da akıcı.
 - [ ] Kaydırma ve sürükleme 60 karede akıcı (karar #55); 90/120 Hz ekranlı bir cihazda da bakın. Uzun oyunda cihaz ısınmıyor; 30 dakikada pil düşüşünü not edin.
 - [ ] Eski bir tablette (OpenGL ES 3, Android 8–10) görüntü bozulması yok, açılış makul sürede.
 - [ ] iOS: açılış ve görüntü normal (OpenGL ES ile çalışır, karar #55). Sorun olursa `project.godot` içinde `renderer/rendering_method.mobile="mobile"` yapıp Metal’e dönün.

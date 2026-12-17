@@ -587,7 +587,9 @@ func run() -> void:
 	var wr := main.current as WardrobeScreen
 	# Görünen şapka sayısı veriden az olabilir: "yakında" paketin (taslak dalı) şapkası gösterilmez
 	var hats_shown := wr._grid.get_child_count()
-	check(grid_fits(wr._grid, wr._stars) and is_equal_approx(wr._grid.scale.x, 1.0), "dolap bugünkü %d şapkayla küçülmeden sığar" % hats_shown)
+	# Yedi laboratuvarla 13 şapka: dört sütun biraz küçülür (karar #69), kartlar yine büyük dokunma hedefi
+	check(grid_fits(wr._grid, wr._stars) and wr._grid.scale.x * WardrobeScreen.CARD.x >= UI.MIN_TOUCH,
+		"dolap bugünkü %d şapkayla sığar, yıldız sayacına değmez (%d sütun, ölçek %.2f)" % [hats_shown, wr._grid.columns, wr._grid.scale.x])
 	var hats_saved := GameData.wardrobe.duplicate()
 	for i in 6:
 		GameData.wardrobe.append({"id": "test_hat_%d" % i, "icon": "🎩", "cost": 3, "pack": ""})
@@ -663,6 +665,15 @@ func run() -> void:
 	check(lab().available_items()[0] == "underwater", "rafta önce deniz altı")
 	await mix("underwater", "stone")
 	check(SaveManager.is_known("coral"), "okyanus laboratuvarında mercan keşfedildi")
+	# Tatlı Mutfağı, Kış ve Sihirli Orman (karar #70): kendi arka planı, rafta önce paketin temeli, paket tarifi çalışır
+	for t in [["bakery", "sugar", "fire", "caramel"], ["winter", "winter", "fire", "candle"], ["forest", "magic", "water", "wishing_well"]]:
+		check(GameData.lab_packs().has(t[0]), "%s laboratuvar listesinde" % t[0])
+		main.goto("lab", {"pack": t[0]})
+		await wait(0.8)
+		check(main.background.theme_name == t[0], "%s arka planı" % t[0])
+		check(lab().available_items()[0] == t[1], "%s rafında önce %s" % [t[0], t[1]])
+		await mix(t[1], t[2])
+		check(SaveManager.is_known(t[3]), "%s laboratuvarında %s keşfedildi" % [t[0], t[3]])
 	main.goto("lab", {"pack": "dino"})
 	await wait(0.6)
 	# Karar #65: paketleri olan yeni çocuk Ev'de öğreticiye yalnız dört elementle başlar;
