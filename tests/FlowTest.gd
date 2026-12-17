@@ -576,14 +576,16 @@ func run() -> void:
 	await wait(0.6)
 	check(main.get_viewport_rect().size == Vector2(1280, 720), "(ön koşul) telefon oranı 1280×720")
 	var wr := main.current as WardrobeScreen
-	check(grid_fits(wr._grid, wr._stars) and is_equal_approx(wr._grid.scale.x, 1.0), "dolap bugünkü %d şapkayla küçülmeden sığar" % wr._grid.get_child_count())
+	# Görünen şapka sayısı veriden az olabilir: "yakında" paketin (taslak dalı) şapkası gösterilmez
+	var hats_shown := wr._grid.get_child_count()
+	check(grid_fits(wr._grid, wr._stars) and is_equal_approx(wr._grid.scale.x, 1.0), "dolap bugünkü %d şapkayla küçülmeden sığar" % hats_shown)
 	var hats_saved := GameData.wardrobe.duplicate()
 	for i in 6:
 		GameData.wardrobe.append({"id": "test_hat_%d" % i, "icon": "🎩", "cost": 3, "pack": ""})
 	main.goto("wardrobe")
 	await wait(0.6)
 	wr = main.current as WardrobeScreen
-	check(wr._grid.get_child_count() == hats_saved.size() + 6 and grid_fits(wr._grid, wr._stars) and wr._grid.scale.x * WardrobeScreen.CARD.x >= UI.MIN_TOUCH,
+	check(wr._grid.get_child_count() == hats_shown + 6 and grid_fits(wr._grid, wr._stars) and wr._grid.scale.x * WardrobeScreen.CARD.x >= UI.MIN_TOUCH,
 		"%d şapkalı dolap da sığar, yıldız sayacına değmez (%d sütun, ölçek %.2f)" % [wr._grid.get_child_count(), wr._grid.columns, wr._grid.scale.x])
 	GameData.wardrobe = hats_saved
 	main.goto("map")
