@@ -612,6 +612,20 @@ func test_music_synth() -> void:
 	var s2 := MusicSynth.generate("lab_home")
 	check(s.data == s2.data, "aynı parça her seferinde aynı (belirlenimci)")
 	check(MusicSynth.generate("lab_space").data != s.data, "parçalar farklı")
+	# Godot 4.7 loop_end karesini de okur: döngü sonu verinin içinde olmalı (dışı Android'de ses iş parçacığını çökertir)
+	var frames := s.data.size() / 2
+	check(s.loop_end == roundi(4 * 8 * 60.0 / 96.0 * MusicSynth.RATE) and s.loop_end + MusicSynth.LOOP_PAD == frames, "müzik döngüsü 20 sn, ardında dolgu kareleri var")
+	var seam := true
+	for i in MusicSynth.LOOP_PAD:
+		seam = seam and s.data.decode_s16((s.loop_end + i) * 2) == s.data.decode_s16(i * 2)
+	check(seam, "döngü sonundaki kareler baştakilerin kopyası (dikişsiz döngü)")
+	# Uygulamanın kurduğu her WAV: ya döngüsüz ya da döngü sonu son karede ya da öncesinde
+	var bad: Array[String] = []
+	for k in Audio._sfx:
+		var w: AudioStreamWAV = Audio._sfx[k]
+		if w.loop_mode != AudioStreamWAV.LOOP_DISABLED and w.loop_end > w.data.size() / 2 - 1:
+			bad.append(k)
+	check(bad.is_empty(), "efektlerde taşan döngü yok %s" % [bad])
 
 func test_unreleased_content() -> void:
 	# Oyun: "soon" paketlerin içeriği yüklenmez -> satılmayan paket için "büyüğünü çağır" çıkmaz.

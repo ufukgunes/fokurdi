@@ -82,15 +82,24 @@ static func _note(buf: PackedFloat32Array, start: int, dur: float, hz: float, vo
 		buf[idx] += s * env * vol
 
 
+## Döngünün ilk kareleri verinin sonuna da yazılır. Godot 4.7 loop_end'i çalınan son kare sayar ve o kareyi
+## okur (içe aktarıcısı da en çok kare sayısı - 1 verir); veriye dolgu da eklemez. loop_end = kare sayısı
+## olunca her döngü sonunda verinin bir kare ötesi okunuyordu: Android'in bellek ayırıcısı büyük tamponların
+## hemen arkasına koruma sayfası koyar, ses iş parçacığı müziğin ilk dönüşünde çöküyordu (20 sn).
+## Eklenen kareler döngünün başıyla aynı: sınırda okunan değer doğru, döngü dikişsiz kalır.
+const LOOP_PAD := 16
+
+
 static func _to_wav(buf: PackedFloat32Array) -> AudioStreamWAV:
 	var peak := 0.001
 	for v in buf:
 		peak = maxf(peak, absf(v))
 	var g := 0.8 / peak
+	var n := buf.size()
 	var bytes := PackedByteArray()
-	bytes.resize(buf.size() * 2)
-	for i in buf.size():
-		bytes.encode_s16(i * 2, int(clampf(buf[i] * g, -1.0, 1.0) * 30000.0))
+	bytes.resize((n + LOOP_PAD) * 2)
+	for i in n + LOOP_PAD:
+		bytes.encode_s16(i * 2, int(clampf(buf[i % n] * g, -1.0, 1.0) * 30000.0))
 	var s := AudioStreamWAV.new()
 	s.format = AudioStreamWAV.FORMAT_16_BITS
 	s.mix_rate = RATE
@@ -98,5 +107,5 @@ static func _to_wav(buf: PackedFloat32Array) -> AudioStreamWAV:
 	s.data = bytes
 	s.loop_mode = AudioStreamWAV.LOOP_FORWARD
 	s.loop_begin = 0
-	s.loop_end = buf.size()
+	s.loop_end = n
 	return s
