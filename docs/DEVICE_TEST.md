@@ -3,14 +3,26 @@
 Bilgisayarda (`./run_tests.ps1`) doğrulanamayan, yalnız telefonda/tablette görülebilecek maddeler.
 Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android tablet** ve **bir iPhone** ile geçilmeli.
 
-**Emülatörde denenenler** (2026-12-17; Android 15, x86_64, Play Store'suz, imzalı release 1.0.0, `tools/release_android.ps1 -Apk -Emulator`):
-açılış ve uyuyan kazan, laboratuvarda karıştırma, müzik döngüsü (90+ sn, karar #73), ebeveyn kilidi (2 sn + yazıyla toplama),
-Ebeveyn Alanı'nın bütün bölümleri, mağazasız cihazda "Satın al" → "Mağazaya ulaşılamadı" yazısı (çökme yok), lisans metni,
-geri tuşu (Ebeveyn Alanı ve Kitap → laboratuvar, uygulama kapanmaz), ekranın kararmaması (`KEEP_SCREEN_ON`), zorla kapatıp
-açınca keşfin kayıtlı kalması, izinler (`AD_ID` yok), hedef SDK 36. Parmakla kaydırma burada bulundu, düzeltildi ve yeniden
-denendi (karar #74): kitap ve Ebeveyn Alanı kartların ve düğmelerin üstünden kayar, düğmeden başlayan kaydırma düğmeye basmaz,
-dokunuş basar; lisans metni iki yöne kayar, seçilmez.
-Aşağıdaki maddeler yine gerçek cihazda geçilmeli; emülatör satın alma, titreşim, ses ve çentik denetleyemez.
+**Emülatörde denenenler** (2026-12-17; Android 15, x86_64, Pixel 7 profili, Play Store'suz, imzalı release 1.0.0,
+`tools/release_android.ps1 -Apk -Emulator`):
+- açılış ve uyuyan kazan, laboratuvarda karıştırma, müzik döngüsü (90+ sn, karar #73);
+- ebeveyn kilidi (2 sn + yazıyla toplama), Ebeveyn Alanı'nın bütün bölümleri, lisans metni;
+- mağazasız cihazda "Satın al" → "Mağazaya ulaşılamadı" yazısı (çökme yok);
+- geri tuşu (Ebeveyn Alanı ve Kitap → laboratuvar, uygulama kapanmaz), ekranın kararmaması (`KEEP_SCREEN_ON`);
+- Türkçe ilk açılış (uygulama dili tr-TR);
+- ana ekrana çıkıp dönme (kaldığı yerden sürer), arka planda kapatılan süreçle ve zorla kapatıp yeniden açılış (keşif kayıtlı);
+- Android yedeğinden geri yükleme (yerel yedek taşıyıcısı; sil ve kur → keşifler, ipuçları ve dil geri gelir, karar #51);
+- Android maymun testi (`adb shell monkey`, 4000 dokunuş ve sürükleme): çökme ve donma yok;
+- izinler (`AD_ID` yok), hedef SDK 36, arm64 kütüphaneleri 16 KB sayfa hizalı.
+
+Burada bulunup düzeltilenler, düzeltmeden sonra yeniden denendi:
+- **Parmakla kaydırma (karar #74):** kitap ve Ebeveyn Alanı kartların ve düğmelerin üstünden kayar; düğmeden başlayan kaydırma
+  düğmeye basmaz, dokunuş basar; lisans metni iki yöne kayar, seçilmez.
+- **Çentik (karar #75):** Pixel 7'nin kamera deliği ve "tall" çentik taklidiyle iki yatay yönde denendi. Telefon ters
+  çevrilince boşluk öbür kenara geçer, kilit düğmesi deliğin altında kalmaz.
+
+Aşağıdaki maddeler yine gerçek cihazda geçilmeli. Emülatör satın almayı, titreşimi ve sesi denetleyemez; çentik taklidi de
+gerçek telefonun yerini tutmaz.
 
 ## Hazırlık
 

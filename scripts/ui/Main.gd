@@ -12,6 +12,8 @@ var _sleep: Control
 var last_lab_pack := "home"
 var _locked_hint_shown := {}
 var _last_lab_profile := ""
+## Ekran katmanına son uygulanan güvenli alan boşlukları (değişmedikçe yeniden uygulanmaz).
+var _safe_applied := {}
 
 
 func _ready() -> void:
@@ -39,6 +41,15 @@ func _ready() -> void:
 	get_tree().set_quit_on_go_back(false)
 	_apply_safe_area()
 	get_viewport().size_changed.connect(_apply_safe_area)
+	# Android çentik bilgisini açılıştan sonra verir; telefon ters yatay çevrilince pencere boyutu değişmez ama çentik
+	# öbür kenara geçer. İkisinde de boyut sinyali gelmez: güvenli alan yarım saniyede bir yeniden okunur.
+	if OS.has_feature("mobile"):
+		var safe_timer := Timer.new()
+		safe_timer.wait_time = 0.5
+		safe_timer.autostart = true
+		safe_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+		safe_timer.timeout.connect(_apply_safe_area)
+		add_child(safe_timer)
 
 	if not has_meta("skip_splash"):
 		_show_splash()
@@ -189,6 +200,10 @@ func _apply_safe_area() -> void:
 	if not OS.has_feature("mobile"):
 		return
 	var ins := safe_insets(DisplayServer.get_display_safe_area(), DisplayServer.window_get_size(), get_viewport_rect().size)
+	if ins == _safe_applied:
+		return
+	_safe_applied = ins
+	print("Güvenli alan: ", ins)
 	# Pencereler (overlay) ortalı ve karartması tam ekran kalmalı: yalnız ekran katmanı içeri çekilir.
 	screen_layer.offset_left = ins.left
 	screen_layer.offset_top = ins.top

@@ -27,10 +27,15 @@ Durum (2026-12-17):
     `fokurdi-upload-password.txt`.
   - 🔑 **İkisinin yedeğini al** (şifre yöneticisi + çevrimdışı bir kopya).
   - Play App Signing açılacağı için anahtar kaybolursa konsoldan sıfırlatılabilir, ama günler sürer.
+  - Play'in güncel şartları: hedef SDK 36, arm64 kütüphaneleri 16 KB sayfa hizalı.
+  - Android 16 uyumlu: geri hareketi Godot'nun `OnBackPressedCallback`'iyle gelir. Büyük ekranda yön kilidi korunur,
+    çünkü uygulama oyun kategorisinde.
 - **Emülatör denemesi** (Android 15, x86_64, imzalı release; ayrıntı `docs/DEVICE_TEST.md` başında):
   - açılış, laboratuvar, karıştırma, uzun süre müzik, ebeveyn kilidi, Ebeveyn Alanı, lisanslar, geri tuşu, kayıt;
+  - Türkçe ilk açılış, arka plana gidip dönme, yedekten geri yükleme, Android maymun testi (4000 olay);
   - mağazasız cihazda satın alma: anlaşılır hata yazısı, çökme yok;
-  - iki hata bulundu ve düzeltildi: müzik döngüsünde çökme (karar #73), parmakla kaydırma (karar #74).
+  - üç hata bulundu ve düzeltildi: müzik döngüsünde çökme (karar #73), parmakla kaydırma (karar #74), telefon ters
+    çevrilince çentik boşluğu (karar #75).
 - **Mağaza metinleri ve görselleri:**
   - `docs/STORE_LISTING.md` (TR + EN);
   - ekran görüntüsü takımları `build/store/`, öne çıkan görseller `docs/store/`;
