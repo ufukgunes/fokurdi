@@ -22,6 +22,11 @@ godot --headless --path . -s res://tools/MakeIcons.gd   # art/icon/icon_square.s
 python tools/make_store_art.py [--raw=<Screenshots çıktısı> --out=<klasör> --lang=en]   # Play öne çıkan görseli (docs/store/) ya da yazılı/rozetli mağaza görüntüleri (bkz. docs/STORE_LISTING.md)
 python tools/make_printables.py   # docs/printables/: öğretmen/kreş için basılabilir etkinlik kâğıtları (TR+EN PDF, deney kartları + renk sayfası; Edge/Chrome ile)
 python tools/subset_emoji.py   # yeni emoji eklenince: art/fonts/emoji.ttf yalnız oyunda geçen emojilerle yeniden üretilir (fontTools gerekir)
+python tools/make_site.py --email=<adres> [--address=<adres> --date=YYYY-AA-GG | --draft]   # build/site/: gizlilik ve destek sayfaları (docs/PRIVACY.md'den, TR+EN)
+python tools/store_content.py   # mağaza metinleri (STORE_LISTING.md), ürünler (CONSOLE_FORMS.md) ve görseller yüklenmeye hazır mı: sınırlar, ölçüler, sayılar
+python tools/store_play.py --dry-run [--listing --images --products --bundle=build/android/fokurdi.aab]   # Play'e yükleme (--key=<hizmet hesabı JSON> ile gerçekten yükler; cryptography + requests gerekir)
+python tools/store_appstore.py --dry-run [--listing --site=https://... --screenshots --age-rating --products]   # App Store Connect'e yükleme (--key=<AuthKey_XXXX.p8> --issuer=<Issuer ID> ile)
+./tools/release_android.ps1 -Keystore <jks> -PasswordFile <txt> [-Apk [-Emulator]]   # imzalı AAB (Play) ya da APK (-Emulator: + x86_64)
 ./run_tests.ps1                                           # üç testi birden çalıştırır (maymun 30 sn, rastgele tohum; $env:MONKEY_SEED ile sabitlenir)
 ```
 
@@ -50,7 +55,8 @@ scripts/core/         Saf oyun mantığı — UI'sız test edilebilir
 scripts/ui/           Ekranlar ve bileşenler (Main yönlendirici, LabScreen, Fokurdi, Shelf, ...)
 scenes/Main.tscn      Giriş sahnesi
 tests/                TestRunner (birim), FlowTest (uçtan uca)
-tools/                Screenshots, validate_content (editör aracı)
+tools/                Screenshots, AssetList, Balance, Perf, validate_content (editör aracı); yayın betikleri:
+                      release_android.ps1, make_store_art.py, make_site.py, store_content.py, store_play.py, store_appstore.py
 art/, audio/          Son varlıklar buraya (aşağıya bak)
 ```
 
@@ -80,15 +86,21 @@ Kod, dosya varsa onu kullanır, yoksa yer tutucuya düşer; yani varlıklar par�
 `export_presets.cfg` dört ön ayar içerir: **Android** (hızlı cihaz denemesi için APK, Gradle'sız; Play eklentisinin yerel kütüphanesi girmez, hata ayıklama derlemesi sahte mağazayı kullanır), **Android (Play)** (mağazaya yüklenecek AAB, Gradle derlemesi, Play Billing dahil; bir kez *Proje > Android Derleme Şablonunu Yükle* gerekir), **iOS** ve **Web (deneme)** (aşağıda). `data/*.csv` dosyaları "keep" içe aktarıcısıyla
 pakete ham olarak girer (`include_filter`), `tests/` ve `tools/` dışarıda kalır.
 
-Komut satırından AAB (şablon yoksa ilk seferde kurar; JDK 17 ve Android SDK yolları Editör Ayarları'nda olmalı):
+Play'e yüklenecek imzalı AAB (JDK 17 ve Android SDK yolları Editör Ayarları'nda olmalı; Android derleme şablonu kurulu):
 
 ```
-godot --headless --path . --install-android-build-template --export-release "Android (Play)" build/android/fokurdi.aab
+./tools/release_android.ps1 -Keystore C:/yol/fokurdi-upload.jks -PasswordFile C:/yol/fokurdi-upload-password.txt
+./tools/release_android.ps1 ... -Apk -Emulator     # aynı imzalı derleme APK olarak, x86_64 dahil: emülatörde çevirisiz çalışır
 ```
 
-Hata ayıklama AAB'si bu makinede derlendi (2026-12-15): ~39 MB; Play Billing eklentisi, `BILLING` izni ve faturalandırma
-etkinlikleri içinde. Release için dışa aktarma penceresinde yükleme anahtarı (keystore) yolu ve parolası girilmeli; Godot bunları
-`.godot/export_credentials.cfg`'ye yazar (depoya girmez). Anahtar dosyasının kendisi de depoya konmaz, yedeği ayrıca saklanır.
+Betik anahtarı ve parolayı Godot'ya ortam değişkenleriyle verir: `export_presets.cfg`'ye ve `.godot/export_credentials.cfg`'ye
+bir şey yazılmaz, anahtar dosyası da depoya girmez (yedeği ayrıca saklanır; `docs/LAUNCH.md`). Gradle daemon'suz çalışır
+(daemon açık kalınca Godot derlemeden sonra kapanmıyordu). Release AAB (2026-12-17): ~55 MB, arm64 + armv7; Play Billing eklentisi,
+`BILLING` izni ve faturalandırma etkinlikleri içinde. Her Play yüklemesinden önce `version/code` artırılır.
+
+Emülatör denemesi için Play mağazasız bir x86_64 sistem görüntüsü yeterli (satın alma "mağaza kullanılamıyor" der).
+`-gpu host` ile açılmalı: yazılım GPU'su (SwiftShader) Godot'nun gölgelendiricilerini çizemiyor, ekran gri kalıyor. Emülatör
+`emu kill` ile değil, `adb shell reboot -p` ile kapatılmalı: sert kapanışta son yazılan kayıt dosyaları boş kalabiliyor.
 
 iOS: Xcode projesi Windows'ta da dışa aktarılabilir, `.ipa` yalnız Mac'te derlenir; dışa aktarma için **App Store Team ID** girilmeli
 (ön ayarda boş). Geçici bir kimlikle denendi (2026-12-15): `PrivacyInfo.xcprivacy` izleme yok / veri toplanmaz, yön yalnız yatay,

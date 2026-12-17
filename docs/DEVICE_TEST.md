@@ -3,6 +3,15 @@
 Bilgisayarda (`./run_tests.ps1`) doğrulanamayan, yalnız telefonda/tablette görülebilecek maddeler.
 Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android tablet** ve **bir iPhone** ile geçilmeli.
 
+**Emülatörde denenenler** (2026-12-17; Android 15, x86_64, Play Store'suz, imzalı release 1.0.0, `tools/release_android.ps1 -Apk -Emulator`):
+açılış ve uyuyan kazan, laboratuvarda karıştırma, müzik döngüsü (90+ sn, karar #73), ebeveyn kilidi (2 sn + yazıyla toplama),
+Ebeveyn Alanı'nın bütün bölümleri, mağazasız cihazda "Satın al" → "Mağazaya ulaşılamadı" yazısı (çökme yok), lisans metni,
+geri tuşu (Ebeveyn Alanı ve Kitap → laboratuvar, uygulama kapanmaz), ekranın kararmaması (`KEEP_SCREEN_ON`), zorla kapatıp
+açınca keşfin kayıtlı kalması, izinler (`AD_ID` yok), hedef SDK 36. Parmakla kaydırma burada bulundu, düzeltildi ve yeniden
+denendi (karar #74): kitap ve Ebeveyn Alanı kartların ve düğmelerin üstünden kayar, düğmeden başlayan kaydırma düğmeye basmaz,
+dokunuş basar; lisans metni iki yöne kayar, seçilmez.
+Aşağıdaki maddeler yine gerçek cihazda geçilmeli; emülatör satın alma, titreşim, ses ve çentik denetleyemez.
+
 ## Hazırlık
 
 - [ ] Android: Play Billing eklentisi (`addons/GodotGooglePlayBilling`, 3.3.0) kurulu ve etkin. Mağaza denemesi **Android (Play)** ön ayarıyla
@@ -68,6 +77,8 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - [ ] Uzay'da yeni bir keşif rafın **başındaki** Uzay öğelerinin yanına girer (en sona değil); raf oraya kayar.
 - [ ] Rafın kategori düğmelerine art arda dokun: düğmeler yerinde kalır, üstteki Harita düğmesinin üstüne kaymaz.
 - [ ] Uzay'ı almamış profilde kitapta Uzay sayfasına geç → geri: kilitli Uzay'a değil Ev'e döner.
+- [ ] Kitapta ve Ebeveyn Alanı'nda parmakla kaydır, bir hücrenin ya da kartın üstünden başlayarak: sayfa kayar, kaydırma hücreyi
+      açmaz ya da düğmeye basmaz; tek dokunuş hücreyi açar. Lisans metni de parmakla kayar, metin seçilmez (karar #74).
 - [ ] Renk Kazanı'nda şişelere çok hızlı art arda dokun: kazanda en çok 9 damla olur, sipariş tutunca yıldız bir kez gelir, sonraki sipariş atlanmaz.
 - [ ] Müşterinin istediği öğeyi sürükleyip hemen tekrar sürükle: yıldız ve ipucu bir kez verilir.
 

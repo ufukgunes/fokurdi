@@ -1,129 +1,161 @@
-# Yayın yol haritası: yalnız senin yapabileceklerin
+# Yayın yol haritası
 
-Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
+Durum (2026-12-17):
+- Oyun, içerik, mağaza metinleri ve görselleri hazır.
+- İmzalı Android paketi ve yükleme betikleri hazır.
+- Kalan işlerin hemen hepsi mağaza hesabına giriş, ödeme ya da kimlik istiyor. Bunlar yalnız senin yapabileceğin
+  adımlar; her birinin ardından ne yapacağımı da yazdım.
 
-- Bu belge, yayına kadar **benim yapamayacağım** işleri sırasıyla toplar: hesaplar, para, hukuk, insanlarla
-  yapılan işler, cihazlar.
-- Her maddenin ayrıntısı başka bir belgede; burada yalnız sıra ve bağlantı var.
-- İşaretler:
-  - ✅ kod ya da belge hazır
-  - ⏳ sende
-  - 🔁 sonuca göre bende küçük bir iş çıkar
+İşaretler:
+- ✅ hazır
+- 🔑 senin girişin, ödemen ya da kimliğin gerekiyor
+- 🔁 erişim gelince ben yaparım
+- ⏳ senin kararın
 
-## 1. Hemen verilebilecek kararlar
+## 1. Hazır olanlar ✅
 
-- [x] ✅ **Yeni paketler** (karar #70): Tatlı Mutfağı, Kış Laboratuvarı ve Sihirli Orman 2026-12-17'de onaylandı
-  ve yayında. Açık soruları önerildiği gibi kapattım; özet `docs/proposals/README.md`.
-  - Fiyat: her paket 1,99 USD, Sonsuz Kazan altı ücretli paketle 7,99 USD (ayrı ayrı 11,94 USD).
-- [ ] ⏳ **Seslendirme:** kendi kayıt mı, profesyonel mi? Spec §16 açık kararı. Rehber: `docs/RECORDING.md`.
-  - Dil başına 838 kayıt (yedi laboratuvar); her yeni paket yaklaşık 106 kayıt ekler.
-  - Öncelik sırası belgede; ilk 100 kayıt bile büyük fark yaratır.
-- [ ] ⏳ **Çizim:** kim çizecek (kendin, sipariş, üretken araç + temizlik)?
-  - Ölçüler ve stil: `docs/ART_GUIDE.md` ✅
-  - Teslim listesi: `docs/ASSET_LIST.md` ✅
+- **Oyun 1.0.0:**
+  - yedi laboratuvar, yedi uygulama içi ürün (karar #70);
+  - açık kaynak lisansları ekranı (karar #72);
+  - bütün testler geçiyor.
+- **Görsel ve ses:** 1.0 bugünkü haliyle çıkar (karar #71).
+  - Emoji ve kodla çizilen Fokurdi, sentez müzik, cihazın metin okuma sesi.
+  - Çizim ve kayıtlar güncellemeyle girer.
+- **Android paketi:** imzalı AAB `build/android/fokurdi.aab` (~55 MB, arm64 + armv7).
+  - `tools/release_android.ps1` yeniden üretir.
+  - Yükleme anahtarı depoda değil: `%USERPROFILE%\Tools\fokurdi-upload.jks`, parolası yanındaki
+    `fokurdi-upload-password.txt`.
+  - 🔑 **İkisinin yedeğini al** (şifre yöneticisi + çevrimdışı bir kopya).
+  - Play App Signing açılacağı için anahtar kaybolursa konsoldan sıfırlatılabilir, ama günler sürer.
+- **Emülatör denemesi** (Android 15, x86_64, imzalı release; ayrıntı `docs/DEVICE_TEST.md` başında):
+  - açılış, laboratuvar, karıştırma, uzun süre müzik, ebeveyn kilidi, Ebeveyn Alanı, lisanslar, geri tuşu, kayıt;
+  - mağazasız cihazda satın alma: anlaşılır hata yazısı, çökme yok;
+  - iki hata bulundu ve düzeltildi: müzik döngüsünde çökme (karar #73), parmakla kaydırma (karar #74).
+- **Mağaza metinleri ve görselleri:**
+  - `docs/STORE_LISTING.md` (TR + EN);
+  - ekran görüntüsü takımları `build/store/`, öne çıkan görseller `docs/store/`;
+  - `python tools/store_content.py` sınırları ve ölçüleri denetler.
+- **Konsol formlarına hazır yanıtlar:** `docs/CONSOLE_FORMS.md` (ürün adları ve fiyatları, veri güvenliği, yaş,
+  inceleme notu).
+- **Gizlilik ve destek sayfaları:** `python tools/make_site.py --email=<adres> --date=<YYYY-AA-GG>` →
+  `build/site/`.
+  - Statik sayfalar, TR + EN, dış kaynak yüklemez; barındırma yeri bekliyor.
+- **Yükleme betikleri:** `tools/store_play.py` (Play) ve `tools/store_appstore.py` (App Store Connect).
+  - Mağaza metinleri, görseller, ürünler; Play'e AAB, Apple'a yaş derecelendirmesi ve kategori.
+  - `--dry-run` ile ağa çıkmadan ne yapacaklarını gösterirler.
+  - Mağazaya henüz bağlanmadılar: ilk gerçek çalıştırmada küçük düzeltmeler çıkabilir, onları ben yaparım.
 
-## 2. Kapalı test (mağazadan önce, 5–10 çocuk)
+## 2. Google Play 🔑
 
-- [ ] ⏳ Web deneme sürümünü bir yere koy (itch.io gizli sayfa, Netlify ya da GitHub Pages).
-  - Derleme komutu README'de ✅. `build/web/` içindeki dosyalar olduğu gibi yüklenir.
-  - Bağlantıyı yalnız tanıdık ailelerle paylaş: barındırma sitesi ziyaretçi kaydı tutabilir.
-- [ ] ⏳ Oturumları `docs/PLAYTEST.md`'ye göre yap ✅.
-  - Her çocuğa ayrı profil aç.
-  - Ebeveyn Alanı'nın altındaki **Deneme ölçümleri** ekranının fotoğrafını çek.
-- [ ] ⏳ Sonuçları bana ver 🔁. Bunlar değişebilir:
-  - tarif zorluğu
-  - ilk sipariş zamanı
-  - altı ücretli laboratuvardan hangisinin haritada ve mağaza görsellerinde öne çıkacağı
-  - mağaza görsellerinin sırası
+1. **Geliştirici hesabı:** bir kerelik ücret ve kimlik doğrulama.
+   - Kişisel hesap 13 Kasım 2023'ten sonra açıldıysa üretimden önce **kapalı test** şartı var.
+   - Bilinen kural: en az 12 test kullanıcısı, 14 gün. Güncel kuralı konsolda kontrol et.
+   - Kuruluş hesabı bu şarttan muaf, ama D-U-N-S numarası ister.
+2. **Uygulamayı oluştur** (API ile açılamıyor):
+   - ad "Fokurdi", varsayılan dil Türkçe;
+   - Oyun, Ücretsiz.
+3. **İlk AAB'yi konsoldan elle yükle:**
+   - *Test > Dahili test > Yeni sürüm*, dosya `build/android/fokurdi.aab`.
+   - Play App Signing'i kabul et.
+   - Paket adı (`com.guneslabs.fokurdi`) ilk yüklemeyle uygulamaya bağlanır; API ancak ondan sonra çalışır.
+4. **Hizmet hesabı:**
+   - Google Cloud'da bir hizmet hesabı aç, JSON anahtarını indir.
+   - Play Console > *Kullanıcılar ve izinler*'de bu hesabı davet et. Uygulama için şu izinleri ver: sürümler, mağaza
+     girişi, uygulama içi ürünler.
+   - JSON dosyasını `%USERPROFILE%\Tools\` altına koy, bana adını söyle.
+   - 🔁 Ben yüklerim:
+     - mağaza metinleri ve görseller (TR + EN);
+     - yedi ürün (ad, açıklama, fiyat; Türkiye'de mağazanın yerel kademesi);
+     - dahili test sürümü.
+5. **Konsol formları** (API'de yok, web arayüzünde doldurulur). Yanıtlar `docs/CONSOLE_FORMS.md`'de ✅:
+   - Veri güvenliği;
+   - İçerik derecelendirmesi (IARC);
+   - Hedef kitle ve içerik: Aileler programı, "5 ve altı" + "6–8" (karar #49);
+   - Reklam beyanı (yok) ve Uygulama erişimi.
+6. **Ödeme profili:** satış için gerekli.
+7. **Test kullanıcıları:**
+   - Satın almayı denemek için lisans test kullanıcısı olarak kendi Google hesabın.
+   - Kapalı test için 12 kişi. 7. bölümdeki ailelerle birleştirmek zamanı kısaltır.
+8. **Üretime başvuru:** kapalı test şartı dolunca. 🔁 Sürüm notları ve sürüm kodu bende.
 
-## 3. Hesaplar, hukuk, adres
+## 3. Apple 🔑
 
-- [ ] ⏳ **Google Play geliştirici hesabı:** bir kerelik ücret var.
-  - Kişisel hesaplarda üretim yayınından önce bir **kapalı test** şartı var. Bilinen kural: en az 12 test kullanıcısı,
-    14 gün; güncel kuralı konsolda kontrol et.
-  - Kuruluş hesabı bu şarttan muaf ama D-U-N-S numarası ister.
-  - Kapalı testi 2. adımdaki ailelerle birleştirmek zamanı kısaltır.
-- [ ] ⏳ **Apple Developer Program:** yıllık ücretli. iOS derlemesi için bir **Mac** gerekir.
-- [ ] ⏳ **Alan adı:** fokurdi.com ya da fokurdi.app (spec §16).
-- [ ] ⏳ **Marka:** TÜRKPATENT araştırması ve başvurusu (spec §16).
-  - Oyun yazılımı ve eğitim/eğlence hizmetleri sınıfları (Nice 9 ve 41) tipik seçim.
+1. **Apple Developer Program:** yıllık ücretli.
+2. **Uygulama kaydı** App Store Connect'te (API ile açılamıyor):
+   - Bundle ID `com.guneslabs.fokurdi`;
+   - birincil dil Türkçe;
+   - SKU `fokurdi`.
+3. **API anahtarı:**
+   - Bilgisayardaki App Store Connect anahtarı (`.p8`) öteki projenin; iznin olmadan kullanmıyorum.
+   - Ekip anahtarıysa bu uygulamaya da erişir: izin ver ve **Issuer ID**'yi söyle. Ya da App Manager rolüyle yeni bir
+     anahtar aç.
+   - 🔁 Ben yaparım:
+     - yedi uygulama içi ürün (ad, açıklama, fiyat, inceleme görüntüsü);
+     - mağaza metinleri ve ekran görüntüleri;
+     - yaş derecelendirmesi.
+4. **Paid Apps sözleşmesi**, banka ve vergi formları. Bunlar olmadan uygulama içi ürün satılamaz.
+5. **App Privacy** (web arayüzünde): "Veri toplanmaz" (`docs/CONSOLE_FORMS.md` ✅).
+6. **iOS derlemesi** için bir Mac gerekir.
+   - Mac yoksa: GitHub Actions'ın macOS makinesi. Bunun için kodun özel bir GitHub deposuna gitmesi gerekir; ⏳ onayın.
+   - 🔁 Ben yaparım:
+     - `inappstore` eklentisi ve lisansı (karar #72);
+     - derleme ve TestFlight;
+     - Team ID derleme sırasında verilir, depoya girmez.
+7. **İnceleme:** not `docs/CONSOLE_FORMS.md`'de ✅. Kids kategorisi incelemesi daha sıkıdır.
+   - Ebeveyn kapısı, dış bağlantı yokluğu ve veri toplamama hazır ✅.
+
+## 4. İki mağazada da sorulanlar ⏳
+
+- **İletişim e-postası:** gizlilik politikasına ve iki mağaza kaydına girer.
+  - Kişisel adresin yerine ayrı bir adres öneririm.
+  - Gelince sayfaları üretirim 🔁.
+- **Gizlilik ve destek sayfalarının adresi:** kalıcı olmalı, iki mağaza kaydına girer.
+  - Seçenekler: GitHub Pages (onayınla ben kurarım 🔁) ya da kendi alan adın.
+- **AB tüccar beyanı (DSA):** iki mağaza da soruyor. Tüccar isen adresin ve telefonun mağazada herkese açık görünür.
+- **Vergi:** Türkiye'de mobil uygulama geliştiricileri için GVK 20/B istisnası var (özel banka hesabı, stopaj).
+  Koşulları bir mali müşavirle kontrol et.
+- **Alan adı:** fokurdi.com ya da fokurdi.app (spec §16).
+- **Marka:** TÜRKPATENT araştırması ve başvurusu (spec §16).
+  - Tipik sınıflar Nice 9 (oyun yazılımı) ve 41 (eğitim/eğlence hizmetleri).
   - Bir marka vekiline danışmak iyi olur.
-- [ ] ⏳ **Gizlilik politikası:** `docs/PRIVACY.md` ✅
-  - Yer tutucuları doldur: iletişim e-postası, adres, yürürlük tarihi.
-  - Kalıcı bir adreste yayımla (alan adı). Bu adres iki mağaza kaydına girer.
-  - Oyunun içindeki gizlilik metni ebeveyn kilidinin arkasında, bağlantısız ✅.
-- [ ] ⏳ **Ödeme ve vergi:**
-  - Play Console'da ödeme profili.
-  - App Store Connect'te Paid Apps sözleşmesi, banka ve vergi formları. Bunlar olmadan uygulama içi ürün satılamaz.
-  - Türkiye'de mobil uygulama geliştiricileri için GVK 20/B istisnası var (özel banka hesabı, stopaj). Koşulları bir
-    mali müşavirle kontrol et.
 
-## 4. Varlıklar
+## 5. Satın alma denemesi (dahili test kanalı açılınca)
 
-- [ ] ⏳ **Çizimler:** `docs/ART_GUIDE.md` ✅
-  - Dosyalar `art/items/`, `art/customers/`, `art/hats/`, `art/backgrounds/` klasörlerine konunca oyun onları
-    kullanır ✅.
-  - Fokurdi'nin son çizimi gelince onu bağlarım 🔁.
-- [ ] ⏳ **Seslendirme:** `docs/RECORDING.md`, kayıt listeleri `docs/voice_tr.tsv` ve `docs/voice_en.tsv` ✅.
-  - Dosyalar `audio/voice/<dil>/` altına konur.
-- [ ] ⏳ **Müzik ve efektler:** şimdi oyun içinde sentezleniyor (yer tutucu).
-  - Dosya adları README'deki "Varlık hattı" tablosunda ✅.
-  - Lisans: ticari kullanım ve çocuk uygulaması izni olmalı.
-- [ ] Her teslimden sonra 🔁: içe aktarma, `AssetList`, testler, görüntüler (ART_GUIDE.md "Teslimden sonra").
+- 🔑 Telefonuna dahili test sürümünü Play'den kur (lisans test hesabıyla).
+- Rehber: `docs/DEVICE_TEST.md` ✅. En riskli bölüm satın alma: test hesabıyla satın alma, iade, geri yükleme.
+- İki gerçek mağaza arka ucu şimdiye kadar yalnız sahte istemciyle ve mağazasız emülatörde denendi.
 
-## 5. Mağaza kurulumu
+## 6. Yayından sonra
 
-- [ ] ⏳ **Ürünler:** iki mağazada da aynı kimliklerle **tek seferlik (non-consumable)** ürün olarak açılır.
-  - `pack_space`, `pack_ocean`, `pack_dino`, `pack_bakery`, `pack_winter`, `pack_forest`, `pack_all` (Sonsuz Kazan).
-  - Fiyatlar: paket 1,99 USD kademesi (karar #49), Sonsuz Kazan 7,99 USD (karar #70).
-  - Ürün adları, açıklamaları (TR + EN, Apple sınırlarına göre) ve inceleme notu: `docs/CONSOLE_FORMS.md` ✅.
-  - Türkiye'de mağazanın önerdiği yerel kademe kullanılır.
-- [ ] ⏳ **Mağaza metinleri:** `docs/STORE_LISTING.md` ✅ (TR + EN, karakter sınırları denetlendi).
-- [ ] ⏳ **Görseller:**
-  - Öne çıkan görsel: `docs/store/feature_graphic_{tr,en}.png` ✅
-  - Ekran görüntüsü takımları: `build/store/` ✅ (aşağıdaki komutla yeniden üretilir).
-  - Son çizimler gelince ikisi de yeniden üretilir 🔁.
-- [ ] ⏳ **Konsol formları:** Veri güvenliği, Hedef kitle, IARC, App Privacy, yaş derecelendirmesi, inceleme notu.
-  Hazır yanıtlar: `docs/CONSOLE_FORMS.md` ✅.
-- [ ] ⏳ **Kategori:** Play'de Aileler programı ("5 ve altı" + "6–8"), App Store'da Kids 6–8 (karar #49).
+- **Çizim, müzik, seslendirme** (karar #71): güncellemeyle girer.
+  - Rehberler: `docs/ART_GUIDE.md`, `docs/RECORDING.md`, `docs/ASSET_LIST.md` ✅.
+  - Dosyalar gelince 🔁: içe aktarma, `AssetList`, testler, mağaza görüntüleri.
+  - ⏳ Seslendirme: kendi kayıt mı, profesyonel mi (spec §16)? Dil başına 838 kayıt; ilk 100 kayıt bile büyük fark
+    yaratır.
+- **Ölçüm** (spec §12): mağaza konsolları (indirme, dönüşüm, iade, puan). Oyunda analiz yok, olmayacak.
+- **Pazarlama** (spec §13):
+  - öğretmen ve kreş gruplarına basılabilir deney kâğıtları `docs/printables/` (TR + EN, 15 deney ✅);
+  - kısa videolar (her keşif bir video);
+  - ebeveyn toplulukları.
+- **Yeni paketler:** önce bir `proposal/*` dalında gelir, onayınla yayına girer. Harita dokuzuncu pakete de hazır.
 
-## 6. Derleme ve gerçek cihaz testi
+## 7. Ailelerle deneme (kapalı testle birleşebilir)
 
-- [ ] ⏳ **Sürüm numarası:** yayından önce `1.0.0`.
-  - `project.godot` ve `export_presets.cfg`'de aynı olmalı; test farkı yakalar ✅. İstersen ben yaparım 🔁.
-- [ ] ⏳ **Android:**
-  - Yükleme anahtarı (keystore) oluştur; yedeğini ayrı bir yerde sakla.
-  - **Android (Play)** ön ayarıyla AAB derle (komut README'de ✅).
-  - Play Console'da önce dahili test kanalına yükle.
-- [ ] ⏳ **iOS** (Mac'te):
-  - `godot-ios-plugins` içindeki `inappstore` eklentisini Godot 4.7'ye göre derleyip kur.
-  - Dışa aktarma penceresinde App Store Team ID'yi gir; depoya girmemeli.
-  - Xcode ile TestFlight'a yükle.
-- [ ] ⏳ **Cihaz testi:** `docs/DEVICE_TEST.md` ✅.
-  - En riskli bölüm satın alma: test hesabıyla satın alma, iade, geri yükleme.
-  - İki gerçek mağaza arka ucu yalnız sahte istemciyle test edildi.
-
-## 7. Yayın
-
-- [ ] ⏳ Play: kapalı test şartı (3. adım) dolunca üretime başvuru.
-- [ ] ⏳ App Store: inceleme notu `CONSOLE_FORMS.md`'de ✅. Kids kategorisi incelemesi daha sıkıdır.
-  - Ebeveyn kapısı, dış bağlantı yokluğu ve veri toplamama hazır ✅.
-- [ ] ⏳ Fiyatları ve ülkeleri son kez kontrol et.
-
-## 8. Yayından sonra
-
-- [ ] ⏳ **Ölçüm** (spec §12): mağaza konsolları (indirme, dönüşüm, iade, puan). Oyunda analiz yok, olmayacak.
-- [ ] ⏳ **Pazarlama** (spec §13):
-  - Öğretmen ve kreş gruplarına basılabilir deney kâğıtları: `docs/printables/`, TR + EN, 15 deney ✅.
-  - Kısa videolar: her keşif bir video.
-  - Ebeveyn toplulukları.
-- [ ] ⏳ **Yeni paketler:** yedi laboratuvar yayında. Yenisi önce bir `proposal/*` dalında gelir, onayınla yayına girer.
-  - Harita dokuzuncu pakete de hazır: kapılar sığmazsa küçülür.
+- Web deneme sürümü: `build/web/`. ⏳ Yayın yeri senin onayınla (itch.io gizli sayfa, Netlify ya da GitHub Pages).
+  - Bağlantıyı yalnız tanıdık ailelerle paylaş: barındırma sitesi ziyaretçi kaydı tutabilir.
+- Oturumlar `docs/PLAYTEST.md`'ye göre ✅. Her çocuğa ayrı profil; Ebeveyn Alanı'nın altındaki **Deneme ölçümleri**
+  ekranının fotoğrafını çek.
+- Sonuçları bana ver 🔁. Tarif zorluğu, ilk sipariş zamanı, öne çıkan laboratuvar ve görsel sırası değişebilir.
 
 ## Komutlar (hatırlatma)
 
 ```
 ./run_tests.ps1                                                          # bütün testler
+./tools/release_android.ps1 -Keystore <jks> -PasswordFile <txt>          # imzalı AAB (-Apk: APK, -Emulator: + x86_64)
+python tools/store_content.py                                            # mağaza metni ve görsellerinin denetimi
+python tools/store_play.py --dry-run --listing --images --products       # Play'e yüklenecekleri göster (--key=<json> ile yükler)
+python tools/store_appstore.py --dry-run                                 # App Store'a yüklenecekleri göster (--key=<p8> --issuer=<id>)
+python tools/make_site.py --email=<adres> --date=<YYYY-AA-GG>           # gizlilik ve destek sayfaları (build/site/)
 godot --headless --path . res://tools/AssetList.tscn                     # varlık ve kayıt listeleri
 godot --path . res://tools/Screenshots.tscn -- --out=build/store/raw     # ekran görüntüleri (--size, --lang)
 python tools/make_store_art.py                                           # öne çıkan görseller

@@ -92,6 +92,9 @@ karakter); Play'in alanları daha geniş, aynı metin kullanılabilir (konsoldak
 | `pack_forest` | Sihirli Orman | Masallar, mantarlar ve 45 yeni keşif | Magic Forest | Fairy tales, mushrooms: 45 discoveries | 1,99 USD |
 | `pack_all` | Sonsuz Kazan | Tüm laboratuvarlar, gelecektekiler dahil | Endless Pot | Every lab, including future ones | 7,99 USD |
 
+- **Betikler bu tabloyu okur:** `python tools/store_play.py --products` (Play) ve `python tools/store_appstore.py --products`
+  (App Store) yedi ürünü açar ya da günceller. Ad, açıklama ya da fiyat değişecekse yalnız bu tablo değişir; biçim
+  `tools/store_content.py` ile denetlenir (sütun sayısı, "1,99 USD" yazımı, Apple karakter sınırları).
 - **Fiyat:** USD kademeleri karar #49 ve #70'te. Türkiye ve diğer ülkelerde konsolun önerdiği yerel fiyat kullanılır
   (doğrudan kur çevirisi genelde pahalı kalır, spec 6.2).
 - **Apple inceleme görüntüsü:** her ürün için ürünün uygulamada göründüğü bir görüntü istenir. Ekran görüntüsü aracının
