@@ -2,6 +2,7 @@ extends Node
 ## "Maymun" testi: gerçek Main sahnesinde rastgele dokunur, sürükler, basılı tutar ve geri tuşuna basar.
 ## Bir çocuğun beklenmedik dokunuş sıralarında çökme/tutarsızlık olmasın diye.
 ##   godot --headless --path . res://tests/MonkeyTest.tscn -- --seconds=60 --seed=7
+##   --pack=<id>: o laboratuvarda başlar ve ekran atlarken yarı yarıya oraya döner (yeni paketi sınamak için; paket alınmış olmalı)
 ## Çıkış kodu 0 = hata yok. Her saniye yarım tutarlılık denetimi yapılır; betik hataları da sayılır.
 
 class ErrorCounter extends Logger:
@@ -28,6 +29,7 @@ var _actions := {}
 var _screens := {}
 var _max_step := {}  # profil -> görülen en yüksek öğretici adımı
 var _fresh := false
+var _focus_pack := ""
 
 
 func _ready() -> void:
@@ -48,6 +50,8 @@ func _ready() -> void:
 			lang = a.get_slice("=", 1)
 		elif a == "--owned":
 			owned = true
+		elif a.begins_with("--pack="):
+			_focus_pack = a.get_slice("=", 1)
 	_rng.seed = seed_v
 	OS.add_logger(_log)
 	SaveManager.use_test_storage("monkey_test")
@@ -79,6 +83,12 @@ func _ready() -> void:
 	main.set_meta("skip_splash", true)
 	get_tree().root.add_child.call_deferred(main)
 	await get_tree().create_timer(1.5).timeout
+	if _focus_pack != "":
+		if Main.can_enter_lab(_focus_pack):
+			main.goto("lab", {"pack": _focus_pack})
+			await get_tree().create_timer(0.6).timeout
+		else:
+			_fails.append("--pack=%s: laboratuvara girilemiyor (paket yok, yayında değil ya da alınmamış)" % _focus_pack)
 	await _run(seconds)
 	var final_step := SaveManager.tutorial_step()
 	var final_found := SaveManager.discovered_count()
@@ -92,7 +102,7 @@ func _ready() -> void:
 	for f in _fails.slice(0, 20):
 		printerr("TUTARSIZLIK: ", f)
 	var ok := _log.errors.is_empty() and _fails.is_empty()
-	print("==== maymun testi (tohum %d, %d sn%s, %s, öğretici adımı %d, %d keşif): %s ====" % [seed_v, int(seconds), (", yeni çocuk" if fresh else "") + (", paketli" if owned else ""), lang, final_step, final_found,
+	print("==== maymun testi (tohum %d, %d sn%s, %s, öğretici adımı %d, %d keşif): %s ====" % [seed_v, int(seconds), (", yeni çocuk" if fresh else "") + (", paketli" if owned else "") + ((", " + _focus_pack + " laboratuvarı") if _focus_pack != "" else ""), lang, final_step, final_found,
 		"BAŞARILI" if ok else "%d hata, %d tutarsızlık" % [_log.errors.size(), _fails.size()]])
 	get_tree().quit(0 if ok else 1)
 
@@ -145,7 +155,7 @@ func _random_action() -> float:
 			for i in (1 if _rng.randf() < 0.7 else _rng.randi_range(2, 6)):
 				await _tap(b.get_global_rect().get_center())
 			await _frames(_rng.randi_range(1, 25))
-			_screens[main.current_name] = int(_screens.get(main.current_name, 0)) + 1
+			_screens[_screen_name()] = int(_screens.get(_screen_name(), 0)) + 1
 			return maxf((Time.get_ticks_msec() - start) / 1000.0, 0.016)
 	if _rng.randf() < 0.45 and main.current is LabScreen and not main.has_overlay():
 		# Çocuk gibi: raftaki bir öğeye dokun ya da kazana/müşteriye sürükle.
@@ -174,7 +184,7 @@ func _random_action() -> float:
 				_count("öğeyi müşteriye sürükle")
 				await _drag(from, l.customer.target_global(), _rng.randi_range(4, 14))
 			await _frames(_rng.randi_range(1, 20))
-			_screens[main.current_name] = int(_screens.get(main.current_name, 0)) + 1
+			_screens[_screen_name()] = int(_screens.get(_screen_name(), 0)) + 1
 			return maxf((Time.get_ticks_msec() - start) / 1000.0, 0.016)
 	if r < 0.5:
 		_count("dokun")
@@ -202,15 +212,27 @@ func _random_action() -> float:
 		var s: String = ["lab", "book", "map", "color", "wardrobe", "lab", "parent"][_rng.randi_range(0, 6)]
 		_count("ekrana git")
 		if s == "lab":
-			main.goto("lab", {"pack": ["home", "space", "dino"][_rng.randi_range(0, 2)]})
+			# Girilebilen bütün laboratuvarlar (yeni yayına giren paketler kendiliğinden katılır)
+			var labs := GameData.lab_packs().filter(func(lp: String) -> bool: return Main.can_enter_lab(lp))
+			var pick: String = labs[_rng.randi_range(0, labs.size() - 1)] if not labs.is_empty() else "home"
+			if _focus_pack != "" and _rng.randf() < 0.5:
+				pick = _focus_pack
+			main.goto("lab", {"pack": pick})
 		else:
 			main.goto(s)
 		await get_tree().create_timer(0.3).timeout
 	else:
 		_count("bekle")
 		await get_tree().create_timer(_rng.randf_range(0.2, 2.0)).timeout
-	_screens[main.current_name] = int(_screens.get(main.current_name, 0)) + 1
+	_screens[_screen_name()] = int(_screens.get(_screen_name(), 0)) + 1
 	return maxf((Time.get_ticks_msec() - start) / 1000.0, 0.016)
+
+
+## Ziyaret sayacı için ekran adı; laboratuvarlar paketiyle ayrı sayılır ("lab:ocean").
+func _screen_name() -> String:
+	if main.current is LabScreen:
+		return "lab:" + (main.current as LabScreen).lab_pack
+	return main.current_name
 
 
 func _check_invariants() -> void:
