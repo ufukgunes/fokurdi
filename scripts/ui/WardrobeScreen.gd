@@ -9,6 +9,12 @@ var _stars: Label
 var _grid: GridContainer
 var _bubble: SpeechBubble
 
+const CARD := Vector2(150, 160)
+const SEP := 16.0
+## Izgara Fokurdi'nin sağında, yıldız sayacının altında kalır
+const GRID_TOP := 96.0
+const MARGIN := 14.0
+
 
 func _ready() -> void:
 	var back := UI.icon_button("⬅️")
@@ -21,8 +27,8 @@ func _ready() -> void:
 	add_child(_fok)
 	_grid = GridContainer.new()
 	_grid.columns = 4
-	_grid.add_theme_constant_override("h_separation", 16)
-	_grid.add_theme_constant_override("v_separation", 16)
+	_grid.add_theme_constant_override("h_separation", int(SEP))
+	_grid.add_theme_constant_override("v_separation", int(SEP))
 	add_child(_grid)
 	_bubble = SpeechBubble.new()
 	add_child(_bubble)
@@ -36,9 +42,22 @@ func _layout() -> void:
 	_stars.position = Vector2(size.x - 220, 26)
 	_fok.position = Vector2(size.x * 0.24 - _fok.size.x / 2.0, size.y * 0.5 - _fok.size.y / 2.0 + 30)
 	_fok.reset_base()
-	_grid.reset_size()
-	_grid.position = Vector2(size.x * 0.48, (size.y - _grid.size.y) / 2.0 + 20)
+	_fit_grid()
 	_bubble.position = Vector2(_fok.position.x, 40)
+
+
+## Paketler geldikçe şapkalar çoğalır (üç öneriyle 13): ızgara ekrandan taşmaz, yıldız sayacının altına girmez.
+## Sığmazsa bütünüyle küçülür; kartlar yine dokunma boyutunun çok üstünde kalır.
+func _fit_grid() -> void:
+	var left := size.x * 0.48
+	var area := Vector2(size.x - MARGIN - left, size.y - MARGIN - GRID_TOP)
+	var n := 0
+	for c in _grid.get_children():
+		if not c.is_queued_for_deletion():
+			n += 1
+	var s := UI.fit_grid(_grid, n, CARD, SEP, area)
+	var h := _grid.size.y * s
+	_grid.position = Vector2(left, clampf((size.y - h) / 2.0 + 20.0, GRID_TOP, size.y - MARGIN - h))
 
 
 func _refresh() -> void:
@@ -56,7 +75,7 @@ func _card(h: Dictionary) -> Control:
 	var owned: bool = SaveManager.owns_hat(h.id) or (h.pack != "" and Store.is_pack_owned(h.pack))
 	var equipped: bool = SaveManager.equipped_hat() == h.id
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(150, 160)
+	b.custom_minimum_size = CARD
 	b.focus_mode = Control.FOCUS_NONE
 	var border := UI.GOLD if equipped else UI.COPPER.lightened(0.3)
 	b.add_theme_stylebox_override("normal", UI.box(Color("fffaf2"), 28, 6 if equipped else 3, border))
