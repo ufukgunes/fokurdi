@@ -534,6 +534,16 @@ func run() -> void:
 	check((main.current as BookScreen).pack == "dino", "kitapta dinozor sayfası")
 	var all_cells := func() -> bool: return (main.current as BookScreen)._grid.get_child_count() == GameData.items_in_pack("dino").size()
 	check(await wait_until(all_cells), "kitabın tüm hücreleri kademeli kuruldu")
+	# Üst satır ekrana sığar: paket düğmeleri çoğalınca (öneriler yayına girince 7 laboratuvar) başlık küçülür
+	var book := main.current as BookScreen
+	var vw := book.get_viewport_rect().size.x
+	check(book._hints.get_global_rect().end.x <= vw + 0.5, "kitabın üst satırı ekrana sığar (%d laboratuvar, sağ kenar %d / %d)" % [GameData.lab_packs().size(), book._hints.get_global_rect().end.x, vw])
+	book._counter.text = "Çok Ama Çok Uzun Bir Laboratuvar Adı  45 / 45"
+	book._fit_counter()
+	await wait(0.2)
+	check(book._hints.get_global_rect().end.x <= vw + 0.5 and book._counter.get_theme_font_size("font_size") < BookScreen.COUNTER_FONT,
+		"uzun başlık küçülür, satır yine sığar (punto %d)" % book._counter.get_theme_font_size("font_size"))
+	book._refresh_header()
 	# Android geri tuşu: uygulama kapanmaz, son laboratuvara (Dinozor) döner
 	check(not get_tree().quit_on_go_back, "geri tuşu uygulamayı kapatmaz")
 	main._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
