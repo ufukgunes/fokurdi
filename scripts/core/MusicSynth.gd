@@ -13,6 +13,7 @@ const TRACKS := {
 	"lab_ocean": {"root": 62, "scale": [0, 2, 4, 7, 9], "bpm": 76, "bars": 8, "seed": 67, "bright": 0.7},
 	"lab_bakery": {"root": 64, "scale": [0, 2, 4, 7, 9], "bpm": 104, "bars": 8, "seed": 79, "bright": 1.1},
 	"lab_winter": {"root": 67, "scale": [0, 2, 4, 7, 9], "bpm": 84, "bars": 8, "seed": 83, "bright": 1.2},
+	"lab_forest": {"root": 64, "scale": [0, 2, 3, 7, 9], "bpm": 80, "bars": 8, "seed": 97, "bright": 0.85},
 	"color": {"root": 65, "scale": [0, 2, 4, 7, 9], "bpm": 108, "bars": 8, "seed": 37, "bright": 1.2},
 }
 # I - vi - IV - V benzeri akor kökleri (ölçek derecesi, yarım ses)

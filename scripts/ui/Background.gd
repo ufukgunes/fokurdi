@@ -2,6 +2,7 @@ class_name Background
 extends Control
 ## Laboratuvar arka planı (placeholder): sıcak pastel duvar, raflar, pencere; uzay temasında yıldızlar, okyanusta yosun ve kabarcıklar,
 ## Tatlı Mutfağı'nda fırın, buhar ve parti flaması; Kış'ta yağan kar, karlı tepeler ve çam.
+## Sihirli Orman'da ağaçlar, benekli mantarlar ve ateş böcekleri.
 ## Son çizim art/backgrounds/<tema>.png varsa kodla çizim yerine o, ekranı dolduracak biçimde (kenarlar kırpılarak) çizilir.
 
 var theme_name := "home"
@@ -37,7 +38,7 @@ static func cover_rect(tex_size: Vector2, area: Vector2) -> Rect2:
 
 
 func _process(delta: float) -> void:
-	if _art == null and theme_name in ["space", "ocean", "bakery", "winter"]:
+	if _art == null and theme_name in ["space", "ocean", "bakery", "winter", "forest"]:
 		_t += delta
 		queue_redraw()
 
@@ -174,6 +175,40 @@ func _draw() -> void:
 			# karlı zemin
 			draw_rect(Rect2(0, ground, w, h - ground), Color("f4f9ff"))
 			draw_rect(Rect2(0, ground, w, 12), Color("d6e6f4"))
+		"forest":
+			_gradient(Color("c9d3f2"), Color("dff0d8"))
+			var ground := h * 0.74
+			var k := h / 720.0
+			# uzakta soluk ağaçlar (Fokurdi'nin ve kapının önü sakin kalsın)
+			for tr in [Vector3(0.05, 0.36, 1.0), Vector3(0.2, 0.42, 0.8), Vector3(0.93, 0.34, 1.1)]:
+				var cx: float = tr.x * w
+				var top: float = tr.y * h
+				var r: float = h * 0.1 * tr.z
+				draw_rect(Rect2(cx - r * 0.16, top, r * 0.32, ground - top), Color("b59c84"))
+				for c in [Vector2(-0.55, 0.25), Vector2(0.55, 0.25), Vector2(0, -0.2)]:
+					draw_circle(Vector2(cx + c.x * r, top + c.y * r), r * 0.85, Color("a9d0a4"))
+			# Fokurdi ile kapı arasında benekli mantarlar
+			for m in [Vector2(0.665, 1.0), Vector2(0.715, 0.55)]:
+				var mx: float = m.x * w
+				var s: float = m.y * k
+				draw_rect(Rect2(mx - 16 * s, ground - 70 * s, 32 * s, 70 * s), Color("f6ecdc"))
+				var cap := PackedVector2Array()
+				for a in 17:
+					var ang := PI + a * PI / 16.0
+					cap.append(Vector2(mx + cos(ang) * 62 * s, ground - 66 * s + sin(ang) * 52 * s))
+				draw_colored_polygon(cap, Color("e2574c"))
+				for d in [Vector3(-30, -86, 9), Vector3(6, -104, 11), Vector3(34, -80, 8), Vector3(-6, -76, 6)]:
+					draw_circle(Vector2(mx + d.x * s, ground + d.y * s), d.z * s, Color("fff6ea"))
+			# ateş böcekleri: yavaşça süzülür, yanıp söner
+			for i in 32:
+				var st := _stars[i]
+				var p := Vector2(st.x * w + sin(_t * 0.5 + st.x * 20.0) * 22.0 * k, st.y * ground * 0.95 + cos(_t * 0.4 + st.y * 13.0) * 16.0 * k)
+				var glow := 0.35 + 0.65 * (0.5 + 0.5 * sin(_t * 2.2 + st.x * 40.0))
+				draw_circle(p, 7.0 * k, Color(1.0, 0.95, 0.55, 0.22 * glow))
+				draw_circle(p, 2.4 * k, Color(1.0, 0.96, 0.62, glow))
+			# yosunlu zemin
+			draw_rect(Rect2(0, ground, w, h - ground), Color("a7d391"))
+			draw_rect(Rect2(0, ground, w, 12 * k), Color("8cc27a"))
 		"night":
 			_gradient(Color("f4efe9"), Color("e8e0d6"))
 		"map":

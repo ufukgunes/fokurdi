@@ -217,6 +217,23 @@ func _ready() -> void:
 		await _shot("12m_winter_info")
 		for c in main.overlay_layer.get_children():
 			c.queue_free()
+	# Sihirli Orman taslağı (öneri dalı): laboratuvar, kitap ve bilgi kartı
+	if GameData.packs.has("forest"):
+		for id in ["mushroom", "caterpillar", "fairy", "unicorn", "potion"]:
+			SaveManager.discover(id)
+		main.goto("lab", {"pack": "forest"})
+		await get_tree().create_timer(1.0).timeout
+		await _shot("12n_forest_lab")
+		for id in GameData.discoverable_in_pack("forest"):
+			SaveManager.discover(id)
+		main.goto("book", {"pack": "forest"})
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12o_forest_book")
+		main.show_info("fairy_chimney")
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12p_forest_info")
+		for c in main.overlay_layer.get_children():
+			c.queue_free()
 	Settings.set_time_limit(15)
 	SaveManager.data.playtime[Settings.today()] = 16 * 60.0
 	main._on_time_up()
