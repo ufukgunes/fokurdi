@@ -46,6 +46,15 @@ func lab() -> LabScreen:
 	return main.current as LabScreen
 
 
+## Ev laboratuvarında malzemeleri rafta olan, sonucu henüz bilinmeyen bir Ev tarifi: [a, b, sonuç] (yoksa boş).
+func unknown_home_pair() -> Array:
+	var avail := lab().available_items()
+	for r in GameData.recipes.values():
+		if GameData.pack_of(r.result) == "home" and not SaveManager.is_known(r.result) and avail.has(r.a) and avail.has(r.b):
+			return [r.a, r.b, r.result]
+	return []
+
+
 ## Izgaradaki bütün kartlar ekranın içinde ve `avoid` ile çakışmıyor mu (ölçek hesaba katılır)?
 func grid_fits(grid: GridContainer, avoid: Control = null) -> bool:
 	var vp := grid.get_viewport_rect()
@@ -602,6 +611,28 @@ func run() -> void:
 	GameData.pack_ids = packs_saved
 	get_window().size = win_was
 	await wait(0.1)
+	# Karışım animasyonu, çocuğun başka ekrana geçtiği karede biterse (maymun testi, tohum 107) sonuç işlenmez.
+	# İşlenseydi keşif kartsız yazılırdı ve aynı karede kurulan yeni laboratuvarın rafında görünmezdi.
+	# (Bu profil Ev tariflerini bitirdi; denetim öğreticiyi geçmiş yeni bir çocukta yapılır.)
+	var mixer_kid := SaveManager.add_profile()
+	SaveManager.switch_profile(mixer_kid)
+	SaveManager.set_tutorial_step(3)
+	main.goto("lab", {"pack": "home"})
+	await wait(0.6)
+	var mix_pair := unknown_home_pair()
+	check(not mix_pair.is_empty(), "(ön koşul) malzemeleri rafta, sonucu bilinmeyen bir Ev tarifi var")
+	if not mix_pair.is_empty():
+		var old_lab := lab()
+		old_lab._add_to_pot(mix_pair[0])
+		await wait(0.1)
+		old_lab._add_to_pot(mix_pair[1])
+		main.goto("lab", {"pack": "home"})
+		old_lab.fokurdi.state_finished.emit(Fokurdi.State.MIXING)
+		await wait(1.0)
+		check(not SaveManager.is_known(mix_pair[2]) and not lab().shelf.has_item(mix_pair[2]),
+			"karışım bitmeden ekran değişince %s kartsız keşfedilmez, raf kayıtla uyumlu" % mix_pair[2])
+	SaveManager.switch_profile("p1")
+	SaveManager.delete_profile(mixer_kid)
 	# Okyanus Laboratuvarı (karar #66): kendi arka planı, rafta önce Deniz Altı, paket tarifi çalışır
 	check(GameData.lab_packs().has("ocean"), "okyanus laboratuvar listesinde")
 	main.goto("lab", {"pack": "ocean"})
