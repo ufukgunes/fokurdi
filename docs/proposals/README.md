@@ -1,7 +1,9 @@
 # Bekleyen paket önerileri
 
 Üç öneri hazır, her biri kendi dalında. Ayrı ayrı ya da birlikte onaylanabilir: birbirine bağlı değiller,
-üçü tek ağaçta birlikte de denendi (3723 test geçti). Tam belgeler dallarda; nasıl okunacağı aşağıda.
+üçü tek ağaçta birlikte de denendi (3723 test geçti). Her yeni laboratuvar maymun testiyle gerçek arayüzde de
+oynatıldı (paket satın alınmış gibi, Türkçe ve İngilizce, 120'şer saniye; hata yok).
+Tam belgeler dallarda; nasıl okunacağı aşağıda.
 
 ## Yan yana
 
