@@ -183,6 +183,23 @@ func _ready() -> void:
 		await _shot("12g_ocean_info")
 		for c in main.overlay_layer.get_children():
 			c.queue_free()
+	# Tatlı Mutfağı taslağı (öneri dalı): laboratuvar, kitap ve bilgi kartı
+	if GameData.packs.has("bakery"):
+		for id in ["ice_cream", "strawberry", "caramel", "cookie", "cupcake"]:
+			SaveManager.discover(id)
+		main.goto("lab", {"pack": "bakery"})
+		await get_tree().create_timer(1.0).timeout
+		await _shot("12h_bakery_lab")
+		for id in GameData.discoverable_in_pack("bakery"):
+			SaveManager.discover(id)
+		main.goto("book", {"pack": "bakery"})
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12i_bakery_book")
+		main.show_info("popcorn")
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12j_bakery_info")
+		for c in main.overlay_layer.get_children():
+			c.queue_free()
 	Settings.set_time_limit(15)
 	SaveManager.data.playtime[Settings.today()] = 16 * 60.0
 	main._on_time_up()
