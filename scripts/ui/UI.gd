@@ -105,6 +105,28 @@ static func text_button(text: String, font_size: int = 28) -> Button:
 	return b
 
 
+## Kaydırma kabının içeriği parmakla kaydırılabilsin. Godot'da kart (PanelContainer), düğme ve çizim denetimleri
+## dokunmayı varsayılan olarak kendinde tutar (MOUSE_FILTER_STOP): olay ScrollContainer'a ulaşmaz, telefonda sayfa
+## yalnız ince kaydırma çubuğundan kayıyordu (2026-12-17, emülatörde). PASS ile dokunuş yine denetime gider,
+## sürükleme kaydırmaya döner; kaydırma başlayınca Godot düğmenin basışını iptal eder (sürüklemek düğmeyi tetiklemez).
+## Kendi sürüklemesi olanlar ve basılı tutulunca iş yapan düğmeler STOP kalır (keeps_touch).
+static func pass_touch_scroll(root: Node) -> void:
+	for c in root.get_children():
+		if keeps_touch(c):
+			continue
+		if c is Control and c.mouse_filter == Control.MOUSE_FILTER_STOP:
+			c.mouse_filter = Control.MOUSE_FILTER_PASS
+		pass_touch_scroll(c)
+
+
+## Dokunmayı kendinde tutması gereken denetim: kendi sürüklemesi var (kaydırıcı, metin kutusu) ya da basılı tutulunca
+## iş yapar (sıfırlama, profil silme). Kaydırma bunların üstünden başlamaz; tutmak kaydırmayla bölünmez.
+static func keeps_touch(c: Node) -> bool:
+	if c is Slider or c is ScrollBar or c is TextEdit or c is LineEdit or c is ScrollContainer or c is HoldButton:
+		return true
+	return c is BaseButton and not (c as BaseButton).button_down.get_connections().is_empty()
+
+
 static func label(text: String, font_size: int = 28, color: Color = INK) -> Label:
 	var l := Label.new()
 	l.text = text

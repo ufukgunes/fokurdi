@@ -52,6 +52,7 @@ func _ready() -> void:
 	_build_privacy()
 	if show_test_metrics():
 		_build_test_metrics()
+	UI.pass_touch_scroll(_list)   # kartların üstünden de parmakla kaysın
 
 	Store.purchase_failed.connect(_on_purchase_failed)
 	Store.purchase_completed.connect(_on_purchase_completed)
@@ -452,6 +453,10 @@ func _toggle_licenses(v: VBoxContainer, b: Button) -> void:
 		_licenses.editable = false
 		_licenses.virtual_keyboard_enabled = false
 		_licenses.context_menu_enabled = false
+		# Parmakla sürükleyince metin seçilmesin, kaysın (TextEdit dokunmayla kendisi kaymaz)
+		_licenses.selecting_enabled = false
+		_licenses.focus_mode = Control.FOCUS_NONE
+		_licenses.gui_input.connect(_licenses_input)
 		_licenses.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 		_licenses.custom_minimum_size = Vector2(0, 520)
 		var box := UI.box(Color("fffaf2"), 14, 2, Color("e7d8c8"))
@@ -467,6 +472,13 @@ func _toggle_licenses(v: VBoxContainer, b: Button) -> void:
 	if _licenses.visible:
 		await get_tree().process_frame
 		_scroll.ensure_control_visible(_licenses)
+
+
+## Lisans metninde parmak sürüklemesi: kaydırma satır cinsinden (TextEdit yalnız görünen satırları çizer, 80 KB'ta da hızlı).
+func _licenses_input(e: InputEvent) -> void:
+	if e is InputEventScreenDrag:
+		_licenses.scroll_vertical -= (e as InputEventScreenDrag).relative.y / maxf(_licenses.get_line_height(), 1.0)
+		_licenses.accept_event()
 
 
 func _extend() -> void:

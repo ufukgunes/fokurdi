@@ -185,6 +185,7 @@ func _make_cell(id: String) -> Control:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(130, 170)
 	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_filter = Control.MOUSE_FILTER_PASS   # hücrenin üstünden sürükleyince kitap kaysın (UI.pass_touch_scroll)
 	if _cell_styles.is_empty():
 		_cell_styles = {"normal": StyleBoxEmpty.new(), "hover": UI.box(Color(1, 0.9, 0.8, 0.5), 20),
 			"pressed": UI.box(Color(1, 0.85, 0.7, 0.7), 20)}

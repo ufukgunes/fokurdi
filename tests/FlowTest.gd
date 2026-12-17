@@ -25,6 +25,19 @@ func wait(t: float) -> void:
 	await get_tree().create_timer(t).timeout
 
 
+## Kaydırma kabının içinde dokunmayı tutan (parmakla kaydırmayı engelleyen) denetimler; bilerek tutanlar hariç
+## (UI.keeps_touch: kaydırıcı, metin kutusu, basılı tutmalı düğmeler).
+func touch_blockers(n: Node) -> Array[String]:
+	var out: Array[String] = []
+	for c in n.get_children():
+		if UI.keeps_touch(c):
+			continue
+		if c is Control and (c as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+			out.append("%s (%s)" % [c.name, c.get_class()])
+		out.append_array(touch_blockers(c))
+	return out
+
+
 ## Yük altında (yavaş makine) sabit beklemeler yetmeyebilir: koşul sağlanana kadar en çok `limit` sn bekle.
 func wait_until(cond: Callable, limit: float = 5.0) -> bool:
 	var t := 0.0
@@ -125,6 +138,28 @@ func drag(from: Vector2, to: Vector2) -> void:
 		prev = p
 		await get_tree().process_frame
 	_mouse_button(to, false)
+	await get_tree().process_frame
+
+
+## Parmak sürüklemesi (fare öykünmesi olmadan): dokunma -> ScreenDrag adımları -> kaldırma.
+func screen_drag(from: Vector2, to: Vector2) -> void:
+	var down := InputEventScreenTouch.new()
+	down.position = from
+	down.pressed = true
+	get_viewport().push_input(down, true)
+	await get_tree().process_frame
+	var prev := from
+	for i in range(1, 9):
+		var p := from.lerp(to, i / 8.0)
+		var d := InputEventScreenDrag.new()
+		d.position = p
+		d.relative = p - prev
+		prev = p
+		get_viewport().push_input(d, true)
+		await get_tree().process_frame
+	var up := InputEventScreenTouch.new()
+	up.position = to
+	get_viewport().push_input(up, true)
 	await get_tree().process_frame
 
 
@@ -499,6 +534,11 @@ func run() -> void:
 	main.goto("parent")
 	await wait(0.6)
 	var pz := main.current as ParentZoneScreen
+	# Parmakla kaydırma: kartlar ve düğmeler dokunmayı tutarsa telefonda sayfa yalnız kaydırma çubuğundan kayar
+	# (masaüstünde Godot dokunma sürüklemesini işlemediği için davranış değil bu değişmez denetlenir)
+	var pz_block := touch_blockers(pz._list)
+	check(pz_block.is_empty(), "Ebeveyn Alanı parmakla kayar: içerikte dokunmayı tutan yok %s" % [pz_block])
+	check(pz._reset_btn.mouse_filter == Control.MOUSE_FILTER_STOP, "sıfırlama düğmesi dokunmayı tutar (basılı tutma kaydırmayla bölünmez)")
 	# Açık kaynak lisansları: düğme metni ilk dokunuşta kurup açar, ikincide kapatır
 	var lic_btn := pz.find_child("licenses_btn", true, false) as Button
 	check(lic_btn != null, "Ebeveyn Alanı'nda lisans düğmesi var")
@@ -510,6 +550,14 @@ func run() -> void:
 		var lic := pz.find_child("licenses_text", true, false) as TextEdit
 		check(lic != null and lic.visible and not lic.editable and lic.text.contains("The FreeType Project"),
 				"lisans metni açıldı, salt okunur")
+		if lic:
+			pz._scroll.ensure_control_visible(lic)
+			await wait(0.3)
+			var lic_mid := lic.get_global_rect().get_center()
+			var lic_v0 := lic.scroll_vertical
+			await screen_drag(lic_mid + Vector2(0, 150), lic_mid - Vector2(0, 150))
+			check(lic.scroll_vertical > lic_v0 + 3.0 and not lic.has_selection(),
+					"lisans metni parmakla kayar, seçilmez (%.1f satır)" % (lic.scroll_vertical - lic_v0))
 		pz._scroll.ensure_control_visible(lic_btn)
 		await wait(0.3)
 		await tap(lic_btn.get_global_rect().get_center())
@@ -571,6 +619,8 @@ func run() -> void:
 	check((main.current as BookScreen).pack == "dino", "kitapta dinozor sayfası")
 	var all_cells := func() -> bool: return (main.current as BookScreen)._grid.get_child_count() == GameData.items_in_pack("dino").size()
 	check(await wait_until(all_cells), "kitabın tüm hücreleri kademeli kuruldu")
+	var book_block := touch_blockers((main.current as BookScreen)._scroll)
+	check(book_block.is_empty(), "kitap hücrelerin üstünden de parmakla kayar %s" % [book_block.slice(0, 3)])
 	# Üst satır ekrana sığar: paket düğmeleri çoğalınca (öneriler yayına girince 7 laboratuvar) başlık küçülür
 	var book := main.current as BookScreen
 	var vw := book.get_viewport_rect().size.x
