@@ -76,6 +76,7 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
 - [ ] ⏳ **Ürünler:** iki mağazada da aynı kimliklerle **tek seferlik (non-consumable)** ürün olarak açılır.
   - `pack_space`, `pack_ocean`, `pack_dino`, `pack_bakery`, `pack_winter`, `pack_forest`, `pack_all` (Sonsuz Kazan).
   - Fiyatlar: paket 1,99 USD kademesi (karar #49), Sonsuz Kazan 7,99 USD (karar #70).
+  - Ürün adları, açıklamaları (TR + EN, Apple sınırlarına göre) ve inceleme notu: `docs/CONSOLE_FORMS.md` ✅.
   - Türkiye'de mağazanın önerdiği yerel kademe kullanılır.
 - [ ] ⏳ **Mağaza metinleri:** `docs/STORE_LISTING.md` ✅ (TR + EN, karakter sınırları denetlendi).
 - [ ] ⏳ **Görseller:**

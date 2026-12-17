@@ -75,6 +75,32 @@ Kategori: **Oyun**. Beklenen sonuç: PEGI 3, ESRB Everyone, USK 0, IARC 3+.
 | İhracat uyumluluğu (şifreleme) | Muaf: oyun kendisi şifreleme kullanmaz; yalnız Apple'ın StoreKit'i. `ITSAppUsesNonExemptEncryption = false` Godot şablonuyla Info.plist’e zaten giriyor (2026-12-16 iOS dışa aktarımında görüldü); yükleme sonrası soru gelirse "Hayır, muaf" deyin. |
 | İnceleme notu | *"No account needed. Parent area (purchases, settings, privacy policy): press and hold the lock button for 2 seconds, then answer the addition question written in words. Packs can be tested with sandbox accounts."* |
 
+## Uygulama içi ürünler (iki konsolda aynı)
+
+Yedi ürün, hepsi **tek seferlik**: Play'de tek seferlik ürün (oyun satın almayı onaylar, hiç tüketmez), App Store'da
+**Non-Consumable**. Kimlikler koddakiyle birebir aynı olmalı (`data/packs.csv`, Sonsuz Kazan `pack_all`). Adlar
+oyunda Ebeveyn Alanı'ndaki adlarla aynı. Metinler Apple sınırına göre yazıldı (ad en çok 30, açıklama en çok 45
+karakter); Play'in alanları daha geniş, aynı metin kullanılabilir (konsoldaki sayaçla kontrol et).
+
+| Ürün kimliği | Ad (TR) | Açıklama (TR) | Name (EN) | Description (EN) | Fiyat |
+|---|---|---|---|---|---|
+| `pack_space` | Uzay Laboratuvarı | Gezegenler, roketler ve 45 yeni keşif | Space Lab | Planets, rockets and 45 new discoveries | 1,99 USD |
+| `pack_ocean` | Okyanus Laboratuvarı | Deniz canlıları, gemiler ve 45 keşif | Ocean Lab | Sea life, ships and 45 new discoveries | 1,99 USD |
+| `pack_dino` | Dinozor Laboratuvarı | Fosiller, dinozorlar ve 45 yeni keşif | Dino Lab | Fossils, dinosaurs and 45 discoveries | 1,99 USD |
+| `pack_bakery` | Tatlı Mutfağı | Pişirme, ölçme ve 45 tatlı keşif | Sweet Kitchen | Baking, measuring and 45 discoveries | 1,99 USD |
+| `pack_winter` | Kış Laboratuvarı | Buz, kar, kutup hayvanları ve 45 keşif | Winter Lab | Ice, snow, polar animals: 45 discoveries | 1,99 USD |
+| `pack_forest` | Sihirli Orman | Masallar, mantarlar ve 45 yeni keşif | Magic Forest | Fairy tales, mushrooms: 45 discoveries | 1,99 USD |
+| `pack_all` | Sonsuz Kazan | Tüm laboratuvarlar, gelecektekiler dahil | Endless Pot | Every lab, including future ones | 7,99 USD |
+
+- **Fiyat:** USD kademeleri karar #49 ve #70'te. Türkiye ve diğer ülkelerde konsolun önerdiği yerel fiyat kullanılır
+  (doğrudan kur çevirisi genelde pahalı kalır, spec 6.2).
+- **Apple inceleme görüntüsü:** her ürün için ürünün uygulamada göründüğü bir görüntü istenir. Ekran görüntüsü aracının
+  `11b_parent_packs` çıktısı (Ebeveyn Alanı'ndaki paket listesi) yedisine de olur.
+- **Apple ürün inceleme notu:** *"Bought in the Parent area: press and hold the lock button for 2 seconds, then answer
+  the addition question. Unlocks this lab permanently; Endless Pot unlocks every lab, including future ones."*
+- **Aile Paylaşımı (App Store):** senin kararın. Açarsan paylaşılan satın almanın "Satın alımları geri yükle" ile
+  geldiğini cihazda dene (`docs/DEVICE_TEST.md`).
+
 Kaynaklar:
 - Google Play Veri güvenliği: https://support.google.com/googleplay/android-developer/answer/10787469
 - Apple şifreleme uyumu: https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations
