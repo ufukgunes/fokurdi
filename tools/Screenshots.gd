@@ -112,7 +112,13 @@ func _ready() -> void:
 	if eb:
 		eb.pressed.emit()
 		await get_tree().create_timer(0.4).timeout
-		pz._scroll.ensure_control_visible(eb)
+		# "Evde Deneyin" bölümü ekranın tepesinden başlar. Yalnız görünür kılmak açık deneyi alta yaslıyordu;
+		# geniş, alçak ekranlarda (telefon, Play) üstte yarım kesik bir grafik şeridi kalıyordu.
+		# Açık deneyin metni sığmazsa yine görünür kılınır.
+		var sec := eb.get_parent().get_parent() as Control
+		pz._scroll.scroll_vertical = int(sec.position.y)
+		await get_tree().process_frame
+		pz._scroll.ensure_control_visible(eb.get_parent().get_child(eb.get_index() + 1))
 		await get_tree().create_timer(0.3).timeout
 		await _shot("11d_experiments")
 	pz._scroll.ensure_control_visible(pz._packs_section)

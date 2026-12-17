@@ -163,7 +163,9 @@ def main():
     if "raw" in args:
         if "out" not in args:
             sys.exit("--out=<klasör> gerekli")
-        framed(args["raw"], args["out"], args.get("lang", "tr"))
+        # Görüntü HTML'e file:/// adresiyle girer: göreli yol (build/store/raw/...) sürücü köküne çözülür ve
+        # tarayıcı boş çerçeve çizerdi. Yollar mutlak yapılır.
+        framed(os.path.abspath(args["raw"]), os.path.abspath(args["out"]), args.get("lang", "tr"))
     else:
         for lang in TEXT:
             feature_graphic(lang)
