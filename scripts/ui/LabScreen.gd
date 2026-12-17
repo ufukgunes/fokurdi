@@ -497,6 +497,10 @@ func _add_to_pot(id: String) -> void:
 	_hide_hand()
 	fokurdi.play(Fokurdi.State.MIXING)
 	await fokurdi.state_finished
+	if _leaving():
+		# Çocuk karışım bitmeden başka ekrana geçti ve animasyon o karede bitti: sonuç işlenmez. İşlenseydi keşif
+		# kartsız yazılır, aynı karede kurulan yeni laboratuvarın rafında da görünmezdi (maymun testi, tohum 107).
+		return
 	var res := RecipeResolver.resolve(a, id, GameData.recipes, GameData.items, Store.owned_pack_ids())
 	match res.status:
 		RecipeResolver.Status.NONE:
@@ -636,6 +640,12 @@ func _hide_pending() -> void:
 	tw.tween_callback(_pending_icon.hide)
 
 
+## Ekran kapanıyor mu? Main.goto eski ekranı kare sonunda siler; o karede biten bir bekleme kayda yazmamalı,
+## yoksa aynı karede kurulan yeni ekran eski durumu gösterir (kartsız keşif, ikinci kez ödüllenen sipariş).
+func _leaving() -> bool:
+	return not is_inside_tree() or is_queued_for_deletion()
+
+
 # --------------------------------------------------------------- siparişler
 
 func _resume_or_next_order(delay: float) -> void:
@@ -660,7 +670,7 @@ func _schedule_order(o: Dictionary, delay: float) -> void:
 	var t := get_tree().create_timer(delay)
 	_order_timer = t
 	await t.timeout
-	if _order_timer != t or not is_inside_tree() or customer.has_order():
+	if _order_timer != t or _leaving() or customer.has_order():
 		return
 	SaveManager.data.active_order = o.id
 	SaveManager.mark_dirty()
@@ -683,8 +693,8 @@ func _try_deliver(id: String, from_g: Vector2) -> void:
 	var o := customer.order.duplicate()
 	await _fly(id, from_g, customer.target_global(), 0.45)
 	_delivering = false
-	if not is_inside_tree():
-		return
+	if _leaving():
+		return  # sipariş açık kalır; çocuk dönünce müşteri aynı siparişle gelir
 	if not o.get("repeat", false) and not SaveManager.data.orders_done.has(o.id):
 		SaveManager.data.orders_done.append(o.id)
 	SaveManager.data.active_order = ""

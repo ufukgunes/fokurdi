@@ -14,10 +14,10 @@ Kod tarafında MVP tamam: spec §11'deki her özellik var, testler geçiyor.
 
 - [ ] ⏳ **Yeni paket önerileri**, her biri ayrı bir dalda; ayrı ayrı ya da birlikte onaylanabilir. Onay gelirse
   Okyanus'taki gibi yayına alırım 🔁.
-  - Tatlı Mutfağı: `proposal/tatli-mutfagi`, belge `docs/proposals/tatli-mutfagi.md`.
-  - Kış Laboratuvarı: `proposal/kis-laboratuvari`, belge `docs/proposals/kis-laboratuvari.md`.
-  - Sihirli Orman: `proposal/sihirli-orman`, belge `docs/proposals/sihirli-orman.md`.
-  - Fiyat sorusu belgelerde: Sonsuz Kazan dört paketle 5,99, beş paketle 6,99, altı paketle 7,99 USD önerisi.
+  - Yan yana özet, açık sorular, belgelerin okunması ve oyunda deneme: `docs/proposals/README.md`.
+  - Tatlı Mutfağı (`proposal/tatli-mutfagi`), Kış Laboratuvarı (`proposal/kis-laboratuvari`),
+    Sihirli Orman (`proposal/sihirli-orman`). Tam belgeler kendi dallarında.
+  - Fiyat sorusu: Sonsuz Kazan dört paketle 5,99, beş paketle 6,99, altı paketle 7,99 USD önerisi.
   - Üçü birlikte de denendi: 3723 test, akış ve maymun testi geçti.
     - Kitap başlığı (yedi laboratuvar) ve dolap (13 şapka) taşıyordu; ana dalda düzeltildi.
     - Harita da dokuzuncu pakete hazır: kapılar sığmazsa küçülür.
