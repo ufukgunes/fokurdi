@@ -153,6 +153,8 @@ func _random_action() -> float:
 			var b := cs._bottles.get_child(_rng.randi_range(0, n - 1)) as Control
 			_count("şişeye dokun")
 			for i in (1 if _rng.randf() < 0.7 else _rng.randi_range(2, 6)):
+				if not is_instance_valid(b) or main.current != cs:
+					break  # bir dokunuş ekranı değiştirdi (ör. çocuk yanlışlıkla geri düğmesine bastı)
 				await _tap(b.get_global_rect().get_center())
 			await _frames(_rng.randi_range(1, 25))
 			_screens[_screen_name()] = int(_screens.get(_screen_name(), 0)) + 1
@@ -203,6 +205,9 @@ func _random_action() -> float:
 		_mouse_button(p, true)
 		await get_tree().create_timer(_rng.randf_range(0.3, 2.4)).timeout
 		_mouse_button(p, false)
+		# _tap gibi bir kare bekle: bırakış ekran değiştirdiyse yeni ekran yerleşsin. Beklemeden sonraki eylem
+		# henüz yerleşmemiş ekranın (0, 0)'daki düğmelerine bakıyordu (tohum 199: şişe sanılan yer geri düğmesiydi).
+		await get_tree().process_frame
 	elif r < 0.92:
 		_count("geri")
 		main._go_back()
