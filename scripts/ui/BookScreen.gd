@@ -48,9 +48,13 @@ func _ready() -> void:
 		if p == pack:
 			b.add_theme_stylebox_override("normal", UI.box(Color("ffd7a8"), 22, 4, UI.COPPER))
 		top.add_child(b)
-	_counter = UI.label("", 34)
+	_counter = UI.label("", COUNTER_FONT)
 	_counter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Laboratuvar çoğalınca paket düğmeleri yer kaplar: başlık sığmazsa küçülür (en son üç noktayla kısalır),
+	# satır ekrandan taşmaz ve düğmeler dokunma boyutunda kalır
+	_counter.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_counter.resized.connect(_fit_counter)
 	top.add_child(_counter)
 	_hints = UI.label("", 34)
 	top.add_child(_hints)
@@ -128,6 +132,21 @@ func _refresh_header() -> void:
 	var total := GameData.discoverable_in_pack(pack).size()
 	_counter.text = "%s  %d / %d" % [Loc.t("pack." + pack), SaveManager.discovered_count(pack), total]
 	_hints.text = "💡 %d" % SaveManager.hints()
+	_fit_counter()
+
+
+const COUNTER_FONT := 34
+const COUNTER_MIN_FONT := 20
+
+
+func _fit_counter() -> void:
+	if _counter.size.x <= 0.0:
+		return  # henüz yerleşmedi; resized gelince sığdırılır
+	var font: Font = _counter.get_theme_font("font")
+	var fs := COUNTER_FONT
+	while fs > COUNTER_MIN_FONT and font.get_string_size(_counter.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > _counter.size.x:
+		fs -= 1
+	_counter.add_theme_font_size_override("font_size", fs)
 
 
 ## Kademeli: ekrandaki ilk hücreler hemen, gerisi sonraki karelerde küçük gruplarla kurulur
