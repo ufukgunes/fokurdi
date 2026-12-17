@@ -1,7 +1,7 @@
 class_name Background
 extends Control
 ## Laboratuvar arka planı (placeholder): sıcak pastel duvar, raflar, pencere; uzay temasında yıldızlar, okyanusta yosun ve kabarcıklar,
-## Tatlı Mutfağı'nda fırın, buhar ve parti flaması.
+## Tatlı Mutfağı'nda fırın, buhar ve parti flaması; Kış'ta yağan kar, karlı tepeler ve çam.
 ## Son çizim art/backgrounds/<tema>.png varsa kodla çizim yerine o, ekranı dolduracak biçimde (kenarlar kırpılarak) çizilir.
 
 var theme_name := "home"
@@ -37,7 +37,7 @@ static func cover_rect(tex_size: Vector2, area: Vector2) -> Rect2:
 
 
 func _process(delta: float) -> void:
-	if _art == null and theme_name in ["space", "ocean", "bakery"]:
+	if _art == null and theme_name in ["space", "ocean", "bakery", "winter"]:
 		_t += delta
 		queue_redraw()
 
@@ -146,6 +146,34 @@ func _draw() -> void:
 			# tezgâh
 			draw_rect(Rect2(0, h * 0.74, w, h * 0.26), Color("f3c9ae"))
 			draw_rect(Rect2(0, h * 0.74, w, 12), Color("e7ab8c"))
+		"winter":
+			_gradient(Color("a9cdea"), Color("e3f0fa"))
+			# uzakta soluk karlı tepeler (Fokurdi'nin ve kapının arkası sakin kalsın)
+			var ground := h * 0.74
+			for m in [Vector3(0.1, 0.5, 0.34), Vector3(0.44, 0.55, 0.3), Vector3(0.88, 0.47, 0.36)]:
+				var peak := Vector2(m.x * w, m.y * h)
+				var l := Vector2(peak.x - m.z * w * 0.5, ground)
+				var r := Vector2(peak.x + m.z * w * 0.5, ground)
+				draw_colored_polygon(PackedVector2Array([l, peak, r]), Color("c9dcee"))
+				draw_colored_polygon(PackedVector2Array([peak, peak.lerp(l, 0.3), peak.lerp(r, 0.3)]), Color("f7fbff"))
+			# Fokurdi ile müşteri kapısı arasında karlı çam
+			var tx := w * 0.67
+			draw_rect(Rect2(tx - 9, ground - 40, 18, 40), Color("8a5a3c"))
+			for k in 3:
+				var top := ground - 60 - (k + 1) * h * 0.075
+				var half := w * (0.075 - k * 0.016)
+				var bot := top + h * 0.13
+				draw_colored_polygon(PackedVector2Array([Vector2(tx - half, bot), Vector2(tx, top), Vector2(tx + half, bot)]), Color("3f7f6e"))
+				draw_colored_polygon(PackedVector2Array([Vector2(tx - half * 0.35, top + h * 0.045), Vector2(tx, top), Vector2(tx + half * 0.35, top + h * 0.045)]), Color("f7fbff"))
+			# yağan kar
+			for i in 46:
+				var s := _stars[i]
+				var y := fmod(s.y * h + _t * (22.0 + s.z * 12.0), ground)
+				var x := s.x * w + sin(_t * 0.9 + s.x * 30.0) * 10.0
+				draw_circle(Vector2(x, y), 2.0 + s.z * 1.3, Color(1, 1, 1, 0.92))
+			# karlı zemin
+			draw_rect(Rect2(0, ground, w, h - ground), Color("f4f9ff"))
+			draw_rect(Rect2(0, ground, w, 12), Color("d6e6f4"))
 		"night":
 			_gradient(Color("f4efe9"), Color("e8e0d6"))
 		"map":

@@ -200,6 +200,23 @@ func _ready() -> void:
 		await _shot("12j_bakery_info")
 		for c in main.overlay_layer.get_children():
 			c.queue_free()
+	# Kış Laboratuvarı taslağı (öneri dalı): laboratuvar, kitap ve bilgi kartı
+	if GameData.packs.has("winter"):
+		for id in ["penguin", "sled", "polar_bear", "wool", "skis"]:
+			SaveManager.discover(id)
+		main.goto("lab", {"pack": "winter"})
+		await get_tree().create_timer(1.0).timeout
+		await _shot("12k_winter_lab")
+		for id in GameData.discoverable_in_pack("winter"):
+			SaveManager.discover(id)
+		main.goto("book", {"pack": "winter"})
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12l_winter_book")
+		main.show_info("breath_cloud")
+		await get_tree().create_timer(0.8).timeout
+		await _shot("12m_winter_info")
+		for c in main.overlay_layer.get_children():
+			c.queue_free()
 	Settings.set_time_limit(15)
 	SaveManager.data.playtime[Settings.today()] = 16 * 60.0
 	main._on_time_up()

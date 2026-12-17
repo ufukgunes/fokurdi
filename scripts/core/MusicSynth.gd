@@ -12,6 +12,7 @@ const TRACKS := {
 	"lab_dino": {"root": 55, "scale": [0, 2, 5, 7, 9], "bpm": 88, "bars": 8, "seed": 51, "bright": 0.9},
 	"lab_ocean": {"root": 62, "scale": [0, 2, 4, 7, 9], "bpm": 76, "bars": 8, "seed": 67, "bright": 0.7},
 	"lab_bakery": {"root": 64, "scale": [0, 2, 4, 7, 9], "bpm": 104, "bars": 8, "seed": 79, "bright": 1.1},
+	"lab_winter": {"root": 67, "scale": [0, 2, 4, 7, 9], "bpm": 84, "bars": 8, "seed": 83, "bright": 1.2},
 	"color": {"root": 65, "scale": [0, 2, 4, 7, 9], "bpm": 108, "bars": 8, "seed": 37, "bright": 1.2},
 }
 # I - vi - IV - V benzeri akor kökleri (ölçek derecesi, yarım ses)
@@ -60,7 +61,7 @@ static func generate(track: String) -> AudioStreamWAV:
 			_note(buf, bar_start + int(e * beat * 0.5 * RATE), dur, midi_hz(m2), 0.11 * bright, 0.0, true)
 	# Yumuşak eko (uzay temasında daha belirgin)
 	var delay := int(beat * 0.75 * RATE)
-	var fb := 0.35 if track in ["lab_space", "lab_ocean"] else 0.2  # uzayda ve su altında daha uzun yankı
+	var fb := 0.35 if track in ["lab_space", "lab_ocean", "lab_winter"] else 0.2  # uzayda, su altında ve karlı ovada daha uzun yankı
 	for i in range(delay, total):
 		buf[i] += buf[i - delay] * fb
 	return _to_wav(buf)

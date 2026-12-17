@@ -55,7 +55,7 @@ func _ready() -> void:
 		"test_emoji_font_covers_content",
 		"test_device_file_recovery",
 		"test_pack_ingredients",
-		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack", "test_bakery_draft", "test_art_hooks",
+		"test_pack_recipes_use_pack_item", "test_music_tracks", "test_placeholders_match", "test_music_loops_and_wav", "test_asset_filenames_known", "test_build_dir_not_exported", "test_voice_docs_current", "test_ocean_pack", "test_bakery_draft", "test_winter_draft", "test_art_hooks",
 		"test_bubble_icons_replaced",
 		"test_used_keys_translated",
 		"test_version_in_sync",
@@ -1022,6 +1022,43 @@ func test_bakery_draft() -> void:
 		if full.items[o.wants].pack == "bakery":
 			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
 	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Tatlı Mutfağı siparişleri iki müşteride (%s)" % [by_customer])
+	full.free()
+
+
+func test_winter_draft() -> void:
+	# Öneri: Kış Laboratuvarı (docs/proposals/kis-laboratuvari.md). Durumu "soon": oyunda yok, taslak olarak doğrulanır.
+	var full: Node = load("res://scripts/autoload/GameData.gd").new()
+	full.include_unreleased = true
+	full.load_all(GameData.DATA_DIR)
+	var n: int = full.discoverable_in_pack("winter").size()
+	check(n == 45, "Kış Laboratuvarı 45 keşif (%d)" % n)
+	print("  Kış Laboratuvarı: %d keşif" % n)
+	check(not GameData.packs.has("winter") or GameData.packs.winter.status == "soon", "taslak: oyunda satışta değil")
+	# Deneme tarifleri Ev malzemeleriyle, paket alınmadan da yapılır (merak kapısı)
+	for pair in [["bird", "ice", "penguin"], ["snow", "wood", "sled"], ["ice", "metal", "ice_skate"]]:
+		var r := RecipeResolver.resolve(pair[0], pair[1], full.recipes, full.items, [])
+		check(r.status == RecipeResolver.Status.OK and r.result == pair[2], "deneme tarifi açık: %s + %s = %s" % pair)
+	var locked := RecipeResolver.resolve("winter", "frog", full.recipes, full.items, [])
+	check(locked.status == RecipeResolver.Status.LOCKED and locked.pack == "winter", "Kış alınmadan kış + kurbağa kilitli")
+	var ok := RecipeResolver.resolve("winter", "frog", full.recipes, full.items, ["winter"])
+	check(ok.status == RecipeResolver.Status.OK and ok.result == "hibernation", "Kış ile kış + kurbağa = kış uykusu")
+	# Paketler birbirine bağlı değil: her Kış tarifi yalnız Ev ve Kış malzemesi kullanır
+	var foreign: Array = []
+	for r in full.recipes.values():
+		if full.items[r.result].pack == "winter":
+			for x in [r.a, r.b]:
+				if not full.items[x].pack in ["home", "winter"]:
+					foreign.append("%s+%s" % [r.a, r.b])
+	check(foreign.is_empty(), "Kış tarifleri yalnız Ev ve Kış malzemesiyle %s" % [foreign])
+	# Yayına alınınca eksik kalmasın: müzik, deney kartı, paket şapkası, en az iki sipariş veren müşteri
+	check(MusicSynth.has_track("lab_winter"), "Kış yer tutucu müziği var")
+	check(full.experiments.any(func(e): return e.unlock == "wool"), "yüne bağlı deney kartı")
+	check(full.wardrobe.any(func(h): return h.pack == "winter"), "Kış şapkası")
+	var by_customer := {}
+	for o in full.orders:
+		if full.items[o.wants].pack == "winter":
+			by_customer[o.customer] = by_customer.get(o.customer, 0) + 1
+	check(by_customer.size() >= 2 and by_customer.values().min() >= 5, "Kış siparişleri iki müşteride (%s)" % [by_customer])
 	full.free()
 
 
