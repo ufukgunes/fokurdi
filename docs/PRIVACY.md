@@ -1,9 +1,10 @@
 # Fokurdi — Gizlilik Politikası / Privacy Policy
 
-> **Taslak.** Yayından önce doldurulacak: `[İLETİŞİM E-POSTASI]`, `[ADRES]` ve yürürlük tarihi.
-> Barındırma: mağaza kayıtlarına girecek kalıcı bir adres (alan adı kararı bekleniyor; geçici olarak
-> herhangi bir statik sayfa olabilir). Bu metin uygulamanın 0.1.0 sürümündeki davranışa göre yazıldı;
-> uygulamaya ağ bağlantısı, analiz ya da reklam eklenirse güncellenmelidir.
+> **Kaynak metin.** Yayımlanan sayfa bundan üretilir: `python tools/make_site.py --email=<iletişim adresi>`
+> (`build/site/`: privacy.html, support.html, index.html; TR + EN tek sayfada). Araç `[İLETİŞİM E-POSTASI]` ve yürürlük
+> tarihini doldurur; `[ADRES]` isteğe bağlıdır (`--address=`), verilmezse cümleden düşer (kişisel veri işlenmediği için
+> zorunlu değil). Barındırma: mağaza kayıtlarına girecek kalıcı bir adres. Bu metin uygulamanın 1.0.0 sürümündeki
+> davranışa göre yazıldı; uygulamaya ağ bağlantısı, analiz ya da reklam eklenirse güncellenmelidir.
 
 ---
 
