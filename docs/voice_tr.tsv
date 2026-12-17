@@ -420,7 +420,7 @@ tr/fact.map.ogg	Bilim insanları fosil buldukları yeri haritaya işaretler.
 tr/compass.ogg	Pusula
 tr/fact.compass.ogg	Pusulanın iğnesi her zaman kuzeyi gösterir.
 tr/winter.ogg	Kış
-tr/fact.winter.ogg	Kışın Güneş gökyüzünde daha alçakta durur ve ışığı bize eğik gelir; bu yüzden günler kısalır, hava soğur.
+tr/fact.winter.ogg	Kışın Güneş gökyüzünde alçakta kalır, ışığı bize eğik gelir; günler kısalır, hava soğur.
 tr/penguin.ogg	Penguen
 tr/fact.penguin.ogg	Penguenler uçamaz ama çok iyi yüzer: kanatlarını yüzgeç gibi kullanırlar.
 tr/sled.ogg	Kızak
@@ -434,7 +434,7 @@ tr/fact.reindeer.ogg	Ren geyiklerinin toynakları kışın sertleşir; karı kaz
 tr/wolf.ogg	Kurt
 tr/fact.wolf.ogg	Kurtların iki kat kürkü vardır: alttaki yumuşak kat sıcak tutar, üstteki kat karı ve suyu iter.
 tr/sled_dog.ogg	Kızak Köpeği
-tr/fact.sled_dog.ogg	Köpekler, binlerce yıl önce insanlarla yaşamaya başlayan kurtların torunlarıdır. Kızak köpekleri karda saatlerce koşabilir.
+tr/fact.sled_dog.ogg	Köpekler, insanlarla yaşamaya başlayan kurtlardan gelir. Kızak köpekleri karda saatlerce koşabilir.
 tr/arctic_fox.ogg	Kutup Tilkisi
 tr/fact.arctic_fox.ogg	Kutup tilkisinin kürkü yazın kahverengi, kışın bembeyazdır; böylece karda neredeyse görünmez olur.
 tr/snow_monkey.ogg	Kar Maymunu
@@ -442,13 +442,13 @@ tr/fact.snow_monkey.ogg	Japonya'daki kar maymunları soğuk kış günlerinde s�
 tr/swan.ogg	Kuğu
 tr/fact.swan.ogg	Birçok kuğu kış gelince daha sıcak yerlere göç eder; binlerce kilometre uçarlar.
 tr/beluga.ogg	Beluga
-tr/fact.beluga.ogg	Beluga, kutup denizlerinde yaşayan beyaz bir balinadır. Balinalar balık değil, bizim gibi hava soluyan memelilerdir.
+tr/fact.beluga.ogg	Beluga kutup denizlerinin beyaz balinasıdır. Balinalar balık değil, hava soluyan memelilerdir.
 tr/hibernation.ogg	Kış Uykusu
 tr/fact.hibernation.ogg	Bazı hayvanlar kışı uyuyarak geçirir; kurbağalar göl dibinde ya da toprağın altında baharı bekler.
 tr/bat.ogg	Yarasa
 tr/fact.bat.ogg	Yarasalar kışı mağaralarda, baş aşağı asılı uyuyarak geçirir.
 tr/poles.ogg	Kutuplar
-tr/fact.poles.ogg	Dünya'nın iki kutbu var: Kuzey Kutbu'nda kutup ayıları, Güney Kutbu'nda penguenler yaşar. Hiç karşılaşmazlar!
+tr/fact.poles.ogg	Kuzey Kutbu'nda kutup ayıları, Güney Kutbu'nda penguenler yaşar. Bu yüzden hiç karşılaşmazlar!
 tr/sheep.ogg	Koyun
 tr/fact.sheep.ogg	Koyunun yünü bütün yıl uzar; ilkbaharda kırkılır ve yünden ip yapılır.
 tr/musk_ox.ogg	Misk Öküzü
@@ -504,13 +504,13 @@ tr/fact.carrot.ogg	Havuç, toprağın altında büyüyen turuncu bir köktür. K
 tr/candle.ogg	Mum
 tr/fact.candle.ogg	Mumun fitili yanınca mum erir; eriyen mum fitilden yukarı çıkar ve alevi besler.
 tr/magnifier.ogg	Büyüteç
-tr/fact.magnifier.ogg	Büyüteçle kar tanelerine bakarsan altı kolu olduğunu görürsün; iki kar tanesi neredeyse hiç aynı olmaz.
+tr/fact.magnifier.ogg	Büyüteçle bakınca kar tanelerinin altı kolu görünür; iki kar tanesi neredeyse hiç aynı olmaz.
 tr/snowplow.ogg	Kar Küreme Aracı
 tr/fact.snowplow.ogg	Kar küreme araçları yolları açar; yollara serpilen tuz da buzun erimesine yardım eder.
 tr/ice_palace.ogg	Buz Sarayı
 tr/fact.ice_palace.ogg	Bazı soğuk şehirlerde kışın dev buz bloklarından saraylar yapılır; bahar gelince eriyip su olurlar.
 tr/breath_cloud.ogg	Nefes Buharı
-tr/fact.breath_cloud.ogg	Kışın nefesimizi görürüz: ağzımızdan çıkan ılık ve nemli hava soğukta minik su damlacıklarına dönüşür.
+tr/fact.breath_cloud.ogg	Kışın nefesimizi görürüz: ılık ve nemli nefesimiz soğukta minik su damlacıklarına dönüşür.
 tr/ui.hungry.ogg	Karnım aç!
 tr/ui.what_now.ogg	Hmm, ne atsak?
 tr/ui.try_yourself.ogg	Bir de sen dene!
