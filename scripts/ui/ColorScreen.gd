@@ -183,8 +183,8 @@ func _add_drop(k: String, bottle: Control) -> void:
 	await tw.finished
 	_in_flight -= 1
 	# Sipariş bu damla havadayken tamamlandıysa (ya da değiştiyse) damla yeni karışıma sayılmaz:
-	# aynı sipariş iki kez ödüllenmesin, sonraki sipariş atlanmasın.
-	if _busy or not is_same(order, for_order):
+	# aynı sipariş iki kez ödüllenmesin, sonraki sipariş atlanmasın. Çocuk başka ekrana geçtiyse de sayılmaz.
+	if _busy or not is_same(order, for_order) or _leaving():
 		return
 	drops[k] = int(drops[k]) + 1
 	_update_hand_hint()
@@ -242,6 +242,8 @@ func _success() -> void:
 
 func _next_order(delay: float) -> void:
 	await get_tree().create_timer(delay).timeout
+	if _leaving():
+		return  # sipariş bir sonraki girişte seçilir
 	var done: Array = SaveManager.data.color_done
 	var next: Dictionary = {}
 	var active: String = SaveManager.data.active_color_order
@@ -272,6 +274,12 @@ func _next_order(delay: float) -> void:
 	Audio.play("pop")
 	if not SaveManager.data.badges.has("color_tutorial"):
 		_show_hand_hint()
+
+
+## Ekran kapanıyor mu? Main.goto eski ekranı kare sonunda siler; o karede biten bir bekleme kayda yazmamalı
+## (LabScreen._leaving ile aynı kural: çocuğun görmediği kutlamayla yıldız ve sipariş verilmez).
+func _leaving() -> bool:
+	return not is_inside_tree() or is_queued_for_deletion()
 
 
 func _draw_dot(d: Control, col: Color) -> void:
