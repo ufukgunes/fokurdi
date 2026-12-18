@@ -176,6 +176,8 @@ collection (<a href="privacy.html">privacy policy</a>).</p>
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows konsolu (cp1252) Türkçe harfte çökmesin
     args = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
     draft = "--draft" in sys.argv
     email = args.get("email", "").strip()
