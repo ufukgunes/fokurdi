@@ -105,8 +105,9 @@ Emülatör denemesi için Play mağazasız bir x86_64 sistem görüntüsü yeter
 iOS: Xcode projesi Windows'ta da dışa aktarılabilir, `.ipa` yalnız Mac'te derlenir; dışa aktarma için **App Store Team ID** girilmeli
 (ön ayarda boş). Geçici bir kimlikle denendi (2026-12-15): `PrivacyInfo.xcprivacy` izleme yok / veri toplanmaz, yön yalnız yatay,
 görünen ad "Fokurdi". Godot Info.plist'e kamera/mikrofon/fotoğraf açıklama anahtarlarını hep koyar; boş kalmasın diye ön ayarda
-"kullanılmaz" cümleleri var (`test_version_in_sync` denetler). `inappstore` eklentisi kurulunca dışa aktarma penceresinde
-*Plugins > In App Store* işaretlenmeli.
+"kullanılmaz" cümleleri var (`test_version_in_sync` denetler). Satın alma eklentisi `ios/plugins/ios-in-app-purchase/`
+altında kurulu ve ön ayarda etkin (*Plugins > IOSInAppPurchase*); dışa aktarılan Xcode projesi eklentiyi, StoreKit'i ve
+Swift bağlayıcı bayraklarını içeriyor (Windows'ta denendi, 2026-12-18; karar #76).
 
 **Web (deneme)**: mağaza kurulmadan önce oyunu tanıdık ailelere bir bağlantıyla denetmek için (karar #58). Tarayıcıda, tablette de
 çalışır; ana ekrana eklenince tam ekran ve yatay açılır (PWA). Satın alma yoktur, satıştaki paketler açıktır (`playtest` özellik
@@ -136,12 +137,15 @@ Satın alma `Store.gd` üzerinden, platforma göre seçilen arka uçla çalış�
 | Ortam | Arka uç | Gereken |
 |---|---|---|
 | Android | `PlayBillingBackend` | [godot-google-play-billing](https://github.com/godot-sdk-integrations/godot-google-play-billing) 3.3.0 (MIT) `addons/GodotGooglePlayBilling/` altında kurulu ve etkin; yalnız **Android (Play)** ön ayarıyla (Gradle) pakete girer |
-| iOS | `AppStoreBackend` | [godot-ios-plugins](https://github.com/godot-sdk-integrations/godot-ios-plugins) içindeki `inappstore` eklentisi |
+| iOS | `AppStoreBackend` | [godot_ios_plugin_iap](https://github.com/hrk4649/godot_ios_plugin_iap) 0.4.0 (MIT, StoreKit 2, Godot 4.7 için derlenmiş) `ios/plugins/ios-in-app-purchase/` altında kurulu ve iOS ön ayarında etkin; Godot sürümü değişince eklentinin o sürüme uygun yayını konur (karar #76) |
 | Editör / debug | `MockBackend` | — (gerçek ödeme yok) |
 | Eklentisiz release | yok | Satın alma butonları kapalı, "mağaza kullanılamıyor" yazar |
 
 Ürün kimlikleri `data/packs.csv` içindeki `product_id` + `pack_all`. Mağaza konsollarında aynı kimliklerle
 **tek seferlik (non-consumable)** ürün olarak tanımlanmalı. Play'de açılışta satın alımlar sorgulanır ve
 iade edilen ürünler kapanır; onaylanmamış satın alımlar otomatik onaylanır (3 gün kuralı).
-Play arka ucunun yanıt anahtarları eklentinin kaynağıyla (3.3.0 `Utils.kt`) karşılaştırıldı ve testte bu biçim kullanılıyor.
+iOS'ta açılışta StoreKit 2 hakları okunur (internet gerekmez); boş liste önbelleği silmez (Apple kimliği yokken de boş gelir),
+iade bildirimi ya da geri yükleme sonrası liste ise tam sayılır. Geri yükleme `AppStore.sync()` ile yapılır, yalnız düğmeyle.
+Arka uçların yanıt anahtarları eklentilerin kaynağıyla (Play 3.3.0 `Utils.kt`, iOS 0.4.0 `SwiftClass.swift`) karşılaştırıldı
+ve testlerde bu biçimler kullanılıyor.
 ⚠️ İki gerçek arka uç da sahte istemciyle test edildi, ancak gerçek cihazda test hesabıyla henüz denenmedi.

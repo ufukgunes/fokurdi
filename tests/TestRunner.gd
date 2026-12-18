@@ -397,44 +397,92 @@ func test_play_billing_logic() -> void:
 
 
 func test_app_store_logic() -> void:
+	# iOS StoreKit 2 eklentisi (hrk4649/godot_ios_plugin_iap 0.4.0); yanıt biçimleri eklentinin SwiftClass.swift'inden
+	var fake = load("res://tests/FakeIOSInAppPurchase.gd").new()
 	var be := AppStoreBackend.new()
+	be.store = fake
 	add_child(be)
 	var granted: Array = []
 	var prices: Dictionary = {}
-	var restored: Array = []
-	var done := [false]
+	var owned: Array = []
+	var pending: Array = []
+	var failed: Array = []
+	var done := [0]
 	be.purchased.connect(func(id): granted.append(id))
 	be.prices_updated.connect(func(p): prices.merge(p))
-	be.owned_list.connect(func(ids, _a): restored.append_array(ids))
-	be.restore_done.connect(func(): done[0] = true)
-	be._handle({"type": "product_info", "result": "ok", "ids": ["pack_space", "pack_all"], "localized_prices": ["$1.99", "$6.99"]})
-	check(prices.get("pack_all", "") == "$6.99", "iOS fiyatları eşlenmeli")
-	be._handle({"type": "purchase", "result": "ok", "product_id": "pack_space"})
-	check(granted == ["pack_space"], "iOS satın alma içerik açmalı")
-	# Olay biçimleri eklenti kaynağından (in_app_store.mm): bitiş {restore, completed}
-	be._handle({"type": "restore", "result": "ok", "product_id": "pack_all"})
-	check(restored == ["pack_all"] and not done[0], "iOS geri yüklenen ürün")
-	be._handle({"type": "restore", "result": "completed"})
-	check(done[0], "iOS geri yükleme bitişi bildirilir")
-	done[0] = false
-	be._handle({"type": "restore", "result": "error", "error": "ağ yok"})
-	check(done[0], "iOS geri yükleme hatasında da bekleme biter")
-	# Satın alma kapalı (Ekran Süresi): eklenti olay göndermez, ERR_UNAVAILABLE döner -> bildirilir
-	var failed: Array = []
+	be.owned_list.connect(func(ids, a): owned.append([ids, a]))
+	be.purchase_pending.connect(func(id): pending.append(id))
 	be.purchase_failed.connect(func(id, r): failed.append([id, r]))
-	var fake = load("res://tests/FakeInAppStore.gd").new()
-	be.store = fake
+	be.restore_done.connect(func(): done[0] += 1)
+	be.start(PackedStringArray(["pack_all", "pack_space"]))
+	check(fake.kinds() == ["startUpdateTask", "products", "purchasedProducts"],
+			"açılışta güncelleme görevi, fiyatlar ve haklar istenir (%s)" % [fake.kinds()])
+	var ids_sent = fake.requests[1][1].get("productIDs")
+	check(ids_sent is Array and ids_sent == ["pack_all", "pack_space"],
+			"ürün kimlikleri dizi olarak gider (eklenti PackedStringArray'i çeviremez)")
+	var conns: Array = fake.get_signal_connection_list("response")
+	check(conns.size() == 1 and (int(conns[0].flags) & CONNECT_DEFERRED) != 0,
+			"yanıtlar ertelenmiş bağlantıyla ana iş parçacığına gelir")
+	be.start(PackedStringArray(["pack_all", "pack_space"]))
+	check(fake.get_signal_connection_list("response").size() == 1, "ikinci başlatmada bağlantı çoğalmaz")
+	# Fiyatlar: displayPrice mağazanın yerel biçimi
+	be._on_response("products", {"request": "products", "result": "error", "error": "offline"})
+	check(prices.is_empty() and not be._have_prices, "fiyat alınamazsa boş kalır")
+	var n: int = fake.requests.size()
+	be._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	check(fake.requests.size() == n + 1 and fake.requests.back()[0] == "products", "fiyat yoksa dönüşte yeniden istenir")
+	be._on_response("products", {"request": "products", "result": "success", "products": [
+			{"id": "pack_all", "displayPrice": "₺199,99", "type": "Non-Consumable"},
+			{"id": "pack_space", "displayPrice": "₺49,99", "type": "Non-Consumable"}]})
+	check(prices == {"pack_all": "₺199,99", "pack_space": "₺49,99"}, "iOS fiyatları eşlenir (%s)" % [prices])
+	n = fake.requests.size()
+	be._notification(Node.NOTIFICATION_APPLICATION_RESUMED)
+	check(fake.requests.size() == n, "fiyatlar varken dönüşte istek yok")
+	# Satın alma: başarı, vazgeçme, aile onayı bekleme ve sonradan onay, hata
+	be.purchase("pack_space")
+	check(fake.requests.back() == ["purchase", {"productID": "pack_space"}], "satın alma eklentiye gider")
+	be._on_response("purchase", {"request": "purchase", "result": "success", "productID": "pack_space",
+			"productType": "Non-Consumable", "jwsRepresentation": "x"})
+	check(granted == ["pack_space"] and be._buying == "", "iOS satın alma içerik açar")
 	be.purchase("pack_dino")
-	check(fake.purchased == ["pack_dino"] and failed.is_empty(), "iOS satın alma eklentiye gider")
-	fake.purchase_error = ERR_UNAVAILABLE
-	be.purchase("pack_dino")
-	check(failed == [["pack_dino", "restricted"]], "satın alma kapalıysa sessiz kalınmaz (%s)" % [failed])
-	check(ParentZoneScreen.purchase_fail_key("restricted") == "ui.purchases_restricted", "kısıtlı cihaz mesajı")
-	# Olay kuyruğu her karede boşaltılır
-	fake.events = [{"type": "purchase", "result": "ok", "product_id": "pack_dino"}]
-	be._process(0.0)
-	check(granted.has("pack_dino") and fake.events.is_empty(), "iOS olay kuyruğu işlenir")
-	be.store = null
+	be._on_response("purchase", {"request": "purchase", "result": "userCancelled", "productID": "pack_dino"})
+	check(failed == [["pack_dino", "cancelled"]], "vazgeçince hata gösterilmez (%s)" % [failed])
+	be.purchase("pack_ocean")
+	be._on_response("purchase", {"request": "purchase", "result": "pending", "productID": "pack_ocean"})
+	check(pending == ["pack_ocean"] and not granted.has("pack_ocean"), "aile onayı beklenirken paket açılmaz")
+	be._on_response("purchase", {"request": "purchase", "result": "success", "productID": "pack_ocean"})
+	check(granted.has("pack_ocean"), "onay gelince (Transaction.updates) paket açılır")
+	be.purchase("pack_winter")
+	be._on_response("purchase", {"request": "purchase", "result": "error", "error": "The network connection was lost."})
+	check(failed.back() == ["pack_winter", "app_store_error"], "kimliksiz hata yanıtı bekleyen ürüne yazılır (%s)" % [failed.back()])
+	check(ParentZoneScreen.purchase_fail_key("app_store_error") == "ui.purchase_fail_ios", "iOS hata mesajı iki nedeni söyler")
+	fake.reply = 1
+	be.purchase("pack_forest")
+	check(failed.back() == ["pack_forest", "app_store_error"] and be._buying == "", "eklenti isteği reddederse sessiz kalınmaz")
+	fake.reply = 0
+	# Haklar: dolu liste tamdır; boş liste (Apple kimliği yok, eşitlenmemiş) önbelleği silmez
+	be._on_response("purchasedProducts", {"request": "purchasedProducts", "result": "success", "productIDs": ["pack_all"]})
+	check(owned.back() == [["pack_all"], true], "dolu hak listesi tam liste sayılır")
+	be._on_response("purchasedProducts", {"request": "purchasedProducts", "result": "success", "productIDs": []})
+	check(owned.back() == [[], false], "boş hak listesi yalnız ekleme sayılır")
+	# İade: güncel liste istenir, boş olsa da tamdır
+	n = fake.requests.size()
+	be._on_response("purchase", {"request": "purchase", "result": "revoked", "productID": "pack_space"})
+	check(fake.requests.size() == n + 1 and fake.requests.back()[0] == "purchasedProducts" and granted.count("pack_space") == 1,
+			"iade bildirimi hak listesini yeniden okutur")
+	be._on_response("purchasedProducts", {"request": "purchasedProducts", "result": "success", "productIDs": []})
+	check(owned.back() == [[], true], "iadeden sonraki liste boş olsa da tamdır")
+	# Geri yükleme: AppStore.sync() -> hak listesi -> bitti
+	be.restore()
+	check(fake.requests.back()[0] == "appStoreSync" and done[0] == 0, "geri yükleme App Store eşitlemesiyle başlar")
+	be._on_response("appStoreSync", {"request": "appStoreSync", "result": "success"})
+	check(fake.requests.back()[0] == "purchasedProducts" and done[0] == 0, "eşitlemeden sonra haklar okunur")
+	be._on_response("purchasedProducts", {"request": "purchasedProducts", "result": "success", "productIDs": []})
+	check(owned.back() == [[], true] and done[0] == 1, "eşitleme sonrası liste tam, geri yükleme biter")
+	be.restore()
+	be._on_response("appStoreSync", {"request": "appStoreSync", "result": "error", "error": "userCancelled"})
+	be._on_response("purchasedProducts", {"request": "purchasedProducts", "result": "success", "productIDs": []})
+	check(owned.back() == [[], false] and done[0] == 2, "Apple kimliği sorusundan vazgeçilse de bekleme biter, önbellek kalır")
 	be.queue_free()
 
 
@@ -1326,7 +1374,7 @@ func test_voice_text() -> void:
 
 
 func test_licenses() -> void:
-	# Godot (MIT) ve içindeki bileşenler, emoji yazı tipi (OFL) ve Play Billing eklentisi (MIT) uygulamanın içinde
+	# Godot (MIT) ve içindeki bileşenler, emoji yazı tipi (OFL), Play Billing ve iOS satın alma eklentileri (MIT) uygulamanın içinde
 	var t := Licenses.text()
 	check(t.length() > 50000, "lisans metni tam (%d karakter)" % t.length())
 	for s in ["Copyright (c) 2014-present Godot Engine contributors", "The FreeType Project", "Open Sans font",
@@ -1336,6 +1384,10 @@ func test_licenses() -> void:
 	var f := FileAccess.open("res://addons/GodotGooglePlayBilling/LICENSE", FileAccess.READ)
 	check(f != null and f.get_as_text().strip_edges() == Licenses.PLAY_BILLING_LICENSE.strip_edges(),
 			"Play Billing lisansı eklentinin dosyasıyla aynı")
+	var fi := FileAccess.open("res://ios/plugins/ios-in-app-purchase/LICENSE", FileAccess.READ)
+	check(fi != null and fi.get_as_text().strip_edges() == Licenses.IOS_IAP_LICENSE.strip_edges(),
+			"iOS satın alma eklentisinin lisansı eklentinin dosyasıyla aynı")
+	check(t.contains("Godot iOS plugin for In-App purchase"), "lisans metninde iOS satın alma eklentisi")
 	check(Loc.has_key("ui.licenses", "tr") and Loc.has_key("ui.licenses", "en"), "lisans düğmesinin adı iki dilde")
 
 
@@ -1373,6 +1425,18 @@ func test_version_in_sync() -> void:
 	check(ios != "", "iOS ön ayarı bulundu")
 	for key in ["privacy/camera_usage_description", "privacy/microphone_usage_description", "privacy/photolibrary_usage_description"]:
 		check(ios != "" and str(cfg.get_value(ios, key, "")).length() > 10, "iOS %s dolu" % key)
+	# iOS satın alma eklentisi (karar #76): kurulu, adı arka uçla aynı, ön ayarda etkin. Kapalı kalırsa iOS'ta satın alma
+	# düğmeleri sessizce devre dışı kalır (yayın derlemesinde sahte mağaza yok).
+	var gdip := ConfigFile.new()
+	var dir := "res://ios/plugins/ios-in-app-purchase/"
+	check(gdip.load(dir + "ios-in-app-purchase.gdip") == OK, "iOS satın alma eklentisi kurulu")
+	var plugin_name := str(gdip.get_value("config", "name", ""))
+	check(plugin_name == AppStoreBackend.SINGLETON, "eklenti adı arka uçla aynı (%s)" % plugin_name)
+	check(ios != "" and cfg.get_value(ios, "plugins/" + plugin_name, false) == true, "iOS ön ayarında eklenti etkin")
+	var binary := str(gdip.get_value("config", "binary", "")).get_basename()
+	for build in ["debug", "release"]:
+		check(FileAccess.file_exists("%s%s.%s.xcframework/ios-arm64/%s.a" % [dir, binary, build, binary]),
+				"eklentinin %s kütüphanesi (iPhone/iPad arm64) var" % build)
 
 
 ## Uygulama simgeleri: Android uyarlanabilir katmanlar (ön/arka/tek renkli) ve iOS 1024 simgesi ön ayarda tanımlı;

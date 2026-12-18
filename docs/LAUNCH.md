@@ -1,6 +1,6 @@
 # Yayın yol haritası
 
-Durum (2026-12-17):
+Durum (2026-12-18):
 - Oyun, içerik, mağaza metinleri ve görselleri hazır.
 - İmzalı Android paketi ve yükleme betikleri hazır.
 - Kalan işlerin hemen hepsi mağaza hesabına giriş, ödeme ya da kimlik istiyor. Bunlar yalnız senin yapabileceğin
@@ -102,8 +102,9 @@ Durum (2026-12-17):
 5. **App Privacy** (web arayüzünde): "Veri toplanmaz" (`docs/CONSOLE_FORMS.md` ✅).
 6. **iOS derlemesi** için bir Mac gerekir.
    - Mac yoksa: GitHub Actions'ın macOS makinesi. Bunun için kodun özel bir GitHub deposuna gitmesi gerekir; ⏳ onayın.
+   - Satın alma eklentisi kurulu ✅ (StoreKit 2, Godot 4.7 için hazır derlenmiş; karar #76). Mac yalnız son Xcode
+     derlemesi ve imza için gerekiyor.
    - 🔁 Ben yaparım:
-     - `inappstore` eklentisi ve lisansı (karar #72);
      - derleme ve TestFlight;
      - Team ID derleme sırasında verilir, depoya girmez.
 7. **İnceleme:** not `docs/CONSOLE_FORMS.md`'de ✅. Kids kategorisi incelemesi daha sıkıdır.

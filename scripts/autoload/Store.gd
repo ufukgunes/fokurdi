@@ -1,6 +1,6 @@
 extends Node
 ## Uygulama içi satın alma soyutlaması. Arka uçlar: scripts/store/*Backend.gd
-##   Google Play (BillingClient eklentisi) · App Store (InAppStore eklentisi) · Mock (yalnız debug)
+##   Google Play (BillingClient eklentisi) · App Store (IOSInAppPurchase eklentisi, StoreKit 2) · Mock (yalnız debug)
 ## Ürünler yalnızca tek seferlik (non-consumable). Coin, enerji, şans kutusu yok.
 ##
 ## Arayüz: query_products(), purchase(id), restore(), is_pack_owned(pack), price(id)

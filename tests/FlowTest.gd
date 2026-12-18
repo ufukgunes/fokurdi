@@ -499,11 +499,33 @@ func run() -> void:
 	check(pzs._status.text == Loc.t("ui.store_offline"), "mağazaya ulaşılamayınca yol gösterici mesaj")
 	check(pzs._status.get_global_rect().end.x <= pzs.get_viewport_rect().size.x + 1, \
 		"uzun durum mesajı ekrana sığar (%d px)" % pzs._status.get_global_rect().end.x)
+	mock.fail_next = "app_store_error"
+	pzs._buy("pack_dino", "dino")
+	await wait(0.9)
+	check(pzs._status.text == Loc.t("ui.purchase_fail_ios") \
+		and pzs._status.get_global_rect().end.x <= pzs.get_viewport_rect().size.x + 1, \
+		"iOS satın alma hatası mesajı ekrana sığar (%d px)" % pzs._status.get_global_rect().end.x)
 	pzs._buy("pack_dino", "dino")
 	await wait(1.2)
 	var pz1 := main.current as ParentZoneScreen
 	check(pz1 != null and pz1 != pzs and Store.is_pack_owned("dino") and pz1._status.text.contains(Loc.t("pack.dino")), \
 		"başarılı satın almada teşekkür yeni ekranda görünür")
+
+	# iOS eklentisi yanıtı StoreKit'in iş parçacığından yayar: ertelenmiş bağlantı işleyiciyi ana iş parçacığına taşır
+	var ios_fake = load("res://tests/FakeIOSInAppPurchase.gd").new()
+	var ios := AppStoreBackend.new()
+	ios.store = ios_fake
+	add_child(ios)
+	ios.start(PackedStringArray(["pack_space"]))
+	var ios_got: Array = []
+	ios.purchased.connect(func(id): ios_got.append([id, OS.get_thread_caller_id() == OS.get_main_thread_id()]))
+	var th := Thread.new()
+	th.start(func(): ios_fake.response.emit("purchase", {"request": "purchase", "result": "success", "productID": "pack_space"}))
+	th.wait_to_finish()
+	check(ios_got.is_empty(), "iş parçacığından gelen yanıt orada işlenmez")
+	await get_tree().process_frame
+	check(ios_got == [["pack_space", true]], "iOS yanıtı ana iş parçacığında işlenir (%s)" % [ios_got])
+	ios.queue_free()
 
 	# Ev Laboratuvarı'nı bitirme -> taç + yeni yer önerisi (büyüğünü çağır kartı)
 	Store.debug_clear_purchases()

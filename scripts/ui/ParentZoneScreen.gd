@@ -352,8 +352,9 @@ static func purchase_fail_key(reason: String) -> String:
 		return ""
 	if reason in ["not_connected", "unavailable"]:
 		return "ui.store_offline"
-	if reason == "restricted":
-		return "ui.purchases_restricted"
+	# StoreKit 2 hatası nedenini söylemez: en sık iki neden ağ ve Ekran Süresi'nde kapalı satın alma
+	if reason == "app_store_error":
+		return "ui.purchase_fail_ios"
 	return "ui.purchase_fail"
 
 

@@ -30,15 +30,19 @@ gerçek telefonun yerini tutmaz.
       (Gradle, AAB); bunun için bir kez *Proje > Android Derleme Şablonunu Yükle*. Hızlı "Android" APK ön ayarında eklenti yoktur.
 - [ ] `package/unique_name` (`com.guneslabs.fokurdi`) son hâline getirildi — mağazaya yüklendikten sonra değişmez.
 - [ ] Play Console'da `pack_space`, `pack_ocean`, `pack_dino`, `pack_bakery`, `pack_winter`, `pack_forest` ve `pack_all` **tek seferlik (non-consumable)** ürün olarak tanımlı; test hesabı "lisans testçisi".
-- [ ] iOS: `inappstore` eklentisi kurulu; App Store Connect'te aynı ürün kimlikleri.
+- [ ] iOS: satın alma eklentisi (`ios/plugins/ios-in-app-purchase/`, StoreKit 2, karar #76) kurulu ve ön ayarda etkin ✅;
+      App Store Connect'te aynı ürün kimlikleri **tek seferlik (non-consumable)**. Xcode'un konsolunda açılışta
+      `requestProducts:products:` satırı ürünleri listeler (liste boşsa ürünler ya da Paid Apps sözleşmesi hazır değil).
 - [ ] **Release** derlemesi (hata ayıklama derlemesi sahte mağazayı kullanır, gerçek ödeme akışını test etmez).
 
 ## Satın alma (en riskli bölüm)
 
 - [ ] Ebeveyn Alanı > Laboratuvarlar: fiyatlar mağazadan geliyor (yerel para birimiyle). (Play: `one_time_purchase_offer_details_list[0].formatted_price`, eklenti kaynağıyla doğrulandı)
 - [ ] Uzay satın al → ödeme sayfası → onay → Uzay hemen açılır, 🛸 şapka verilir.
-- [ ] Ödeme sayfasında **vazgeç** → Android'de hata yazısı yok, kilit açılmaz. (iOS eklentisi vazgeçmeyi hatadan ayırmaz: orada genel
-      "tamamlanamadı" yazısı çıkar.) iOS "Satın Alma İsteği" (Ask to Buy): onay beklerken yazı yok; ebeveyn onaylayınca paket açılır.
+- [ ] Ödeme sayfasında **vazgeç** → hata yazısı yok, kilit açılmaz (iOS'ta da: StoreKit 2 vazgeçmeyi ayrı bildirir).
+- [ ] iOS "Satın Almak İçin Sor" (Ask to Buy, çocuk hesabı): "Ödeme onay bekliyor" yazısı çıkar, paket açılmaz;
+      ebeveyn onaylayınca paket uygulama açıkken kendiliğinden açılır. Sandbox'ta zor; Xcode'daki StoreKit yapılandırma
+      dosyasında *Enable Ask To Buy* ile denenebilir. Aynı dosyayla iade (*Refund*) de denenir: paket kapanır.
 - [ ] "Bekleyen" ödeme (Play test kartı: *yavaş onaylanan*) → içerik açılmaz, mesaj "bekliyor"; onaylanınca uygulamaya **arka plandan dönüşte** (yeniden başlatmadan) açılır.
 - [ ] Uygulamayı 10+ dakika arka planda bırak, dön → satın al düğmesi hâlâ çalışıyor (Play bağlantısı koptuysa kendiliğinden yeniden kurulur).
 - [ ] Zaten sahip olunan paketle uygulamaya dönüşte harita/raf yeniden kurulmuyor (titreme, kaydırma sıfırlanması yok).
@@ -47,8 +51,12 @@ gerçek telefonun yerini tutmaz.
 - [ ] İnternet kapalıyken Ebeveyn Alanı açılır, çökmez; satın al düğmesi anlaşılır bir hata verir.
 - [ ] Paket satın alındıktan sonra **ikinci çocuk profilinde** de açık.
 - [ ] iOS: *Ayarlar > Ekran Süresi > İçerik ve Gizlilik Sınırlamaları*'nda uygulama içi satın almayı kapat → Satın al →
-      "Bu cihazda uygulama içi satın alma kapalı" yazısı çıkar (sessiz kalmaz).
-- [ ] iOS: **Satın alımları geri yükle** → bitince "Satın alımlar kontrol edildi" yazısı çıkar.
+      "Satın alınamadı. İnterneti ve Ekran Süresi ayarını kontrol edin." yazısı çıkar (sessiz kalmaz; StoreKit 2 hatanın
+      nedenini eklentiye vermediği için iki olası neden birlikte söylenir).
+- [ ] iOS: **Satın alımları geri yükle** → Apple kimliği sorulabilir → bitince "Satın alımlar kontrol edildi" yazısı çıkar.
+      Soruda vazgeçince de aynı yazı çıkar, satın alınmış paketler açık kalır.
+- [ ] iOS: uygulamayı silip yeniden kur, **geri yüklemeye basmadan** aç → satın alınmış paketler kendiliğinden açık
+      (StoreKit 2 hakları açılışta okunur).
 - [ ] iOS: uygulama açılırken krem zemin üstünde kazan görünür (Godot logosu değil); ana ekran simgesi keskin.
 
 ## Android'e özgü
