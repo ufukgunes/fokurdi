@@ -21,6 +21,7 @@ FORMS_MD = os.path.join(ROOT, "docs", "CONSOLE_FORMS.md")
 STORE_DIR = os.path.join(ROOT, "build", "store")
 ICON = os.path.join(ROOT, "art", "icon", "icon_square_ios.png")
 PACKAGE = "com.guneslabs.fokurdi"
+CONTACT_EMAIL = "guneslabs.dev@gmail.com"   # mağazalarda ve sitede görünen tek adres
 LANGS = ("tr", "en")
 
 # Sınırlar (Play Console ve App Store Connect yardım sayfaları; Play ürün alanları onetimeproducts API'sinden)
@@ -54,6 +55,19 @@ def _field(block, *labels):
     raise ValueError("STORE_LISTING.md: '%s' bulunamadı" % labels[0])
 
 
+def unwrap(text):
+    """Markdown'daki satır kaydırmalarını birleştirir: mağazalar her satır sonunu yeni satır olarak gösterir.
+    Boş satır (paragraf arası) ve "•" ile başlayan madde satırları yerinde kalır; maddenin devam satırı maddeye eklenir."""
+    out = []
+    for line in text.split("\n"):
+        line = line.rstrip()
+        if out and out[-1] and line and not line.startswith("•"):
+            out[-1] += " " + line
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
 def listing(lang):
     """{'name', 'subtitle', 'short', 'full', 'keywords'}: STORE_LISTING.md'nin Türkçe ya da English bölümü."""
     text = _read(LISTING_MD)
@@ -71,7 +85,7 @@ def listing(lang):
         "name": _field(block, "Uygulama adı" if tr else "App name"),
         "subtitle": _field(block, "Alt başlık" if tr else "Subtitle"),
         "short": _field(block, "Kısa açıklama" if tr else "Short description"),
-        "full": full.group(1).strip(),
+        "full": unwrap(full.group(1).strip()),
         "keywords": _field(block, "Anahtar kelimeler" if tr else "Keywords"),
     }
 
@@ -100,6 +114,14 @@ def review_note():
     m = re.search(r"Apple ürün inceleme notu:\*\* \*\"(.+?)\"\*", _read(FORMS_MD), re.S)
     if not m:
         raise ValueError("CONSOLE_FORMS.md: Apple ürün inceleme notu bulunamadı")
+    return " ".join(m.group(1).split())
+
+
+def app_review_note():
+    """App Store sürüm inceleme notu (CONSOLE_FORMS.md, App Store Connect tablosundaki "İnceleme notu" satırı)."""
+    m = re.search(r"^\| İnceleme notu \| \*\"(.+?)\"\* \|", _read(FORMS_MD), re.M)
+    if not m:
+        raise ValueError("CONSOLE_FORMS.md: App Store inceleme notu bulunamadı")
     return " ".join(m.group(1).split())
 
 
@@ -156,6 +178,7 @@ def check():
                 problems.append("%s açıklama (%s) %d karakter" % (p["id"], lang, len(p["desc"][lang])))
     try:
         review_note()
+        app_review_note()
     except ValueError as e:
         problems.append(str(e))
     for (store, device), (name, size) in SETS.items():

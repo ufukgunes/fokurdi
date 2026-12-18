@@ -6,12 +6,13 @@
     python tools/store_appstore.py --key=... --issuer=... --listing [--site=https://ornek.com/] [--copyright="2027 Ad"]
     python tools/store_appstore.py --key=... --issuer=... --screenshots
     python tools/store_appstore.py --key=... --issuer=... --age-rating
+    python tools/store_appstore.py --key=... --issuer=... --review --first=Ad --last=Soyad --phone=+905551112233
 
 Önce (App Store Connect'te, bir kez): uygulama kaydı açılır (API ile açılamıyor): bundle ID com.guneslabs.fokurdi,
 birincil dil Türkçe, SKU fokurdi. Anahtar ve Issuer ID: Users and Access > Integrations > App Store Connect API.
-Web arayüzünde kalanlar (API'de yok ya da kişisel bilgi): App Privacy, uygulamanın fiyatı ve ülkeleri, inceleme
-iletişim bilgileri (docs/CONSOLE_FORMS.md). İlk uygulama içi ürünler, uygulamanın ilk sürümüyle birlikte incelemeye
-gider (sürüm sayfasında seçilir).
+Web arayüzünde kalanlar (API'de yok ya da kişisel bilgi): App Privacy, uygulamanın fiyatı ve ülkeleri
+(docs/CONSOLE_FORMS.md). İnceleme iletişim adı ve telefonu kişisel bilgi: depoda durmaz, yalnız komut satırından
+verilir. İlk uygulama içi ürünler, uygulamanın ilk sürümüyle birlikte incelemeye gider (sürüm sayfasında seçilir).
 Metin ve görseller store_content.py'den gelir (docs/STORE_LISTING.md, docs/CONSOLE_FORMS.md, build/store/).
 Her adım yeniden çalıştırılabilir: var olan kayıt güncellenir, görüntüler silinip yeniden yüklenir.
 """
@@ -40,7 +41,8 @@ AGE_NONE = ("alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulate
             "profanityOrCrudeHumor", "sexualContentGraphicAndNudity", "sexualContentOrNudity",
             "violenceCartoonOrFantasy", "violenceRealistic", "violenceRealisticProlongedGraphicOrSadistic")
 AGE_FALSE = ("gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat", "userGeneratedContent",
-             "advertising", "ageAssurance", "healthOrWellnessTopics")
+             "advertising", "ageAssurance", "healthOrWellnessTopics",
+             "socialMedia", "sharedLocation", "datingAndRelationships")  # son üçü 2026'da eklendi
 AGE_TRUE = ("parentalControls",)
 EDITABLE = ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY")
 
@@ -70,6 +72,14 @@ def jwt(key_path, issuer, lifetime=1200):
     # JWT, DER değil ham r || s ister (32 + 32 bayt)
     r, s = decode_dss_signature(key.sign(signing_input.encode(), ec.ECDSA(hashes.SHA256())))
     return signing_input + "." + b64(r.to_bytes(32, "big") + s.to_bytes(32, "big"))
+
+
+def apple_text(text):
+    """Apple açıklamada emoji kabul etmez (409 INVALID_CHARACTERS); Play eder. Bölüm başlıklarındaki emojiler
+    (BMP dışı karakterler, birleştirici ZWJ ve varyasyon seçicileri) atılır, satır başındaki boşluk kırpılır."""
+    drop = {0x200D, 0xFE0E, 0xFE0F, 0x20E3}
+    clean = "".join(ch for ch in text if ord(ch) <= 0xFFFF and ord(ch) not in drop and not 0x1F3FB <= ord(ch) <= 0x1F3FF)
+    return "\n".join(line.lstrip() for line in clean.split("\n"))
 
 
 def ref(kind, ident):
@@ -183,7 +193,7 @@ class ASC:
                  for l in self.all("/v1/appStoreVersions/%s/appStoreVersionLocalizations" % ver["id"])}
         for lang in sc.LANGS:
             li = sc.listing(lang)
-            attrs = {"description": li["full"], "keywords": li["keywords"]}
+            attrs = {"description": apple_text(li["full"]), "keywords": li["keywords"]}
             if site:
                 attrs["supportUrl"] = site + "support.html"
             if LOCALE[lang] in vlocs:
@@ -230,6 +240,20 @@ class ASC:
         unanswered = sorted(k for k in known if k not in attrs and decl["attributes"].get(k) is None
                             and not k.endswith(("Override", "OverrideV2", "Url")))
         return unanswered, dropped
+
+    # ---------------------------------------------------------------- inceleme bilgileri
+    def review_details(self, app_id, first, last, phone):
+        """Sürümün inceleme bilgileri: hesap gerekmez, not CONSOLE_FORMS.md'den, e-posta oyunun genel adresi."""
+        ver = self.version(app_id)
+        attrs = {"contactFirstName": first, "contactLastName": last, "contactPhone": phone,
+                 "contactEmail": sc.CONTACT_EMAIL, "demoAccountRequired": False, "notes": sc.app_review_note()}
+        attrs = {k: v for k, v in attrs.items() if v is not None}
+        res = self.call("GET", "/v1/appStoreVersions/%s/appStoreReviewDetail" % ver["id"], ok=(200, 404))
+        if res.get("data"):
+            self.update("appStoreReviewDetails", res["data"]["id"], attrs)
+        else:
+            self.create("appStoreReviewDetails", attrs, {"appStoreVersion": ref("appStoreVersions", ver["id"])})
+        return sorted(k for k in ("contactFirstName", "contactLastName", "contactPhone") if k not in attrs)
 
     # ---------------------------------------------------------------- uygulama içi ürünler
     def products(self, app_id, family):
@@ -316,6 +340,7 @@ def dry_run(args, flags):
     for p in sc.products():
         print("  ürün %s (Non-Consumable): %s / %s, %s USD" % (p["id"], p["name"]["tr"], p["name"]["en"], p["usd"]))
     print("  inceleme görüntüsü: %s" % sc.review_screenshot())
+    print("İnceleme notu: %s" % sc.app_review_note())
     print("  Aile Paylaşımı: %s" % ("açık (geri alınamaz)" if "family-sharing" in flags else "kapalı"))
     if "key" not in args or "issuer" not in args:
         print("Yüklemek için --key=<AuthKey_XXXX.p8> ve --issuer=<Issuer ID> ver.")
@@ -355,6 +380,11 @@ def main():
             print("  Konsolda elle yanıtlanacak yeni sorular: %s" % ", ".join(left))
         if dropped:
             print("  Apple'ın artık sormadığı alanlar (yazılmadı; Kids bandı aradaysa konsoldan seç): %s" % ", ".join(dropped))
+    if "review" in flags:
+        missing = asc.review_details(app["id"], args.get("first"), args.get("last"), args.get("phone"))
+        print("İnceleme bilgileri yazıldı (not, %s)" % sc.CONTACT_EMAIL)
+        if missing:
+            print("  Göndermeden önce verilmesi gerekenler: %s" % ", ".join(missing))
     if "products" in flags:
         asc.products(app["id"], "family-sharing" in flags)
         print("Yedi ürün hazır. İlk sürümle birlikte incelemeye gönderilir (sürüm sayfasında ürünleri seç).")
