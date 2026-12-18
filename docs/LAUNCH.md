@@ -100,6 +100,7 @@ Durum (2026-12-18):
      - yaş derecelendirmesi.
 4. **Paid Apps sözleşmesi**, banka ve vergi formları. Bunlar olmadan uygulama içi ürün satılamaz.
 5. **App Privacy** (web arayüzünde): "Veri toplanmaz" (`docs/CONSOLE_FORMS.md` ✅).
+   - Derlemedeki gizlilik bildirimi (PrivacyInfo.xcprivacy) ve mağazadaki dil listesi (Türkçe, İngilizce) hazır ✅ (karar #78).
 6. **iOS derlemesi** için bir Mac gerekir.
    - Mac yoksa: GitHub Actions'ın macOS makinesi. Bunun için kodun özel bir GitHub deposuna gitmesi gerekir; ⏳ onayın.
    - Satın alma eklentisi kurulu ✅ (StoreKit 2, Godot 4.7 için hazır derlenmiş; karar #76). Mac yalnız son Xcode

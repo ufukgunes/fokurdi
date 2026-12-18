@@ -1431,6 +1431,16 @@ func test_version_in_sync() -> void:
 	check(ios != "", "iOS ön ayarı bulundu")
 	for key in ["privacy/camera_usage_description", "privacy/microphone_usage_description", "privacy/photolibrary_usage_description"]:
 		check(ios != "" and str(cfg.get_value(ios, key, "")).length() > 10, "iOS %s dolu" % key)
+	# App Store'daki "Diller" satırı paketin yerelleştirmelerinden okunur. Oyun metinleri kendi tablosundan geldiği için
+	# Godot yalnız en.lproj üretir; bu yüzden oyunun bütün dilleri Info.plist'e CFBundleLocalizations ile yazılır (karar #78).
+	var plist := str(cfg.get_value(ios, "application/additional_plist_content", "")) if ios != "" else ""
+	check(plist.contains("<key>CFBundleLocalizations</key>"), "iOS Info.plist'e dil listesi eklenir")
+	for l in GameData.strings.keys():
+		check(plist.contains("<string>%s</string>" % l), "iOS dil listesinde '%s' var" % l)
+	# Gizlilik bildirimi (PrivacyInfo.xcprivacy) yalnız Fokurdi'ye uyan gerekçeleri söyler: dosya zamanı yalnız uygulama
+	# klasöründe (C617.1), disk alanı yalnız yazmadan önce (E174.1). Godot'nun varsayılanı "kullanıcıya gösterme"yi de ekler.
+	check(ios != "" and cfg.get_value(ios, "privacy/file_timestamp_access_reasons", 3) == 2, "iOS dosya zamanı gerekçesi yalnız C617.1")
+	check(ios != "" and cfg.get_value(ios, "privacy/disk_space_access_reasons", 3) == 1, "iOS disk alanı gerekçesi yalnız E174.1")
 	# iOS satın alma eklentisi (karar #76): kurulu, adı arka uçla aynı, ön ayarda etkin. Kapalı kalırsa iOS'ta satın alma
 	# düğmeleri sessizce devre dışı kalır (yayın derlemesinde sahte mağaza yok).
 	var gdip := ConfigFile.new()

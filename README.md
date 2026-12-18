@@ -109,6 +109,10 @@ görünen ad "Fokurdi". Godot Info.plist'e kamera/mikrofon/fotoğraf açıklama 
 "kullanılmaz" cümleleri var (`test_version_in_sync` denetler). Satın alma eklentisi `ios/plugins/ios-in-app-purchase/`
 altında kurulu ve ön ayarda etkin (*Plugins > IOSInAppPurchase*); dışa aktarılan Xcode projesi eklentiyi, StoreKit'i ve
 Swift bağlayıcı bayraklarını içeriyor (Windows'ta denendi, 2026-12-18; karar #76).
+Oyun metinleri Godot çeviri kaynağı değil (kendi tablosu), bu yüzden Godot yalnız `en.lproj` üretir; App Store'un "Diller"
+satırı Türkçeyi de göstersin diye ön ayar Info.plist'e `CFBundleLocalizations = [tr, en]` ekler (*Application > Additional Plist
+Content*). Yeni dil eklenirse oraya da yazılmalı (`test_version_in_sync` denetler). Gizlilik bildiriminde dosya zamanı için
+yalnız C617.1, disk alanı için yalnız E174.1 seçili (karar #78).
 
 **Web (deneme)**: mağaza kurulmadan önce oyunu tanıdık ailelere bir bağlantıyla denetmek için (karar #58). Tarayıcıda, tablette de
 çalışır; ana ekrana eklenince tam ekran ve yatay açılır (PWA). Satın alma yoktur, satıştaki paketler açıktır (`playtest` özellik
