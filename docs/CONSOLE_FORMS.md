@@ -70,9 +70,12 @@ Kategori: **Oyun**. Beklenen sonuç: PEGI 3, ESRB Everyone, USK 0, IARC 3+.
 | Kategori | Birincil: Eğitim; **Kids → 6–8** (Apple tek yaş bandı seçtirir; karar #49) |
 | Uygulama gizliliği | **Veri toplanmıyor** ("Data Not Collected"). StoreKit satın almasını Apple yürütür; oyun bir şey göndermez. |
 | Gizlilik manifesti | `PrivacyInfo.xcprivacy` dışa aktarımda üretiliyor; izleme yok (iOS denemesinde doğrulandı) |
-| Yaş derecelendirmesi | Tüm içerik soruları "Yok"; uygulama içi satın alma: **Evet**; kısıtlamasız web erişimi: Hayır. Beklenen: 4+ |
+| Yaş derecelendirmesi | Tüm içerik soruları "Yok"; uygulama içi satın alma: **Evet**; kısıtlamasız web erişimi: Hayır; 2026'da eklenen sosyal medya, konum paylaşımı, flört soruları: Hayır. Sonuç: 4+ (Brezilya L, Kore ALL, Vietnam 00+) |
+| İçerik hakları | Üçüncü taraf içerik var ve haklar tamam (OFL yazı tipleri, Noto emoji) |
+| Ülkeler | Çin hariç hepsi (174) |
 | Made for Kids | Evet. Dış bağlantı yok; satın alma ve gizlilik bağlantısı ebeveyn kapısının arkasında. |
 | İhracat uyumluluğu (şifreleme) | Muaf: oyun kendisi şifreleme kullanmaz; yalnız Apple'ın StoreKit'i. `ITSAppUsesNonExemptEncryption = false` Godot şablonuyla Info.plist’e zaten giriyor (2026-12-16 iOS dışa aktarımında görüldü); yükleme sonrası soru gelirse "Hayır, muaf" deyin. |
+| İnceleme bilgileri | Hesap gerekmez; e-posta guneslabs.dev@gmail.com; ad ve telefon yalnız `store_appstore.py --review` komut satırından (depoda durmaz) |
 | İnceleme notu | *"No account needed. Parent area (purchases, settings, privacy policy): press and hold the lock button for 2 seconds, then answer the addition question written in words. Packs can be tested with sandbox accounts."* |
 
 ## Uygulama içi ürünler (iki konsolda aynı)

@@ -2,9 +2,11 @@
 
 Durum (2026-12-18):
 - Oyun, içerik, mağaza metinleri ve görselleri hazır.
-- İmzalı Android paketi ve yükleme betikleri hazır.
-- Kalan işlerin hemen hepsi mağaza hesabına giriş, ödeme ya da kimlik istiyor. Bunlar yalnız senin yapabileceğin
-  adımlar; her birinin ardından ne yapacağımı da yazdım.
+- **Google Play:** uygulama kaydı, mağaza sayfası, ürünler ve bütün formlar tamam. Kapalı test (Alpha) sürümü
+  incelemeye gönderildi.
+- **App Store:** uygulama kaydı, mağaza sayfası, ürünler, yaş derecelendirmesi, gizlilik, fiyat ve ülkeler tamam.
+  Eksikler: derleme (TestFlight), inceleme iletişim telefonu, AB tüccar beyanı.
+- Kalan adımların çoğu senin hesabın, ödemen ya da kimliğinle ilgili (🔑). Her birinin ardından ne yapacağım yazılı.
 
 İşaretler:
 - ✅ hazır
@@ -44,81 +46,73 @@ Durum (2026-12-18):
   inceleme notu).
 - **Gizlilik ve destek sayfaları:** `python tools/make_site.py --email=<adres> --date=<YYYY-AA-GG>` →
   `build/site/`.
-  - Statik sayfalar, TR + EN, dış kaynak yüklemez; barındırma yeri bekliyor.
+  - Statik sayfalar, TR + EN, dış kaynak yüklemez. Yayında: https://ufukgunes.github.io/fokurdi-site/
 - **Yükleme betikleri:** `tools/store_play.py` (Play) ve `tools/store_appstore.py` (App Store Connect).
   - Mağaza metinleri, görseller, ürünler; Play'e AAB, Apple'a yaş derecelendirmesi ve kategori.
   - `--dry-run` ile ağa çıkmadan ne yapacaklarını gösterirler.
-  - Mağazaya henüz bağlanmadılar: ilk gerçek çalıştırmada küçük düzeltmeler çıkabilir, onları ben yaparım.
+  - İki mağazada da gerçek hesapla çalıştırıldı (2026-12-18).
 
-## 2. Google Play 🔑
+## 2. Google Play
 
-1. **Geliştirici hesabı:** bir kerelik ücret ve kimlik doğrulama.
-   - Kişisel hesap 13 Kasım 2023'ten sonra açıldıysa üretimden önce **kapalı test** şartı var.
-   - Bilinen kural: en az 12 test kullanıcısı, 14 gün. Güncel kuralı konsolda kontrol et.
-   - Kuruluş hesabı bu şarttan muaf, ama D-U-N-S numarası ister.
-2. **Uygulamayı oluştur** (API ile açılamıyor):
-   - ad "Fokurdi", varsayılan dil Türkçe;
-   - Oyun, Ücretsiz.
-3. **İlk AAB'yi konsoldan elle yükle:**
-   - *Test > Dahili test > Yeni sürüm*, dosya `build/android/fokurdi.aab`.
-   - Play App Signing'i kabul et.
-   - Paket adı (`com.guneslabs.fokurdi`) ilk yüklemeyle uygulamaya bağlanır; API ancak ondan sonra çalışır.
-4. **Hizmet hesabı:**
-   - Google Cloud'da bir hizmet hesabı aç, JSON anahtarını indir.
-   - Play Console > *Kullanıcılar ve izinler*'de bu hesabı davet et. Uygulama için şu izinleri ver: sürümler, mağaza
-     girişi, uygulama içi ürünler.
-   - JSON dosyasını `%USERPROFILE%\Tools\` altına koy, bana adını söyle.
-   - 🔁 Ben yüklerim:
-     - mağaza metinleri ve görseller (TR + EN);
-     - yedi ürün (ad, açıklama, fiyat; Türkiye'de mağazanın yerel kademesi);
-     - dahili test sürümü.
-5. **Konsol formları** (API'de yok, web arayüzünde doldurulur). Yanıtlar `docs/CONSOLE_FORMS.md`'de ✅:
-   - Veri güvenliği;
-   - İçerik derecelendirmesi (IARC);
-   - Hedef kitle ve içerik: Aileler programı, "5 ve altı" + "6–8" (karar #49);
-   - Reklam beyanı (yok) ve Uygulama erişimi.
-6. **Ödeme profili:** satış için gerekli.
-7. **Test kullanıcıları:**
-   - Satın almayı denemek için lisans test kullanıcısı olarak kendi Google hesabın.
-   - Kapalı test için 12 kişi. 7. bölümdeki ailelerle birleştirmek zamanı kısaltır.
-8. **Üretime başvuru:** kapalı test şartı dolunca. 🔁 Sürüm notları ve sürüm kodu bende.
+Yapılanlar ✅:
+- **Kayıt:** "Fokurdi: Karıştır ve Keşfet", Oyun > Eğitici, ücretsiz, varsayılan dil Türkçe.
+- **Yükleme:** hizmet hesabı `%USERPROFILE%\Tools\fokurdi-play-service-account.json`. Mağaza metinleri ve
+  görseller (TR + EN) ile yedi ürün `tools/store_play.py` ile yüklendi.
+- **Formlar:**
+  - Uygulama erişimi: inceleme ekibi için promosyon kodu (Sonsuz Kazan). Kodlar
+    `%USERPROFILE%\Tools\fokurdi-play-review-promo-codes.csv`, 2027-12-17'ye kadar geçerli.
+  - İçerik derecelendirmesi: PEGI 3, ESRB Everyone, USK 0, IARC 3+. Brezilya (ClassInd) yalnız uygulama içi satın
+    alma yüzünden 14+ verdi; bırakıldı (karar #79).
+  - Hedef kitle "5 ve altı" + "6–8", Öğretmen Onaylı başvurusu açık.
+  - Veri güvenliği: veri toplanmıyor. Reklam kimliği, devlet, finans ve sağlık: yok. Tüccar: evet.
+- **Dahili test:** liste "Fokurdi geliştirici" (genel adres).
+- **Kapalı test (Alpha):** 178 ülke. Sürüm 1 (1.0.0) **incelemeye gönderildi** (2026-12-18; en çok 7 gün).
+- Play "Google Play Games on PC" form faktörünü kendisi açtı; açık bırakıldı.
 
-## 3. Apple 🔑
+Kalanlar:
+1. 🔑 **Kapalı test için 12 kişi:** e-posta adreslerini ver, listeye ben eklerim 🔁. 14 gün dolunca üretime
+   başvuru 🔁.
+2. 🔁 Üretim sürümüyle birlikte mağaza metnini tazelerim: açıklamadaki satır kaydırmaları artık birleşiyor
+   (inceleme sürerken değiştirmiyorum).
+3. 🔑 Satın alma denemesi: 5. bölüm.
 
-1. **Apple Developer Program:** yıllık ücretli.
-2. **Uygulama kaydı** App Store Connect'te (API ile açılamıyor):
-   - Bundle ID `com.guneslabs.fokurdi`;
-   - birincil dil Türkçe;
-   - SKU `fokurdi`.
-3. **API anahtarı:**
-   - Bilgisayardaki App Store Connect anahtarı (`.p8`) öteki projenin; iznin olmadan kullanmıyorum.
-   - Ekip anahtarıysa bu uygulamaya da erişir: izin ver ve **Issuer ID**'yi söyle. Ya da App Manager rolüyle yeni bir
-     anahtar aç.
-   - 🔁 Ben yaparım:
-     - yedi uygulama içi ürün (ad, açıklama, fiyat, inceleme görüntüsü);
-     - mağaza metinleri ve ekran görüntüleri;
-     - yaş derecelendirmesi.
-4. **Paid Apps sözleşmesi**, banka ve vergi formları. Bunlar olmadan uygulama içi ürün satılamaz.
-5. **App Privacy** (web arayüzünde): "Veri toplanmaz" (`docs/CONSOLE_FORMS.md` ✅).
-   - Derlemedeki gizlilik bildirimi (PrivacyInfo.xcprivacy) ve mağazadaki dil listesi (Türkçe, İngilizce) hazır ✅ (karar #78).
-6. **iOS derlemesi** için bir Mac gerekir.
-   - Mac yoksa: GitHub Actions'ın macOS makinesi. Bunun için kodun özel bir GitHub deposuna gitmesi gerekir; ⏳ onayın.
-   - Satın alma eklentisi kurulu ✅ (StoreKit 2, Godot 4.7 için hazır derlenmiş; karar #76). Mac yalnız son Xcode
-     derlemesi ve imza için gerekiyor.
-   - 🔁 Ben yaparım:
-     - derleme ve TestFlight;
-     - Team ID derleme sırasında verilir, depoya girmez.
-7. **İnceleme:** not `docs/CONSOLE_FORMS.md`'de ✅. Kids kategorisi incelemesi daha sıkıdır.
-   - Ebeveyn kapısı, dış bağlantı yokluğu ve veri toplamama hazır ✅.
+## 3. Apple
 
-## 4. İki mağazada da sorulanlar ⏳
+Yapılanlar ✅:
+- **Sözleşmeler:** Paid Apps, banka hesabı, vergi formları etkin.
+- **Kayıt:** Bundle ID `com.guneslabs.fokurdi` (In-App Purchase açık), uygulama kaydı, SKU `fokurdi`, birincil dil
+  Türkçe.
+- **API anahtarı:** "Fokurdi CI", Admin rolü (bulut dağıtım sertifikası için gerekli), dosya
+  `%USERPROFILE%\Tools\AuthKey_<Key ID>.p8`. Issuer ID ve Team ID depoda değil.
+- **`tools/store_appstore.py` ile:**
+  - mağaza metinleri (TR + EN; açıklamadaki emojiler Apple için atılır), gizlilik ve destek adresleri;
+  - 36 ekran görüntüsü;
+  - yaş derecelendirmesi: 4+, Kids 6–8;
+  - yedi ürün (Non-Consumable; 1,99 / Sonsuz Kazan 7,99 USD).
+- **Web arayüzünde:**
+  - App Privacy: "Data Not Collected", yayımlandı;
+  - fiyat 0 USD;
+  - 174 ülke: Çin hariç (ICP kaydı ve ek beyanlar istiyor; karar #79);
+  - içerik hakları: açık lisanslı üçüncü taraf içerik var, haklar tamam (yazı tipleri, emoji).
+- **iOS derleme iş akışı:** `.github/workflows/ios.yml` (özel depo, macOS makinesi).
+  - Godot 4.7.2 + iOS şablonu, Xcode arşivi, bulut imzası, TestFlight'a yükleme.
+  - Gizli değerler depo ayarlarında: `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`.
 
-- **İletişim e-postası:** gizlilik politikasına ve iki mağaza kaydına girer.
-  - Kişisel adresin yerine ayrı bir adres öneririm.
-  - Gelince sayfaları üretirim 🔁.
-- **Gizlilik ve destek sayfalarının adresi:** kalıcı olmalı, iki mağaza kaydına girer.
-  - Seçenekler: GitHub Pages (onayınla ben kurarım 🔁) ya da kendi alan adın.
-- **AB tüccar beyanı (DSA):** iki mağaza da soruyor. Tüccar isen adresin ve telefonun mağazada herkese açık görünür.
+Kalanlar:
+1. 🔑 **GitHub faturası:** iş başlamadı. GitHub "hesap ödemesi başarısız ya da harcama sınırı yükseltilmeli"
+   diyor. Özel depoda macOS dakikası ücretli (ücretsiz kotanın 10 katı sayılır). Ödeme yöntemini ya da Actions
+   harcama sınırını düzelt; sonra 🔁 derleme, TestFlight, gerekirse iş akışı düzeltmeleri.
+2. 🔑 **İnceleme iletişim telefonu:** Apple zorunlu tutuyor, yalnız inceleme ekibi görür. Telefon gelince 🔁
+   `store_appstore.py --review --first=… --last=… --phone=+90…` (not ve e-posta hazır).
+3. 🔑 **AB tüccar beyanı (DSA):** Business sayfasında "Complete Compliance Requirements". Uygulama içi satış olduğu
+   için tüccar sayılırsın. Apple adres, telefon ve e-postanı doğrulayıp AB mağazalarında herkese açık gösterir.
+   Beyan yoksa uygulama AB'de satışa çıkmaz.
+4. 🔁 Derleme gelince: sürüm sayfasında derlemeyi ve yedi ürünü seçip incelemeye gönderirim.
+
+## 4. Açık kalan kararlar ⏳
+
+- **İletişim adresi:** guneslabs.dev@gmail.com ✅. Site: https://ufukgunes.github.io/fokurdi-site/ ✅
+  (gizlilik + destek, TR + EN).
 - **Vergi:** Türkiye'de mobil uygulama geliştiricileri için GVK 20/B istisnası var (özel banka hesabı, stopaj).
   Koşulları bir mali müşavirle kontrol et.
 - **Alan adı:** fokurdi.com ya da fokurdi.app (spec §16).
@@ -162,6 +156,7 @@ Durum (2026-12-18):
 python tools/store_content.py                                            # mağaza metni ve görsellerinin denetimi
 python tools/store_play.py --dry-run --listing --images --products       # Play'e yüklenecekleri göster (--key=<json> ile yükler)
 python tools/store_appstore.py --dry-run                                 # App Store'a yüklenecekleri göster (--key=<p8> --issuer=<id>)
+gh workflow run ios.yml                                                  # iOS derlemesi ve TestFlight (GitHub Actions)
 python tools/make_site.py --email=<adres> --date=<YYYY-AA-GG>           # gizlilik ve destek sayfaları (build/site/)
 godot --headless --path . res://tools/AssetList.tscn                     # varlık ve kayıt listeleri
 godot --path . res://tools/Screenshots.tscn -- --out=build/store/raw     # ekran görüntüleri (--size, --lang)
