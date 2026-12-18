@@ -2,8 +2,8 @@
 
 Durum (2026-12-18):
 - Oyun, içerik, mağaza metinleri ve görselleri hazır.
-- **Google Play:** uygulama kaydı, mağaza sayfası, ürünler ve bütün formlar tamam. Kapalı test (Alpha) sürümü
-  incelemeye gönderildi.
+- **Google Play:** uygulama kaydı, mağaza sayfası, ürünler ve bütün formlar tamam. Kapalı test (Alpha) incelemeden
+  geçti ve yayında (2026-12-18). Eksik: kapalı test için 12 kişi.
 - **App Store:** uygulama kaydı, mağaza sayfası, ürünler, yaş derecelendirmesi, gizlilik, fiyat ve ülkeler tamam.
   Eksikler: derleme (TestFlight), inceleme iletişim telefonu, AB tüccar beyanı.
 - Kalan adımların çoğu senin hesabın, ödemen ya da kimliğinle ilgili (🔑). Her birinin ardından ne yapacağım yazılı.
@@ -66,15 +66,15 @@ Yapılanlar ✅:
   - Hedef kitle "5 ve altı" + "6–8", Öğretmen Onaylı başvurusu açık.
   - Veri güvenliği: veri toplanmıyor. Reklam kimliği, devlet, finans ve sağlık: yok. Tüccar: evet.
 - **Dahili test:** liste "Fokurdi geliştirici" (genel adres).
-- **Kapalı test (Alpha):** 178 ülke. Sürüm 1 (1.0.0) **incelemeye gönderildi** (2026-12-18; en çok 7 gün).
+- **Kapalı test (Alpha):** 178 ülke. Sürüm 1 (1.0.0) incelemeden geçti, **yayında** (2026-12-18).
 - Play "Google Play Games on PC" form faktörünü kendisi açtı; açık bırakıldı.
 
 Kalanlar:
 1. 🔑 **Kapalı test için 12 kişi:** e-posta adreslerini ver, listeye ben eklerim 🔁. 14 gün dolunca üretime
    başvuru 🔁.
-2. 🔁 Üretim sürümüyle birlikte mağaza metnini tazelerim: açıklamadaki satır kaydırmaları artık birleşiyor
-   (inceleme sürerken değiştirmiyorum).
-3. 🔑 Satın alma denemesi: 5. bölüm.
+2. 🔑 Satın alma denemesi: 5. bölüm.
+
+Not: açıklamadaki satır kaydırmalarını birleştiren metin 2026-12-18'de yeniden yüklendi (kısa inceleme).
 
 ## 3. Apple
 
