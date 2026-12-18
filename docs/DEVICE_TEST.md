@@ -14,12 +14,16 @@ Her yayın adayında en az **bir Android telefon (çentikli)**, **bir Android ta
 - Android yedeğinden geri yükleme (yerel yedek taşıyıcısı; sil ve kur → keşifler, ipuçları ve dil geri gelir, karar #51);
 - Android maymun testi (`adb shell monkey`, 4000 dokunuş ve sürükleme): çökme ve donma yok;
 - izinler (`AD_ID` yok), hedef SDK 36, arm64 kütüphaneleri 16 KB sayfa hizalı.
+- tablet profili (2026-12-18; Pixel Tablet, 2560×1600, 16:10): laboratuvar düzeni, dokunarak ve sürükleyerek karıştırma,
+  kitap, ebeveyn kilidi ve tuş takımı, Ebeveyn Alanı'nda parmakla kaydırma, harita, gardırop.
 
 Burada bulunup düzeltilenler, düzeltmeden sonra yeniden denendi:
 - **Parmakla kaydırma (karar #74):** kitap ve Ebeveyn Alanı kartların ve düğmelerin üstünden kayar; düğmeden başlayan kaydırma
   düğmeye basmaz, dokunuş basar; lisans metni iki yöne kayar, seçilmez.
 - **Çentik (karar #75):** Pixel 7'nin kamera deliği ve "tall" çentik taklidiyle iki yatay yönde denendi. Telefon ters
   çevrilince boşluk öbür kenara geçer, kilit düğmesi deliğin altında kalmaz.
+- **Bellek (karar #77):** tablette bellek birkaç ekrandan sonra ~335 MB'ta duruyordu (emoji yazı tipinin önbellekleri).
+  Düzeltmeden sonra aynı adımlarda ~163 MB, harita ve gardırop da açılınca ~171 MB; artık büyümüyor.
 
 Aşağıdaki maddeler yine gerçek cihazda geçilmeli. Emülatör satın almayı, titreşimi ve sesi denetleyemez; çentik taklidi de
 gerçek telefonun yerini tutmaz.
@@ -112,6 +116,9 @@ gerçek telefonun yerini tutmaz.
 - [ ] Tatlı Mutfağı (fırın buharı), Kış (yağan kar) ve Sihirli Orman (ateş böcekleri) arka planları da akıcı.
 - [ ] Kaydırma ve sürükleme 60 karede akıcı (karar #55); 90/120 Hz ekranlı bir cihazda da bakın. Uzun oyunda cihaz ısınmıyor; 30 dakikada pil düşüşünü not edin.
 - [ ] Eski bir tablette (OpenGL ES 3, Android 8–10) görüntü bozulması yok, açılış makul sürede.
+- [ ] **Bellek (karar #77):** 2–3 GB RAM'li ucuz bir tablette 10 dakika oynayın (kitap, harita, gardırop, Ebeveyn Alanı arasında
+      gidip gelin), sonra başka bir uygulamaya geçip dönün: oyun baştan açılmıyor. Bilgisayara bağlıyken
+      `adb shell dumpsys meminfo com.guneslabs.fokurdi` → *TOTAL PSS* sürekli büyümüyor (2560×1600 tablet emülatöründe ~170 MB).
 - [ ] iOS: açılış ve görüntü normal (OpenGL ES ile çalışır, karar #55). Sorun olursa `project.godot` içinde `renderer/rendering_method.mobile="mobile"` yapıp Metal’e dönün.
 - [ ] Ses seviyeleri: müzik, efektlerin ve seslendirmenin altında kalıyor.
 - [ ] **Gerçek varlıklar geldikten sonra:** gerçek müzik dosyasıyla laboratuvarda 2–3 dakika bekleyin: parça bitince baştan

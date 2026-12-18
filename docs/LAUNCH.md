@@ -30,12 +30,12 @@ Durum (2026-12-18):
   - Play'in güncel şartları: hedef SDK 36, arm64 kütüphaneleri 16 KB sayfa hizalı.
   - Android 16 uyumlu: geri hareketi Godot'nun `OnBackPressedCallback`'iyle gelir. Büyük ekranda yön kilidi korunur,
     çünkü uygulama oyun kategorisinde.
-- **Emülatör denemesi** (Android 15, x86_64, imzalı release; ayrıntı `docs/DEVICE_TEST.md` başında):
+- **Emülatör denemesi** (Android 15, x86_64, imzalı release; telefon ve tablet profili; ayrıntı `docs/DEVICE_TEST.md` başında):
   - açılış, laboratuvar, karıştırma, uzun süre müzik, ebeveyn kilidi, Ebeveyn Alanı, lisanslar, geri tuşu, kayıt;
   - Türkçe ilk açılış, arka plana gidip dönme, yedekten geri yükleme, Android maymun testi (4000 olay);
   - mağazasız cihazda satın alma: anlaşılır hata yazısı, çökme yok;
-  - üç hata bulundu ve düzeltildi: müzik döngüsünde çökme (karar #73), parmakla kaydırma (karar #74), telefon ters
-    çevrilince çentik boşluğu (karar #75).
+  - dört sorun bulundu ve düzeltildi: müzik döngüsünde çökme (karar #73), parmakla kaydırma (karar #74), telefon ters
+    çevrilince çentik boşluğu (karar #75), tablette emoji önbelleklerinin belleği iki katına çıkarması (karar #77).
 - **Mağaza metinleri ve görselleri:**
   - `docs/STORE_LISTING.md` (TR + EN);
   - ekran görüntüsü takımları `build/store/`, öne çıkan görseller `docs/store/`;

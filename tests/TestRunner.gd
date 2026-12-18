@@ -900,14 +900,20 @@ func test_icon_silhouette() -> void:
 
 
 func test_emoji_warmer() -> void:
-	# Isıtılan boyutlar raf ve kitap simgelerinin gerçekte çizdiği boyutlarla aynı olmalı.
-	var shelf_fs := int(Shelf.SLOT * ItemIcon.EMOJI_SCALE)
-	var book_fs := int(104 * ItemIcon.EMOJI_SCALE)
-	check(EmojiWarmer.sizes().has(shelf_fs) and EmojiWarmer.sizes().has(book_fs), "ısıtıcı raf ve kitap boyutlarını kapsar")
-	var src := FileAccess.get_file_as_string("res://scripts/ui/BookScreen.gd")
-	check(src.contains("ItemIcon.make(id, 104"), "kitap simge boyutu 104 (ısıtıcıyla eşleşmeli)")
+	# Emoji yazı tipi sabit boylu: her punto tek önbelleği paylaşır, ısıtıcı her emojiyi bir kez çizer (karar #77).
+	var f := UI.emoji_font() as FontFile
+	check(f != null and f.fixed_size == UI.EMOJI_STRIKE_PX and f.fixed_size_scale_mode == TextServer.FIXED_SIZE_SCALE_ENABLED,
+			"emoji yazı tipi sabit boylu ve ölçeklenir")
 	var jobs := EmojiWarmer.build_jobs(["water", "water", "fire"])
-	check(jobs.size() == 2 * EmojiWarmer.sizes().size(), "aynı emoji iki kez ısıtılmaz")
+	check(jobs.size() == 2, "aynı emoji iki kez ısıtılmaz")
+	# Yalnız ücretsiz ve sahip olunan laboratuvarların öğeleri ısıtılır
+	var saved: Array = SaveManager.device.owned_packs_cache.duplicate()
+	SaveManager.device.owned_packs_cache = []
+	var ids := EmojiWarmer.owned_item_ids()
+	check(ids.has("water") and not ids.any(func(id): return GameData.items[id].pack == "space"), "alınmamış paketin emojileri ısıtılmaz")
+	SaveManager.device.owned_packs_cache = ["pack_all"]
+	check(EmojiWarmer.owned_item_ids().size() == GameData.item_ids.size(), "Sonsuz Kazan'la bütün emojiler ısıtılır")
+	SaveManager.device.owned_packs_cache = saved
 
 
 func _files_with_ext(dir: String, ext: String) -> Array[String]:

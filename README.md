@@ -17,6 +17,7 @@ godot --headless --path . res://tests/MonkeyTest.tscn -- --seconds=60 --seed=7  
 godot --path . res://tools/Screenshots.tscn -- [--size=1024x768] --out=C:/klasor [--lang=en]   # tüm ekranların görüntüsü
 godot --headless --path . res://tools/AssetList.tscn     # docs/ASSET_LIST.md + seslendirme metinleri (docs/voice_*.tsv)
 godot --path . res://tools/Perf.tscn                     # ekran kurulum süreleri (değişiklik öncesi/sonrası karşılaştırma)
+godot --headless --path . res://tools/MemProbe.tscn -- [--size=2560x1600 --no-warmer --all]   # ekran ekran bellek ve yazı tipi önbellekleri (karar #77)
 godot --headless --path . res://tools/Balance.tscn [-- --pack=space --focus --shelf=10]  # tempo eğrisi: keşif başına deneme sayısı (--shelf: yalnız rafın ilk N öğesi)
 godot --headless --path . -s res://tools/MakeIcons.gd   # art/icon/icon_square.svg -> alfasız iOS simgesi PNG (simge değişince)
 python tools/make_store_art.py [--raw=<Screenshots çıktısı> --out=<klasör> --lang=en]   # Play öne çıkan görseli (docs/store/) ya da yazılı/rozetli mağaza görüntüleri (bkz. docs/STORE_LISTING.md)
@@ -55,7 +56,7 @@ scripts/core/         Saf oyun mantığı — UI'sız test edilebilir
 scripts/ui/           Ekranlar ve bileşenler (Main yönlendirici, LabScreen, Fokurdi, Shelf, ...)
 scenes/Main.tscn      Giriş sahnesi
 tests/                TestRunner (birim), FlowTest (uçtan uca)
-tools/                Screenshots, AssetList, Balance, Perf, validate_content (editör aracı); yayın betikleri:
+tools/                Screenshots, AssetList, Balance, Perf, MemProbe, validate_content (editör aracı); yayın betikleri:
                       release_android.ps1, make_store_art.py, make_site.py, store_content.py, store_play.py, store_appstore.py
 art/, audio/          Son varlıklar buraya (aşağıya bak)
 ```

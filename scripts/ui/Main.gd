@@ -14,6 +14,8 @@ var _locked_hint_shown := {}
 var _last_lab_profile := ""
 ## Ekran katmanına son uygulanan güvenli alan boşlukları (değişmedikçe yeniden uygulanmaz).
 var _safe_applied := {}
+## Açılışta ve her satın almadan sonra çalışır, işi bitince kendini siler.
+var emoji_warmer: EmojiWarmer
 
 
 func _ready() -> void:
@@ -23,9 +25,7 @@ func _ready() -> void:
 	background.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	# İlk kitap/raf açılışında takılma olmasın: emojileri arka planda önbelleğe al.
-	var warmer := EmojiWarmer.new()
-	warmer.start(GameData.item_ids)
-	add_child(warmer)
+	warm_emojis()
 	screen_layer = Control.new()
 	screen_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	screen_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -179,8 +179,19 @@ func _on_purchase_completed(product_id: String) -> void:
 	for h in GameData.wardrobe:
 		if h.pack != "" and Store.is_pack_owned(h.pack):
 			SaveManager.give_hat(h.id)
+	# Yeni laboratuvarın emojileri de önbelleğe alınsın (ilk kitap açılışı takılmasın).
+	warm_emojis()
 	if current and current.has_method("on_purchase"):
 		current.call("on_purchase", product_id)
+
+
+## Ücretsiz ve sahip olunan laboratuvarların emojilerini arka planda çizer (EmojiWarmer). Isıtıcı hâlâ
+## çalışıyorsa yalnız listesi yenilenir; önbellekte olan emojiyi yeniden çizmek ucuzdur.
+func warm_emojis() -> void:
+	if not is_instance_valid(emoji_warmer) or emoji_warmer.is_queued_for_deletion():
+		emoji_warmer = EmojiWarmer.new()
+		add_child(emoji_warmer)
+	emoji_warmer.start(EmojiWarmer.owned_item_ids())
 
 
 func _notification(what: int) -> void:

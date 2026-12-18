@@ -1,30 +1,34 @@
 class_name EmojiWarmer
 extends Control
 ## Emoji gliflerini açılışta, görünmez biçimde, kare başına birkaç tane çizerek yazı tipi önbelleğine alır.
-## İlk kitap/raf açılışındaki takılmayı önler (tools/Perf.tscn: soğuk kitap ~3 kat yavaş).
-## Kendi işi bitince silinir.
+## İlk raf/kitap açılışındaki takılmayı önler (tools/Perf.tscn, bütün öğeler açıkken: ilk laboratuvar 573 ms yerine
+## 251 ms, en uzun kare 177 ms yerine 18 ms). Emoji yazı tipi sabit boylu olduğu için (UI.emoji_font, karar #77) bütün puntolar tek
+## önbelleği paylaşır: her emoji bir kez çizilir. Kendi işi bitince silinir.
 
 const PER_FRAME := 12
 
 var _jobs: Array = []   # [metin, punto]
 
 
-## Raf ve kitapta kullanılan boyutlar (ItemIcon.EMOJI_SCALE ile aynı hesap).
-static func sizes() -> Array[int]:
-	return [int(Shelf.SLOT * ItemIcon.EMOJI_SCALE), int(104 * ItemIcon.EMOJI_SCALE)]
+## Çizim boyu: önbellek boydan bağımsız, rafın boyu kullanılır.
+const SIZE := 58
+
+
+## Isıtılacak öğeler: ücretsiz ve sahip olunan laboratuvarlarınki. Açılmamış laboratuvarın emojileri (her biri
+## ~70 KB bellek) ancak o laboratuvar görülünce çizilir.
+static func owned_item_ids() -> Array:
+	return GameData.item_ids.filter(func(id): return Store.is_pack_owned(GameData.items[id].pack))
 
 
 static func build_jobs(ids: Array) -> Array:
 	var out: Array = []
 	var seen := {}
-	for fs in sizes():
-		for id in ids:
-			var icon := GameData.icon(String(id))
-			var key := "%s@%d" % [icon, fs]
-			if seen.has(key):
-				continue
-			seen[key] = true
-			out.append([icon, fs])
+	for id in ids:
+		var icon := GameData.icon(String(id))
+		if seen.has(icon):
+			continue
+		seen[icon] = true
+		out.append([icon, SIZE])
 	return out
 
 

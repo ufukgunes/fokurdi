@@ -61,13 +61,23 @@ static func make_theme() -> Theme:
 
 
 const EMOJI_FONT_PATH := "res://art/fonts/emoji.ttf"
+## Noto Color Emoji bir bitmap yazı tipi (CBDT, tek boy: 109 piksel, 136×128 renkli görüntüler).
+const EMOJI_STRIKE_PX := 109
 
 
 ## art/fonts/emoji.ttf varsa (ör. Noto Color Emoji, OFL lisanslı) onu döndürür; yoksa null (sistem emojisi).
+## Sabit boy (karar #77): Godot bitmap yazı tipinde her punto ve her ekran büyütmesi için ayrı önbellek açar ve her
+## birine aynı tam boy görüntüleri koyar (yalnız çizerken küçültür). 2560x1600 ekranda bu 470 MB'a varıyordu. Sabit
+## boyda bütün puntolar tek önbelleği paylaşır, görüntü yine çizerken ölçeklenir: görünüm aynı, önbellek ~25 MB
+## (bütün laboratuvarlar alınmışsa ~65 MB; ölçüm: tools/MemProbe.tscn).
 static func emoji_font() -> Font:
-	if ResourceLoader.exists(EMOJI_FONT_PATH):
-		return load(EMOJI_FONT_PATH) as Font
-	return null
+	if not ResourceLoader.exists(EMOJI_FONT_PATH):
+		return null
+	var f := load(EMOJI_FONT_PATH) as FontFile
+	if f and f.fixed_size == 0:
+		f.fixed_size = EMOJI_STRIKE_PX
+		f.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_ENABLED
+	return f
 
 
 static func box(bg: Color, radius: int = 20, border: int = 0, border_color: Color = Color.TRANSPARENT) -> StyleBoxFlat:

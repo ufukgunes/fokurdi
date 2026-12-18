@@ -264,10 +264,17 @@ func run() -> void:
 	check(not lab().busy, "kilitli tariften sonra kazan yeniden kullanılabilir")
 	await close_overlays()
 
-	# Satın alma (mock) -> teleskop açılır
+	# Satın alma (mock) -> teleskop açılır; yeni laboratuvarın emojileri arka planda önbelleğe alınır (karar #77)
+	var warm_jobs: Array = []
+	var on_bought := func(_id): warm_jobs.append(main.emoji_warmer.remaining() if is_instance_valid(main.emoji_warmer) else 0)
+	Store.purchase_completed.connect(on_bought)
 	Store.purchase("pack_space")
 	await wait(0.4)
+	Store.purchase_completed.disconnect(on_bought)
 	check(Store.is_pack_owned("space"), "mock satın alma uzay paketini açtı")
+	var space_jobs := EmojiWarmer.build_jobs(EmojiWarmer.owned_item_ids()).size()
+	check(warm_jobs == [space_jobs] and space_jobs > EmojiWarmer.build_jobs(GameData.items_in_pack("home")).size(),
+			"satın almadan sonra uzay emojileri de ısıtılır (%s / %d)" % [warm_jobs, space_jobs])
 	check(SaveManager.owns_hat("hat_ufo"), "paket kostümü açıldı")
 	await mix("glass", "star")
 	check(SaveManager.is_known("telescope"), "satın almadan sonra teleskop keşfedildi")
