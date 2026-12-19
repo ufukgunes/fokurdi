@@ -1,11 +1,11 @@
 # Yayın yol haritası
 
-Durum (2026-12-18):
+Durum (2026-12-19):
 - Oyun, içerik, mağaza metinleri ve görselleri hazır.
 - **Google Play:** uygulama kaydı, mağaza sayfası, ürünler ve bütün formlar tamam. Kapalı test (Alpha) incelemeden
   geçti ve yayında (2026-12-18). Eksik: kapalı test için 12 kişi.
 - **App Store:** uygulama kaydı, mağaza sayfası, ürünler, yaş derecelendirmesi, gizlilik, fiyat ve ülkeler tamam.
-  Eksikler: derleme (TestFlight), AB tüccar beyanı.
+  Derleme 3 TestFlight'ta. Eksikler: ürünlerin sürüme eklenip incelemeye gönderilmesi, AB tüccar beyanı.
 - Kalan adımların çoğu senin hesabın, ödemen ya da kimliğinle ilgili (🔑). Her birinin ardından ne yapacağım yazılı.
 
 İşaretler:
@@ -94,20 +94,24 @@ Yapılanlar ✅:
   - fiyat 0 USD;
   - 174 ülke: Çin hariç (ICP kaydı ve ek beyanlar istiyor; karar #79);
   - içerik hakları: açık lisanslı üçüncü taraf içerik var, haklar tamam (yazı tipleri, emoji).
-- **iOS derleme iş akışı:** `.github/workflows/ios.yml` (özel depo, macOS makinesi).
-  - Godot 4.7.2 + iOS şablonu, Xcode arşivi, bulut imzası, TestFlight'a yükleme.
+- **iOS derleme iş akışı:** `.github/workflows/ios.yml` (depo 2026-12-19'dan beri açık, macOS dakikaları ücretsiz; karar #80).
+  - Godot 4.7.2 + iOS şablonu, imzasız Xcode arşivi, dışa aktarımda bulut imzası, TestFlight'a yükleme.
+  - Derleme numarası iş akışının çalışma sayısı. Derleme 3 yüklendi ve işlendi (VALID, şifreleme muaf).
+  - Yeni derleme: `gh workflow run ios.yml -R ufukgunes/fokurdi -f upload=true`.
   - Gizli değerler depo ayarlarında: `ASC_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`.
 
 Kalanlar:
-1. 🔑 **GitHub faturası:** iş başlamadı. GitHub "hesap ödemesi başarısız ya da harcama sınırı yükseltilmeli"
-   diyor. Özel depoda macOS dakikası ücretli (ücretsiz kotanın 10 katı sayılır). Ödeme yöntemini ya da Actions
-   harcama sınırını düzelt; sonra 🔁 derleme, TestFlight, gerekirse iş akışı düzeltmeleri.
+1. ✅ **Derleme:** depo açıldı, derleme 3 TestFlight'ta.
 2. ✅ **İnceleme iletişim bilgileri:** ad, telefon, e-posta ve inceleme notu App Store'a yazıldı.
 3. 🔑 **AB tüccar beyanı (DSA), ertelendi:** Business sayfasında "Complete Compliance Requirements" → "I'm a
    trader". Form dolu gönderiliyor; guneslabs.dev@gmail.com'a gelen e-posta kodu iki kez Apple'ın genel hatasıyla
    reddedildi. Kodu Edge'deki kutulara elle yazmak gerekiyor (ardından büyük olasılıkla SMS kodu). Uygulama içi
    satış olduğu için tüccar sayılırsın; beyan yoksa uygulama AB'de satışa çıkmaz, diğer ülkeleri engellemez.
-4. 🔁 Derleme gelince: sürüm sayfasında derlemeyi ve yedi ürünü seçip incelemeye gönderirim.
+4. 🔁 **İncelemeye gönderim:** derleme 3 sürüme bağlandı, yayın türü "elle" (iOS sürümü henüz gerçek iPhone'da
+   açılmadı; onaydan sonra yayın anı senin). İnceleme taslağı açık, sürüm içinde. Apple ilk ürünlerin sürümle
+   birlikte gönderilmesini istiyor ve bunu API'ye yaptırmıyor: yedi ürün web'de sürüm sayfasındaki "In-App
+   Purchases" bölümünden seçilip gönderilecek (🔑 oturum açık olmalı).
+5. 🔁 Onay gelince: yayına alma (sürüm sayfasında "Release" ya da API).
 
 ## 4. Açık kalan kararlar ⏳
 
