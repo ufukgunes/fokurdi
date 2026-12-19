@@ -5,7 +5,7 @@ Durum (2026-12-18):
 - **Google Play:** uygulama kaydı, mağaza sayfası, ürünler ve bütün formlar tamam. Kapalı test (Alpha) incelemeden
   geçti ve yayında (2026-12-18). Eksik: kapalı test için 12 kişi.
 - **App Store:** uygulama kaydı, mağaza sayfası, ürünler, yaş derecelendirmesi, gizlilik, fiyat ve ülkeler tamam.
-  Eksikler: derleme (TestFlight), inceleme iletişim telefonu, AB tüccar beyanı.
+  Eksikler: derleme (TestFlight), AB tüccar beyanı.
 - Kalan adımların çoğu senin hesabın, ödemen ya da kimliğinle ilgili (🔑). Her birinin ardından ne yapacağım yazılı.
 
 İşaretler:
@@ -102,11 +102,11 @@ Kalanlar:
 1. 🔑 **GitHub faturası:** iş başlamadı. GitHub "hesap ödemesi başarısız ya da harcama sınırı yükseltilmeli"
    diyor. Özel depoda macOS dakikası ücretli (ücretsiz kotanın 10 katı sayılır). Ödeme yöntemini ya da Actions
    harcama sınırını düzelt; sonra 🔁 derleme, TestFlight, gerekirse iş akışı düzeltmeleri.
-2. 🔑 **İnceleme iletişim telefonu:** Apple zorunlu tutuyor, yalnız inceleme ekibi görür. Telefon gelince 🔁
-   `store_appstore.py --review --first=… --last=… --phone=+90…` (not ve e-posta hazır).
-3. 🔑 **AB tüccar beyanı (DSA):** Business sayfasında "Complete Compliance Requirements". Uygulama içi satış olduğu
-   için tüccar sayılırsın. Apple adres, telefon ve e-postanı doğrulayıp AB mağazalarında herkese açık gösterir.
-   Beyan yoksa uygulama AB'de satışa çıkmaz.
+2. ✅ **İnceleme iletişim bilgileri:** ad, telefon, e-posta ve inceleme notu App Store'a yazıldı.
+3. 🔑 **AB tüccar beyanı (DSA), ertelendi:** Business sayfasında "Complete Compliance Requirements" → "I'm a
+   trader". Form dolu gönderiliyor; guneslabs.dev@gmail.com'a gelen e-posta kodu iki kez Apple'ın genel hatasıyla
+   reddedildi. Kodu Edge'deki kutulara elle yazmak gerekiyor (ardından büyük olasılıkla SMS kodu). Uygulama içi
+   satış olduğu için tüccar sayılırsın; beyan yoksa uygulama AB'de satışa çıkmaz, diğer ülkeleri engellemez.
 4. 🔁 Derleme gelince: sürüm sayfasında derlemeyi ve yedi ürünü seçip incelemeye gönderirim.
 
 ## 4. Açık kalan kararlar ⏳
