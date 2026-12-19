@@ -5,8 +5,10 @@
 #   ASC_KEY_ID      anahtar kimliği
 #   ASC_ISSUER_ID   Issuer ID
 #   APPLE_TEAM_ID   Team ID
-# İmza: arşiv otomatik geliştirme imzasıyla alınır, dağıtım imzasını dışa aktarımda Apple'ın bulut sertifikası atar
-# (Godot'un ürettiği projedeki "Apple Distribution" + otomatik imza ikilisi Xcode'da çakışma hatası verir).
+# İmza: arşiv imzasız alınır, dağıtım imzasını dışa aktarımda Apple'ın bulut sertifikası atar. Geliştirme imzası
+# hesapta kayıtlı cihaz ister ("Your team has no devices"), Godot'un ürettiği "Apple Distribution" + otomatik imza
+# ikilisi de Xcode'da çakışır; bu yol ikisine de takılmaz, yeni sertifika yuvası da harcamaz.
+# Depo açık: günlükler dosya olarak saklanmaz (dosyada gizli değerler yıldızlanmaz), yalnız ekrana yazılır.
 name: iOS
 
 on:
@@ -111,11 +113,8 @@ jobs:
           cd build/ios
           xcodebuild archive -project Fokurdi.xcodeproj -scheme Fokurdi -configuration Release \
             -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/Fokurdi.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${ASC_KEY_ID}.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Development" DEVELOPMENT_TEAM="$TEAM_ID" \
-            PROVISIONING_PROFILE_SPECIFIER= OTHER_CODE_SIGN_FLAGS="--keychain $KC" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= \
+            DEVELOPMENT_TEAM="$TEAM_ID" PROVISIONING_PROFILE_SPECIFIER= \
             > "$RUNNER_TEMP/archive.log" 2>&1 || { grep -nE "error|warning: .*sign" "$RUNNER_TEMP/archive.log" | head -60; tail -80 "$RUNNER_TEMP/archive.log"; exit 1; }
           tail -5 "$RUNNER_TEMP/archive.log"
 
@@ -155,14 +154,6 @@ jobs:
         with:
           name: Fokurdi-ipa
           path: ${{ runner.temp }}/export/*.ipa
-          retention-days: 7
-
-      - name: Günlükleri sakla
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: xcodebuild-logs
-          path: ${{ runner.temp }}/*.log
           retention-days: 7
 
       - name: Temizlik
