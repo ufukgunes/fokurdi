@@ -5,7 +5,7 @@ Durum (2026-12-19):
 - **Google Play:** uygulama kaydı, mağaza sayfası, ürünler ve bütün formlar tamam. Kapalı test (Alpha) incelemeden
   geçti ve yayında (2026-12-18). Eksik: kapalı test için 12 kişi.
 - **App Store:** uygulama kaydı, mağaza sayfası, ürünler, yaş derecelendirmesi, gizlilik, fiyat ve ülkeler tamam.
-  Derleme 3 TestFlight'ta. Eksikler: ürünlerin sürüme eklenip incelemeye gönderilmesi, AB tüccar beyanı.
+  1.0.0 (derleme 3) yedi ürünle birlikte **incelemede** (2026-12-19 gönderildi). Eksik: AB tüccar beyanı.
 - Kalan adımların çoğu senin hesabın, ödemen ya da kimliğinle ilgili (🔑). Her birinin ardından ne yapacağım yazılı.
 
 İşaretler:
@@ -107,11 +107,12 @@ Kalanlar:
    trader". Form dolu gönderiliyor; guneslabs.dev@gmail.com'a gelen e-posta kodu iki kez Apple'ın genel hatasıyla
    reddedildi. Kodu Edge'deki kutulara elle yazmak gerekiyor (ardından büyük olasılıkla SMS kodu). Uygulama içi
    satış olduğu için tüccar sayılırsın; beyan yoksa uygulama AB'de satışa çıkmaz, diğer ülkeleri engellemez.
-4. 🔁 **İncelemeye gönderim:** derleme 3 sürüme bağlandı, yayın türü "elle" (iOS sürümü henüz gerçek iPhone'da
-   açılmadı; onaydan sonra yayın anı senin). İnceleme taslağı açık, sürüm içinde. Apple ilk ürünlerin sürümle
-   birlikte gönderilmesini istiyor ve bunu API'ye yaptırmıyor: yedi ürün web'de sürüm sayfasındaki "In-App
-   Purchases" bölümünden seçilip gönderilecek (🔑 oturum açık olmalı).
-5. 🔁 Onay gelince: yayına alma (sürüm sayfasında "Release" ya da API).
+4. ✅ **İncelemeye gönderildi (2026-12-19):** 1.0.0 (derleme 3) ve yedi ürün aynı gönderimde, durum "Waiting for
+   Review" (Apple 48 saate kadar diyor). Yayın türü "elle": iOS sürümü henüz gerçek iPhone'da açılmadı, onaydan
+   sonra yayın anı senin. Not: ilk ürünler API'yle sürüme eklenemiyor (`FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION`);
+   her ürünün sayfasında "Add for Review" > mevcut taslak seçilir, sürüm taslağa en son eklenir.
+5. 🔁 Onay gelince: istersen önce TestFlight'tan iPhone'unda dene, sonra yayına alırım (sürüm sayfasında
+   "Release This Version" ya da API). Ret gelirse nedenini düzeltip yeni derlemeyle yeniden gönderirim.
 
 ## 4. Açık kalan kararlar ⏳
 
